@@ -996,6 +996,24 @@ export default function WrappedDeck({
                   </p>
                 </div>
 
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={openDemoFilm}
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border border-mathua-blue bg-mathua-blue px-4 py-2.5 font-mono text-xs text-white transition-colors duration-200 hover:bg-mathua-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
+                  >
+                    <Play size={14} />
+                    Watch film
+                  </button>
+                  <a
+                    href={downloadSource}
+                    download={`mathua-wrapped-${payload.year}-${payload.identity.username}.mp4`}
+                    className="inline-flex min-h-[44px] items-center justify-center border border-mathua-border bg-mathua-surface px-4 py-2.5 font-mono text-xs text-mathua-primary transition-colors duration-200 hover:border-mathua-blue hover:text-mathua-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
+                  >
+                    Download MP4
+                  </a>
+                </div>
+
                 <button
                   type="button"
                   onClick={openDemoFilm}
@@ -1015,24 +1033,6 @@ export default function WrappedDeck({
                     </span>
                   </span>
                 </button>
-
-                <div className="flex flex-wrap items-center justify-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={openDemoFilm}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border border-mathua-blue bg-mathua-blue px-4 py-2.5 font-mono text-xs text-white transition-colors duration-200 hover:bg-mathua-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
-                  >
-                    <Play size={14} />
-                    Watch film
-                  </button>
-                  <a
-                    href={downloadSource}
-                    download={`mathua-wrapped-${payload.year}-${payload.identity.username}.mp4`}
-                    className="inline-flex min-h-[44px] items-center justify-center border border-mathua-border bg-mathua-surface px-4 py-2.5 font-mono text-xs text-mathua-primary transition-colors duration-200 hover:border-mathua-blue hover:text-mathua-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
-                  >
-                    Download MP4
-                  </a>
-                </div>
 
                 <button
                   type="button"
