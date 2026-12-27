@@ -1158,7 +1158,7 @@ export default function WrappedDeck({
               </div>
 
               <p className="text-xs text-mathua-secondary">
-                You can share the card.
+                A shared card lets others see what you built this year.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Card size">
