@@ -1295,10 +1295,33 @@ export default function WrappedDeck({
                 </span>
               </div>
 
-              {/* Warm sharing invitation + Primary 1-tap Share Buttons */}
               <p className="text-xs text-mathua-secondary">
-                Proud of what you built? Sharing a card helps new learners discover Mathua.
+                You can share the card.
               </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Card size">
+                <span className="font-mono text-[11px] text-mathua-muted">Card size</span>
+                {(
+                  [
+                    { id: 'carousel', label: 'Feed 4:5' },
+                    { id: 'story', label: 'Story 9:16' },
+                    { id: 'landscape', label: 'Wide 16:9' },
+                  ] as const
+                ).map((fmt) => (
+                  <button
+                    key={fmt.id}
+                    type="button"
+                    onClick={() => setCardFormat(fmt.id)}
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center border px-3.5 py-2 font-mono text-xs transition-colors duration-200 ${
+                      cardFormat === fmt.id
+                        ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+                        : 'border-mathua-border hover:border-mathua-blue hover:text-mathua-primary'
+                    }`}
+                  >
+                    {fmt.label}
+                  </button>
+                ))}
+              </div>
 
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {canNativeShareFiles() && (
@@ -1359,7 +1382,7 @@ export default function WrappedDeck({
               {exportStatus && <p className="font-mono text-xs text-mathua-green">{exportStatus}</p>}
               {exportError && <p className="font-mono text-xs text-mathua-red">{exportError}</p>}
 
-              {/* Quiet utility micro-bar (Replay · Size · Share link & options · Full Report) */}
+              {/* Quiet utility micro-bar (Replay · Share link & options · Full Report) */}
               <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-mathua-border pt-3.5 font-mono text-[11px] text-mathua-muted">
                 {layoutOptions.length > 1 && activeLayoutIdx > 0 && (
                   <button
@@ -1371,29 +1394,6 @@ export default function WrappedDeck({
                     <span>Replay</span>
                   </button>
                 )}
-
-                <div className="inline-flex items-center gap-1" role="group" aria-label="Card size">
-                  {(
-                    [
-                      { id: 'carousel', label: 'Feed 4:5' },
-                      { id: 'story', label: 'Story 9:16' },
-                      { id: 'landscape', label: 'Wide 16:9' },
-                    ] as const
-                  ).map((fmt) => (
-                    <button
-                      key={fmt.id}
-                      type="button"
-                      onClick={() => setCardFormat(fmt.id)}
-                      className={`px-2 py-0.5 border ${
-                        cardFormat === fmt.id
-                          ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
-                          : 'border-transparent hover:text-mathua-primary'
-                      }`}
-                    >
-                      {fmt.label}
-                    </button>
-                  ))}
-                </div>
 
                 <button
                   type="button"

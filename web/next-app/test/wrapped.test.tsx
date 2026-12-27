@@ -694,7 +694,7 @@ describe('Canvas 2D share-card renderer', () => {
     expect(screen.getByRole('button', { name: /You vs 2025/i })).toBeTruthy()
     expect(screen.getByRole('link', { name: /Post on X/i })).toBeTruthy()
     expect(screen.getByRole('link', { name: /Share on LinkedIn/i })).toBeTruthy()
-    expect(screen.getByText(/helps new learners discover Mathua/i)).toBeTruthy()
+    expect(screen.getByText(/You can share the card/i)).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /VS a friend/i }))
     expect(screen.getByRole('dialog', { name: /Compare with a friend/i })).toBeTruthy()
