@@ -203,24 +203,23 @@ function WrappedShareContent() {
                     type="button"
                     onClick={() => setFilmOpen(true)}
                     aria-label={`Play Mathua Wrapped ${share.year} film for ${share.display_name}`}
-                    className="group relative block w-full max-w-[220px] shrink-0 overflow-hidden border border-mathua-border bg-mathua-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-mathua-blue"
+                    className="group relative block w-full max-w-[220px] shrink-0 cursor-pointer overflow-hidden border border-mathua-border bg-mathua-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
                   >
-                    <img src={film.poster_url} alt={`Mathua Wrapped ${share.year} film poster for ${share.display_name}`} loading="lazy" className="block w-full" />
-                    <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/10">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-mathua-blue text-white shadow-lg transition-transform group-hover:scale-105">
+                    <img src={film.poster_url} alt={`Mathua Wrapped ${share.year} film poster for ${share.display_name}`} width={1080} height={1920} loading="lazy" className="block w-full" />
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/10 motion-reduce:transition-none">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-mathua-blue text-white transition-colors duration-200 group-hover:bg-mathua-blue-hover motion-reduce:transition-none">
                         <Play size={20} />
                       </span>
                     </span>
                   </button>
                   <div className="w-full max-w-[420px] text-center sm:text-left">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mathua-blue">Your Wrapped film · {share.year}</p>
-                    <h2 className="mt-2 font-serif text-2xl text-mathua-primary sm:text-3xl">A year in math, in 36 seconds</h2>
+                    <h2 className="font-serif text-2xl text-mathua-primary sm:text-3xl">Your {share.year} Wrapped film, in 36 seconds</h2>
                     <p className="mt-2 text-sm leading-relaxed text-mathua-secondary">Shared recap set to the 108 BPM Mathua score.</p>
                     <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
                       <button
                         type="button"
                         onClick={() => setFilmOpen(true)}
-                        className="inline-flex items-center gap-1.5 border border-mathua-blue bg-mathua-blue px-3.5 py-2 font-mono text-xs text-white hover:bg-mathua-blue-hover"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border border-mathua-blue bg-mathua-blue px-3.5 py-2 font-mono text-xs text-white transition-colors duration-200 hover:bg-mathua-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
                       >
                         <Play size={13} />
                         Watch film
@@ -228,7 +227,7 @@ function WrappedShareContent() {
                       <a
                         href={film.download_url || film.film_url}
                         download={`mathua-wrapped-${share.year}.mp4`}
-                        className="inline-flex items-center border border-mathua-border bg-mathua-surface px-3.5 py-2 font-mono text-xs text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue"
+                        className="inline-flex min-h-[44px] items-center border border-mathua-border bg-mathua-surface px-3.5 py-2 font-mono text-xs text-mathua-primary transition-colors duration-200 hover:border-mathua-blue hover:text-mathua-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
                       >
                         Download MP4
                       </a>
@@ -239,7 +238,7 @@ function WrappedShareContent() {
             )}
 
             {filmPending && (
-              <p className="border border-mathua-border bg-mathua-surface px-4 py-3 font-mono text-[11px] text-mathua-secondary">
+              <p className="border border-mathua-border bg-mathua-surface px-4 py-3 text-xs text-mathua-secondary">
                 Your shared film is being prepared. The summary below is ready now.
               </p>
             )}
@@ -503,14 +502,14 @@ function WrappedShareContent() {
         >
           <div className="flex w-fit max-w-full flex-col sm:max-w-[440px]" onClick={(event) => event.stopPropagation()}>
             <div className="mb-2.5 flex items-center justify-between gap-3 text-white">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
-                Mathua Wrapped {share.year} · Shared film
+              <p className="font-serif text-lg text-white">
+                Mathua Wrapped {share.year} film
               </p>
               <button
                 type="button"
                 onClick={closeFilm}
                 aria-label="Close film"
-                className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/20 text-white/80 hover:border-white/60 hover:text-white"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-white/20 text-white/80 transition-colors duration-200 hover:border-white/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <Close size={16} />
               </button>
@@ -529,20 +528,20 @@ function WrappedShareContent() {
               <a
                 href={film.download_url || film.film_url}
                 download={`mathua-wrapped-${share.year}.mp4`}
-                className="inline-flex items-center border border-mathua-blue bg-mathua-blue px-3.5 py-2 font-mono text-xs text-white hover:bg-mathua-blue-hover"
+                className="inline-flex min-h-[44px] items-center border border-mathua-blue bg-mathua-blue px-3.5 py-2 font-mono text-xs text-white transition-colors duration-200 hover:bg-mathua-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Download MP4
               </a>
               <button
                 type="button"
                 onClick={closeFilm}
-                className="inline-flex items-center border border-white/25 px-3.5 py-2 font-mono text-xs text-white/80 hover:border-white/60 hover:text-white"
+                className="inline-flex min-h-[44px] cursor-pointer items-center border border-white/25 px-3.5 py-2 font-mono text-xs text-white/80 transition-colors duration-200 hover:border-white/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Close
               </button>
             </div>
-            <p className="mt-2.5 font-mono text-[10px] leading-relaxed text-white/50">
-              Shared film · 1080 × 1920 · Privacy-scoped to the sections shared on this page.
+            <p className="mt-2.5 text-xs leading-relaxed text-white/75">
+              Shared film. 1080 × 1920. Privacy-scoped to the sections shared on this page.
             </p>
           </div>
         </div>

@@ -696,7 +696,6 @@ export default function WrappedDeck({
   )
   const activeLayoutOption = layoutOptions[activeLayoutIdx]
   const activeThemeOption = CARD_THEME_OPTIONS.find((t) => t.id === cardTheme) ?? CARD_THEME_OPTIONS[0]
-  const stageAccent = activeThemeOption?.swatch[2] ?? '#1448c8'
 
   const stepCardLayout = (delta: number) => {
     if (layoutOptions.length <= 1) return
@@ -983,14 +982,11 @@ export default function WrappedDeck({
             >
               <div className="flex flex-col items-center gap-5">
                 <div className="w-full max-w-[420px] text-center">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mathua-blue">
-                    Your Wrapped film · {payload.year}
-                  </p>
-                  <h2 className="mt-2 font-serif text-2xl sm:text-3xl text-mathua-primary">
-                    A year in math, in 36 seconds
+                  <h2 className="font-serif text-2xl sm:text-3xl text-mathua-primary">
+                    Your {payload.year} Wrapped film, in 36 seconds
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-mathua-secondary">
-                    Your recap, set to the 108 BPM Mathua score.
+                    A recap of your year in math, set to the 108 BPM Mathua score.
                   </p>
                 </div>
 
@@ -998,15 +994,17 @@ export default function WrappedDeck({
                   type="button"
                   onClick={openDemoFilm}
                   aria-label="Play Mathua Wrapped 2026 film"
-                  className="group relative block w-full max-w-[340px] overflow-hidden border border-mathua-border bg-mathua-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-mathua-blue"
+                  className="group relative block w-full max-w-[340px] cursor-pointer overflow-hidden border border-mathua-border bg-mathua-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
                 >
                   <img
                     src={posterSource}
                     alt={`Mathua Wrapped ${payload.year} film poster for ${payload.identity.display_name}`}
+                    width={1080}
+                    height={1920}
                     className="block w-full"
                   />
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/10">
-                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-mathua-blue text-white shadow-lg transition-transform group-hover:scale-105">
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/10 motion-reduce:transition-none">
+                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-mathua-blue text-white transition-colors duration-200 group-hover:bg-mathua-blue-hover motion-reduce:transition-none">
                       <Play size={28} />
                     </span>
                   </span>
@@ -1016,7 +1014,7 @@ export default function WrappedDeck({
                   <button
                     type="button"
                     onClick={openDemoFilm}
-                    className="inline-flex items-center gap-1.5 border border-mathua-blue bg-mathua-blue px-4 py-2.5 font-mono text-xs text-white hover:bg-mathua-blue-hover"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border border-mathua-blue bg-mathua-blue px-4 py-2.5 font-mono text-xs text-white transition-colors duration-200 hover:bg-mathua-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
                   >
                     <Play size={14} />
                     Watch film
@@ -1024,7 +1022,7 @@ export default function WrappedDeck({
                   <a
                     href={downloadSource}
                     download={`mathua-wrapped-${payload.year}-${payload.identity.username}.mp4`}
-                    className="inline-flex items-center justify-center border border-mathua-border bg-mathua-surface px-4 py-2.5 font-mono text-xs text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue"
+                    className="inline-flex min-h-[44px] items-center justify-center border border-mathua-border bg-mathua-surface px-4 py-2.5 font-mono text-xs text-mathua-primary transition-colors duration-200 hover:border-mathua-blue hover:text-mathua-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
                   >
                     Download MP4
                   </a>
@@ -1033,7 +1031,7 @@ export default function WrappedDeck({
                 <button
                   type="button"
                   onClick={() => setDemoFilmMode('live')}
-                  className="font-mono text-xs text-mathua-secondary hover:text-mathua-blue hover:underline"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center px-1 font-mono text-xs text-mathua-secondary transition-colors duration-200 hover:text-mathua-blue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
                 >
                   Prefer the live story? Play the interactive version
                 </button>
@@ -1041,14 +1039,14 @@ export default function WrappedDeck({
             </section>
           ) : (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border border-mathua-border bg-mathua-surface px-4 py-3">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-secondary">
+              <div className="flex flex-wrap items-center justify-between gap-2 border border-mathua-border bg-mathua-surface px-4 py-2">
+                <p className="text-xs text-mathua-secondary">
                   Live story preview
                 </p>
                 <button
                   type="button"
                   onClick={() => setDemoFilmMode('film')}
-                  className="font-mono text-xs text-mathua-blue hover:underline"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center font-mono text-xs text-mathua-blue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
                 >
                   Back to film
                 </button>
@@ -1068,7 +1066,7 @@ export default function WrappedDeck({
           <div className="space-y-3">
             {filmPending && (
               <div className="border border-mathua-border bg-mathua-surface px-4 py-3">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-blue">
+                <p className="text-sm font-medium text-mathua-primary">
                   Your film is being rendered
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-mathua-secondary">
@@ -1078,7 +1076,7 @@ export default function WrappedDeck({
             )}
             {filmFailed && (
               <div className="border border-mathua-border bg-mathua-surface px-4 py-3">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-secondary">
+                <p className="text-sm font-medium text-mathua-primary">
                   Film unavailable
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-mathua-secondary">
@@ -1108,15 +1106,12 @@ export default function WrappedDeck({
         <div className="space-y-4">
           <section
             aria-label="Wrapped card theater"
-            style={{
-              backgroundImage: `radial-gradient(ellipse at 50% 32%, ${stageAccent}20, transparent 58%)`,
-            }}
             className="relative overflow-hidden border border-mathua-border bg-mathua-surface px-4 py-5 sm:px-7 sm:py-6 space-y-5"
           >
-            {/* Segmented story progress bar across all available cards */}
+            {/* Card progress: 44px hit targets with a slim visible bar */}
             {layoutOptions.length > 1 && (
               <div
-                className="mx-auto max-w-[540px] grid gap-1.5"
+                className="mx-auto max-w-[540px] grid"
                 style={{ gridTemplateColumns: `repeat(${layoutOptions.length}, minmax(0, 1fr))` }}
               >
                 {layoutOptions.map((opt, idx) => (
@@ -1125,12 +1120,16 @@ export default function WrappedDeck({
                     type="button"
                     aria-label={`${opt.shortLabel} (${opt.label})`}
                     onClick={() => setCardLayout(opt.id)}
-                    className={`h-2 rounded-full transition-colors ${
-                      idx <= activeLayoutIdx
-                        ? 'bg-mathua-blue'
-                        : 'bg-mathua-border hover:bg-mathua-muted'
-                    }`}
-                  />
+                    className="group flex h-11 cursor-pointer items-center px-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
+                  >
+                    <span
+                      className={`block h-1.5 w-full ${
+                        idx <= activeLayoutIdx
+                          ? 'bg-mathua-blue'
+                          : 'bg-mathua-border group-hover:bg-mathua-muted'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             )}
@@ -1164,7 +1163,7 @@ export default function WrappedDeck({
                   <img
                     src={peekPrevUrl}
                     alt=""
-                    className="max-h-[46vh] w-auto border border-mathua-border shadow-xl"
+                    className="max-h-[46vh] w-auto border border-mathua-border"
                   />
                 </button>
               )}
@@ -1181,7 +1180,7 @@ export default function WrappedDeck({
                   <img
                     src={peekNextUrl}
                     alt=""
-                    className="max-h-[46vh] w-auto border border-mathua-border shadow-xl"
+                    className="max-h-[46vh] w-auto border border-mathua-border"
                   />
                 </button>
               )}
@@ -1205,8 +1204,8 @@ export default function WrappedDeck({
                     alt={`Live preview of ${activeLayoutOption?.label ?? 'Wrapped'} card`}
                     className={
                       cardFormat === 'story' || cardFormat === 'carousel'
-                        ? 'max-h-[58vh] w-auto max-w-full border border-mathua-border shadow-[0_30px_80px_-32px_rgba(13,17,23,0.55)]'
-                        : 'w-full h-auto border border-mathua-border shadow-[0_30px_80px_-32px_rgba(13,17,23,0.55)]'
+                        ? 'max-h-[58vh] w-auto max-w-full border border-mathua-border'
+                        : 'w-full h-auto border border-mathua-border'
                     }
                   />
                 ) : (
@@ -2231,17 +2230,12 @@ export default function WrappedDeck({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-2.5 flex items-center justify-between gap-3">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
-                  Mathua Wrapped {payload.year}
-                </p>
-                <p className="font-serif text-lg text-white">Your film</p>
-              </div>
+              <p className="font-serif text-lg text-white">Mathua Wrapped {payload.year} film</p>
               <button
                 type="button"
                 onClick={closeDemoFilm}
                 aria-label="Close film"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 text-white hover:bg-white/10"
+                className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-white/20 text-white transition-colors duration-200 hover:border-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <Close size={18} />
               </button>
@@ -2264,20 +2258,20 @@ export default function WrappedDeck({
               <a
                 href={downloadSource}
                 download={`mathua-wrapped-${payload.year}-${payload.identity.username}.mp4`}
-                className="inline-flex flex-1 items-center justify-center border border-mathua-blue bg-mathua-blue px-4 py-2.5 text-center font-mono text-xs text-white hover:bg-mathua-blue-hover"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center border border-mathua-blue bg-mathua-blue px-4 py-2.5 text-center font-mono text-xs text-white transition-colors duration-200 hover:bg-mathua-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Download MP4
               </a>
               <button
                 type="button"
                 onClick={closeDemoFilm}
-                className="inline-flex items-center justify-center border border-white/25 px-4 py-2.5 font-mono text-xs text-white hover:bg-white/10"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center border border-white/25 px-4 py-2.5 font-mono text-xs text-white transition-colors duration-200 hover:border-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Close
               </button>
             </div>
-            <p className="mt-2.5 font-mono text-[10px] leading-relaxed text-white/50">
-              {isDemo ? '36-second film · 1080 × 1920 · Sample preview' : 'Your Wrapped film · 1080 × 1920'}
+            <p className="mt-2.5 text-xs leading-relaxed text-white/75">
+              {isDemo ? '36-second sample film. 1080 × 1920.' : 'Your Wrapped film. 1080 × 1920.'}
             </p>
           </div>
         </div>

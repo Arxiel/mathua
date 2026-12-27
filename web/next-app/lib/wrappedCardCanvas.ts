@@ -359,23 +359,7 @@ function derivePersonalHeadline(input: CardRenderInput): string {
 }
 
 function fillFlatSurface(ctx: CanvasRenderingContext2D, w: number, h: number, pal: StudioPalette) {
-  const base = ctx.createLinearGradient(0, 0, w, h)
-  base.addColorStop(0, pal.bg)
-  base.addColorStop(1, shadeHex(pal.bg, pal.isLight ? 0.965 : 1.08))
-  ctx.fillStyle = base
-  ctx.fillRect(0, 0, w, h)
-
-  const accentWash = ctx.createRadialGradient(w * 0.88, h * 0.08, 0, w * 0.88, h * 0.08, Math.max(w, h) * 0.72)
-  accentWash.addColorStop(0, hexToRgba(pal.accentPrimary, pal.isLight ? 0.1 : 0.14))
-  accentWash.addColorStop(0.55, hexToRgba(pal.accentPrimary, 0.025))
-  accentWash.addColorStop(1, hexToRgba(pal.accentPrimary, 0))
-  ctx.fillStyle = accentWash
-  ctx.fillRect(0, 0, w, h)
-
-  const lowWash = ctx.createRadialGradient(w * 0.04, h * 0.94, 0, w * 0.04, h * 0.94, Math.max(w, h) * 0.56)
-  lowWash.addColorStop(0, hexToRgba(pal.accentSecondary, pal.isLight ? 0.05 : 0.07))
-  lowWash.addColorStop(1, hexToRgba(pal.accentSecondary, 0))
-  ctx.fillStyle = lowWash
+  ctx.fillStyle = pal.bg
   ctx.fillRect(0, 0, w, h)
 }
 
