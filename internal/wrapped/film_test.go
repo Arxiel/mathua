@@ -167,7 +167,7 @@ func TestBuildFilmModelFullDemo(t *testing.T) {
 	if m.CalculationVersion != 4 {
 		t.Fatalf("calculation_version = %d, want 4", m.CalculationVersion)
 	}
-	if m.Title.Kicker != "A YEAR IN MATH" || m.Title.Headline != "2026" ||
+	if m.Title.Kicker != "A YEAR ON MATHUA" || m.Title.Headline != "2026" ||
 		m.Title.Product != "Mathua Wrapped" || m.Title.Identity != "Emmy Noether · @emmy" {
 		t.Fatalf("unexpected title: %+v", m.Title)
 	}
@@ -324,7 +324,7 @@ func TestBuildFilmModelLight(t *testing.T) {
 		t.Fatalf("unexpected light work: %+v", work)
 	}
 	if m.Rhythm.Available || m.Rhythm.Eyebrow != "YOUR RHYTHM" ||
-		m.Rhythm.FallbackHeadline != "You made time for math." ||
+		m.Rhythm.FallbackHeadline != "You made time for Mathua." ||
 		m.Rhythm.FallbackCaption != "Every session adds up." {
 		t.Fatalf("unexpected light rhythm fallback: %+v", m.Rhythm)
 	}
@@ -397,7 +397,7 @@ func TestBuildFilmModelSparseAndLongName(t *testing.T) {
 	if m.Rhythm.Available {
 		t.Fatalf("sparse rhythm should be unavailable: %+v", m.Rhythm)
 	}
-	if m.Style.Available || m.Style.Title != "Your Year in Math" ||
+	if m.Style.Available || m.Style.Title != "Your Year on Mathua" ||
 		m.Style.Tagline != "You built understanding one session at a time." ||
 		m.Style.Evidence != "1 day of practice with 1 attempt." {
 		t.Fatalf("unexpected sparse style fallback: %+v", m.Style)
@@ -425,9 +425,9 @@ func TestBuildFilmModelEmpty(t *testing.T) {
 		m.Style.Available || m.Standout.Available || m.Frontier.Available {
 		t.Fatalf("empty model should mark all sections unavailable: %+v", m)
 	}
-	if m.ShowingUp.FallbackTitle != "Your year in math" ||
+	if m.ShowingUp.FallbackTitle != "Your year on Mathua" ||
 		m.Work.FallbackTitle != "Every problem adds up." ||
-		m.Style.Title != "Your Year in Math" ||
+		m.Style.Title != "Your Year on Mathua" ||
 		m.Frontier.FallbackTitle != "Your next step is yours." ||
 		m.Close.Caption != "Your 2026 is still unwritten." {
 		t.Fatalf("unexpected empty fallbacks: %+v", m)

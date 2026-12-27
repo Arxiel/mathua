@@ -319,7 +319,7 @@ func buildFilmTitle(year int, displayName, username string) FilmTitle {
 		identity = display + " · @" + handle
 	}
 	return FilmTitle{
-		Kicker:   "A YEAR IN MATH",
+		Kicker:   "A YEAR ON MATHUA",
 		Headline: strconv.Itoa(year),
 		Product:  "Mathua Wrapped",
 		Identity: identity,
@@ -329,7 +329,7 @@ func buildFilmTitle(year int, displayName, username string) FilmTitle {
 func buildFilmShowingUp(h HeadlineStats, proofsSolved int, haveHeadline bool) FilmShowingUp {
 	out := FilmShowingUp{
 		Eyebrow:         "SHOWING UP",
-		FallbackTitle:   "Your year in math",
+		FallbackTitle:   "Your year on Mathua",
 		FallbackCaption: "Every session counts.",
 	}
 	if !haveHeadline {
@@ -481,7 +481,7 @@ func buildFilmWork(year int, h HeadlineStats, domains *DomainSummary, mastery *M
 func buildFilmRhythm(r *StudyRhythm) FilmRhythm {
 	out := FilmRhythm{
 		Eyebrow:          "YOUR RHYTHM",
-		FallbackHeadline: "You made time for math.",
+		FallbackHeadline: "You made time for Mathua.",
 		FallbackCaption:  "Every session adds up.",
 	}
 	if r == nil {
@@ -555,7 +555,7 @@ func rhythmWindowForChronotype(chronotype string) (string, string) {
 func buildFilmStyle(arch *Archetype, h HeadlineStats, haveHeadline bool) FilmStyle {
 	out := FilmStyle{
 		Eyebrow:  "YOUR 2026 STYLE",
-		Title:    "Your Year in Math",
+		Title:    "Your Year on Mathua",
 		Tagline:  "You built understanding one session at a time.",
 		Evidence: defaultFilmEvidence(h, haveHeadline),
 	}

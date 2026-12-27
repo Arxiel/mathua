@@ -230,7 +230,7 @@ def build_wrapped_v2(model):
             anim=anim_pop(26, 0.86, 0))
     f.solid([700, 860, 220, 220], hexa(p["accent"], 0.06), radius=110, at=s, dur=e - s,
             anim=anim_pop(30, 0.86, 0))
-    kicker = title.get("kicker") or "A YEAR IN MATH"
+    kicker = title.get("kicker") or "A YEAR ON MATHUA"
     draw_label(f, kicker, 88, 904, 618, 24, p["accent"], p, 4, e - 4, tracking=0.16)
     head_year = str(title.get("headline") or year)
     year_size = 360 if len(head_year) <= 4 else fit_text_size(head_year, 1000, 360, 160, 0.55)
@@ -336,7 +336,7 @@ def build_wrapped_v2(model):
                anim=anim_fade_up(12, 18), tracking=0.04)
         draw_chips(f, showing_up.get("chips"), 1372, 84, mid + 30, e, p, base_size=28)
     else:
-        draw_statement(f, p, s, e, "YOUR YEAR", showing_up.get("fallback_title") or "Your year in math",
+        draw_statement(f, p, s, e, "YOUR YEAR", showing_up.get("fallback_title") or "Your year on Mathua",
                        showing_up.get("fallback_caption") or "Every session counts.")
 
     # ------------------------------------------------------------------
@@ -517,7 +517,7 @@ def build_wrapped_v2(model):
                    at=mid + 34, dur=e - mid - 34, anim=anim_fade_up(14, 24))
     else:
         draw_statement(f, p, mid, e, rhythm.get("eyebrow") or "YOUR RHYTHM",
-                       rhythm.get("fallback_headline") or "You made time for math.",
+                       rhythm.get("fallback_headline") or "You made time for Mathua.",
                        rhythm.get("fallback_caption") or "Every session adds up.")
 
     # ------------------------------------------------------------------
@@ -532,7 +532,7 @@ def build_wrapped_v2(model):
             anim=anim_fade(20))
     draw_label(f, style.get("eyebrow") or "YOUR 2026 STYLE", 88, 904, 316, 24, p["accent"], p,
                s + 4, mid - s - 4, tracking=0.16)
-    arch_title = str(style.get("title") or "Your Year in Math")
+    arch_title = str(style.get("title") or "Your Year on Mathua")
     title_size = fit_text_size(arch_title, 960, 96, 46, 0.56)
     f.text(arch_title, [50, 412, 980, 140], title_size, p["fg"], font="bold", align="center",
            valign="center", at=s + 6, dur=mid - s - 6, anim=anim_pop(18, 0.92, 30))

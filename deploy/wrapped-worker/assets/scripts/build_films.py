@@ -299,7 +299,7 @@ def build_wrapped():
             anim=anim_pop(26, 0.86, 0))
     f.solid([700, 860, 220, 220], hexa(p["accent"], 0.06), radius=110, at=s, dur=e - s,
             anim=anim_pop(30, 0.86, 0))
-    f.text("A YEAR IN MATH", [88, 618, 904, 40], 24, p["accent"], font="mono", align="center",
+    f.text("A YEAR ON MATHUA", [88, 618, 904, 40], 24, p["accent"], font="mono", align="center",
            valign="center", at=4, dur=e - 4, anim=anim_fade_up(14, 20), tracking=0.16)
     f.text("2026", [40, 660, 1000, 430], 360, p["fg"], font="bold", align="center",
            valign="center", at=4, dur=e - 4, anim=anim_pop(20, 0.88, 40))

@@ -992,7 +992,7 @@ export default function WrappedDeck({
                     Your {payload.year} Wrapped film, in 36 seconds
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-mathua-secondary">
-                    A recap of your year in math, set to the 108 BPM Mathua score.
+                    A recap of your year on Mathua, set to the 108 BPM Mathua score.
                   </p>
                 </div>
 
