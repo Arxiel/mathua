@@ -831,10 +831,16 @@ func (s *Server) handleAdminWrappedPreview(w http.ResponseWriter, r *http.Reques
 	if camp != nil {
 		payload.CalculationVersion = camp.CalculationVersion
 	}
+	video, verr := ws.GetWrappedVideo(year, studentID, wrapped.FilmVersion)
+	if verr != nil {
+		log.Printf("admin wrapped preview video lookup %s: %v", studentID, verr)
+		video = nil
+	}
 	writeJSON(w, map[string]any{
 		"year":       year,
 		"student_id": studentID,
 		"wrapped":    payload,
+		"video":      adminWrappedVideoState(year, studentID, video, s.wrappedArtifacts != nil),
 	})
 }
 

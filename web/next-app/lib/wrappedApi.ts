@@ -592,13 +592,14 @@ export async function previewAdminWrapped(year: number, query: string): Promise<
   year: number
   student_id: string
   wrapped: WrappedPayload
+  video?: WrappedVideoState
 }> {
   const res = await authedFetch(
     `${API_BASE}/api/admin/wrapped/preview?year=${encodeURIComponent(String(year))}&q=${encodeURIComponent(query)}`,
     { cache: 'no-store' },
   )
   if (!res.ok) throw await readAPIError(res, 'Could not load learner preview')
-  return (await res.json()) as { year: number; student_id: string; wrapped: WrappedPayload }
+  return (await res.json()) as { year: number; student_id: string; wrapped: WrappedPayload; video?: WrappedVideoState }
 }
 
 export async function runAdminLeaderboardSnapshot(): Promise<AdminLeaderboardSnapshotResult> {

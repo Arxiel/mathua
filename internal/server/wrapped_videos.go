@@ -9,6 +9,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -551,8 +552,12 @@ func (s *Server) handleAdminWrappedVideoArtifact(w http.ResponseWriter, r *http.
 		return
 	}
 	filename := fmt.Sprintf("mathua-wrapped-%d-%s.%s", year, sanitizeWrappedFilename(studentID), ext)
+	disposition := "inline"
+	if download := r.URL.Query().Get("download"); download == "1" || strings.EqualFold(download, "true") {
+		disposition = "attachment"
+	}
 	w.Header().Set("Content-Type", contentType)
-	w.Header().Set("Content-Disposition", fmt.Sprintf("inline; filename=%q", filename))
+	w.Header().Set("Content-Disposition", fmt.Sprintf("%s; filename=%q", disposition, filename))
 	w.Header().Set("Cache-Control", "private, max-age=300")
 	http.ServeContent(w, r, filename, info.ModifiedAt, bytes.NewReader(data))
 }
@@ -711,7 +716,7 @@ func (s *Server) publicShareVideoStateFor(ws storage.WrappedStore, snap *storage
 	return wrappedPublicVideoState(token, snap.Year, video, fp, s.wrappedArtifacts != nil)
 }
 
-func wrappedVideoState(year int, video *storage.WrappedVideo, hasArtifacts bool) map[string]any {
+func wrappedVideoStateWithBase(video *storage.WrappedVideo, hasArtifacts bool, base string) map[string]any {
 	filmVersion := wrapped.FilmVersion
 	status := "none"
 	if video != nil {
@@ -720,7 +725,6 @@ func wrappedVideoState(year int, video *storage.WrappedVideo, hasArtifacts bool)
 	}
 	ready := video != nil && video.Status == storage.WrappedVideoStatusReady &&
 		hasArtifacts && video.FilmObjectID != ""
-	base := fmt.Sprintf("/api/wrapped/video?year=%d&film_version=%d", year, filmVersion)
 	out := map[string]any{
 		"status":       status,
 		"film_version": filmVersion,
@@ -740,6 +744,29 @@ func wrappedVideoState(year int, video *storage.WrappedVideo, hasArtifacts bool)
 		}
 	}
 	return out
+}
+
+func wrappedVideoState(year int, video *storage.WrappedVideo, hasArtifacts bool) map[string]any {
+	filmVersion := wrapped.FilmVersion
+	if video != nil {
+		filmVersion = video.FilmVersion
+	}
+	base := fmt.Sprintf("/api/wrapped/video?year=%d&film_version=%d", year, filmVersion)
+	return wrappedVideoStateWithBase(video, hasArtifacts, base)
+}
+
+func adminWrappedVideoState(year int, studentID string, video *storage.WrappedVideo, hasArtifacts bool) map[string]any {
+	filmVersion := wrapped.FilmVersion
+	if video != nil {
+		filmVersion = video.FilmVersion
+	}
+	base := fmt.Sprintf(
+		"/api/admin/wrapped/videos/artifact?year=%d&student_id=%s&film_version=%d",
+		year,
+		url.QueryEscape(studentID),
+		filmVersion,
+	)
+	return wrappedVideoStateWithBase(video, hasArtifacts, base)
 }
 
 func (s *Server) handleWrappedVideo(w http.ResponseWriter, r *http.Request) {

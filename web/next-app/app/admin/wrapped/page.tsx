@@ -28,6 +28,7 @@ import {
   type AdminWrappedVideo,
   type AdminWrappedVideoBatchResult,
   type AdminWrappedVideoList,
+  type WrappedVideoState,
 } from '@/lib/wrappedApi'
 
 function formatTimestamp(value?: string): string {
@@ -63,7 +64,11 @@ export default function AdminWrappedPage() {
   const [previewQuery, setPreviewQuery] = useState('')
   const [previewLoading, setPreviewLoading] = useState(false)
   const [previewError, setPreviewError] = useState('')
-  const [previewResult, setPreviewResult] = useState<{ student_id: string; wrapped: WrappedPayload } | null>(null)
+  const [previewResult, setPreviewResult] = useState<{
+    student_id: string
+    wrapped: WrappedPayload
+    video?: WrappedVideoState
+  } | null>(null)
   const [previewFullscreen, setPreviewFullscreen] = useState(false)
 
   const [regenQuery, setRegenQuery] = useState('')
@@ -374,7 +379,7 @@ export default function AdminWrappedPage() {
     setPreviewError('')
     try {
       const res = await previewAdminWrapped(year, trimmed)
-      setPreviewResult({ student_id: res.student_id, wrapped: res.wrapped })
+      setPreviewResult({ student_id: res.student_id, wrapped: res.wrapped, video: res.video })
       setPreviewFullscreen(true)
     } catch (e) {
       setPreviewError(getErrorMessage(e))
@@ -425,7 +430,21 @@ export default function AdminWrappedPage() {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-3 sm:px-6 py-5 sm:py-8">
-          <WrappedDeck payload={previewResult.wrapped} readOnlyPreview />
+          {previewResult.video?.status !== 'ready' && (
+            <div className="mb-4 border border-mathua-border bg-mathua-surface px-4 py-3">
+              <p className="text-sm font-medium text-mathua-primary">
+                Film not ready for this learner
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-mathua-secondary">
+                {previewResult.video?.status === 'queued' || previewResult.video?.status === 'rendering'
+                  ? 'The film is rendering now. Reopen this preview when the film coverage panel shows it as ready.'
+                  : previewResult.video?.status === 'failed'
+                    ? 'The last render failed. Retry it from the Wrapped film coverage panel, then reopen this preview.'
+                    : 'No film has been rendered yet. Freeze the campaign if needed, queue a render from the Wrapped film coverage panel, then reopen this preview to see the film and Download MP4.'}
+              </p>
+            </div>
+          )}
+          <WrappedDeck payload={previewResult.wrapped} video={previewResult.video ?? null} readOnlyPreview />
         </div>
       </div>
     ) : null
