@@ -57,13 +57,12 @@ import {
 } from '../../lib/wrappedCardCanvas'
 import {
   MathuaWrappedSoundtrack,
-  SOUNDTRACK_ACTS,
-  getSoundtrackAct,
   isWebAudioSupported,
-  soundtrackActForCardLayout,
   type SoundtrackActId,
 } from '../../lib/wrappedSoundtrack'
 import { markWrappedOpened } from '../../lib/wrappedNotice'
+
+const WRAPPED_SOUND_ACT: SoundtrackActId = 'curiosity'
 
 const CHAPTER_TO_CARD: Record<string, CardLayout> = {
   headline: 'year',
@@ -151,18 +150,14 @@ export default function WrappedDeck({
   const [exportError, setExportError] = useState('')
   const [imageCopied, setImageCopied] = useState(false)
 
-  // Dual-track autoplay soundtrack:
-  //   1. 'overtaken': Overtaken MP3 (/audio/overtaken.mp3), default & autoplayed on visit
-  //   2. 'mathua': Original 108 BPM 6-movement Mathua hybrid Web Audio score
-  //   3. 'off': Muted by user (explicit choice respected across interactions)
-  const audioElRef = useRef<HTMLAudioElement | null>(null)
+  // Single soundtrack: the original 108 BPM Mathua Score, Curiosity movement only.
+  // 'mathua' starts on the first user gesture and toggles with 'off'.
   const soundBtnRef = useRef<HTMLButtonElement | null>(null)
   const soundtrackRef = useRef<MathuaWrappedSoundtrack | null>(null)
-  const [soundTrack, setSoundTrack] = useState<'overtaken' | 'mathua' | 'off'>('overtaken')
+  const soundStartingRef = useRef(false)
+  const [soundTrack, setSoundTrack] = useState<'mathua' | 'off'>('mathua')
   const [audioPlaying, setAudioPlaying] = useState(false)
-  const [musicAct, setMusicAct] = useState<SoundtrackActId>('curiosity')
-  const [musicAutoFollow, setMusicAutoFollow] = useState(true)
-  const soundTrackRef = useRef<'overtaken' | 'mathua' | 'off'>('overtaken')
+  const soundTrackRef = useRef<'mathua' | 'off'>('mathua')
   const touchStartX = useRef<number | null>(null)
   const filmVideoRef = useRef<HTMLVideoElement | null>(null)
   const [filmBlobUrl, setFilmBlobUrl] = useState<string | null>(null)
@@ -369,188 +364,72 @@ export default function WrappedDeck({
     soundTrackRef.current = soundTrack
   }, [soundTrack])
 
-  // Autoplay Track 1 (/audio/overtaken.mp3) on visit, unlocking on first user gesture
-  // if browser autoplay policy blocks initial playback. Works in both learner view
-  // and Admin QA preview so staff experience the exact same audio flow.
-  useEffect(() => {
-    if (payload.eligibility === 'ineligible') {
-      return
+  const startCuriositySoundtrack = useCallback(async (): Promise<boolean> => {
+    if (soundTrackRef.current !== 'mathua') return false
+    if (!isWebAudioSupported()) {
+      setSoundTrack('off')
+      setAudioPlaying(false)
+      return false
     }
-    const audio = audioElRef.current
-    if (!audio) return
-    audio.loop = true
-    audio.volume = 0.45
-
-    const tryAutoplay = async () => {
-      if (soundTrackRef.current !== 'overtaken') return
-      if (!audio.paused) return
-      try {
-        await audio.play()
-        setAudioPlaying(true)
-      } catch {
-        // Browser gated autoplay until first user gesture
-      }
-    }
-
-    const onGestureUnlock = (e: Event) => {
-      if (soundTrackRef.current !== 'overtaken') return
-      if (e.target instanceof Element && e.target.closest('[data-wrapped-sound-btn]')) return
-      void tryAutoplay()
-    }
-
-    const detachUnlock = () => {
-      window.removeEventListener('pointerup', onGestureUnlock)
-      window.removeEventListener('touchend', onGestureUnlock)
-      window.removeEventListener('click', onGestureUnlock)
-      window.removeEventListener('keydown', onGestureUnlock)
-    }
-
-    const onPlay = () => {
+    if (soundtrackRef.current?.isPlaying()) {
       setAudioPlaying(true)
-      detachUnlock()
+      return true
     }
-    const onPause = () => {
-      if (soundTrackRef.current === 'overtaken') setAudioPlaying(false)
+    if (soundStartingRef.current) return false
+    soundStartingRef.current = true
+    try {
+      if (!soundtrackRef.current) {
+        soundtrackRef.current = new MathuaWrappedSoundtrack()
+      }
+      const started = await soundtrackRef.current.start(WRAPPED_SOUND_ACT)
+      setSoundTrack(started ? 'mathua' : 'off')
+      setAudioPlaying(started)
+      return started
+    } finally {
+      soundStartingRef.current = false
     }
+  }, [])
 
-    audio.addEventListener('play', onPlay)
-    audio.addEventListener('pause', onPause)
-
-    const rafId =
-      typeof requestAnimationFrame === 'function'
-        ? requestAnimationFrame(() => void tryAutoplay())
-        : -1
-
+  // Unlock the Curiosity score on the first user gesture. Works in both learner
+  // view and Admin QA preview so staff experience the exact same audio flow.
+  useEffect(() => {
+    if (payload.eligibility === 'ineligible') return
+    const onGestureUnlock = (e: Event) => {
+      if (soundTrackRef.current !== 'mathua') return
+      if (e.target instanceof Element && e.target.closest('[data-wrapped-sound-btn]')) return
+      void startCuriositySoundtrack()
+    }
     window.addEventListener('pointerup', onGestureUnlock, { passive: true })
     window.addEventListener('touchend', onGestureUnlock, { passive: true })
     window.addEventListener('click', onGestureUnlock, { passive: true })
     window.addEventListener('keydown', onGestureUnlock, { passive: true })
-
     return () => {
-      if (rafId !== -1 && typeof cancelAnimationFrame === 'function') {
-        cancelAnimationFrame(rafId)
-      }
-      detachUnlock()
-      audio.removeEventListener('play', onPlay)
-      audio.removeEventListener('pause', onPause)
-      try {
-        audio.pause()
-      } catch {
-        /* jsdom may not implement pause */
-      }
+      window.removeEventListener('pointerup', onGestureUnlock)
+      window.removeEventListener('touchend', onGestureUnlock)
+      window.removeEventListener('click', onGestureUnlock)
+      window.removeEventListener('keydown', onGestureUnlock)
       soundtrackRef.current?.dispose()
       soundtrackRef.current = null
     }
-  }, [payload.eligibility])
+  }, [payload.eligibility, startCuriositySoundtrack])
 
-  // Follow card layout mood when Track 2 (Mathua Score) is playing in auto-follow mode
-  useEffect(() => {
-    if (soundTrack !== 'mathua' || !musicAutoFollow || viewMode !== 'cards') return
-    const nextAct = soundtrackActForCardLayout(cardLayout)
-    setMusicAct(nextAct)
-    soundtrackRef.current?.setAct(nextAct, true)
-  }, [cardLayout, soundTrack, musicAutoFollow, viewMode])
-
-  const handleStoryActChange = useCallback(
-    (act: SoundtrackActId) => {
-      if (!musicAutoFollow) return
-      setMusicAct(act)
-      if (soundTrack === 'mathua') {
-        soundtrackRef.current?.setAct(act, true)
-      }
-    },
-    [soundTrack, musicAutoFollow],
-  )
-
-  // 3-state sound button cycle:
-  //   1. Overtaken (Track 1) -> 2. Mathua Score (Track 2) -> 3. Off -> back to Overtaken
+  // 2-state sound button: Curiosity score on / off.
   const cycleSoundTrack = async () => {
-    // If Track 1 is selected but browser gated autoplay prior to this tap, start Track 1 first
-    if (soundTrack === 'overtaken' && !audioPlaying && audioElRef.current) {
-      try {
-        await audioElRef.current.play()
-        setAudioPlaying(true)
-        return
-      } catch {
-        /* continue to Track 2 */
-      }
-    }
-
-    if (soundTrack === 'overtaken') {
-      // Switch to Track 2: Original 108 BPM Mathua hybrid score
-      if (audioElRef.current) {
-        audioElRef.current.pause()
-      }
-      if (!isWebAudioSupported()) {
-        setSoundTrack('off')
-        setAudioPlaying(false)
-        return
-      }
-      if (!soundtrackRef.current) {
-        soundtrackRef.current = new MathuaWrappedSoundtrack()
-      }
-      const targetAct = viewMode === 'cards' ? soundtrackActForCardLayout(cardLayout) : musicAct
-      setMusicAct(targetAct)
-      const started = await soundtrackRef.current.start(targetAct)
-      setSoundTrack(started ? 'mathua' : 'off')
-      setAudioPlaying(started)
-      return
-    }
-
     if (soundTrack === 'mathua') {
-      // Third click: turn music off cleanly
       soundtrackRef.current?.stop()
-      if (audioElRef.current) {
-        audioElRef.current.pause()
-      }
+      soundTrackRef.current = 'off'
       setSoundTrack('off')
       setAudioPlaying(false)
       return
     }
-
-    // From Off -> restart Track 1 (Overtaken), falling back to Mathua Score if MP3 cannot start
-    soundtrackRef.current?.stop()
-    setSoundTrack('overtaken')
-    if (audioElRef.current) {
-      try {
-        audioElRef.current.volume = 0.45
-        await audioElRef.current.play()
-        setAudioPlaying(true)
-        return
-      } catch {
-        /* fallback below */
-      }
-    }
-    if (isWebAudioSupported()) {
-      if (!soundtrackRef.current) {
-        soundtrackRef.current = new MathuaWrappedSoundtrack()
-      }
-      const targetAct = viewMode === 'cards' ? soundtrackActForCardLayout(cardLayout) : musicAct
-      setMusicAct(targetAct)
-      const started = await soundtrackRef.current.start(targetAct)
-      setSoundTrack(started ? 'mathua' : 'off')
-      setAudioPlaying(started)
-    } else {
-      setAudioPlaying(false)
-    }
+    soundTrackRef.current = 'mathua'
+    setSoundTrack('mathua')
+    await startCuriositySoundtrack()
   }
 
   const ensureAudioStartedOnGesture = () => {
-    if (soundTrackRef.current === 'overtaken' && !audioPlaying && audioElRef.current) {
-      audioElRef.current.volume = 0.45
-      const playRes = audioElRef.current.play()
-      if (playRes && typeof playRes.then === 'function') {
-        void playRes.then(() => setAudioPlaying(true)).catch(() => {})
-      }
-    }
-  }
-
-  const selectMusicAct = (act: SoundtrackActId) => {
-    setMusicAutoFollow(false)
-    setMusicAct(act)
-    if (soundTrack === 'mathua') {
-      soundtrackRef.current?.setAct(act, true)
-    }
+    if (soundTrackRef.current !== 'mathua') return
+    void startCuriositySoundtrack()
   }
 
   const openDemoFilm = () => {
@@ -558,13 +437,6 @@ export default function WrappedDeck({
     soundTrackRef.current = 'off'
     setSoundTrack('off')
     setAudioPlaying(false)
-    if (audioElRef.current) {
-      try {
-        audioElRef.current.pause()
-      } catch {
-        /* ignore audio pause errors */
-      }
-    }
     soundtrackRef.current?.stop()
     setFilmModalOpen(true)
   }
@@ -826,17 +698,7 @@ export default function WrappedDeck({
 
   return (
     <div className="mx-auto w-full max-w-[960px] space-y-5">
-      {/* In-DOM playsInline audio element for reliable iOS Safari / Android Chrome playback */}
-      <audio
-        ref={audioElRef}
-        src="/audio/overtaken.mp3"
-        loop
-        preload="auto"
-        playsInline
-        aria-hidden="true"
-        className="hidden"
-      />
-      {/* Compact responsive top bar with 2-track Soundtrack cycler + 3-way View Switcher */}
+      {/* Compact responsive top bar with Curiosity soundtrack toggle + 3-way View Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center justify-between gap-2 min-w-0">
           <div className="min-w-0">
@@ -859,7 +721,7 @@ export default function WrappedDeck({
             data-wrapped-sound-btn="true"
             onClick={() => void cycleSoundTrack()}
             aria-pressed={soundTrack !== 'off'}
-            title="Click to switch tracks: Overtaken → Mathua Score → Off"
+            title="Toggle Mathua soundtrack · Curiosity"
             className={`sm:hidden shrink-0 inline-flex min-h-[36px] items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
               soundTrack !== 'off'
                 ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
@@ -868,13 +730,11 @@ export default function WrappedDeck({
           >
             {soundTrack !== 'off' && audioPlaying ? <Pause size={12} /> : <Play size={12} />}
             <span>
-              {soundTrack === 'overtaken'
+              {soundTrack === 'mathua'
                 ? audioPlaying
-                  ? '1/2 Overtaken'
+                  ? 'Sound: Curiosity'
                   : 'Play sound'
-                : soundTrack === 'mathua'
-                  ? '2/2 Mathua'
-                  : 'Sound: Off'}
+                : 'Sound: Off'}
             </span>
           </button>
         </div>
@@ -885,7 +745,7 @@ export default function WrappedDeck({
             data-wrapped-sound-btn="true"
             onClick={() => void cycleSoundTrack()}
             aria-pressed={soundTrack !== 'off'}
-            title="Click to switch tracks: Overtaken (1/2) → Mathua Score (2/2) → Off"
+            title="Toggle Mathua soundtrack · Curiosity"
             className={`hidden sm:inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-xs transition-colors ${
               soundTrack !== 'off'
                 ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
@@ -894,13 +754,11 @@ export default function WrappedDeck({
           >
             {soundTrack !== 'off' && audioPlaying ? <Pause size={13} /> : <Play size={13} />}
             <span>
-              {soundTrack === 'overtaken'
+              {soundTrack === 'mathua'
                 ? audioPlaying
-                  ? 'Sound: Overtaken (1/2)'
-                  : 'Tap for sound · Overtaken'
-                : soundTrack === 'mathua'
-                  ? `Sound: Mathua Score · ${getSoundtrackAct(musicAct).title} (2/2)`
-                  : 'Sound: Off'}
+                  ? 'Sound: Curiosity'
+                  : 'Tap for sound · Curiosity'
+                : 'Sound: Off'}
             </span>
           </button>
 
@@ -1062,7 +920,6 @@ export default function WrappedDeck({
                 avatarUrl={payloadAvatarUrl}
                 avatarPreset={liveAvatar.preset ?? payload.identity.avatar_preset ?? null}
                 frameTier={effectiveFrameTier}
-                onActChange={handleStoryActChange}
                 onStartAudio={ensureAudioStartedOnGesture}
                 onFinishToCards={() => setViewMode('cards')}
               />
@@ -1097,7 +954,6 @@ export default function WrappedDeck({
               avatarUrl={payloadAvatarUrl}
               avatarPreset={liveAvatar.preset ?? payload.identity.avatar_preset ?? null}
               frameTier={effectiveFrameTier}
-              onActChange={handleStoryActChange}
               onStartAudio={ensureAudioStartedOnGesture}
               onFinishToCards={() => setViewMode('cards')}
             />
@@ -1441,36 +1297,14 @@ export default function WrappedDeck({
           {/* Expandable Share Link, Soundtrack Movements, Custom Caption & Privacy Controls */}
           {showOptions && (
             <section className="border border-mathua-border bg-mathua-surface p-5 space-y-5">
-              {/* Soundtrack movement selector (6 emotional acts) */}
+              {/* Single soundtrack: Curiosity */}
               <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
-                    Annual soundtrack movements (108 BPM original hybrid score)
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setMusicAutoFollow((v) => !v)}
-                    className="font-mono text-[10px] text-mathua-blue hover:underline"
-                  >
-                    {musicAutoFollow ? 'Auto-follow cards: On' : 'Auto-follow cards: Off'}
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {SOUNDTRACK_ACTS.map((act) => (
-                    <button
-                      key={act.id}
-                      type="button"
-                      onClick={() => selectMusicAct(act.id)}
-                      className={`border px-2.5 py-1 font-mono text-[11px] ${
-                        musicAct === act.id
-                          ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
-                          : 'border-mathua-border text-mathua-secondary hover:border-mathua-blue'
-                      }`}
-                    >
-                      {act.number}. {act.title}
-                    </button>
-                  ))}
-                </div>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-mathua-muted">
+                  Soundtrack
+                </p>
+                <p className="text-xs text-mathua-secondary">
+                  Curiosity · 108 BPM original Mathua score
+                </p>
               </div>
               {layoutOptions.length > 1 && (
                 <div className="space-y-1.5">
