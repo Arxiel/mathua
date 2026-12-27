@@ -7,9 +7,10 @@ on:
     branches: [main]
 
 # Least privilege for the workflow token. Every job here reads the repository and
-# nothing else: the Fly deploy authenticates with FLY_API_TOKEN rather than with
-# GITHUB_TOKEN, and no step comments, labels or pushes. Without this block the
-# token inherits the repository default, which is write for a push to main, so a
+# nothing else: the Fly deploys authenticate with app-scoped Fly tokens rather
+# than with GITHUB_TOKEN, and no step comments, labels or pushes. Without this
+# block the token inherits the repository default, which is write for a push to
+# main, so a
 # compromised action would carry a write scope it never needed.
 permissions:
   contents: read
@@ -568,7 +569,7 @@ jobs:
         id: wrapped_worker_guard
         if: steps.scope.outputs.docs_only != 'true'
         env:
-          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          FLY_WRAPPED_WORKER_API_TOKEN: ${{ secrets.FLY_WRAPPED_WORKER_API_TOKEN }}
           WRAPPED_WORKER_DEPLOY_ENABLED: ${{ vars.WRAPPED_WORKER_DEPLOY_ENABLED }}
         run: |
           set -eu
@@ -577,10 +578,11 @@ jobs:
             echo "Wrapped worker deploy skipped: set repository variable WRAPPED_WORKER_DEPLOY_ENABLED=true after creating the app and secrets."
             exit 0
           fi
-          if [ -z "${FLY_API_TOKEN:-}" ]; then
-            echo "FLY_API_TOKEN is required to deploy the Wrapped worker." >&2
+          if [ -z "${FLY_WRAPPED_WORKER_API_TOKEN:-}" ]; then
+            echo "FLY_WRAPPED_WORKER_API_TOKEN is required to deploy the Wrapped worker." >&2
             exit 1
           fi
+          export FLY_API_TOKEN="${FLY_WRAPPED_WORKER_API_TOKEN}"
           if ! flyctl secrets list -a mathua-wrapped-worker --json | python3 -c '
           import json, sys
           required = {
@@ -605,7 +607,7 @@ jobs:
       - name: Deploy Wrapped worker to Fly.io
         if: steps.scope.outputs.docs_only != 'true' && steps.wrapped_worker_guard.outputs.enabled == 'true'
         env:
-          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          FLY_API_TOKEN: ${{ secrets.FLY_WRAPPED_WORKER_API_TOKEN }}
         run: |
           flyctl deploy --config fly.wrapped-worker.toml --remote-only --ha=false --wait-timeout 300
 

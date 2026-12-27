@@ -237,7 +237,10 @@ Notes:
   dead-lettered jobs and stale queues.
 - In CI, set the repository variable `WRAPPED_WORKER_DEPLOY_ENABLED=true` to
   deploy this app after the main Fly deploy. The guard checks that the required
-  secrets exist on the app and fails if they are missing.
+  secrets exist on the app and fails if they are missing. The worker deploy uses
+  its own app-scoped GitHub secret `FLY_WRAPPED_WORKER_API_TOKEN`, created with
+  `flyctl tokens create deploy -a mathua-wrapped-worker -x 8760h`; the main
+  `FLY_API_TOKEN` is scoped to the `mathua` app and cannot manage this app.
 
 ### Queue monitoring
 
