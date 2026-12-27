@@ -743,7 +743,13 @@ export default function WrappedDeck({
         includedSections: shareState.approved_sections,
         customCaption: customCaption.trim() || undefined,
       })
-      setExportStatus('PNG card saved. Post it with #MathuaWrapped to help others find Mathua.')
+      setExportStatus(
+        cardFormat === 'story'
+          ? 'Story PNG saved. Ready to post to your story.'
+          : cardFormat === 'landscape'
+            ? 'Wide PNG saved. Ready to post on X or LinkedIn.'
+            : 'PNG card saved. Post it with #MathuaWrapped to help others find Mathua.',
+      )
     } catch (e) {
       setExportError(e instanceof Error ? e.message : 'Could not export PNG card')
     } finally {
@@ -1344,7 +1350,13 @@ export default function WrappedDeck({
                       : 'border border-mathua-blue bg-mathua-blue px-4 py-2 font-mono text-xs text-white hover:bg-mathua-blue-hover disabled:opacity-50'
                   }
                 >
-                  {exporting ? 'Saving PNG…' : 'Save PNG'}
+                  {exporting
+                    ? 'Saving PNG…'
+                    : cardFormat === 'story'
+                      ? 'Download story'
+                      : cardFormat === 'landscape'
+                        ? 'Download wide PNG'
+                        : 'Save PNG'}
                 </button>
                 {canCopyCardImage() && (
                   <button

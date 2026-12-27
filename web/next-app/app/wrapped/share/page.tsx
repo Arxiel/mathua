@@ -455,7 +455,7 @@ function WrappedShareContent() {
                     onClick={() => void exportCard('story')}
                     className="border border-mathua-border px-3.5 py-2 font-mono text-xs text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
                   >
-                    Download 1080×1920 PNG
+                    Download story PNG (1080×1920)
                   </button>
                 </div>
                 <Link href="/wrapped" className="font-mono text-xs text-mathua-blue hover:underline">
