@@ -582,21 +582,21 @@ jobs:
             exit 1
           fi
           if ! flyctl secrets list -a mathua-wrapped-worker --json | python3 -c '
-import json, sys
-required = {
-    "DATABASE_URL",
-    "MATHUA_BLOB_S3_ENDPOINT",
-    "MATHUA_BLOB_S3_BUCKET",
-    "MATHUA_BLOB_S3_REGION",
-    "MATHUA_BLOB_S3_ACCESS_KEY",
-    "MATHUA_BLOB_S3_SECRET_KEY",
-}
-rows = json.load(sys.stdin)
-names = {row.get("name") or row.get("Name") for row in rows}
-missing = sorted(required - names)
-if missing:
-    sys.exit("missing secrets: " + ", ".join(missing))
-'; then
+          import json, sys
+          required = {
+              "DATABASE_URL",
+              "MATHUA_BLOB_S3_ENDPOINT",
+              "MATHUA_BLOB_S3_BUCKET",
+              "MATHUA_BLOB_S3_REGION",
+              "MATHUA_BLOB_S3_ACCESS_KEY",
+              "MATHUA_BLOB_S3_SECRET_KEY",
+          }
+          rows = json.load(sys.stdin)
+          names = {row.get("name") or row.get("Name") for row in rows}
+          missing = sorted(required - names)
+          if missing:
+              sys.exit("missing secrets: " + ", ".join(missing))
+          '; then
             echo "Wrapped worker app mathua-wrapped-worker is missing required secrets or does not exist. Configure the app and run flyctl secrets set before enabling the deploy." >&2
             exit 1
           fi
