@@ -28,8 +28,37 @@ FROM ${ARCHLINUX_IMAGE} AS toolchain
 ARG ARCHLINUX_REPO_DATE
 
 RUN printf 'Server = https://archive.archlinux.org/repos/%s/$repo/os/$arch\n' "${ARCHLINUX_REPO_DATE}" > /etc/pacman.d/mirrorlist \
-    && sed -i 's/^ParallelDownloads = .*/ParallelDownloads = 1/; s|^#XferCommand = /usr/bin/curl.*|XferCommand = /usr/bin/curl -fsSL --retry 5 --retry-delay 2 -C - -o %o %u|' /etc/pacman.conf \
-    && pacman -Sy --noconfirm \
+    && sed -i 's/^ParallelDownloads = .*/ParallelDownloads = 1/; s|^#XferCommand = /usr/bin/curl.*|XferCommand = /usr/bin/curl --http1.1 -fsSL --retry 8 --retry-delay 3 --retry-all-errors -C - -o %o %u|' /etc/pacman.conf \
+    && ok=0 \
+    && for attempt in 1 2 3 4; do \
+        if pacman -Sy --noconfirm \
+            && pacman -Sw --noconfirm --needed \
+                bash \
+                cairo \
+                clang \
+                curl \
+                ffmpeg \
+                fontconfig \
+                freetype2 \
+                fribidi \
+                git \
+                glu \
+                harfbuzz \
+                icu \
+                libexif \
+                libpng \
+                libxcb \
+                libxkbcommon \
+                pkgconf \
+                tar \
+                unzip \
+                wayland \
+                zlib \
+                zstd; then ok=1; break; fi; \
+        echo "package download failed (attempt ${attempt}); retrying" >&2; \
+        sleep 5; \
+    done \
+    && test "$ok" = 1 \
     && pacman -S --noconfirm --needed \
         bash \
         cairo \
@@ -72,8 +101,33 @@ FROM ${ARCHLINUX_IMAGE} AS runtime
 ARG ARCHLINUX_REPO_DATE
 
 RUN printf 'Server = https://archive.archlinux.org/repos/%s/$repo/os/$arch\n' "${ARCHLINUX_REPO_DATE}" > /etc/pacman.d/mirrorlist \
-    && sed -i 's/^ParallelDownloads = .*/ParallelDownloads = 1/; s|^#XferCommand = /usr/bin/curl.*|XferCommand = /usr/bin/curl -fsSL --retry 5 --retry-delay 2 -C - -o %o %u|' /etc/pacman.conf \
-    && pacman -Sy --noconfirm \
+    && sed -i 's/^ParallelDownloads = .*/ParallelDownloads = 1/; s|^#XferCommand = /usr/bin/curl.*|XferCommand = /usr/bin/curl --http1.1 -fsSL --retry 8 --retry-delay 3 --retry-all-errors -C - -o %o %u|' /etc/pacman.conf \
+    && ok=0 \
+    && for attempt in 1 2 3 4; do \
+        if pacman -Sy --noconfirm \
+            && pacman -Sw --noconfirm --needed \
+                ca-certificates \
+                cairo \
+                ffmpeg \
+                fontconfig \
+                freetype2 \
+                fribidi \
+                glu \
+                harfbuzz \
+                libexif \
+                libglvnd \
+                libpng \
+                libxcb \
+                libxkbcommon \
+                python \
+                ttf-dejavu \
+                vulkan-icd-loader \
+                vulkan-swrast \
+                wayland; then ok=1; break; fi; \
+        echo "package download failed (attempt ${attempt}); retrying" >&2; \
+        sleep 5; \
+    done \
+    && test "$ok" = 1 \
     && pacman -S --noconfirm --needed \
         ca-certificates \
         cairo \
