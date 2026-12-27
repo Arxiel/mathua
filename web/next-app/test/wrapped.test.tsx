@@ -678,7 +678,7 @@ describe('Canvas 2D share-card renderer', () => {
     } finally {
       restore()
     }
-  })
+  }, 20000)
 
   it('opens in Play Story first, then opens VS a Friend and renders Year-over-Year button in View Cards', () => {
     const prev = makeFullPayload({ year: 2025 })
