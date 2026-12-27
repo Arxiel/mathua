@@ -98,6 +98,64 @@ function WrappedPageContent() {
     }
   }, [explicitYear, hasExplicitYear, isDemo])
 
+  const videoPending =
+    !isDemo &&
+    Boolean(data?.available) &&
+    (data?.video?.status === 'queued' || data?.video?.status === 'rendering')
+
+  useEffect(() => {
+    if (!videoPending) return
+    let active = true
+    let timer: number | undefined
+    const poll = async () => {
+      try {
+        const res = await getWrapped(resolvedYear)
+        if (!active) return
+        if (res.available) setData(res)
+        if (
+          res.available &&
+          res.video &&
+          (res.video.status === 'queued' || res.video.status === 'rendering')
+        ) {
+          timer = window.setTimeout(poll, 8000)
+        }
+      } catch {
+        if (active) timer = window.setTimeout(poll, 15000)
+      }
+    }
+    timer = window.setTimeout(poll, 8000)
+    return () => {
+      active = false
+      if (timer !== undefined) window.clearTimeout(timer)
+    }
+  }, [videoPending, resolvedYear])
+
+  useEffect(() => {
+    if (isDemo) return
+    let active = true
+    const refresh = async () => {
+      try {
+        const res = await getWrapped(resolvedYear)
+        if (active) setData(res)
+      } catch {
+        // Keep the last good state; the next refresh will retry.
+      }
+    }
+    const timer = window.setInterval(() => void refresh(), 60000)
+    const onFocus = () => void refresh()
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void refresh()
+    }
+    window.addEventListener('focus', onFocus)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      active = false
+      window.clearInterval(timer)
+      window.removeEventListener('focus', onFocus)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [isDemo, resolvedYear])
+
   const year = resolvedYear
 
   return (
@@ -157,6 +215,7 @@ function WrappedPageContent() {
         ) : (
           <WrappedDeck
             payload={data.wrapped}
+            video={data.video}
             previousPayload={previousPayload}
             share={data.share}
             history={history}

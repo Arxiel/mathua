@@ -153,3 +153,7 @@ figures/fonts/
 # node_modules, so they are build output rather than source.
 web/next-app/public/fonts/
 .neon
+
+# Pinned Bloodshot/FFmpeg binaries for the Wrapped worker image are staged by
+# the release toolchain step and never committed to the repository.
+deploy/wrapped-worker/toolchain/

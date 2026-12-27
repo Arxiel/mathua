@@ -4,10 +4,11 @@ import "time"
 
 const (
 	// CalculationVersion increments when snapshot aggregation logic expands.
-	// v4 adds verified study rhythm (peak weekday & UTC hour chronotype),
-	// first-try mastery count and deterministic personal headlines while
-	// remaining JSON-compatible with v1-v3 snapshots.
-	CalculationVersion = 4
+	// v5 adds structured study-rhythm peak window fields for the Wrapped film
+	// model while remaining JSON-compatible with v1-v4 snapshots.
+	// v4 added verified study rhythm (peak weekday & UTC hour chronotype),
+	// first-try mastery count and deterministic personal headlines.
+	CalculationVersion = 5
 
 	EligibilityFull       = "full"
 	EligibilityLight      = "light"
@@ -171,6 +172,12 @@ type StudyRhythm struct {
 	PeakHourUTC         int    `json:"peak_hour_utc"`
 	Chronotype          string `json:"chronotype"`
 	ChronotypeDetail    string `json:"chronotype_detail"`
+	// Structured peak-window fields for data-driven Wrapped consumers such as
+	// the film model. Older snapshots may omit them; consumers fall back to the
+	// chronotype bucket and ChronotypeDetail prose.
+	PeakWindowStartUTC string `json:"peak_window_start_utc,omitempty"`
+	PeakWindowEndUTC   string `json:"peak_window_end_utc,omitempty"`
+	PeakWindowPct      int    `json:"peak_window_pct,omitempty"`
 }
 
 // MasterySummary tracks verified mastery milestones in the year.
@@ -398,6 +405,25 @@ type Payload struct {
 // PublicSharePayload is the privacy-scrubbed projection served by
 // GET /api/wrapped/share/{token}. It contains only user-approved celebratory
 // aggregates and never exposes account IDs, emails, raw attempts or weaknesses.
+// PublicShareVideoState describes the privacy-scoped film available for a
+// public Wrapped share token. Links are token-scoped and must be revalidated on
+// every request because the token, campaign status or approved sections can
+// change at any time.
+type PublicShareVideoState struct {
+	Status      string `json:"status"`
+	FilmVersion int    `json:"film_version"`
+	CanPlay     bool   `json:"can_play"`
+	CanDownload bool   `json:"can_download"`
+	FilmURL     string `json:"film_url,omitempty"`
+	PosterURL   string `json:"poster_url,omitempty"`
+	DownloadURL string `json:"download_url,omitempty"`
+	DurationMS  int64  `json:"duration_ms,omitempty"`
+	Width       int    `json:"width,omitempty"`
+	Height      int    `json:"height,omitempty"`
+	Bytes       int64  `json:"bytes,omitempty"`
+	Message     string `json:"message,omitempty"`
+}
+
 type PublicSharePayload struct {
 	Year             int                     `json:"year"`
 	Eligibility      string                  `json:"eligibility"`
@@ -426,4 +452,5 @@ type PublicSharePayload struct {
 	Proofs           *ProofSummary           `json:"proofs,omitempty"`
 	Competitive      *CompetitiveSummary     `json:"competitive,omitempty"`
 	MonthlySeries    []MonthlyPoint          `json:"monthly_series,omitempty"`
+	Video            *PublicShareVideoState  `json:"video,omitempty"`
 }

@@ -2253,23 +2253,28 @@ func computeStudyRhythm(weekdayCounts [7]int, hourCounts [24]int, totalAttempts 
 
 	chronotype := "Midday Grinder"
 	bestBucket := midday
-	windowDesc := "11:00 to 16:59 UTC"
+	windowStart := "11:00"
+	windowEnd := "16:59"
 	if early > bestBucket {
 		bestBucket = early
 		chronotype = "Early Riser"
-		windowDesc = "05:00 to 10:59 UTC"
+		windowStart = "05:00"
+		windowEnd = "10:59"
 	}
 	if evening > bestBucket {
 		bestBucket = evening
 		chronotype = "Evening Builder"
-		windowDesc = "17:00 to 22:59 UTC"
+		windowStart = "17:00"
+		windowEnd = "22:59"
 	}
 	if night > bestBucket {
 		bestBucket = night
 		chronotype = "Night Owl"
-		windowDesc = "23:00 to 04:59 UTC"
+		windowStart = "23:00"
+		windowEnd = "04:59"
 	}
 	pct := int(math.Round(float64(bestBucket) * 100.0 / float64(totalAttempts)))
+	windowDesc := windowStart + " to " + windowEnd + " UTC"
 	return &StudyRhythm{
 		PeakWeekday:         weekdayNames[peakWD],
 		PeakWeekdayAttempts: peakWDCnt,
@@ -2277,6 +2282,9 @@ func computeStudyRhythm(weekdayCounts [7]int, hourCounts [24]int, totalAttempts 
 		PeakHourUTC:         peakHour,
 		Chronotype:          chronotype,
 		ChronotypeDetail:    fmt.Sprintf("%d%% of your practice happened between %s, with %ss as your biggest day.", pct, windowDesc, weekdayNames[peakWD]),
+		PeakWindowStartUTC:  windowStart,
+		PeakWindowEndUTC:    windowEnd,
+		PeakWindowPct:       pct,
 	}
 }
 

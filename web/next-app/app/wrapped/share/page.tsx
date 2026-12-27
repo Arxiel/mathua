@@ -1,6 +1,7 @@
 'use client'
 
-import { Suspense, useEffect, useMemo, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import AppShell from '../../../components/app-shell'
@@ -11,6 +12,7 @@ import ConsistencyCalendar from '../../../components/wrapped/ConsistencyCalendar
 import { domainColor, domainLabel } from '../../../lib/graphDomains'
 import { useTheme } from '../../../hooks/useTheme'
 import { getPublicWrappedShare, type WrappedPublicShare } from '../../../lib/wrappedApi'
+import { Play, Close } from '../../../components/icons'
 import {
   CARD_THEME_OPTIONS,
   availableCardLayouts,
@@ -36,6 +38,11 @@ function WrappedShareContent() {
   const [layout, setLayout] = useState<CardLayout>('year')
   const [cardTheme, setCardTheme] = useState<CardArtTheme>(theme === 'light' ? 'chalk' : 'carbon')
   const [visualMode, setVisualMode] = useState<CardVisualMode>('skyline')
+  const [filmOpen, setFilmOpen] = useState(false)
+  const filmVideoRef = useRef<HTMLVideoElement | null>(null)
+  const film = share?.video
+  const filmReady = Boolean(film && film.status === 'ready' && film.can_play && film.film_url && film.poster_url)
+  const filmPending = film?.status === 'queued' || film?.status === 'rendering'
 
   useEffect(() => {
     if (!token) {
@@ -60,6 +67,52 @@ function WrappedShareContent() {
       active = false
     }
   }, [token])
+
+  useEffect(() => {
+    if (!token || !share || (film?.status !== 'queued' && film?.status !== 'rendering')) return
+    let active = true
+    const timer = window.setTimeout(() => {
+      getPublicWrappedShare(token)
+        .then((res) => {
+          if (active && res) setShare(res)
+        })
+        .catch(() => {})
+    }, 8000)
+    return () => {
+      active = false
+      window.clearTimeout(timer)
+    }
+  }, [token, share, film?.status])
+
+  const closeFilm = () => {
+    const video = filmVideoRef.current
+    if (video) {
+      video.pause()
+      video.currentTime = 0
+    }
+    setFilmOpen(false)
+  }
+
+  useEffect(() => {
+    if (!filmOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        const video = filmVideoRef.current
+        if (video) {
+          video.pause()
+          video.currentTime = 0
+        }
+        setFilmOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [filmOpen])
 
   const cardInput = useMemo(() => (share ? cardInputFromPublicShare(share) : null), [share])
   const layouts = useMemo(() => (cardInput ? availableCardLayouts(cardInput) : []), [cardInput])
@@ -142,6 +195,54 @@ function WrappedShareContent() {
                 </div>
               )}
             </header>
+
+            {filmReady && film && (
+              <section aria-label={`Mathua Wrapped ${share.year} shared film`} className="border border-mathua-border bg-mathua-surface px-4 py-5 sm:px-7 sm:py-6">
+                <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-7">
+                  <button
+                    type="button"
+                    onClick={() => setFilmOpen(true)}
+                    aria-label={`Play Mathua Wrapped ${share.year} film for ${share.display_name}`}
+                    className="group relative block w-full max-w-[220px] shrink-0 overflow-hidden border border-mathua-border bg-mathua-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-mathua-blue"
+                  >
+                    <img src={film.poster_url} alt={`Mathua Wrapped ${share.year} film poster for ${share.display_name}`} loading="lazy" className="block w-full" />
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/10">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-mathua-blue text-white shadow-lg transition-transform group-hover:scale-105">
+                        <Play size={20} />
+                      </span>
+                    </span>
+                  </button>
+                  <div className="w-full max-w-[420px] text-center sm:text-left">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mathua-blue">Your Wrapped film · {share.year}</p>
+                    <h2 className="mt-2 font-serif text-2xl text-mathua-primary sm:text-3xl">A year in math, in 36 seconds</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-mathua-secondary">Shared recap set to the 108 BPM Mathua score.</p>
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
+                      <button
+                        type="button"
+                        onClick={() => setFilmOpen(true)}
+                        className="inline-flex items-center gap-1.5 border border-mathua-blue bg-mathua-blue px-3.5 py-2 font-mono text-xs text-white hover:bg-mathua-blue-hover"
+                      >
+                        <Play size={13} />
+                        Watch film
+                      </button>
+                      <a
+                        href={film.download_url || film.film_url}
+                        download={`mathua-wrapped-${share.year}.mp4`}
+                        className="inline-flex items-center border border-mathua-border bg-mathua-surface px-3.5 py-2 font-mono text-xs text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue"
+                      >
+                        Download MP4
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {filmPending && (
+              <p className="border border-mathua-border bg-mathua-surface px-4 py-3 font-mono text-[11px] text-mathua-secondary">
+                Your shared film is being prepared. The summary below is ready now.
+              </p>
+            )}
 
             {share.headline && (
               <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -392,6 +493,60 @@ function WrappedShareContent() {
         )}
       </div>
       <Footer />
+      {filmOpen && filmReady && film && typeof document !== 'undefined' && createPortal((
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Mathua Wrapped ${share.year} shared film`}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-3 sm:p-6"
+          onClick={closeFilm}
+        >
+          <div className="flex w-fit max-w-full flex-col sm:max-w-[440px]" onClick={(event) => event.stopPropagation()}>
+            <div className="mb-2.5 flex items-center justify-between gap-3 text-white">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
+                Mathua Wrapped {share.year} · Shared film
+              </p>
+              <button
+                type="button"
+                onClick={closeFilm}
+                aria-label="Close film"
+                className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/20 text-white/80 hover:border-white/60 hover:text-white"
+              >
+                <Close size={16} />
+              </button>
+            </div>
+            <video
+              ref={filmVideoRef}
+              src={film.film_url}
+              poster={film.poster_url}
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              className="max-h-[72vh] w-auto max-w-full border border-white/15 bg-black"
+            />
+            <div className="mt-3 flex flex-wrap items-stretch gap-2.5">
+              <a
+                href={film.download_url || film.film_url}
+                download={`mathua-wrapped-${share.year}.mp4`}
+                className="inline-flex items-center border border-mathua-blue bg-mathua-blue px-3.5 py-2 font-mono text-xs text-white hover:bg-mathua-blue-hover"
+              >
+                Download MP4
+              </a>
+              <button
+                type="button"
+                onClick={closeFilm}
+                className="inline-flex items-center border border-white/25 px-3.5 py-2 font-mono text-xs text-white/80 hover:border-white/60 hover:text-white"
+              >
+                Close
+              </button>
+            </div>
+            <p className="mt-2.5 font-mono text-[10px] leading-relaxed text-white/50">
+              Shared film · 1080 × 1920 · Privacy-scoped to the sections shared on this page.
+            </p>
+          </div>
+        </div>
+      ), document.body)}
     </AppShell>
   )
 }

@@ -190,6 +190,12 @@ func (s *Server) handleWrappedGet(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	var video *storage.WrappedVideo
+	if got, verr := ws.GetWrappedVideo(year, studentID, wrapped.FilmVersion); verr != nil {
+		log.Printf("wrapped: load video year=%d student=%s: %v", year, studentID, verr)
+	} else {
+		video = got
+	}
 	writeJSON(w, map[string]any{
 		"available": true,
 		"year":      year,
@@ -204,6 +210,7 @@ func (s *Server) handleWrappedGet(w http.ResponseWriter, r *http.Request) {
 			"featured_in_nav":     camp.FeaturedInNav,
 		},
 		"wrapped": payload,
+		"video":   wrappedVideoState(year, video, s.wrappedArtifacts != nil),
 		"share": map[string]any{
 			"enabled":           snap.ShareEnabled,
 			"token":             snap.ShareToken,
@@ -299,12 +306,23 @@ func (s *Server) handleWrappedShare(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "failed to update wrapped share", http.StatusInternalServerError)
 		return
 	}
-	writeJSON(w, map[string]any{
+	response := map[string]any{
 		"year":              year,
 		"enabled":           updated.ShareEnabled,
 		"token":             updated.ShareToken,
 		"approved_sections": updated.ShareApprovedSections,
-	})
+	}
+	if updated.ShareEnabled && updated.ShareToken != "" {
+		if rawSettings, serr := s.repo.GetSettings(studentID); serr == nil {
+			payload.Identity.LeaderboardPrivacy = leaderboard.Privacy(rawSettings)
+			if payload.Identity.LeaderboardPrivacy == leaderboard.PrivacyHidden {
+				payload.Competitive.HiddenByPrivacy = true
+			}
+		}
+		row, fp := s.ensurePublicFilmRender(r.Context(), ws, updated, payload, year, studentID)
+		response["video"] = wrappedPublicVideoState(updated.ShareToken, year, row, fp, s.wrappedArtifacts != nil)
+	}
+	writeJSON(w, response)
 }
 
 // GET /api/wrapped/share/{token}
@@ -319,11 +337,17 @@ func (s *Server) handleWrappedSharePublic(w http.ResponseWriter, r *http.Request
 		writeError(w, "wrapped store unavailable", http.StatusServiceUnavailable)
 		return
 	}
-	token := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/wrapped/share/"), "/")
-	if token == "" || strings.Contains(token, "/") {
+	rest := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/wrapped/share/"), "/")
+	parts := strings.Split(rest, "/")
+	if len(parts) == 2 && parts[1] == "video" {
+		s.handleWrappedSharePublicVideo(w, r, parts[0])
+		return
+	}
+	if len(parts) != 1 || parts[0] == "" {
 		writeError(w, "invalid share token", http.StatusBadRequest)
 		return
 	}
+	token := parts[0]
 	snap, err := ws.GetWrappedSnapshotByShareToken(token)
 	if err != nil {
 		writeError(w, "failed to load shared wrapped", http.StatusInternalServerError)
@@ -353,6 +377,7 @@ func (s *Server) handleWrappedSharePublic(w http.ResponseWriter, r *http.Request
 	}
 
 	pub := wrapped.BuildPublicSharePayload(payload, snap.ShareApprovedSections, snap.StudentID)
+	pub.Video = s.publicShareVideoStateFor(ws, snap, payload, token)
 	writeJSON(w, pub)
 }
 

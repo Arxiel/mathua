@@ -14,6 +14,7 @@ import (
 
 	"github.com/chuma-beep/mathua/internal/grader"
 	"github.com/chuma-beep/mathua/internal/leanverify"
+	"github.com/chuma-beep/mathua/internal/storage"
 )
 
 var httpLatencyBuckets = []float64{0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5}
@@ -200,6 +201,29 @@ func (s *Server) handleMetrics(w http.ResponseWriter, r *http.Request) {
 	if rp, ok := s.repo.(interface{ ReadDBStats() (sql.DBStats, bool) }); ok {
 		if st, hasRead := rp.ReadDBStats(); hasRead {
 			writeDBStats("read", st)
+		}
+	}
+
+	// Wrapped film render queue and artifact health.
+	if ws, ok := s.repo.(storage.WrappedStore); ok {
+		stats, err := ws.WrappedFilmQueueStats()
+		if err == nil && stats != nil {
+			b.WriteString("# HELP mathua_wrapped_film_jobs Wrapped film render jobs by queue status.\n")
+			b.WriteString("# TYPE mathua_wrapped_film_jobs gauge\n")
+			fmt.Fprintf(&b, "mathua_wrapped_film_jobs{status=%q} %d\n", "queued", stats.Queued)
+			fmt.Fprintf(&b, "mathua_wrapped_film_jobs{status=%q} %d\n", "running", stats.Running)
+			fmt.Fprintf(&b, "mathua_wrapped_film_jobs{status=%q} %d\n", "succeeded", stats.Succeeded)
+			fmt.Fprintf(&b, "mathua_wrapped_film_jobs{status=%q} %d\n", "dead", stats.Dead)
+			b.WriteString("# HELP mathua_wrapped_film_oldest_queued_seconds Age of the oldest queued Wrapped film render job.\n")
+			b.WriteString("# TYPE mathua_wrapped_film_oldest_queued_seconds gauge\n")
+			fmt.Fprintf(&b, "mathua_wrapped_film_oldest_queued_seconds %d\n", stats.OldestQueuedSeconds)
+			b.WriteString("# HELP mathua_wrapped_film_last_dead_timestamp_seconds Unix timestamp of the latest dead Wrapped film render job.\n")
+			b.WriteString("# TYPE mathua_wrapped_film_last_dead_timestamp_seconds gauge\n")
+			lastDead := int64(0)
+			if !stats.LastDeadAt.IsZero() {
+				lastDead = stats.LastDeadAt.Unix()
+			}
+			fmt.Fprintf(&b, "mathua_wrapped_film_last_dead_timestamp_seconds %d\n", lastDead)
 		}
 	}
 

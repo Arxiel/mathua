@@ -153,6 +153,7 @@ type WrappedStore interface {
 	ListWrappedCampaigns() ([]WrappedCampaign, error)
 	UpsertWrappedCampaign(c WrappedCampaign) (*WrappedCampaign, error)
 	GetWrappedSnapshot(year int, studentID string) (*WrappedSnapshot, error)
+	ListWrappedSnapshots(year int) ([]WrappedSnapshot, error)
 	GetWrappedSnapshotByShareToken(token string) (*WrappedSnapshot, error)
 	SaveWrappedSnapshot(s WrappedSnapshot) (*WrappedSnapshot, error)
 	UpdateWrappedShare(year int, studentID string, enabled bool, shareToken string, approvedSections []string) (*WrappedSnapshot, error)
@@ -160,6 +161,15 @@ type WrappedStore interface {
 	CountCorruptWrappedPayloads(year int) (int, error)
 	LoadWrappedRawActivity(studentID string, windowStart, windowEnd time.Time) (*WrappedRawActivity, error)
 	LoadWrappedCohort(windowStart, windowEnd time.Time) ([]WrappedCohortRow, error)
+	GetWrappedVideo(year int, studentID string, filmVersion int) (*WrappedVideo, error)
+	UpsertWrappedVideo(v WrappedVideo) error
+	ListWrappedVideos(year, limit int) ([]WrappedVideo, error)
+	ListWrappedVideosForStudent(studentID string) ([]WrappedVideo, error)
+	WrappedVideoCoverage(year, filmVersion int) (*WrappedVideoCoverage, error)
+	GetWrappedPublicVideo(year int, studentID string, filmVersion int) (*WrappedPublicVideo, error)
+	UpsertWrappedPublicVideo(v WrappedPublicVideo) error
+	ListWrappedPublicVideosForStudent(studentID string) ([]WrappedPublicVideo, error)
+	WrappedFilmQueueStats() (*WrappedFilmQueueStats, error)
 }
 
 type wrappedAccess struct {
@@ -200,6 +210,12 @@ func (s *SQLiteStore) GetWrappedSnapshot(year int, studentID string) (*WrappedSn
 }
 func (s *PostgresStore) GetWrappedSnapshot(year int, studentID string) (*WrappedSnapshot, error) {
 	return s.Wrapped().GetWrappedSnapshot(year, studentID)
+}
+func (s *SQLiteStore) ListWrappedSnapshots(year int) ([]WrappedSnapshot, error) {
+	return s.Wrapped().ListWrappedSnapshots(year)
+}
+func (s *PostgresStore) ListWrappedSnapshots(year int) ([]WrappedSnapshot, error) {
+	return s.Wrapped().ListWrappedSnapshots(year)
 }
 func (s *SQLiteStore) GetWrappedSnapshotByShareToken(token string) (*WrappedSnapshot, error) {
 	return s.Wrapped().GetWrappedSnapshotByShareToken(token)
@@ -242,6 +258,78 @@ func (s *SQLiteStore) LoadWrappedCohort(windowStart, windowEnd time.Time) ([]Wra
 }
 func (s *PostgresStore) LoadWrappedCohort(windowStart, windowEnd time.Time) ([]WrappedCohortRow, error) {
 	return s.Wrapped().LoadWrappedCohort(windowStart, windowEnd)
+}
+
+func (s *SQLiteStore) GetWrappedVideo(year int, studentID string, filmVersion int) (*WrappedVideo, error) {
+	return s.Wrapped().GetWrappedVideo(year, studentID, filmVersion)
+}
+
+func (s *PostgresStore) GetWrappedVideo(year int, studentID string, filmVersion int) (*WrappedVideo, error) {
+	return s.Wrapped().GetWrappedVideo(year, studentID, filmVersion)
+}
+
+func (s *SQLiteStore) UpsertWrappedVideo(v WrappedVideo) error {
+	return s.Wrapped().UpsertWrappedVideo(v)
+}
+
+func (s *PostgresStore) UpsertWrappedVideo(v WrappedVideo) error {
+	return s.Wrapped().UpsertWrappedVideo(v)
+}
+
+func (s *SQLiteStore) ListWrappedVideos(year, limit int) ([]WrappedVideo, error) {
+	return s.Wrapped().ListWrappedVideos(year, limit)
+}
+
+func (s *PostgresStore) ListWrappedVideos(year, limit int) ([]WrappedVideo, error) {
+	return s.Wrapped().ListWrappedVideos(year, limit)
+}
+
+func (s *SQLiteStore) ListWrappedVideosForStudent(studentID string) ([]WrappedVideo, error) {
+	return s.Wrapped().ListWrappedVideosForStudent(studentID)
+}
+
+func (s *PostgresStore) ListWrappedVideosForStudent(studentID string) ([]WrappedVideo, error) {
+	return s.Wrapped().ListWrappedVideosForStudent(studentID)
+}
+
+func (s *SQLiteStore) WrappedVideoCoverage(year, filmVersion int) (*WrappedVideoCoverage, error) {
+	return s.Wrapped().WrappedVideoCoverage(year, filmVersion)
+}
+
+func (s *PostgresStore) WrappedVideoCoverage(year, filmVersion int) (*WrappedVideoCoverage, error) {
+	return s.Wrapped().WrappedVideoCoverage(year, filmVersion)
+}
+
+func (s *SQLiteStore) GetWrappedPublicVideo(year int, studentID string, filmVersion int) (*WrappedPublicVideo, error) {
+	return s.Wrapped().GetWrappedPublicVideo(year, studentID, filmVersion)
+}
+
+func (s *PostgresStore) GetWrappedPublicVideo(year int, studentID string, filmVersion int) (*WrappedPublicVideo, error) {
+	return s.Wrapped().GetWrappedPublicVideo(year, studentID, filmVersion)
+}
+
+func (s *SQLiteStore) UpsertWrappedPublicVideo(v WrappedPublicVideo) error {
+	return s.Wrapped().UpsertWrappedPublicVideo(v)
+}
+
+func (s *PostgresStore) UpsertWrappedPublicVideo(v WrappedPublicVideo) error {
+	return s.Wrapped().UpsertWrappedPublicVideo(v)
+}
+
+func (s *SQLiteStore) ListWrappedPublicVideosForStudent(studentID string) ([]WrappedPublicVideo, error) {
+	return s.Wrapped().ListWrappedPublicVideosForStudent(studentID)
+}
+
+func (s *PostgresStore) ListWrappedPublicVideosForStudent(studentID string) ([]WrappedPublicVideo, error) {
+	return s.Wrapped().ListWrappedPublicVideosForStudent(studentID)
+}
+
+func (s *SQLiteStore) WrappedFilmQueueStats() (*WrappedFilmQueueStats, error) {
+	return s.Wrapped().WrappedFilmQueueStats()
+}
+
+func (s *PostgresStore) WrappedFilmQueueStats() (*WrappedFilmQueueStats, error) {
+	return s.Wrapped().WrappedFilmQueueStats()
 }
 
 var (
@@ -422,6 +510,38 @@ func (a wrappedAccess) GetWrappedSnapshot(year int, studentID string) (*WrappedS
 		return nil, fmt.Errorf("get wrapped snapshot (%d, %s): %w", year, studentID, err)
 	}
 	return s, nil
+}
+
+// ListWrappedSnapshots returns every snapshot for one campaign year ordered by
+// learner id so admin batch operations are deterministic.
+func (a wrappedAccess) ListWrappedSnapshots(year int) ([]WrappedSnapshot, error) {
+	rows, err := a.readDB.Query(a.rebind(`
+		SELECT year, student_id, calculation_version, eligibility,
+		       is_guest, annual_xp, annual_rank, cohort_size,
+		       payload_json, share_token, share_enabled, share_approved_sections,
+		       computed_at, updated_at
+		FROM wrapped_snapshots
+		WHERE year = ?
+		ORDER BY student_id ASC
+	`), year)
+	if err != nil {
+		return nil, fmt.Errorf("list wrapped snapshots %d: %w", year, err)
+	}
+	defer rows.Close()
+	out := make([]WrappedSnapshot, 0)
+	for rows.Next() {
+		s, err := scanWrappedSnapshot(rows)
+		if err != nil {
+			return nil, fmt.Errorf("scan wrapped snapshot %d: %w", year, err)
+		}
+		if s != nil {
+			out = append(out, *s)
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate wrapped snapshots %d: %w", year, err)
+	}
+	return out, nil
 }
 
 func (a wrappedAccess) GetWrappedSnapshotByShareToken(token string) (*WrappedSnapshot, error) {

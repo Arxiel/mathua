@@ -521,6 +521,7 @@ func documentsOption(repo storage.Repository) (server.Option, bool, error) {
 	return func(s *server.Server) {
 		documentsOption(s)
 		server.WithExtractions(extractionService)(s)
+		server.WithWrappedArtifacts(store)(s)
 	}, true, nil
 }
 

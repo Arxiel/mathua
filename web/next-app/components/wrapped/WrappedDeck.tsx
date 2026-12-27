@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import LeagueAvatar from '../LeagueAvatar'
 import ConsistencyCalendar from './ConsistencyCalendar'
@@ -11,6 +12,7 @@ import {
   ChartNoAxesColumn,
   ChevronLeft,
   ChevronRight,
+  Close,
   Compass,
   Copy,
   CopyCheck,
@@ -33,6 +35,7 @@ import {
   type LeaderboardHistoryResponse,
   type WrappedPayload,
   type WrappedShareState,
+  type WrappedVideoState,
 } from '../../lib/wrappedApi'
 import {
   CARD_THEME_OPTIONS,
@@ -110,6 +113,7 @@ interface WrappedDeckProps {
   history?: LeaderboardHistoryResponse | null
   readOnlyPreview?: boolean
   isDemo?: boolean
+  video?: WrappedVideoState | null
   defaultView?: 'story' | 'cards' | 'report'
 }
 
@@ -120,6 +124,7 @@ export default function WrappedDeck({
   history,
   readOnlyPreview = false,
   isDemo = false,
+  video = null,
   defaultView = 'story',
 }: WrappedDeckProps) {
   const { theme } = useTheme()
@@ -128,6 +133,8 @@ export default function WrappedDeck({
     [payload.available_chapters],
   )
   const [viewMode, setViewMode] = useState<'story' | 'cards' | 'report'>(defaultView)
+  const [demoFilmMode, setDemoFilmMode] = useState<'film' | 'live'>('film')
+  const [filmModalOpen, setFilmModalOpen] = useState(false)
   const [showOptions, setShowOptions] = useState(false)
   const [compareModal, setCompareModal] = useState<'friend' | 'year' | null>(null)
   const [chapterIdx, setChapterIdx] = useState(0)
@@ -156,6 +163,19 @@ export default function WrappedDeck({
   const [musicAutoFollow, setMusicAutoFollow] = useState(true)
   const soundTrackRef = useRef<'overtaken' | 'mathua' | 'off'>('overtaken')
   const touchStartX = useRef<number | null>(null)
+  const filmVideoRef = useRef<HTMLVideoElement | null>(null)
+  const filmReady =
+    isDemo ||
+    Boolean(video && video.status === 'ready' && video.can_play && video.film_url && video.poster_url)
+  const filmPending = !isDemo && Boolean(video && (video.status === 'queued' || video.status === 'rendering'))
+  const filmFailed = !isDemo && Boolean(video && video.status === 'failed')
+  const filmSource = isDemo ? '/wrapped/wrapped-2026-demo.mp4' : (video?.film_url ?? '')
+  const posterSource = isDemo
+    ? '/wrapped/wrapped-2026-poster.png'
+    : (video?.poster_url ?? '/wrapped/wrapped-2026-poster.png')
+  const downloadSource = isDemo
+    ? '/wrapped/wrapped-2026-demo.mp4'
+    : (video?.download_url ?? video?.film_url ?? '')
 
   const [shareState, setShareState] = useState<WrappedShareState>(
     initialShare ?? {
@@ -497,6 +517,49 @@ export default function WrappedDeck({
       soundtrackRef.current?.setAct(act, true)
     }
   }
+
+  const openDemoFilm = () => {
+    // The film carries its own score, so silence the page soundtrack first.
+    soundTrackRef.current = 'off'
+    setSoundTrack('off')
+    setAudioPlaying(false)
+    if (audioElRef.current) {
+      try {
+        audioElRef.current.pause()
+      } catch {
+        /* ignore audio pause errors */
+      }
+    }
+    soundtrackRef.current?.stop()
+    setFilmModalOpen(true)
+  }
+
+  const closeDemoFilm = useCallback(() => {
+    const video = filmVideoRef.current
+    if (video) {
+      video.pause()
+      try {
+        video.currentTime = 0
+      } catch {
+        /* ignore seek errors */
+      }
+    }
+    setFilmModalOpen(false)
+  }, [])
+
+  useEffect(() => {
+    if (!filmModalOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeDemoFilm()
+    }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [filmModalOpen, closeDemoFilm])
 
   const previousCardInput = useMemo(
     () => (previousPayload ? cardInputFromPayload(previousPayload, shareState.approved_sections, liveAvatar) : null),
@@ -875,15 +938,128 @@ export default function WrappedDeck({
           VIEW 0: ANIMATED PLAY STORY (6-act reveal synced to soundtrack)
          ===================================================================== */}
       {viewMode === 'story' && (
-        <WrappedStoryPlayer
-          payload={payload}
-          avatarUrl={payloadAvatarUrl}
-          avatarPreset={liveAvatar.preset ?? payload.identity.avatar_preset ?? null}
-          frameTier={effectiveFrameTier}
-          onActChange={handleStoryActChange}
-          onStartAudio={ensureAudioStartedOnGesture}
-          onFinishToCards={() => setViewMode('cards')}
-        />
+        filmReady ? (
+          demoFilmMode === 'film' ? (
+            <section
+              aria-label="Mathua Wrapped 2026 film"
+              className="border border-mathua-border bg-mathua-surface px-4 py-5 sm:px-7 sm:py-6"
+            >
+              <div className="flex flex-col items-center gap-5">
+                <div className="w-full max-w-[420px] text-center">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mathua-blue">
+                    Your Wrapped film · {payload.year}
+                  </p>
+                  <h2 className="mt-2 font-serif text-2xl sm:text-3xl text-mathua-primary">
+                    A year in math, in 36 seconds
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-mathua-secondary">
+                    Your recap, set to the 108 BPM Mathua score.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={openDemoFilm}
+                  aria-label="Play Mathua Wrapped 2026 film"
+                  className="group relative block w-full max-w-[340px] overflow-hidden border border-mathua-border bg-mathua-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-mathua-blue"
+                >
+                  <img
+                    src={posterSource}
+                    alt={`Mathua Wrapped ${payload.year} film poster for ${payload.identity.display_name}`}
+                    className="block w-full"
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/10">
+                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-mathua-blue text-white shadow-lg transition-transform group-hover:scale-105">
+                      <Play size={28} />
+                    </span>
+                  </span>
+                </button>
+
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={openDemoFilm}
+                    className="inline-flex items-center gap-1.5 border border-mathua-blue bg-mathua-blue px-4 py-2.5 font-mono text-xs text-white hover:bg-mathua-blue-hover"
+                  >
+                    <Play size={14} />
+                    Watch film
+                  </button>
+                  <a
+                    href={downloadSource}
+                    download={`mathua-wrapped-${payload.year}-${payload.identity.username}.mp4`}
+                    className="inline-flex items-center justify-center border border-mathua-border bg-mathua-surface px-4 py-2.5 font-mono text-xs text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue"
+                  >
+                    Download MP4
+                  </a>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setDemoFilmMode('live')}
+                  className="font-mono text-xs text-mathua-secondary hover:text-mathua-blue hover:underline"
+                >
+                  Prefer the live story? Play the interactive version
+                </button>
+              </div>
+            </section>
+          ) : (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border border-mathua-border bg-mathua-surface px-4 py-3">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-secondary">
+                  Live story preview
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setDemoFilmMode('film')}
+                  className="font-mono text-xs text-mathua-blue hover:underline"
+                >
+                  Back to film
+                </button>
+              </div>
+              <WrappedStoryPlayer
+                payload={payload}
+                avatarUrl={payloadAvatarUrl}
+                avatarPreset={liveAvatar.preset ?? payload.identity.avatar_preset ?? null}
+                frameTier={effectiveFrameTier}
+                onActChange={handleStoryActChange}
+                onStartAudio={ensureAudioStartedOnGesture}
+                onFinishToCards={() => setViewMode('cards')}
+              />
+            </div>
+          )
+        ) : (
+          <div className="space-y-3">
+            {filmPending && (
+              <div className="border border-mathua-border bg-mathua-surface px-4 py-3">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-blue">
+                  Your film is being rendered
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-mathua-secondary">
+                  We are making your Wrapped film in the background. You can watch the live story now.
+                </p>
+              </div>
+            )}
+            {filmFailed && (
+              <div className="border border-mathua-border bg-mathua-surface px-4 py-3">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-mathua-secondary">
+                  Film unavailable
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-mathua-secondary">
+                  {video?.message || 'We could not render your film yet. The live story is ready below.'}
+                </p>
+              </div>
+            )}
+            <WrappedStoryPlayer
+              payload={payload}
+              avatarUrl={payloadAvatarUrl}
+              avatarPreset={liveAvatar.preset ?? payload.identity.avatar_preset ?? null}
+              frameTier={effectiveFrameTier}
+              onActChange={handleStoryActChange}
+              onStartAudio={ensureAudioStartedOnGesture}
+              onFinishToCards={() => setViewMode('cards')}
+            />
+          </div>
+        )
       )}
 
       {/* =====================================================================
@@ -1996,6 +2172,71 @@ export default function WrappedDeck({
       )}
         </div>
       )}
+
+      {filmReady && filmModalOpen && typeof document !== 'undefined' && createPortal((
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Mathua Wrapped ${payload.year} film`}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-3 sm:p-6"
+          onClick={closeDemoFilm}
+        >
+          <div
+            className="flex w-fit max-w-full flex-col sm:max-w-[440px]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-2.5 flex items-center justify-between gap-3">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
+                  Mathua Wrapped {payload.year}
+                </p>
+                <p className="font-serif text-lg text-white">Your film</p>
+              </div>
+              <button
+                type="button"
+                onClick={closeDemoFilm}
+                aria-label="Close film"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 text-white hover:bg-white/10"
+              >
+                <Close size={18} />
+              </button>
+            </div>
+
+            <div className="flex w-full justify-center">
+              <video
+                ref={filmVideoRef}
+                src={filmSource}
+                poster={posterSource}
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+                className="max-h-[72vh] w-auto max-w-full border border-white/15 bg-black"
+              />
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-stretch gap-2.5">
+              <a
+                href={downloadSource}
+                download={`mathua-wrapped-${payload.year}-${payload.identity.username}.mp4`}
+                className="inline-flex flex-1 items-center justify-center border border-mathua-blue bg-mathua-blue px-4 py-2.5 text-center font-mono text-xs text-white hover:bg-mathua-blue-hover"
+              >
+                Download MP4
+              </a>
+              <button
+                type="button"
+                onClick={closeDemoFilm}
+                className="inline-flex items-center justify-center border border-white/25 px-4 py-2.5 font-mono text-xs text-white hover:bg-white/10"
+              >
+                Close
+              </button>
+            </div>
+            <p className="mt-2.5 font-mono text-[10px] leading-relaxed text-white/50">
+              {isDemo ? '36-second film · 1080 × 1920 · Sample preview' : 'Your Wrapped film · 1080 × 1920'}
+            </p>
+          </div>
+        </div>
+      ), document.body)}
 
       {compareModal && (
         <WrappedCompareModal

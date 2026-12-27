@@ -28,6 +28,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/auth"
 	"github.com/chuma-beep/mathua/internal/billing"
 	"github.com/chuma-beep/mathua/internal/billing/paddle"
+	"github.com/chuma-beep/mathua/internal/blobs"
 	"github.com/chuma-beep/mathua/internal/cache"
 	"github.com/chuma-beep/mathua/internal/concepts"
 	"github.com/chuma-beep/mathua/internal/coursemapper"
@@ -332,6 +333,9 @@ type Server struct {
 	// table, so the inline extraction path never depends on this.
 	jobQueue    jobs.Store
 	jobsEnabled bool
+	// wrappedArtifacts is optional and stores rendered Wrapped film artifacts.
+	// When it is nil the admin wrapped artifact preview endpoint answers 503.
+	wrappedArtifacts blobs.Store
 	// killSwitch is the runtime pause for provider access. It is nil when the
 	// deployment has no switch file, which reads as "not paused" everywhere.
 	killSwitch *integrations.KillSwitch
@@ -419,6 +423,14 @@ func WithJobQueue(queue jobs.Store, enabled bool) Option {
 	return func(s *Server) {
 		s.jobQueue = queue
 		s.jobsEnabled = enabled && queue != nil
+	}
+}
+
+// WithWrappedArtifacts enables admin preview and download of rendered Wrapped
+// film artifacts from the shared blob store.
+func WithWrappedArtifacts(store blobs.Store) Option {
+	return func(s *Server) {
+		s.wrappedArtifacts = store
 	}
 }
 
@@ -1035,6 +1047,7 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/wrapped", s.logRequest(cors(s.authMiddleware(s.handleWrappedGet))))
 	mux.HandleFunc("/api/wrapped/share", s.logRequest(cors(s.writeLimiter.writeMiddleware(s.authMiddleware(s.handleWrappedShare)))))
 	mux.HandleFunc("/api/wrapped/share/", s.logRequest(cors(s.shareLimiter.middleware(s.handleWrappedSharePublic))))
+	mux.HandleFunc("/api/wrapped/video", s.logRequest(cors(s.authMiddleware(s.handleWrappedVideo))))
 	mux.HandleFunc("/api/share", s.logRequest(cors(s.authMiddleware(s.handleShareToggle))))
 	mux.HandleFunc("/api/share/", s.logRequest(cors(s.shareLimiter.middleware(s.handleShareReport))))
 	mux.HandleFunc("/api/courses", s.logRequest(cors(s.authMiddleware(s.handleCourses))))
@@ -1236,6 +1249,11 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/admin/wrapped/titles/revoke", s.logRequest(cors(s.writeLimiter.writeMiddleware(s.requirePermission(admin.ContentManage, s.handleAdminWrappedTitleRevoke)))))
 	mux.HandleFunc("/api/admin/wrapped/leaderboard-corrections", s.logRequest(cors(s.writeLimiter.writeMiddleware(s.requirePermission(admin.ContentManage, s.handleAdminLeaderboardCorrections)))))
 	mux.HandleFunc("/api/admin/wrapped/leaderboard-snapshot", s.logRequest(cors(s.writeLimiter.writeMiddleware(s.requirePermission(admin.ContentManage, s.handleAdminLeaderboardSnapshot)))))
+	mux.HandleFunc("/api/admin/wrapped/videos", s.logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminWrappedVideos))))
+	mux.HandleFunc("/api/admin/wrapped/videos/render", s.logRequest(cors(s.writeLimiter.writeMiddleware(s.requirePermission(admin.ContentManage, s.handleAdminWrappedVideoRender)))))
+	mux.HandleFunc("/api/admin/wrapped/videos/retry", s.logRequest(cors(s.writeLimiter.writeMiddleware(s.requirePermission(admin.ContentManage, s.handleAdminWrappedVideoRetry)))))
+	mux.HandleFunc("/api/admin/wrapped/videos/artifact", s.logRequest(cors(s.requirePermission(admin.UsersRead, s.handleAdminWrappedVideoArtifact))))
+	mux.HandleFunc("/api/admin/wrapped/videos/batch", s.logRequest(cors(s.writeLimiter.writeMiddleware(s.requirePermission(admin.ContentManage, s.handleAdminWrappedVideoBatch)))))
 	// FIRe status and dry-run are inspection. Activation changes scheduling for
 	// real learners, so the handlers additionally require the owner role.
 	mux.HandleFunc("/api/admin/fire", s.logRequest(cors(s.requirePermission(admin.ContentRead, s.handleAdminFire))))
@@ -3967,6 +3985,10 @@ func (s *Server) handleAccountDelete(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
+	var wrappedArtifactKeys []blobs.Key
+	if ws, ok := s.wrappedStore(); ok && s.wrappedArtifacts != nil {
+		wrappedArtifactKeys = collectWrappedVideoArtifactKeys(ws, studentID)
+	}
 	if err := s.eng.DeleteAccount(studentID, req.Phrase); err != nil {
 		if errors.Is(err, engine.ErrDeletePhraseMismatch) {
 			writeError(w, "confirmation phrase does not match", 400)
@@ -3975,6 +3997,9 @@ func (s *Server) handleAccountDelete(w http.ResponseWriter, r *http.Request) {
 		log.Printf("account delete failed for %s: %v", studentID, err)
 		writeError(w, "deletion failed and nothing was changed, please try again", 500)
 		return
+	}
+	if deleted := deleteWrappedVideoArtifacts(context.Background(), s.wrappedArtifacts, wrappedArtifactKeys); deleted > 0 {
+		log.Printf("wrapped video account cleanup removed %d artifact(s) for %s", deleted, studentID)
 	}
 	// Evict live sessions too. On Postgres these FKs are absent, so without
 	// this an in-flight answer re-creates attempts rows for an identity that

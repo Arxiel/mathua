@@ -604,6 +604,57 @@ func authMigrate(db *sql.DB) error {
 		15: {
 			`ALTER TABLE wrapped_campaigns ADD COLUMN featured_in_nav INTEGER NOT NULL DEFAULT 1`,
 		},
+		// v16 Render-worker walking skeleton: cached Wrapped film artifacts.
+		16: {
+			`CREATE TABLE IF NOT EXISTS wrapped_videos (
+				year INTEGER NOT NULL,
+				student_id TEXT NOT NULL,
+				film_version INTEGER NOT NULL DEFAULT 1,
+				calculation_version INTEGER NOT NULL DEFAULT 0,
+				status TEXT NOT NULL DEFAULT 'queued',
+				film_object_id TEXT NOT NULL DEFAULT '',
+				poster_object_id TEXT NOT NULL DEFAULT '',
+				duration_ms INTEGER NOT NULL DEFAULT 0,
+				width INTEGER NOT NULL DEFAULT 0,
+				height INTEGER NOT NULL DEFAULT 0,
+				bytes INTEGER NOT NULL DEFAULT 0,
+				checksum TEXT NOT NULL DEFAULT '',
+				last_error TEXT NOT NULL DEFAULT '',
+				attempts INTEGER NOT NULL DEFAULT 0,
+				created_at INTEGER NOT NULL,
+				updated_at INTEGER NOT NULL,
+				rendered_at INTEGER NOT NULL DEFAULT 0,
+				PRIMARY KEY (year, student_id, film_version)
+			)`,
+			`CREATE INDEX IF NOT EXISTS idx_wrapped_videos_year_status ON wrapped_videos(year, status)`,
+			`CREATE INDEX IF NOT EXISTS idx_wrapped_videos_student ON wrapped_videos(student_id)`,
+		},
+		// v17 Privacy-scoped Wrapped films for public share links.
+		17: {
+			`CREATE TABLE IF NOT EXISTS wrapped_public_videos (
+				year INTEGER NOT NULL,
+				student_id TEXT NOT NULL,
+				film_version INTEGER NOT NULL DEFAULT 1,
+				calculation_version INTEGER NOT NULL DEFAULT 0,
+				share_fingerprint TEXT NOT NULL DEFAULT '',
+				status TEXT NOT NULL DEFAULT 'queued',
+				film_object_id TEXT NOT NULL DEFAULT '',
+				poster_object_id TEXT NOT NULL DEFAULT '',
+				duration_ms INTEGER NOT NULL DEFAULT 0,
+				width INTEGER NOT NULL DEFAULT 0,
+				height INTEGER NOT NULL DEFAULT 0,
+				bytes INTEGER NOT NULL DEFAULT 0,
+				checksum TEXT NOT NULL DEFAULT '',
+				last_error TEXT NOT NULL DEFAULT '',
+				attempts INTEGER NOT NULL DEFAULT 0,
+				created_at INTEGER NOT NULL,
+				updated_at INTEGER NOT NULL,
+				rendered_at INTEGER NOT NULL DEFAULT 0,
+				PRIMARY KEY (year, student_id, film_version)
+			)`,
+			`CREATE INDEX IF NOT EXISTS idx_wrapped_public_videos_year_status ON wrapped_public_videos(year, status)`,
+			`CREATE INDEX IF NOT EXISTS idx_wrapped_public_videos_student ON wrapped_public_videos(student_id)`,
+		},
 	}
 	for v := 1; v <= len(dataMigrations); v++ {
 		if err := runOnceSQLite(db, v, dataMigrations[v]); err != nil {
@@ -2013,6 +2064,8 @@ func (s *SQLiteStore) DeleteAccount(studentID string) error {
 		{"DELETE FROM direct_messages WHERE thread_id IN (SELECT id FROM direct_threads WHERE student_id = ?)", []interface{}{studentID}},
 		{"DELETE FROM direct_threads WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM entitlements WHERE student_id = ?", []interface{}{studentID}},
+		{"DELETE FROM wrapped_public_videos WHERE student_id = ?", []interface{}{studentID}},
+		{"DELETE FROM wrapped_videos WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM wrapped_snapshots WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM leaderboard_snapshots WHERE student_id = ?", []interface{}{studentID}},
 		{"DELETE FROM leaderboard_titles WHERE student_id = ?", []interface{}{studentID}},

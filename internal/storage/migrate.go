@@ -1582,6 +1582,57 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_wrapped_snapshots_share_token
 CREATE INDEX IF NOT EXISTS idx_wrapped_snapshots_year_rank
     ON wrapped_snapshots(year, annual_rank);
 
+CREATE TABLE IF NOT EXISTS wrapped_videos (
+    year                    INTEGER NOT NULL,
+    student_id              TEXT NOT NULL,
+    film_version            INTEGER NOT NULL DEFAULT 1,
+    calculation_version     INTEGER NOT NULL DEFAULT 0,
+    status                  TEXT NOT NULL DEFAULT 'queued',
+    film_object_id          TEXT NOT NULL DEFAULT '',
+    poster_object_id        TEXT NOT NULL DEFAULT '',
+    duration_ms             INTEGER NOT NULL DEFAULT 0,
+    width                   INTEGER NOT NULL DEFAULT 0,
+    height                  INTEGER NOT NULL DEFAULT 0,
+    bytes                   INTEGER NOT NULL DEFAULT 0,
+    checksum                TEXT NOT NULL DEFAULT '',
+    last_error              TEXT NOT NULL DEFAULT '',
+    attempts                INTEGER NOT NULL DEFAULT 0,
+    created_at              INTEGER NOT NULL,
+    updated_at              INTEGER NOT NULL,
+    rendered_at             INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (year, student_id, film_version)
+);
+CREATE INDEX IF NOT EXISTS idx_wrapped_videos_year_status
+    ON wrapped_videos(year, status);
+CREATE INDEX IF NOT EXISTS idx_wrapped_videos_student
+    ON wrapped_videos(student_id);
+
+CREATE TABLE IF NOT EXISTS wrapped_public_videos (
+    year                    INTEGER NOT NULL,
+    student_id              TEXT NOT NULL,
+    film_version            INTEGER NOT NULL DEFAULT 1,
+    calculation_version     INTEGER NOT NULL DEFAULT 0,
+    share_fingerprint       TEXT NOT NULL DEFAULT '',
+    status                  TEXT NOT NULL DEFAULT 'queued',
+    film_object_id          TEXT NOT NULL DEFAULT '',
+    poster_object_id        TEXT NOT NULL DEFAULT '',
+    duration_ms             INTEGER NOT NULL DEFAULT 0,
+    width                   INTEGER NOT NULL DEFAULT 0,
+    height                  INTEGER NOT NULL DEFAULT 0,
+    bytes                   INTEGER NOT NULL DEFAULT 0,
+    checksum                TEXT NOT NULL DEFAULT '',
+    last_error              TEXT NOT NULL DEFAULT '',
+    attempts                INTEGER NOT NULL DEFAULT 0,
+    created_at              INTEGER NOT NULL,
+    updated_at              INTEGER NOT NULL,
+    rendered_at             INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (year, student_id, film_version)
+);
+CREATE INDEX IF NOT EXISTS idx_wrapped_public_videos_year_status
+    ON wrapped_public_videos(year, status);
+CREATE INDEX IF NOT EXISTS idx_wrapped_public_videos_student
+    ON wrapped_public_videos(student_id);
+
 -- Forward-looking periodic leaderboard snapshots, permanent titles and records.
 -- Never backfilled with fabricated durations prior to instrumentation start.
 CREATE TABLE IF NOT EXISTS leaderboard_snapshots (

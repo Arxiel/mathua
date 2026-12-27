@@ -310,6 +310,33 @@ jobs:
       # grade, so this gates deploy on a working production grading runtime.
       - run: docker build -t mathua:ci .
 
+  wrapped-worker:
+    name: Build Wrapped worker image
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # The Dockerfile's toolchain stage downloads the pinned Bloodshot CLI and
+      # FFmpeg 8 packages, builds project_render from the pinned Bloodshot
+      # commit and verifies every staged digest before the runtime image uses it.
+      - run: docker build -f deploy/wrapped-worker/Dockerfile -t mathua-wrapped-worker:ci .
+      # Fail the job if the image cannot start its render toolchain without a
+      # GPU or a host-mounted toolchain directory.
+      - name: Smoke test the Wrapped worker image toolchain
+        run: |
+          set -eu
+          docker run --rm --entrypoint /bin/sh mathua-wrapped-worker:ci -c '
+            set -eu
+            test -x /opt/mathua/bin/bloodshot
+            test -x /opt/mathua/bin/project_render
+            test -f /opt/mathua/film/scripts/build_wrapped_v2.py
+            test -f /opt/mathua/film/audio/wrapped.wav
+            /opt/mathua/bin/bloodshot --version | grep -q "bloodshot 0.1.1"
+            if ldd /opt/mathua/bin/bloodshot | grep -q "not found"; then ldd /opt/mathua/bin/bloodshot; exit 1; fi
+            if ldd /opt/mathua/bin/project_render | grep -q "not found"; then ldd /opt/mathua/bin/project_render; exit 1; fi
+            python3 -c "import sys; print(sys.version)" >/dev/null
+            ffmpeg -version >/dev/null
+          '
+
   postgres:
     name: Postgres parity
     runs-on: ubuntu-24.04
@@ -397,7 +424,7 @@ jobs:
 
   deploy:
     name: Deploy to Fly.io
-    needs: [test, web, web-e2e, docker, postgres]
+    needs: [test, web, web-e2e, docker, wrapped-worker, postgres]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
     # One deploy at a time. Two pushes in quick succession each trigger a deploy, and two flyctl
     # deploys race for the same machine's lease: the loser dies with "Failed to acquire lease for
@@ -532,6 +559,56 @@ jobs:
         run: |
           flyctl deploy --config deploy/fly.scale.toml --remote-only --ha=false --wait-timeout 300 --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY="${NEXT_PUBLIC_TURNSTILE_SITE_KEY}"
           flyctl scale count web=16 worker=1 -a mathua -c deploy/fly.scale.toml -y
+      # The Wrapped film worker is a separate internal Fly app with no public
+      # service. It shares Postgres and the R2/S3 artifact bucket with the web
+      # app, so it is deployed only after the main app deploy succeeds and only
+      # when WRAPPED_WORKER_DEPLOY_ENABLED is explicitly enabled. The guard
+      # fails loudly if the app is enabled without its required secrets.
+      - name: Check Wrapped worker deploy guard
+        id: wrapped_worker_guard
+        if: steps.scope.outputs.docs_only != 'true'
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          WRAPPED_WORKER_DEPLOY_ENABLED: ${{ vars.WRAPPED_WORKER_DEPLOY_ENABLED }}
+        run: |
+          set -eu
+          if [ "${WRAPPED_WORKER_DEPLOY_ENABLED:-}" != "true" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Wrapped worker deploy skipped: set repository variable WRAPPED_WORKER_DEPLOY_ENABLED=true after creating the app and secrets."
+            exit 0
+          fi
+          if [ -z "${FLY_API_TOKEN:-}" ]; then
+            echo "FLY_API_TOKEN is required to deploy the Wrapped worker." >&2
+            exit 1
+          fi
+          if ! flyctl secrets list -a mathua-wrapped-worker --json | python3 -c '
+import json, sys
+required = {
+    "DATABASE_URL",
+    "MATHUA_BLOB_S3_ENDPOINT",
+    "MATHUA_BLOB_S3_BUCKET",
+    "MATHUA_BLOB_S3_REGION",
+    "MATHUA_BLOB_S3_ACCESS_KEY",
+    "MATHUA_BLOB_S3_SECRET_KEY",
+}
+rows = json.load(sys.stdin)
+names = {row.get("name") or row.get("Name") for row in rows}
+missing = sorted(required - names)
+if missing:
+    sys.exit("missing secrets: " + ", ".join(missing))
+'; then
+            echo "Wrapped worker app mathua-wrapped-worker is missing required secrets or does not exist. Configure the app and run flyctl secrets set before enabling the deploy." >&2
+            exit 1
+          fi
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+          echo "Wrapped worker deploy guard passed."
+      - name: Deploy Wrapped worker to Fly.io
+        if: steps.scope.outputs.docs_only != 'true' && steps.wrapped_worker_guard.outputs.enabled == 'true'
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          flyctl deploy --config fly.wrapped-worker.toml --remote-only --ha=false --wait-timeout 300
+
       # Run after the Go origin so new static pages cannot depend on an API that
       # has not started yet. The production export must pin same-origin API and
       # the Paddle production client token. It must never inherit the e2e

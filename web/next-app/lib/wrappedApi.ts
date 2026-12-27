@@ -316,6 +316,22 @@ export interface WrappedResponse {
   campaign?: WrappedCampaignMeta
   wrapped?: WrappedPayload
   share?: WrappedShareState
+  video?: WrappedVideoState
+}
+
+export interface WrappedVideoState {
+  status: 'none' | 'queued' | 'rendering' | 'ready' | 'failed'
+  film_version: number
+  can_play: boolean
+  can_download: boolean
+  film_url?: string
+  poster_url?: string
+  download_url?: string
+  duration_ms?: number
+  width?: number
+  height?: number
+  bytes?: number
+  message?: string
 }
 
 export interface WrappedPublicShare {
@@ -346,6 +362,7 @@ export interface WrappedPublicShare {
   proofs?: WrappedProofSummary
   competitive?: WrappedCompetitiveSummary
   monthly_series?: WrappedMonthlyPoint[]
+  video?: WrappedVideoState
 }
 
 export interface LeaderboardHistorySnapshot {
@@ -643,4 +660,121 @@ export async function recordAdminLeaderboardCorrection(params: {
   })
   if (!res.ok) throw await readAPIError(res, 'Could not record leaderboard correction')
   return (await res.json()) as { correction: AdminLeaderboardCorrection }
+}
+
+export interface AdminWrappedVideo {
+  year: number
+  student_id?: string
+  film_version: number
+  calculation_version: number
+  status: 'queued' | 'rendering' | 'ready' | 'failed'
+  film_object_id?: string
+  poster_object_id?: string
+  duration_ms: number
+  width: number
+  height: number
+  bytes: number
+  checksum?: string
+  error?: string
+  attempts: number
+  created_at: string
+  updated_at: string
+  rendered_at?: string
+}
+
+export interface AdminWrappedVideoCoverage {
+  year: number
+  film_version: number
+  total: number
+  queued: number
+  rendering: number
+  ready: number
+  failed: number
+}
+
+export interface AdminWrappedFilmQueueStats {
+  queued: number
+  running: number
+  succeeded: number
+  dead: number
+  oldest_queued_at?: string
+  oldest_queued_seconds: number
+  last_dead_at?: string
+  last_dead_error?: string
+}
+
+export interface AdminWrappedVideoList {
+  year: number
+  film_version: number
+  coverage: AdminWrappedVideoCoverage
+  queue?: AdminWrappedFilmQueueStats | null
+  videos: AdminWrappedVideo[]
+  jobs_enabled: boolean
+  artifacts_enabled: boolean
+}
+
+export async function getAdminWrappedVideos(
+  year = 2026,
+  filmVersion = 1,
+  limit = 100,
+): Promise<AdminWrappedVideoList> {
+  const qs = `year=${encodeURIComponent(String(year))}&film_version=${encodeURIComponent(String(filmVersion))}&limit=${encodeURIComponent(String(limit))}`
+  const res = await authedFetch(`${API_BASE}/api/admin/wrapped/videos?${qs}`, { cache: 'no-store' })
+  if (!res.ok) throw await readAPIError(res, 'Could not load Wrapped video coverage')
+  return (await res.json()) as AdminWrappedVideoList
+}
+
+export async function renderAdminWrappedVideo(params: {
+  year: number
+  student_id: string
+  film_version?: number
+}): Promise<{ video: AdminWrappedVideo; job?: unknown }> {
+  const res = await authedFetch(`${API_BASE}/api/admin/wrapped/videos/render`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(params),
+  })
+  if (!res.ok) throw await readAPIError(res, 'Could not queue Wrapped film render')
+  return (await res.json()) as { video: AdminWrappedVideo; job?: unknown }
+}
+
+export async function retryAdminWrappedVideo(params: {
+  year: number
+  student_id: string
+  film_version?: number
+}): Promise<{ video: AdminWrappedVideo; job?: unknown }> {
+  const res = await authedFetch(`${API_BASE}/api/admin/wrapped/videos/retry`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(params),
+  })
+  if (!res.ok) throw await readAPIError(res, 'Could not retry Wrapped film render')
+  return (await res.json()) as { video: AdminWrappedVideo; job?: unknown }
+}
+
+export interface AdminWrappedVideoBatchResult {
+  year: number
+  film_version: number
+  total_snapshots: number
+  eligible_learners: number
+  queued: number
+  skipped_ready: number
+  skipped_active: number
+  skipped_guest: number
+  skipped_ineligible: number
+  skipped_corrupt: number
+  failed_enqueue: number
+}
+
+export async function batchRenderAdminWrappedVideos(params: {
+  year: number
+  film_version?: number
+}): Promise<AdminWrappedVideoBatchResult> {
+  const res = await authedFetch(`${API_BASE}/api/admin/wrapped/videos/batch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(params),
+  })
+  if (!res.ok) throw await readAPIError(res, 'Could not queue Wrapped film batch')
+  return (await res.json()) as AdminWrappedVideoBatchResult
 }

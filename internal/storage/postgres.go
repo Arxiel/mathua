@@ -1468,6 +1468,57 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_wrapped_snapshots_share_token
 CREATE INDEX IF NOT EXISTS idx_wrapped_snapshots_year_rank
     ON wrapped_snapshots(year, annual_rank);
 
+CREATE TABLE IF NOT EXISTS wrapped_videos (
+    year                    INTEGER NOT NULL,
+    student_id              TEXT NOT NULL,
+    film_version            INTEGER NOT NULL DEFAULT 1,
+    calculation_version     INTEGER NOT NULL DEFAULT 0,
+    status                  TEXT NOT NULL DEFAULT 'queued',
+    film_object_id          TEXT NOT NULL DEFAULT '',
+    poster_object_id        TEXT NOT NULL DEFAULT '',
+    duration_ms             BIGINT NOT NULL DEFAULT 0,
+    width                   INTEGER NOT NULL DEFAULT 0,
+    height                  INTEGER NOT NULL DEFAULT 0,
+    bytes                   BIGINT NOT NULL DEFAULT 0,
+    checksum                TEXT NOT NULL DEFAULT '',
+    last_error              TEXT NOT NULL DEFAULT '',
+    attempts                INTEGER NOT NULL DEFAULT 0,
+    created_at              BIGINT NOT NULL,
+    updated_at              BIGINT NOT NULL,
+    rendered_at             BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (year, student_id, film_version)
+);
+CREATE INDEX IF NOT EXISTS idx_wrapped_videos_year_status
+    ON wrapped_videos(year, status);
+CREATE INDEX IF NOT EXISTS idx_wrapped_videos_student
+    ON wrapped_videos(student_id);
+
+CREATE TABLE IF NOT EXISTS wrapped_public_videos (
+    year                    INTEGER NOT NULL,
+    student_id              TEXT NOT NULL,
+    film_version            INTEGER NOT NULL DEFAULT 1,
+    calculation_version     INTEGER NOT NULL DEFAULT 0,
+    share_fingerprint       TEXT NOT NULL DEFAULT '',
+    status                  TEXT NOT NULL DEFAULT 'queued',
+    film_object_id          TEXT NOT NULL DEFAULT '',
+    poster_object_id        TEXT NOT NULL DEFAULT '',
+    duration_ms             BIGINT NOT NULL DEFAULT 0,
+    width                   INTEGER NOT NULL DEFAULT 0,
+    height                  INTEGER NOT NULL DEFAULT 0,
+    bytes                   BIGINT NOT NULL DEFAULT 0,
+    checksum                TEXT NOT NULL DEFAULT '',
+    last_error              TEXT NOT NULL DEFAULT '',
+    attempts                INTEGER NOT NULL DEFAULT 0,
+    created_at              BIGINT NOT NULL,
+    updated_at              BIGINT NOT NULL,
+    rendered_at             BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (year, student_id, film_version)
+);
+CREATE INDEX IF NOT EXISTS idx_wrapped_public_videos_year_status
+    ON wrapped_public_videos(year, status);
+CREATE INDEX IF NOT EXISTS idx_wrapped_public_videos_student
+    ON wrapped_public_videos(student_id);
+
 -- Forward-looking periodic leaderboard snapshots, permanent titles and records.
 CREATE TABLE IF NOT EXISTS leaderboard_snapshots (
     id            BIGSERIAL PRIMARY KEY,
@@ -1630,7 +1681,7 @@ func (s *PostgresStore) ReadDBStats() (sql.DBStats, bool) {
 const (
 	pgSchemaBaselineVersion = 0
 	pgMigrationLockKey      = "mathua:postgres:migrations"
-	pgDataMigrationCount    = 15
+	pgDataMigrationCount    = 17
 )
 
 func (s *PostgresStore) Migrate() error {
@@ -2242,6 +2293,57 @@ func pgAuthMigrateData(db *sql.DB) error {
 		// v15 Seasonal sidebar spotlight flag on wrapped_campaigns.
 		15: {
 			`ALTER TABLE wrapped_campaigns ADD COLUMN IF NOT EXISTS featured_in_nav INTEGER NOT NULL DEFAULT 1`,
+		},
+		// v16 Render-worker walking skeleton: cached Wrapped film artifacts.
+		16: {
+			`CREATE TABLE IF NOT EXISTS wrapped_videos (
+				year INTEGER NOT NULL,
+				student_id TEXT NOT NULL,
+				film_version INTEGER NOT NULL DEFAULT 1,
+				calculation_version INTEGER NOT NULL DEFAULT 0,
+				status TEXT NOT NULL DEFAULT 'queued',
+				film_object_id TEXT NOT NULL DEFAULT '',
+				poster_object_id TEXT NOT NULL DEFAULT '',
+				duration_ms BIGINT NOT NULL DEFAULT 0,
+				width INTEGER NOT NULL DEFAULT 0,
+				height INTEGER NOT NULL DEFAULT 0,
+				bytes BIGINT NOT NULL DEFAULT 0,
+				checksum TEXT NOT NULL DEFAULT '',
+				last_error TEXT NOT NULL DEFAULT '',
+				attempts INTEGER NOT NULL DEFAULT 0,
+				created_at BIGINT NOT NULL,
+				updated_at BIGINT NOT NULL,
+				rendered_at BIGINT NOT NULL DEFAULT 0,
+				PRIMARY KEY (year, student_id, film_version)
+			)`,
+			`CREATE INDEX IF NOT EXISTS idx_wrapped_videos_year_status ON wrapped_videos(year, status)`,
+			`CREATE INDEX IF NOT EXISTS idx_wrapped_videos_student ON wrapped_videos(student_id)`,
+		},
+		// v17 Privacy-scoped Wrapped films for public share links.
+		17: {
+			`CREATE TABLE IF NOT EXISTS wrapped_public_videos (
+				year INTEGER NOT NULL,
+				student_id TEXT NOT NULL,
+				film_version INTEGER NOT NULL DEFAULT 1,
+				calculation_version INTEGER NOT NULL DEFAULT 0,
+				share_fingerprint TEXT NOT NULL DEFAULT '',
+				status TEXT NOT NULL DEFAULT 'queued',
+				film_object_id TEXT NOT NULL DEFAULT '',
+				poster_object_id TEXT NOT NULL DEFAULT '',
+				duration_ms BIGINT NOT NULL DEFAULT 0,
+				width INTEGER NOT NULL DEFAULT 0,
+				height INTEGER NOT NULL DEFAULT 0,
+				bytes BIGINT NOT NULL DEFAULT 0,
+				checksum TEXT NOT NULL DEFAULT '',
+				last_error TEXT NOT NULL DEFAULT '',
+				attempts INTEGER NOT NULL DEFAULT 0,
+				created_at BIGINT NOT NULL,
+				updated_at BIGINT NOT NULL,
+				rendered_at BIGINT NOT NULL DEFAULT 0,
+				PRIMARY KEY (year, student_id, film_version)
+			)`,
+			`CREATE INDEX IF NOT EXISTS idx_wrapped_public_videos_year_status ON wrapped_public_videos(year, status)`,
+			`CREATE INDEX IF NOT EXISTS idx_wrapped_public_videos_student ON wrapped_public_videos(student_id)`,
 		},
 	}
 	if len(dataMigrations) != pgDataMigrationCount {
@@ -3631,6 +3733,8 @@ func (s *PostgresStore) DeleteAccount(studentID string) error {
 		{"DELETE FROM direct_messages WHERE thread_id IN (SELECT id FROM direct_threads WHERE student_id = $1)", []interface{}{studentID}},
 		{"DELETE FROM direct_threads WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM entitlements WHERE student_id = $1", []interface{}{studentID}},
+		{"DELETE FROM wrapped_public_videos WHERE student_id = $1", []interface{}{studentID}},
+		{"DELETE FROM wrapped_videos WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM wrapped_snapshots WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM leaderboard_snapshots WHERE student_id = $1", []interface{}{studentID}},
 		{"DELETE FROM leaderboard_titles WHERE student_id = $1", []interface{}{studentID}},

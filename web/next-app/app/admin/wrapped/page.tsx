@@ -21,6 +21,13 @@ import {
   type AdminLeaderboardSnapshotResult,
   type AdminWrappedOverview,
   type WrappedPayload,
+  getAdminWrappedVideos,
+  batchRenderAdminWrappedVideos,
+  renderAdminWrappedVideo,
+  retryAdminWrappedVideo,
+  type AdminWrappedVideo,
+  type AdminWrappedVideoBatchResult,
+  type AdminWrappedVideoList,
 } from '@/lib/wrappedApi'
 
 function formatTimestamp(value?: string): string {
@@ -45,6 +52,13 @@ export default function AdminWrappedPage() {
   const [busyAction, setBusyAction] = useState<string | null>(null)
   const [confirmRefreeze, setConfirmRefreeze] = useState(false)
   const [snapshotResult, setSnapshotResult] = useState<AdminLeaderboardSnapshotResult | null>(null)
+
+  const [videoCoverage, setVideoCoverage] = useState<AdminWrappedVideoList | null>(null)
+  const [videoLoading, setVideoLoading] = useState(false)
+  const [videoError, setVideoError] = useState('')
+  const [videoStudentId, setVideoStudentId] = useState('')
+  const [videoFilmVersion, setVideoFilmVersion] = useState('1')
+  const [videoActionBusy, setVideoActionBusy] = useState<string | null>(null)
 
   const [previewQuery, setPreviewQuery] = useState('')
   const [previewLoading, setPreviewLoading] = useState(false)
@@ -83,6 +97,95 @@ export default function AdminWrappedPage() {
   useEffect(() => {
     if (!meLoading) void load(year)
   }, [load, meLoading, year])
+
+  const loadVideos = useCallback(async (targetYear: number, filmVersion: number) => {
+    setVideoLoading(true)
+    setVideoError('')
+    try {
+      const res = await getAdminWrappedVideos(targetYear, filmVersion, 100)
+      setVideoCoverage(res)
+    } catch (e) {
+      setVideoError(getErrorMessage(e))
+      setVideoCoverage(null)
+    } finally {
+      setVideoLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!meLoading) void loadVideos(year, 1)
+  }, [loadVideos, meLoading, year])
+
+  const handleRenderVideo = async (event: { preventDefault: () => void }) => {
+    event.preventDefault()
+    const studentId = videoStudentId.trim()
+    if (!studentId) {
+      setVideoError('Enter a learner ID to render a film.')
+      return
+    }
+    const filmVersion = Number.parseInt(videoFilmVersion, 10)
+    if (!Number.isFinite(filmVersion) || filmVersion < 1 || filmVersion > 1000) {
+      setVideoError('Film version must be between 1 and 1000.')
+      return
+    }
+    setVideoActionBusy(`render:${studentId}`)
+    setError('')
+    setVideoError('')
+    setStatusMessage('')
+    try {
+      await renderAdminWrappedVideo({ year, student_id: studentId, film_version: filmVersion })
+      setStatusMessage(`Queued Wrapped film render for ${studentId} (film v${filmVersion}).`)
+      await loadVideos(year, filmVersion)
+    } catch (e) {
+      setVideoError(getErrorMessage(e))
+    } finally {
+      setVideoActionBusy(null)
+    }
+  }
+
+  const handleBatchRenderVideos = async () => {
+    const filmVersion = Number.parseInt(videoFilmVersion, 10) || 1
+    if (!Number.isFinite(filmVersion) || filmVersion < 1 || filmVersion > 1000) {
+      setVideoError('Film version must be between 1 and 1000.')
+      return
+    }
+    setVideoActionBusy('batch')
+    setError('')
+    setVideoError('')
+    setStatusMessage('')
+    try {
+      const result: AdminWrappedVideoBatchResult = await batchRenderAdminWrappedVideos({ year, film_version: filmVersion })
+      setStatusMessage(
+        `Queued ${result.queued} of ${result.eligible_learners} eligible film(s) for ${year} (${result.skipped_ready} ready, ${result.skipped_active} active, ${result.skipped_guest} guest, ${result.skipped_ineligible} ineligible${result.failed_enqueue ? `, ${result.failed_enqueue} failed` : ''}).`
+      )
+      await loadVideos(year, filmVersion)
+    } catch (e) {
+      setVideoError(getErrorMessage(e))
+    } finally {
+      setVideoActionBusy(null)
+    }
+  }
+
+  const handleRetryVideo = async (video: AdminWrappedVideo) => {
+    if (!video.student_id) return
+    setVideoActionBusy(`retry:${video.student_id}`)
+    setError('')
+    setVideoError('')
+    setStatusMessage('')
+    try {
+      await retryAdminWrappedVideo({
+        year: video.year,
+        student_id: video.student_id,
+        film_version: video.film_version,
+      })
+      setStatusMessage(`Re-queued Wrapped film render for ${video.student_id}.`)
+      await loadVideos(year, video.film_version)
+    } catch (e) {
+      setVideoError(getErrorMessage(e))
+    } finally {
+      setVideoActionBusy(null)
+    }
+  }
 
   const canManage = can('content.manage')
   const campaign = overview?.campaign ?? null
@@ -591,6 +694,167 @@ export default function AdminWrappedPage() {
                 )}
               </section>
             )}
+
+            {/* Wrapped film coverage and render controls */}
+            <section className="border border-mathua-border bg-mathua-surface p-3.5 sm:p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="font-mono text-xs uppercase tracking-wider text-mathua-muted">
+                    Wrapped film coverage
+                  </h2>
+                  <p className="mt-1 text-sm text-mathua-secondary">
+                    Pre-rendered 1080 × 1920 recap films for the selected campaign.
+                  </p>
+                  <p className="mt-3 border border-mathua-border bg-mathua-bg p-2.5 font-mono text-[11px] text-mathua-secondary">Learners only see Wrapped and films after Publish to learners. Unpublishing hides them immediately without deleting rendered films.</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {canManage && (
+                    <button
+                      type="button"
+                      onClick={() => void handleBatchRenderVideos()}
+                      disabled={!isFrozen || !videoCoverage?.jobs_enabled || videoActionBusy !== null}
+                      className="border border-mathua-blue bg-mathua-blue px-3 py-1.5 font-mono text-xs text-white hover:bg-mathua-blue-hover disabled:opacity-50"
+                    >
+                      {videoActionBusy === 'batch' ? 'Queueing...' : 'Render all eligible'}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => void loadVideos(year, 1)}
+                    disabled={videoLoading}
+                    className="border border-mathua-border bg-mathua-surface px-3 py-1.5 font-mono text-xs text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
+                  >
+                    {videoLoading ? 'Refreshing...' : 'Refresh'}
+                  </button>
+                </div>
+              </div>
+              {videoError && (
+                <p className="mt-3 border border-mathua-yellow bg-mathua-bg p-2.5 font-mono text-[11px] text-mathua-yellow break-words">
+                  {videoError}
+                </p>
+              )}
+              {videoCoverage ? (
+                <>
+                  <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+                    {[
+                      ['Total films', videoCoverage.coverage.total],
+                      ['Ready', videoCoverage.coverage.ready],
+                      ['Queued', videoCoverage.coverage.queued],
+                      ['Rendering', videoCoverage.coverage.rendering],
+                      ['Failed', videoCoverage.coverage.failed],
+                    ].map(([label, value]) => (
+                      <div key={label} className="min-w-0 border border-mathua-border bg-mathua-bg p-2.5 sm:p-3">
+                        <dt className="font-mono text-[10px] uppercase text-mathua-muted truncate">{label}</dt>
+                        <dd className="mt-1 font-mono text-lg text-mathua-primary tabular-nums">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-2 font-mono text-[10px] text-mathua-muted">
+                    Worker queue: {videoCoverage.jobs_enabled ? 'enabled' : 'disabled'} · Artifact store:{' '}
+                    {videoCoverage.artifacts_enabled ? 'connected' : 'not configured'}
+                  </p>
+                  {videoCoverage.queue && (
+                    <p className="mt-1 font-mono text-[10px] text-mathua-secondary">
+                      Render jobs: queued {videoCoverage.queue.queued} · running {videoCoverage.queue.running} · succeeded{' '}
+                      {videoCoverage.queue.succeeded} · dead {videoCoverage.queue.dead}
+                      {videoCoverage.queue.oldest_queued_seconds > 0
+                        ? ` · oldest queued ${Math.round(videoCoverage.queue.oldest_queued_seconds / 60)}m`
+                        : ''}
+                      {videoCoverage.queue.last_dead_error ? ` · last dead error: ${videoCoverage.queue.last_dead_error}` : ''}
+                    </p>
+                  )}
+                  {canManage && !isFrozen && (
+                    <p className="mt-2 font-mono text-[11px] text-mathua-muted">Freeze the campaign first. Films can only render after approval.</p>
+                  )}
+                  {canManage && (
+                    <form onSubmit={handleRenderVideo} className="mt-4 flex flex-wrap items-end gap-2.5 border-t border-mathua-border pt-4">
+                      <label className="min-w-[220px] flex-1 font-mono text-[10px] uppercase text-mathua-muted">
+                        Learner ID
+                        <input
+                          disabled={!isFrozen || videoActionBusy !== null}
+                            value={videoStudentId}
+                          onChange={(event) => setVideoStudentId(event.target.value)}
+                          className="mt-1 w-full border border-mathua-border bg-mathua-bg px-2.5 py-1.5 font-mono text-xs text-mathua-primary"
+                          placeholder="student uuid"
+                        />
+                      </label>
+                      <label className="w-24 font-mono text-[10px] uppercase text-mathua-muted">
+                        Film v
+                        <input
+                          disabled={!isFrozen || videoActionBusy !== null}
+                            value={videoFilmVersion}
+                          onChange={(event) => setVideoFilmVersion(event.target.value)}
+                          inputMode="numeric"
+                          className="mt-1 w-full border border-mathua-border bg-mathua-bg px-2.5 py-1.5 font-mono text-xs text-mathua-primary"
+                        />
+                      </label>
+                      <button
+                        type="submit"
+                        disabled={!isFrozen || videoActionBusy !== null}
+                        className="border border-mathua-blue bg-mathua-blue px-3 py-1.5 font-mono text-xs text-white hover:bg-mathua-blue-hover disabled:opacity-50"
+                      >
+                        {videoActionBusy?.startsWith('render:') ? 'Queueing...' : 'Queue render'}
+                      </button>
+                    </form>
+                  )}
+                  <div className="mt-4 overflow-x-auto">
+                    {videoCoverage.videos.length === 0 ? (
+                      <p className="font-mono text-xs text-mathua-muted">No Wrapped film rows for {year} yet.</p>
+                    ) : (
+                      <table className="w-full min-w-[640px] text-left text-xs">
+                        <thead>
+                          <tr className="font-mono text-[10px] uppercase text-mathua-muted">
+                            <th className="pb-2 pr-3 font-normal">Learner</th>
+                            <th className="pb-2 pr-3 font-normal">Status</th>
+                            <th className="pb-2 pr-3 font-normal">Attempts</th>
+                            <th className="pb-2 pr-3 font-normal">Size</th>
+                            <th className="pb-2 font-normal">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {videoCoverage.videos.map((video) => (
+                            <tr key={`${video.year}-${video.student_id ?? 'unknown'}-${video.film_version}`} className="border-t border-mathua-border align-top">
+                              <td className="py-2 pr-3 font-mono text-[11px] text-mathua-primary break-all">
+                                {video.student_id || 'Unknown learner'}
+                                <span className="block text-[10px] text-mathua-muted">film v{video.film_version}</span>
+                              </td>
+                              <td className="py-2 pr-3">
+                                <span className="font-mono text-[10px] uppercase text-mathua-primary">{video.status}</span>
+                                {video.error && (
+                                  <span className="mt-0.5 block max-w-[220px] break-words font-mono text-[10px] text-mathua-yellow">
+                                    {video.error}
+                                  </span>
+                                )}
+                              </td>
+                              <td className="py-2 pr-3 font-mono text-[11px] text-mathua-secondary tabular-nums">{video.attempts}</td>
+                              <td className="py-2 pr-3 font-mono text-[11px] text-mathua-secondary tabular-nums">
+                                {video.bytes ? `${(video.bytes / 1048576).toFixed(1)} MB` : '—'}
+                              </td>
+                              <td className="py-2">
+                                {canManage && video.student_id && video.status !== 'queued' && video.status !== 'rendering' ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleRetryVideo(video)}
+                                    disabled={!isFrozen || videoActionBusy !== null}
+                                    className="border border-mathua-border bg-mathua-surface px-2.5 py-1 font-mono text-[10px] text-mathua-primary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-50"
+                                  >
+                                    {videoActionBusy === `retry:${video.student_id}` ? 'Retrying...' : video.status === 'ready' ? 'Re-render' : 'Retry'}
+                                  </button>
+                                ) : (
+                                  <span className="font-mono text-[10px] text-mathua-muted">—</span>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                  </div>
+                </>
+              ) : !videoLoading ? (
+                <p className="mt-3 font-mono text-xs text-mathua-muted">No Wrapped film coverage loaded.</p>
+              ) : null}
+            </section>
 
             {/* Snapshot coverage & cohort benchmarks */}
             <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">

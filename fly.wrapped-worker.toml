@@ -1,0 +1,37 @@
+# Internal Wrapped film render worker on Fly.io.
+#
+# This app has no public HTTP service or public IP. It consumes
+# wrapped.film.render jobs from the shared Postgres background_jobs table and
+# writes app-private film and poster artifacts to the S3-compatible store
+# (Cloudflare R2 in production). Set secrets before the first deploy:
+#   flyctl secrets set -a mathua-wrapped-worker \
+#     DATABASE_URL=postgres://... \
+#     MATHUA_BLOB_S3_ENDPOINT=https://... \
+#     MATHUA_BLOB_S3_BUCKET=... \
+#     MATHUA_BLOB_S3_REGION=auto \
+#     MATHUA_BLOB_S3_ACCESS_KEY=... \
+#     MATHUA_BLOB_S3_SECRET_KEY=... \
+#     MATHUA_ALERT_WEBHOOK_URL=https://...
+# Then enable repository variable WRAPPED_WORKER_DEPLOY_ENABLED=true.
+# Deploy from the repository root so the Dockerfile build context is the repo:
+#   flyctl deploy --config fly.wrapped-worker.toml --remote-only --ha=false
+
+app = "mathua-wrapped-worker"
+primary_region = "ams"
+kill_signal = "SIGTERM"
+kill_timeout = "60s"
+
+[build]
+  dockerfile = "deploy/wrapped-worker/Dockerfile"
+
+[processes]
+  worker = "/usr/local/bin/wrapped-worker"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "4gb"
+
+[env]
+  GOMEMLIMIT = "2400MiB"
+  MATHUA_BLOB_MAX_MB = "64"
+  MATHUA_ALERT_QUEUED_STALE_SECONDS = "1800"
