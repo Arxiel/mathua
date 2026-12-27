@@ -40,6 +40,7 @@ import {
   ExpandIcon,
   FileTextIcon,
   FolderIcon,
+  GiftIcon,
   GithubIcon,
   GlobeIcon,
   HandshakeIcon,
@@ -163,6 +164,9 @@ export const Settings = wrap(SettingsIcon as never)
 export const Shield = wrap(ShieldIcon as never)
 export const SunMoon = wrap(SunMoonIcon as never)
 export const Trophy = wrap(TrophyIcon as never)
+// Wrapped is an annual unwrap, not a competition. A gift keeps it distinct
+// from Leaderboard and Leagues, which already use the trophy.
+export const Gift = wrap(GiftIcon as never)
 export const User = wrap(UserIcon as never)
 // The friends destination. A pair rather than one person: the surface is about
 // the relationship, and a single user icon would read as the profile page.
@@ -225,6 +229,7 @@ export const ICON_NAMES = [
   'Dices',
   'EllipsisVertical',
   'FileText',
+  'Gift',
   'Github',
   'Handshake',
   'House',
