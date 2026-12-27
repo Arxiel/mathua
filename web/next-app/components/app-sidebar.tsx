@@ -15,7 +15,6 @@ import {
   ChevronsRight,
   FileText,
   Folder,
-  Gift,
   Handshake,
   House,
   Layers,
@@ -32,6 +31,7 @@ import {
   SunMoon,
   Trophy,
   Users,
+  WrappedMark,
   type IconComponent,
   type IconHandle,
 } from './icons'
@@ -89,7 +89,7 @@ const NAV_ITEMS: SidebarNavItem[] = [
   { label: 'Friends', href: '/friends', icon: Users },
   { label: 'History', href: '/history', icon: ChartNoAxesColumn },
   { label: 'Reports', href: '/reports', icon: FileText },
-  { label: 'Wrapped', href: '/wrapped', icon: Gift },
+  { label: 'Wrapped', href: '/wrapped', icon: WrappedMark },
   { label: 'Settings', href: '/settings', icon: Settings },
 ]
 

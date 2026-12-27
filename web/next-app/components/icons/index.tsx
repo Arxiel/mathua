@@ -21,7 +21,7 @@
  * they mount and again on hover. That was a deliberate choice for this rollout.
  */
 
-import { forwardRef } from 'react'
+import { forwardRef, useImperativeHandle } from 'react'
 import {
   BellIcon,
   BookOpenIcon,
@@ -40,7 +40,6 @@ import {
   ExpandIcon,
   FileTextIcon,
   FolderIcon,
-  GiftIcon,
   GithubIcon,
   GlobeIcon,
   HandshakeIcon,
@@ -164,9 +163,39 @@ export const Settings = wrap(SettingsIcon as never)
 export const Shield = wrap(ShieldIcon as never)
 export const SunMoon = wrap(SunMoonIcon as never)
 export const Trophy = wrap(TrophyIcon as never)
-// Wrapped is an annual unwrap, not a competition. A gift keeps it distinct
-// from Leaderboard and Leagues, which already use the trophy.
-export const Gift = wrap(GiftIcon as never)
+// The Wrapped mark: a stacked recap card with a play glyph, matching the
+// story and film that Wrapped opens into. Custom rather than a stock gift or
+// trophy so it stays distinct from Leaderboard and Leagues.
+export const WrappedMark = forwardRef<IconHandle, IconProps>(function WrappedMark(
+  { size = 16, className, title },
+  ref,
+) {
+  useImperativeHandle(ref, () => ({ startAnimation() {}, stopAnimation() {} }), [])
+  return (
+    <span
+      className={className}
+      style={{ color: 'currentColor', display: 'inline-flex' }}
+      aria-hidden={title ? undefined : true}
+      role={title ? 'img' : undefined}
+      aria-label={title}
+    >
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M8 4.5h8.5A2.5 2.5 0 0 1 19 7v8" />
+        <rect x="4" y="7" width="12.5" height="14" rx="2" />
+        <path d="M8.5 11.4 13.8 14l-5.3 2.6z" fill="currentColor" stroke="none" />
+      </svg>
+    </span>
+  )
+})
 export const User = wrap(UserIcon as never)
 // The friends destination. A pair rather than one person: the surface is about
 // the relationship, and a single user icon would read as the profile page.
@@ -229,7 +258,6 @@ export const ICON_NAMES = [
   'Dices',
   'EllipsisVertical',
   'FileText',
-  'Gift',
   'Github',
   'Handshake',
   'House',
@@ -245,6 +273,7 @@ export const ICON_NAMES = [
   'Shield',
   'SunMoon',
   'Trophy',
+  'WrappedMark',
   'Globe',
   'User',
   'Users',

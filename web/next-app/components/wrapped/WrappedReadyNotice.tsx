@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Close, Gift } from '../icons'
+import { Close, WrappedMark } from '../icons'
 import { useWrappedNoticePending } from '../../lib/wrappedNotice'
 
 const QUIET_BANNER_PREFIXES = [
@@ -86,7 +86,7 @@ export default function WrappedReadyNotice({ year, variant }: WrappedReadyNotice
         <div className="space-y-2.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 bg-mathua-blue px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
-              <Gift size={12} />
+              <WrappedMark size={12} />
               <span>WRAPPED {year}</span>
             </span>
             <span className="font-mono text-[11px] text-mathua-muted">Ready to unwrap</span>
