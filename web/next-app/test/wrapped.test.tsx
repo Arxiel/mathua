@@ -280,19 +280,20 @@ describe('WrappedDeck learner experience', () => {
     fireEvent.click(screen.getByRole('button', { name: /Start my story/i }))
     expect(screen.getByText(/here is the year you built/i)).toBeTruthy()
 
-    // Switch to Card Theater: progress segments, circular color swatches, size toggles and Save PNG
+    // Switch to Card Theater: progress segments, Share tab defaults and Card tab holds design controls
     fireEvent.click(screen.getByRole('button', { name: 'View Cards' }))
-    expect(screen.getByRole('button', { name: /3D Learning City/ })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Classic Bento Studio/ })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /The Learning Receipt/ })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Specimen Plate/ })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Swiss Editorial Print/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Save PNG/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Next card design/ })).toBeTruthy()
+    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Card' }))
+    expect(screen.getAllByRole('button', { name: /3D Learning City/ }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: /Classic Bento Studio/ }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: /The Learning Receipt/ }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: /Specimen Plate/ }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: /Swiss Editorial Print/ }).length).toBeGreaterThan(0)
     expect(screen.getByRole('button', { name: /Studio Chalk/ })).toBeTruthy()
     expect(screen.getByRole('button', { name: /Poster Cobalt/ })).toBeTruthy()
     expect(screen.getByRole('button', { name: /Personal Ink/ })).toBeTruthy()
     expect(screen.getByRole('button', { name: /Feed 4:5/ })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Save PNG/ })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Next card design/ })).toBeTruthy()
 
     // Switch to Full Report to inspect interactive heatmap and 3D skyline
     fireEvent.click(screen.getByRole('button', { name: 'Full Report' }))
@@ -415,7 +416,7 @@ describe('WrappedDeck learner experience', () => {
       available_chapters: ['headline', 'monthly', 'domains', 'archetype'],
     })
     render(<WrappedDeck payload={hiddenPayload} share={DEFAULT_SHARE} defaultView="cards" />)
-    fireEvent.click(screen.getByRole('button', { name: /Share link & options/i }))
+    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Privacy' }))
     expect(screen.queryByLabelText(/Rank, league peak and titles/i)).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Full Report' }))
     expect(screen.queryByRole('tab', { name: 'Competitive Legacy' })).toBeNull()
@@ -429,7 +430,7 @@ describe('WrappedDeck learner experience', () => {
       .mockResolvedValueOnce({ year: 2026, enabled: false, token: '', approved_sections: ['headline', 'archetype', 'domains'] })
 
     render(<WrappedDeck payload={makeFullPayload()} share={DEFAULT_SHARE} defaultView="cards" />)
-    fireEvent.click(screen.getByRole('button', { name: /Share link & options/i }))
+    expect(screen.getByRole('tab', { name: 'Share' })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /Enable public share link/i }))
     await waitFor(() => expect(updateWrappedShare).toHaveBeenCalledWith(expect.objectContaining({ year: 2026, enabled: true })))
@@ -690,11 +691,13 @@ describe('Canvas 2D share-card renderer', () => {
     expect(screen.getByText(/here is the year you built/i)).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /Skip to cards/i }))
-    expect(screen.getByRole('button', { name: /VS a friend/i })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /You vs 2025/i })).toBeTruthy()
     expect(screen.getByRole('link', { name: /Post on X/i })).toBeTruthy()
     expect(screen.getByRole('link', { name: /Share on LinkedIn/i })).toBeTruthy()
-    expect(screen.getByText(/A shared card lets others see what you built this year/i)).toBeTruthy()
+    expect(screen.queryByText(/A shared card lets others see what you built this year/i)).toBeNull()
+    expect(screen.queryByText(/You can share the card/i)).toBeNull()
+    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Card' }))
+    expect(screen.getByRole('button', { name: /VS a friend/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /You vs 2025/i })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /VS a friend/i }))
     expect(screen.getByRole('dialog', { name: /Compare with a friend/i })).toBeTruthy()
