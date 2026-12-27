@@ -161,6 +161,7 @@ type WrappedStore interface {
 	CountCorruptWrappedPayloads(year int) (int, error)
 	LoadWrappedRawActivity(studentID string, windowStart, windowEnd time.Time) (*WrappedRawActivity, error)
 	LoadWrappedCohort(windowStart, windowEnd time.Time) ([]WrappedCohortRow, error)
+	ListWrappedActivityStudentIDs(windowStart, windowEnd time.Time) ([]string, error)
 	GetWrappedVideo(year int, studentID string, filmVersion int) (*WrappedVideo, error)
 	UpsertWrappedVideo(v WrappedVideo) error
 	ListWrappedVideos(year, limit int) ([]WrappedVideo, error)
@@ -258,6 +259,12 @@ func (s *SQLiteStore) LoadWrappedCohort(windowStart, windowEnd time.Time) ([]Wra
 }
 func (s *PostgresStore) LoadWrappedCohort(windowStart, windowEnd time.Time) ([]WrappedCohortRow, error) {
 	return s.Wrapped().LoadWrappedCohort(windowStart, windowEnd)
+}
+func (s *SQLiteStore) ListWrappedActivityStudentIDs(windowStart, windowEnd time.Time) ([]string, error) {
+	return s.Wrapped().ListWrappedActivityStudentIDs(windowStart, windowEnd)
+}
+func (s *PostgresStore) ListWrappedActivityStudentIDs(windowStart, windowEnd time.Time) ([]string, error) {
+	return s.Wrapped().ListWrappedActivityStudentIDs(windowStart, windowEnd)
 }
 
 func (s *SQLiteStore) GetWrappedVideo(year int, studentID string, filmVersion int) (*WrappedVideo, error) {
@@ -780,6 +787,101 @@ func (a wrappedAccess) LoadWrappedCohort(windowStart, windowEnd time.Time) ([]Wr
 	out := make([]WrappedCohortRow, 0, len(order))
 	for _, id := range order {
 		out = append(out, *byID[id])
+	}
+	return out, nil
+}
+
+// ListWrappedActivityStudentIDs returns every learner, registered or guest,
+// with at least one Wrapped eligibility signal in [windowStart, windowEnd):
+// verified attempts, Reasoning Lab attempts, Socratic sessions, diagnostic
+// completion, or a mastery check quiz completion. These are the exact inputs
+// that make a learner Light or Full rather than ineligible, so bulk
+// materialization can skip empty accounts.
+func (a wrappedAccess) ListWrappedActivityStudentIDs(windowStart, windowEnd time.Time) ([]string, error) {
+	startNS := windowStart.UTC().UnixNano()
+	endNS := windowEnd.UTC().UnixNano()
+	startISO := windowStart.UTC().Format(time.RFC3339Nano)
+	endISO := windowEnd.UTC().Format(time.RFC3339Nano)
+
+	var query string
+	var args []any
+	if a.postgres {
+		query = `
+			SELECT student_id FROM attempts
+			WHERE source <> 'scaffold_prereq'
+			  AND timestamp::timestamptz >= $1 AND timestamp::timestamptz < $2
+			UNION
+			SELECT student_id FROM reasoning_attempts
+			WHERE created_at >= $3 AND created_at < $4
+			UNION
+			SELECT student_id FROM socratic_sessions
+			WHERE created_at >= $3 AND created_at < $4
+			UNION
+			SELECT student_id FROM product_events
+			WHERE event_name = 'diagnostic_completed'
+			  AND occurred_at >= $3 AND occurred_at < $4
+			UNION
+			SELECT id FROM students
+			WHERE diagnostic_completed_at <> ''
+			  AND diagnostic_completed_at::timestamptz >= $1
+			  AND diagnostic_completed_at::timestamptz < $2
+			UNION
+			SELECT student_id FROM quiz_completions
+			WHERE completed_at::timestamptz >= $1 AND completed_at::timestamptz < $2
+			ORDER BY student_id ASC
+		`
+		args = []any{windowStart.UTC(), windowEnd.UTC(), startNS, endNS}
+	} else {
+		query = `
+			SELECT student_id FROM attempts
+			WHERE source <> 'scaffold_prereq'
+			  AND julianday(timestamp) >= julianday(?) AND julianday(timestamp) < julianday(?)
+			UNION
+			SELECT student_id FROM reasoning_attempts
+			WHERE created_at >= ? AND created_at < ?
+			UNION
+			SELECT student_id FROM socratic_sessions
+			WHERE created_at >= ? AND created_at < ?
+			UNION
+			SELECT student_id FROM product_events
+			WHERE event_name = 'diagnostic_completed'
+			  AND occurred_at >= ? AND occurred_at < ?
+			UNION
+			SELECT id FROM students
+			WHERE diagnostic_completed_at <> ''
+			  AND julianday(diagnostic_completed_at) >= julianday(?)
+			  AND julianday(diagnostic_completed_at) < julianday(?)
+			UNION
+			SELECT student_id FROM quiz_completions
+			WHERE julianday(completed_at) >= julianday(?) AND julianday(completed_at) < julianday(?)
+			ORDER BY student_id ASC
+		`
+		args = []any{
+			startISO, endISO,
+			startNS, endNS,
+			startNS, endNS,
+			startNS, endNS,
+			startISO, endISO,
+			startISO, endISO,
+		}
+	}
+	rows, err := a.readDB.Query(query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("list wrapped activity students: %w", err)
+	}
+	defer rows.Close()
+	out := make([]string, 0)
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, fmt.Errorf("scan wrapped activity student: %w", err)
+		}
+		if strings.TrimSpace(id) != "" {
+			out = append(out, id)
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate wrapped activity students: %w", err)
 	}
 	return out, nil
 }

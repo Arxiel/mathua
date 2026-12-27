@@ -161,7 +161,7 @@ export default function AdminWrappedPage() {
     try {
       const result: AdminWrappedVideoBatchResult = await batchRenderAdminWrappedVideos({ year, film_version: filmVersion })
       setStatusMessage(
-        `Queued ${result.queued} of ${result.eligible_learners} eligible film(s) for ${year} (${result.skipped_ready} ready, ${result.skipped_active} active, ${result.skipped_guest} guest, ${result.skipped_ineligible} ineligible${result.failed_enqueue ? `, ${result.failed_enqueue} failed` : ''}).`
+        `Queued ${result.queued} of ${result.eligible_learners} eligible film(s) for ${year} (${result.skipped_ready} ready, ${result.skipped_active} active, ${result.skipped_guest} guest, ${result.skipped_ineligible} ineligible${result.failed_enqueue ? `, ${result.failed_enqueue} failed` : ''}).${result.materialized ? ` Materialized ${result.materialized} snapshot(s).` : ''}${result.materialize_failed ? ` ${result.materialize_failed} snapshot(s) could not be materialized.` : ''}`
       )
       await loadVideos(year, filmVersion)
     } catch (e) {
@@ -206,7 +206,7 @@ export default function AdminWrappedPage() {
       const res = await freezeAdminWrapped(year, refreeze)
       setConfirmRefreeze(false)
       setStatusMessage(
-        `Frozen ${year} at v${res.campaign.calculation_version}: ${res.ranked_learners} ranked learners, ${res.eligible_learners} eligible and ${res.annual_titles_awarded} annual title(s) awarded.`
+        `Frozen ${year} at v${res.campaign.calculation_version}: ${res.ranked_learners} ranked learners, ${res.eligible_learners} eligible and ${res.annual_titles_awarded} annual title(s) awarded.${res.materialization ? ` Materialized ${res.materialization.materialized} snapshot(s) across ${res.materialization.candidates} active learner(s).` : ''}`
       )
       await load(year)
     } catch (e) {

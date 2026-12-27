@@ -75,6 +75,19 @@ func (s *Server) loadOrMaterializeWrapped(
 	studentID string,
 	forceRecompute bool,
 ) (*storage.WrappedSnapshot, wrapped.Payload, error) {
+	return s.loadOrMaterializeWrappedMode(ws, camp, studentID, forceRecompute, false)
+}
+
+// loadOrMaterializeWrappedMode is the shared compute-and-save path. With
+// eligibleOnly set, an ineligible learner is computed but not persisted so
+// bulk materialization only stores full and light recaps.
+func (s *Server) loadOrMaterializeWrappedMode(
+	ws storage.WrappedStore,
+	camp *storage.WrappedCampaign,
+	studentID string,
+	forceRecompute bool,
+	eligibleOnly bool,
+) (*storage.WrappedSnapshot, wrapped.Payload, error) {
 	if !forceRecompute {
 		existing, err := ws.GetWrappedSnapshot(camp.Year, studentID)
 		if err != nil {
@@ -106,6 +119,9 @@ func (s *Server) loadOrMaterializeWrapped(
 		raw, s.eng.GetDAG(), cohort, time.Now().UTC(),
 	)
 	payload.CalculationVersion = camp.CalculationVersion
+	if eligibleOnly && elig == wrapped.EligibilityIneligible {
+		return nil, payload, nil
+	}
 	payloadBytes, err := json.Marshal(payload)
 	if err != nil {
 		return nil, wrapped.Payload{}, err
@@ -133,6 +149,62 @@ func (s *Server) loadOrMaterializeWrapped(
 		return nil, wrapped.Payload{}, err
 	}
 	return saved, payload, nil
+}
+
+type wrappedMaterializationResult struct {
+	Candidates        int `json:"candidates"`
+	Materialized      int `json:"materialized"`
+	SkippedCurrent    int `json:"skipped_current"`
+	SkippedIneligible int `json:"skipped_ineligible"`
+	Failed            int `json:"failed"`
+}
+
+// materializeAllWrappedSnapshots creates or refreshes frozen Wrapped snapshots
+// for every learner with verified activity in the frozen window. It is
+// idempotent: snapshots already at the campaign calculation version are left
+// alone, while a refreeze version bump recomputes them in place and preserves
+// share settings. Empty accounts are skipped rather than stored as ineligible.
+func (s *Server) materializeAllWrappedSnapshots(ws storage.WrappedStore, camp *storage.WrappedCampaign) wrappedMaterializationResult {
+	var result wrappedMaterializationResult
+	if camp == nil || camp.FrozenAt.IsZero() {
+		return result
+	}
+	ids, err := ws.ListWrappedActivityStudentIDs(camp.WindowStart, camp.WindowEnd)
+	if err != nil {
+		log.Printf("wrapped: list activity learners for %d: %v", camp.Year, err)
+		result.Failed = 1
+		return result
+	}
+	result.Candidates = len(ids)
+	for _, studentID := range ids {
+		existing, err := ws.GetWrappedSnapshot(camp.Year, studentID)
+		if err != nil {
+			log.Printf("wrapped: snapshot lookup before materialize (%d, %s): %v", camp.Year, studentID, err)
+			result.Failed++
+			continue
+		}
+		adoptedUpgrade := existing != nil && existing.IsGuest && s.registeredAccount(studentID)
+		if existing != nil && existing.CalculationVersion >= camp.CalculationVersion && !adoptedUpgrade {
+			result.SkippedCurrent++
+			continue
+		}
+		snap, payload, err := s.loadOrMaterializeWrappedMode(ws, camp, studentID, false, true)
+		if err != nil {
+			log.Printf("wrapped: bulk materialize (%d, %s): %v", camp.Year, studentID, err)
+			result.Failed++
+			continue
+		}
+		if snap == nil {
+			if payload.Eligibility == wrapped.EligibilityIneligible {
+				result.SkippedIneligible++
+			} else {
+				result.Failed++
+			}
+			continue
+		}
+		result.Materialized++
+	}
+	return result
 }
 
 // GET /api/wrapped?year=2026
@@ -662,11 +734,13 @@ func (s *Server) handleAdminWrappedFreeze(w http.ResponseWriter, r *http.Request
 		}
 	}
 
+	materialized := s.materializeAllWrappedSnapshots(ws, saved)
 	afterJSON, _ := json.Marshal(map[string]any{
 		"campaign":              campaignAdminProjection(saved),
 		"ranked_learners":       cohortStats.RankedLearners,
 		"eligible_learners":     cohortStats.EligibleLearners,
 		"annual_titles_awarded": annualTitlesAwarded,
+		"materialization":       materialized,
 	})
 	if _, aerr := s.repo.RecordAdminAudit(storage.AdminAuditRecord{
 		ActorID:    a.ID,
@@ -684,6 +758,7 @@ func (s *Server) handleAdminWrappedFreeze(w http.ResponseWriter, r *http.Request
 		"ranked_learners":       cohortStats.RankedLearners,
 		"eligible_learners":     cohortStats.EligibleLearners,
 		"annual_titles_awarded": annualTitlesAwarded,
+		"materialization":       materialized,
 	})
 }
 
@@ -751,6 +826,10 @@ func (s *Server) handleAdminWrappedPublish(w http.ResponseWriter, r *http.Reques
 		writeError(w, "failed to update campaign status", http.StatusInternalServerError)
 		return
 	}
+	var materialized wrappedMaterializationResult
+	if saved.Status == wrapped.CampaignStatusPublished {
+		materialized = s.materializeAllWrappedSnapshots(ws, saved)
+	}
 	afterJSON, _ := json.Marshal(campaignAdminProjection(saved))
 	if _, aerr := s.repo.RecordAdminAudit(storage.AdminAuditRecord{
 		ActorID:    a.ID,
@@ -764,7 +843,8 @@ func (s *Server) handleAdminWrappedPublish(w http.ResponseWriter, r *http.Reques
 	}
 
 	writeJSON(w, map[string]any{
-		"campaign": campaignAdminProjection(saved),
+		"campaign":        campaignAdminProjection(saved),
+		"materialization": materialized,
 	})
 }
 

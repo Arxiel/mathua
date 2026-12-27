@@ -146,6 +146,141 @@ func TestAdminWrappedVideoBatchQueuesEligibleRegisteredLearners(t *testing.T) {
 	}
 }
 
+func TestAdminWrappedFreezeAndBatchMaterializeEligibleLearners(t *testing.T) {
+	srv, mux, store, authSvc := setupWrappedTestServer(t)
+	srv.jobQueue = store.Jobs()
+	srv.jobsEnabled = true
+
+	adminTok, admin, err := authSvc.Signup("Grace Hopper", "grace_auto", "Password123!")
+	if err != nil {
+		t.Fatalf("signup admin: %v", err)
+	}
+	if _, err := store.SetRoleAudited("cli", admin.ID, storage.RoleOwner); err != nil {
+		t.Fatalf("promote admin: %v", err)
+	}
+	full, err := store.CreateUser("Ada Lovelace", "ada_auto", "hash")
+	if err != nil {
+		t.Fatalf("create full learner: %v", err)
+	}
+	light, err := store.CreateUser("Light Learner", "light_auto", "hash")
+	if err != nil {
+		t.Fatalf("create light learner: %v", err)
+	}
+	ineligible, err := store.CreateUser("No Activity", "none_auto", "hash")
+	if err != nil {
+		t.Fatalf("create ineligible learner: %v", err)
+	}
+	guest, err := store.ClaimGuestStudent("guest_auto_1", "Guest Learner")
+	if err != nil {
+		t.Fatalf("guest: %v", err)
+	}
+
+	now := time.Now().UTC()
+	sess, err := store.CreateSession(full.ID)
+	if err != nil {
+		t.Fatalf("create session: %v", err)
+	}
+	for i := 0; i < 12; i++ {
+		ts := now.Add(-96 * time.Hour).Add(time.Duration(i/3) * 24 * time.Hour)
+		if _, err := store.RecordAttempt(storage.AttemptEntry{
+			SessionID: sess.ID, StudentID: full.ID, ConceptID: "arith.add",
+			Answer: "4", Expected: "4", Correct: true, ElapsedSeconds: 15,
+			Timestamp: ts, Source: "practice",
+		}); err != nil {
+			t.Fatalf("record attempt: %v", err)
+		}
+	}
+	if err := store.SetDiagnosticCompleted(light.ID); err != nil {
+		t.Fatalf("diagnostic completion: %v", err)
+	}
+	gSess, _ := store.CreateSession(guest.ID)
+	if _, err := store.RecordAttempt(storage.AttemptEntry{
+		SessionID: gSess.ID, StudentID: guest.ID, ConceptID: "arith.add",
+		Answer: "2", Expected: "2", Correct: true, ElapsedSeconds: 10,
+		Timestamp: now.Add(-time.Hour), Source: "practice",
+	}); err != nil {
+		t.Fatalf("record guest attempt: %v", err)
+	}
+
+	rec := doJSONReq(t, mux, http.MethodPost, "/api/admin/wrapped/freeze", adminTok, map[string]any{"year": 2026})
+	if rec.Code != http.StatusOK {
+		t.Fatalf("freeze status = %d body=%s", rec.Code, rec.Body.String())
+	}
+	var freezeOut struct {
+		Materialization wrappedMaterializationResult `json:"materialization"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &freezeOut); err != nil {
+		t.Fatalf("decode freeze: %v", err)
+	}
+	if freezeOut.Materialization.Candidates != 3 || freezeOut.Materialization.Materialized != 3 || freezeOut.Materialization.Failed != 0 {
+		t.Fatalf("freeze materialization = %+v, want 3 candidates and 3 materialized", freezeOut.Materialization)
+	}
+	for _, tc := range []struct {
+		id   string
+		want string
+	}{
+		{full.ID, wrapped.EligibilityFull},
+		{light.ID, wrapped.EligibilityLight},
+		{guest.ID, wrapped.EligibilityLight},
+	} {
+		snap, err := store.GetWrappedSnapshot(2026, tc.id)
+		if err != nil || snap == nil {
+			t.Fatalf("snapshot for %s missing after freeze: %v", tc.id, err)
+		}
+		if snap.Eligibility != tc.want {
+			t.Fatalf("snapshot %s eligibility = %q, want %q", tc.id, snap.Eligibility, tc.want)
+		}
+	}
+	if snap, err := store.GetWrappedSnapshot(2026, ineligible.ID); err != nil || snap != nil {
+		t.Fatalf("ineligible learner should not be materialized: %+v %v", snap, err)
+	}
+
+	rec = doJSONReq(t, mux, http.MethodPost, "/api/admin/wrapped/videos/batch", adminTok, map[string]any{"year": 2026, "film_version": 1})
+	if rec.Code != http.StatusAccepted {
+		t.Fatalf("batch status = %d body=%s", rec.Code, rec.Body.String())
+	}
+	var batch wrappedVideoBatchResult
+	if err := json.Unmarshal(rec.Body.Bytes(), &batch); err != nil {
+		t.Fatalf("decode batch: %v", err)
+	}
+	if batch.TotalSnapshots != 3 || batch.EligibleLearners != 2 || batch.Queued != 2 || batch.SkippedGuest != 1 || batch.Materialized != 0 {
+		t.Fatalf("batch result = %+v, want 2 registered queued and guest skipped", batch)
+	}
+
+	// If activity arrives after freeze inside the frozen window, batch
+	// materializes it automatically before queueing a render.
+	late, err := store.CreateUser("Late Learner", "late_auto", "hash")
+	if err != nil {
+		t.Fatalf("create late learner: %v", err)
+	}
+	camp, err := store.GetWrappedCampaign(2026)
+	if err != nil || camp == nil {
+		t.Fatalf("load campaign: %v %v", camp, err)
+	}
+	lateSess, _ := store.CreateSession(late.ID)
+	if _, err := store.RecordAttempt(storage.AttemptEntry{
+		SessionID: lateSess.ID, StudentID: late.ID, ConceptID: "arith.add",
+		Answer: "4", Expected: "4", Correct: true, ElapsedSeconds: 15,
+		Timestamp: camp.WindowEnd.Add(-time.Hour), Source: "practice",
+	}); err != nil {
+		t.Fatalf("late attempt: %v", err)
+	}
+	rec = doJSONReq(t, mux, http.MethodPost, "/api/admin/wrapped/videos/batch", adminTok, map[string]any{"year": 2026, "film_version": 1})
+	if rec.Code != http.StatusAccepted {
+		t.Fatalf("second batch status = %d body=%s", rec.Code, rec.Body.String())
+	}
+	batch = wrappedVideoBatchResult{}
+	if err := json.Unmarshal(rec.Body.Bytes(), &batch); err != nil {
+		t.Fatalf("decode second batch: %v", err)
+	}
+	if batch.Materialized != 1 || batch.TotalSnapshots != 4 || batch.Queued != 1 || batch.SkippedActive != 2 {
+		t.Fatalf("second batch = %+v, want 1 materialized and 1 queued", batch)
+	}
+	if snap, err := store.GetWrappedSnapshot(2026, late.ID); err != nil || snap == nil || snap.Eligibility != wrapped.EligibilityLight {
+		t.Fatalf("late learner snapshot = %+v err=%v, want light", snap, err)
+	}
+}
+
 func TestWrappedVideoAccountCleanupRemovesArtifacts(t *testing.T) {
 	store, err := storage.NewSQLiteStore(":memory:")
 	if err != nil {

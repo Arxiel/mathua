@@ -282,11 +282,14 @@ type wrappedVideoBatchResult struct {
 	SkippedIneligible int `json:"skipped_ineligible"`
 	SkippedCorrupt    int `json:"skipped_corrupt"`
 	FailedEnqueue     int `json:"failed_enqueue"`
+	Materialized      int `json:"materialized"`
+	MaterializeFailed int `json:"materialize_failed"`
 }
 
-// handleAdminWrappedVideoBatch queues render jobs for every eligible registered
-// learner snapshot in a frozen campaign. Ready films at the snapshot's current
-// calculation version and already active jobs are skipped.
+// handleAdminWrappedVideoBatch ensures every learner with activity in the
+// frozen window has a snapshot, then queues render jobs for every eligible
+// registered learner. Ready films at the snapshot's current calculation
+// version and already active jobs are skipped.
 func (s *Server) handleAdminWrappedVideoBatch(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
@@ -331,15 +334,18 @@ func (s *Server) handleAdminWrappedVideoBatch(w http.ResponseWriter, r *http.Req
 		writeError(w, "background jobs are not enabled", http.StatusServiceUnavailable)
 		return
 	}
+	materialized := s.materializeAllWrappedSnapshots(ws, campaign)
 	snapshots, err := ws.ListWrappedSnapshots(year)
 	if err != nil {
 		writeError(w, "could not list wrapped snapshots", http.StatusInternalServerError)
 		return
 	}
 	result := wrappedVideoBatchResult{
-		Year:           year,
-		FilmVersion:    filmVersion,
-		TotalSnapshots: len(snapshots),
+		Year:              year,
+		FilmVersion:       filmVersion,
+		TotalSnapshots:    len(snapshots),
+		Materialized:      materialized.Materialized,
+		MaterializeFailed: materialized.Failed,
 	}
 	batchNow := time.Now().UTC()
 	suffix := fmt.Sprintf("batch-%d", batchNow.UnixNano())

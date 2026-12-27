@@ -551,11 +551,20 @@ export async function getAdminWrapped(year = 2026): Promise<AdminWrappedOverview
   return (await res.json()) as AdminWrappedOverview
 }
 
+export interface AdminWrappedMaterializationResult {
+  candidates: number
+  materialized: number
+  skipped_current: number
+  skipped_ineligible: number
+  failed: number
+}
+
 export async function freezeAdminWrapped(year: number, refreeze = false): Promise<{
   campaign: WrappedCampaignMeta
   ranked_learners: number
   eligible_learners: number
   annual_titles_awarded: number
+  materialization?: AdminWrappedMaterializationResult
 }> {
   const res = await authedFetch(`${API_BASE}/api/admin/wrapped/freeze`, {
     method: 'POST',
@@ -568,6 +577,7 @@ export async function freezeAdminWrapped(year: number, refreeze = false): Promis
     ranked_learners: number
     eligible_learners: number
     annual_titles_awarded: number
+    materialization?: AdminWrappedMaterializationResult
   }
 }
 
@@ -772,6 +782,8 @@ export interface AdminWrappedVideoBatchResult {
   skipped_ineligible: number
   skipped_corrupt: number
   failed_enqueue: number
+  materialized?: number
+  materialize_failed?: number
 }
 
 export async function batchRenderAdminWrappedVideos(params: {
