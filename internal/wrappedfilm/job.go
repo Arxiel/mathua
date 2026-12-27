@@ -507,7 +507,7 @@ func (h *Handler) recordPublicFailure(video *storage.WrappedPublicVideo, cause e
 	video.Error = jobs.CleanReason(cause.Error())
 	video.UpdatedAt = now
 	if err := h.Store.UpsertWrappedPublicVideo(*video); err != nil {
-		return fmt.Errorf("%v (also failed to persist public video error: %w)", cause, err)
+		return fmt.Errorf("%w (also failed to persist public video error: %w)", cause, err)
 	}
 	return cause
 }
@@ -558,7 +558,7 @@ func (h *Handler) recordFailure(video *storage.WrappedVideo, cause error) error 
 	video.Error = jobs.CleanReason(cause.Error())
 	video.UpdatedAt = now
 	if err := h.Store.UpsertWrappedVideo(*video); err != nil {
-		return fmt.Errorf("%v (also failed to persist video error: %w)", cause, err)
+		return fmt.Errorf("%w (also failed to persist video error: %w)", cause, err)
 	}
 	return cause
 }

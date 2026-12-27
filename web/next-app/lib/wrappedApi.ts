@@ -497,6 +497,13 @@ async function readAPIError(res: Response, fallback: string): Promise<Error> {
   return new Error(`${fallback} (${res.status})`)
 }
 
+export async function fetchWrappedVideoBlob(url: string): Promise<Blob> {
+  const target = /^https?:\/\//i.test(url) ? url : `${API_BASE}${url}`
+  const res = await authedFetch(target, { cache: 'no-store', timeoutMs: 60000 })
+  if (!res.ok) throw await readAPIError(res, 'Could not load Wrapped film')
+  return await res.blob()
+}
+
 export async function getWrapped(year = 2026): Promise<WrappedResponse> {
   const res = await authedFetch(`${API_BASE}/api/wrapped?year=${encodeURIComponent(String(year))}`, {
     cache: 'no-store',

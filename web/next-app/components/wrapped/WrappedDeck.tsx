@@ -31,6 +31,7 @@ import { dicebearUrl, isDicebearStyle, resolveAvatar } from '../../lib/dicebear'
 import { domainColor, domainLabel } from '../../lib/graphDomains'
 import { useTheme } from '../../hooks/useTheme'
 import {
+  fetchWrappedVideoBlob,
   updateWrappedShare,
   type LeaderboardHistoryResponse,
   type WrappedPayload,
@@ -164,18 +165,52 @@ export default function WrappedDeck({
   const soundTrackRef = useRef<'overtaken' | 'mathua' | 'off'>('overtaken')
   const touchStartX = useRef<number | null>(null)
   const filmVideoRef = useRef<HTMLVideoElement | null>(null)
-  const filmReady =
-    isDemo ||
-    Boolean(video && video.status === 'ready' && video.can_play && video.film_url && video.poster_url)
+  const [filmBlobUrl, setFilmBlobUrl] = useState<string | null>(null)
+  const [posterBlobUrl, setPosterBlobUrl] = useState<string | null>(null)
+  const [filmMediaFailed, setFilmMediaFailed] = useState(false)
+  const filmVideoReady = Boolean(
+    video && video.status === 'ready' && video.can_play && video.film_url && video.poster_url,
+  )
+  const filmReady = isDemo || (filmVideoReady && Boolean(filmBlobUrl && posterBlobUrl))
   const filmPending = !isDemo && Boolean(video && (video.status === 'queued' || video.status === 'rendering'))
-  const filmFailed = !isDemo && Boolean(video && video.status === 'failed')
-  const filmSource = isDemo ? '/wrapped/wrapped-2026-demo.mp4' : (video?.film_url ?? '')
+  const filmFailed = !isDemo && Boolean(filmMediaFailed || (video && video.status === 'failed'))
+  const filmSource = isDemo ? '/wrapped/wrapped-2026-demo.mp4' : (filmBlobUrl ?? '')
   const posterSource = isDemo
     ? '/wrapped/wrapped-2026-poster.png'
-    : (video?.poster_url ?? '/wrapped/wrapped-2026-poster.png')
-  const downloadSource = isDemo
-    ? '/wrapped/wrapped-2026-demo.mp4'
-    : (video?.download_url ?? video?.film_url ?? '')
+    : (posterBlobUrl ?? '/wrapped/wrapped-2026-poster.png')
+  const downloadSource = isDemo ? '/wrapped/wrapped-2026-demo.mp4' : (filmBlobUrl ?? '')
+
+  useEffect(() => {
+    if (isDemo || !filmVideoReady || !video?.film_url || !video?.poster_url) {
+      setFilmBlobUrl(null)
+      setPosterBlobUrl(null)
+      setFilmMediaFailed(false)
+      return
+    }
+    let active = true
+    let filmUrl: string | null = null
+    let posterUrl: string | null = null
+    setFilmMediaFailed(false)
+    Promise.all([
+      fetchWrappedVideoBlob(video.film_url),
+      fetchWrappedVideoBlob(video.poster_url),
+    ])
+      .then(([filmBlob, posterBlob]) => {
+        if (!active) return
+        filmUrl = URL.createObjectURL(filmBlob)
+        posterUrl = URL.createObjectURL(posterBlob)
+        setFilmBlobUrl(filmUrl)
+        setPosterBlobUrl(posterUrl)
+      })
+      .catch(() => {
+        if (active) setFilmMediaFailed(true)
+      })
+    return () => {
+      active = false
+      if (filmUrl) URL.revokeObjectURL(filmUrl)
+      if (posterUrl) URL.revokeObjectURL(posterUrl)
+    }
+  }, [isDemo, filmVideoReady, video?.film_url, video?.poster_url])
 
   const [shareState, setShareState] = useState<WrappedShareState>(
     initialShare ?? {
@@ -1045,7 +1080,9 @@ export default function WrappedDeck({
                   Film unavailable
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-mathua-secondary">
-                  {video?.message || 'We could not render your film yet. The live story is ready below.'}
+                  {filmMediaFailed
+                    ? 'We could not load your film right now. The live story is ready below.'
+                    : video?.message || 'We could not render your film yet. The live story is ready below.'}
                 </p>
               </div>
             )}

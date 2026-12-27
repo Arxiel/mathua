@@ -95,6 +95,11 @@ describe('every API route has a caller', () => {
       ['/api/admin/billing', 'operator commercial counts; no learner page calls it'],
       ['/api/admin/billing/transactions', 'operator billing import endpoint; see docs/usage-based-infrastructure.md'],
       ['/api/admin/infrastructure/neon-autoraise', 'operator auto-raise observability endpoint; see docs/usage-based-infrastructure.md'],
+      // Wrapped film artifacts are fetched with the bearer token by
+      // fetchWrappedVideoBlob. The URL comes from the Wrapped API response, so
+      // the client never spells out the route path.
+      ['/api/wrapped/video', 'authenticated media URL returned by /api/wrapped; fetched as a blob'],
+      ['/api/admin/wrapped/videos/artifact', 'operator QA artifact download with bearer auth; URL built by admin tooling'],
     ])
 
     const orphans = routes.filter(r => {
