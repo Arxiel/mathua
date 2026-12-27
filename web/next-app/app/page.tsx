@@ -5,6 +5,7 @@ import Header from '../components/Header'
 import { useHomeRedirect } from '../hooks/useHomeRedirect'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useTheme } from '../hooks/useTheme'
+import LaunchFilmSection from './home/LaunchFilmSection'
 import {
   AdaptiveSection,
   ClosingCta,
@@ -42,6 +43,7 @@ export default function HomePage() {
       <Header links={LINKS} />
       <main className="max-w-container mx-auto px-4 sm:px-6 overflow-x-clip min-w-0">
         <HeroSection />
+        <LaunchFilmSection />
         <PracticePreview />
         <StepsSection />
         <FiguresSection />

@@ -695,6 +695,8 @@ export default function WrappedDeck({
     layoutOptions.findIndex((opt) => opt.id === cardLayout),
   )
   const activeLayoutOption = layoutOptions[activeLayoutIdx]
+  const activeThemeOption = CARD_THEME_OPTIONS.find((t) => t.id === cardTheme) ?? CARD_THEME_OPTIONS[0]
+  const stageAccent = activeThemeOption?.swatch[2] ?? '#1448c8'
 
   const stepCardLayout = (delta: number) => {
     if (layoutOptions.length <= 1) return
@@ -1106,7 +1108,10 @@ export default function WrappedDeck({
         <div className="space-y-4">
           <section
             aria-label="Wrapped card theater"
-            className="border border-mathua-border bg-mathua-surface px-4 py-4 sm:px-7 sm:py-5 space-y-4"
+            style={{
+              backgroundImage: `radial-gradient(ellipse at 50% 32%, ${stageAccent}20, transparent 58%)`,
+            }}
+            className="relative overflow-hidden border border-mathua-border bg-mathua-surface px-4 py-5 sm:px-7 sm:py-6 space-y-5"
           >
             {/* Segmented story progress bar across all available cards */}
             {layoutOptions.length > 1 && (
@@ -1120,7 +1125,7 @@ export default function WrappedDeck({
                     type="button"
                     aria-label={`${opt.shortLabel} (${opt.label})`}
                     onClick={() => setCardLayout(opt.id)}
-                    className={`h-1.5 transition-colors ${
+                    className={`h-2 rounded-full transition-colors ${
                       idx <= activeLayoutIdx
                         ? 'bg-mathua-blue'
                         : 'bg-mathua-border hover:bg-mathua-muted'
@@ -1132,7 +1137,7 @@ export default function WrappedDeck({
 
             {/* Focused Card Stage with touch-swipe, backdrop peeking cards & floating arrows */}
             <div
-              className="relative flex items-center justify-center gap-3 sm:gap-6 py-1 overflow-hidden"
+              className="relative flex items-center justify-center gap-3 sm:gap-6 py-2 overflow-hidden"
               onTouchStart={(e) => {
                 touchStartX.current = e.touches[0]?.clientX ?? null
               }}
@@ -1153,13 +1158,13 @@ export default function WrappedDeck({
                   tabIndex={-1}
                   aria-hidden="true"
                   onClick={() => stepCardLayout(-1)}
-                  className="hidden md:block absolute left-2 lg:left-6 top-1/2 -translate-y-1/2 z-0 opacity-25 hover:opacity-45 transition-opacity"
+                  className="hidden md:block absolute left-3 lg:left-8 top-1/2 -translate-y-1/2 -rotate-2 z-0 opacity-30 hover:opacity-55 transition-all duration-300"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={peekPrevUrl}
                     alt=""
-                    className="max-h-[42vh] w-auto border border-mathua-border"
+                    className="max-h-[46vh] w-auto border border-mathua-border shadow-xl"
                   />
                 </button>
               )}
@@ -1170,13 +1175,13 @@ export default function WrappedDeck({
                   tabIndex={-1}
                   aria-hidden="true"
                   onClick={() => stepCardLayout(1)}
-                  className="hidden md:block absolute right-2 lg:right-6 top-1/2 -translate-y-1/2 z-0 opacity-25 hover:opacity-45 transition-opacity"
+                  className="hidden md:block absolute right-3 lg:right-8 top-1/2 -translate-y-1/2 rotate-2 z-0 opacity-30 hover:opacity-55 transition-all duration-300"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={peekNextUrl}
                     alt=""
-                    className="max-h-[42vh] w-auto border border-mathua-border"
+                    className="max-h-[46vh] w-auto border border-mathua-border shadow-xl"
                   />
                 </button>
               )}
@@ -1200,8 +1205,8 @@ export default function WrappedDeck({
                     alt={`Live preview of ${activeLayoutOption?.label ?? 'Wrapped'} card`}
                     className={
                       cardFormat === 'story' || cardFormat === 'carousel'
-                        ? 'max-h-[54vh] w-auto max-w-full border border-mathua-border shadow-2xl'
-                        : 'w-full h-auto border border-mathua-border shadow-2xl'
+                        ? 'max-h-[58vh] w-auto max-w-full border border-mathua-border shadow-[0_30px_80px_-32px_rgba(13,17,23,0.55)]'
+                        : 'w-full h-auto border border-mathua-border shadow-[0_30px_80px_-32px_rgba(13,17,23,0.55)]'
                     }
                   />
                 ) : (
@@ -1286,6 +1291,9 @@ export default function WrappedDeck({
                     )
                   })}
                 </div>
+                <span className="hidden sm:inline font-mono text-[11px] text-mathua-muted">
+                  {activeThemeOption?.label}
+                </span>
               </div>
 
               {/* Warm sharing invitation + Primary 1-tap Share Buttons */}

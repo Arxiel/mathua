@@ -359,7 +359,23 @@ function derivePersonalHeadline(input: CardRenderInput): string {
 }
 
 function fillFlatSurface(ctx: CanvasRenderingContext2D, w: number, h: number, pal: StudioPalette) {
-  ctx.fillStyle = pal.bg
+  const base = ctx.createLinearGradient(0, 0, w, h)
+  base.addColorStop(0, pal.bg)
+  base.addColorStop(1, shadeHex(pal.bg, pal.isLight ? 0.965 : 1.08))
+  ctx.fillStyle = base
+  ctx.fillRect(0, 0, w, h)
+
+  const accentWash = ctx.createRadialGradient(w * 0.88, h * 0.08, 0, w * 0.88, h * 0.08, Math.max(w, h) * 0.72)
+  accentWash.addColorStop(0, hexToRgba(pal.accentPrimary, pal.isLight ? 0.1 : 0.14))
+  accentWash.addColorStop(0.55, hexToRgba(pal.accentPrimary, 0.025))
+  accentWash.addColorStop(1, hexToRgba(pal.accentPrimary, 0))
+  ctx.fillStyle = accentWash
+  ctx.fillRect(0, 0, w, h)
+
+  const lowWash = ctx.createRadialGradient(w * 0.04, h * 0.94, 0, w * 0.04, h * 0.94, Math.max(w, h) * 0.56)
+  lowWash.addColorStop(0, hexToRgba(pal.accentSecondary, pal.isLight ? 0.05 : 0.07))
+  lowWash.addColorStop(1, hexToRgba(pal.accentSecondary, 0))
+  ctx.fillStyle = lowWash
   ctx.fillRect(0, 0, w, h)
 }
 
@@ -841,7 +857,7 @@ function drawLearningCityMaquettePoster(
       let ly = y + 48
       top.forEach((d, idx) => {
         const swatch = idx === 0 ? pal.accentPrimary : idx === 1 ? pal.textPrimary : idx === 2 ? pal.accentTertiary : pal.textMuted
-        const txt = `${domainLabel(d.domain)} (${d.mastered_in_year})`
+        const txt = `${(d.label?.trim() || prettyDomainName(d.domain))} (${d.mastered_in_year})`
         ctx.font = `500 22px ${sans}`
         const tw = ctx.measureText(txt).width + 38
         if (lx + tw > padX + contentW) {
@@ -941,7 +957,7 @@ function drawLearningCityMaquettePoster(
       const ratio = Math.max(0.08, (d.attempts + d.mastered_in_year * 5) / maxV)
       ctx.fillStyle = pal.textPrimary
       ctx.font = `600 16px ${sans}`
-      ctx.fillText(domainLabel(d.domain), padX, dy + 12)
+      ctx.fillText((d.label?.trim() || prettyDomainName(d.domain)), padX, dy + 12)
       ctx.fillStyle = pal.textMuted
       ctx.font = `500 13px ${mono}`
       const meta = `${d.mastered_in_year} mastered`
@@ -1162,7 +1178,7 @@ function drawClassicMonographPoster(
       const ratio = Math.max(0.08, (d.attempts + d.mastered_in_year * 5) / maxV)
       ctx.fillStyle = pal.textPrimary
       ctx.font = `600 14px ${sans}`
-      ctx.fillText(domainLabel(d.domain), padX + 16, dy)
+      ctx.fillText((d.label?.trim() || prettyDomainName(d.domain)), padX + 16, dy)
       drawSegmentedMeter(ctx, padX + 16, dy + 8, leftW - 32, 7, ratio, idx === 0 ? pal.accentPrimary : pal.textPrimary, pal.surfaceAlt, 20)
       dy += 36
     })
@@ -1649,7 +1665,7 @@ function drawReceiptPoster(
     y += 36
     const doms = input.domains?.breakdown.slice(0, isCarousel ? 4 : 6) ?? []
     doms.forEach((d) => {
-      drawRow(px, pw, y, domainLabel(d.domain).toUpperCase(), `${d.mastered_in_year}M / ${d.attempts}A`, 21)
+      drawRow(px, pw, y, (d.label?.trim() || prettyDomainName(d.domain)).toUpperCase(), `${d.mastered_in_year}M / ${d.attempts}A`, 21)
       y += isCarousel ? 36 : 42
     })
 
@@ -1748,7 +1764,7 @@ function drawReceiptPoster(
   dashLine(px, y, pw)
   y += 28
   for (const d of (input.domains?.breakdown ?? []).slice(0, 4)) {
-    drawRow(px, pw, y, domainLabel(d.domain).toUpperCase(), `${d.mastered_in_year}M / ${d.attempts}A`, 15)
+    drawRow(px, pw, y, (d.label?.trim() || prettyDomainName(d.domain)).toUpperCase(), `${d.mastered_in_year}M / ${d.attempts}A`, 15)
     y += 28
   }
   y += 6
@@ -2202,7 +2218,7 @@ function drawSwissRisographPoster(
       ctx.fillRect(padX, ly - 15, 12, 12)
       ctx.fillStyle = pal.textPrimary
       ctx.font = `600 21px ${sans}`
-      ctx.fillText(`${domainLabel(d.domain)} (${d.mastered_in_year})`, padX + 22, ly)
+      ctx.fillText(`${(d.label?.trim() || prettyDomainName(d.domain))} (${d.mastered_in_year})`, padX + 22, ly)
       ly += 34
     })
 

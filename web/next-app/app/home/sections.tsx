@@ -364,7 +364,7 @@ export function PracticePreview() {
   return (
     <section data-reveal className="border-b border-mathua-division py-12 sm:py-16" aria-labelledby="practice-heading">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="section-label">( 02 · Try a real check )</div>
+        <div className="section-label">( 03 · Try a real check )</div>
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Sample subject">
           {PRACTICE_SAMPLES.map((item, idx) => (
             <button
@@ -585,7 +585,7 @@ const STEPS = [
 export function StepsSection() {
   return (
     <section id="how-learning-works" data-reveal className="border-b border-mathua-division py-12 sm:py-16">
-      <div className="section-label">( 03 · How learning works )</div>
+      <div className="section-label">( 04 · How learning works )</div>
       <div className="mt-4 grid gap-px border border-mathua-division bg-mathua-division sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((step, index) => (
           <div key={step.title} className="bg-mathua-bg p-6">
@@ -605,7 +605,7 @@ export function StepsSection() {
 export function FiguresSection() {
   return (
     <section data-reveal className="border-b border-mathua-division py-12 sm:py-16">
-      <div className="section-label">( 04 · Interactive mathematics )</div>
+      <div className="section-label">( 05 · Interactive mathematics )</div>
       <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-mathua-secondary">
         Some ideas are easier to see than to read. Change the angle, the field or the slice and the result follows.
       </p>
@@ -641,7 +641,7 @@ const ADAPTIVE = [
 export function AdaptiveSection() {
   return (
     <section data-reveal className="border-b border-mathua-division py-12 sm:py-16">
-      <div className="section-label">( 05 · Adaptive learning )</div>
+      <div className="section-label">( 06 · Adaptive learning )</div>
       <div className="mt-4 grid gap-px border border-mathua-division bg-mathua-division md:grid-cols-3">
         {ADAPTIVE.map((item) => (
           <div key={item.title} className="bg-mathua-bg p-6">
@@ -658,7 +658,7 @@ export function CoverageSection() {
   return (
     <section data-reveal className="border-b border-mathua-division py-12 sm:py-16">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <div className="section-label">( 06 · What Mathua covers )</div>
+        <div className="section-label">( 07 · What Mathua covers )</div>
         <Link href="/domains" className="font-mono text-[11px] text-mathua-muted hover:text-mathua-blue">
           All {conceptCount} concepts by subject →
         </Link>
@@ -740,7 +740,7 @@ export function CourseToolsSection() {
   return (
     <section data-reveal className="border-b border-mathua-division py-12 sm:py-16" aria-labelledby="plus-tools-heading">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="section-label">( 07 · Mathua Plus learning tools )</div>
+        <div className="section-label">( 08 · Mathua Plus learning tools )</div>
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Mathua Plus capabilities preview">
           {(
             [
@@ -997,7 +997,7 @@ export function CourseToolsSection() {
 export function OpenSourceSection() {
   return (
     <section data-reveal className="border-b border-mathua-division py-12 sm:py-16">
-      <div className="section-label">( 08 · Open source )</div>
+      <div className="section-label">( 09 · Open source )</div>
       <div className="mt-4 grid gap-6 md:grid-cols-2">
         <p className="max-w-[52ch] text-[14px] leading-relaxed text-mathua-secondary">
           Mathua is MIT licensed. Lessons draw on OpenStax (CC BY-NC-SA 4.0) and Algebrica (CC BY-NC 4.0), and the
@@ -1025,7 +1025,7 @@ export function ClosingCta() {
   return (
     <section data-reveal className="border-b border-mathua-division py-12 sm:py-16">
       <div className="border border-mathua-border bg-mathua-primary p-8 text-mathua-bg dark:bg-mathua-code dark:text-mathua-primary">
-        <div className="section-label text-mathua-bg dark:text-mathua-muted">( 09 · Start here )</div>
+        <div className="section-label text-mathua-bg dark:text-mathua-muted">( 10 · Start here )</div>
         <h2 className="mt-3 font-serif text-2xl sm:text-3xl">Start with what you know.</h2>
         <p className="mt-2 max-w-[52ch] text-[14px] leading-relaxed opacity-80">
           A short diagnostic finds the edge of what you can do, and the plan starts there.
@@ -1077,7 +1077,7 @@ const FAQS = [
 export function FaqSection() {
   return (
     <section data-reveal className="py-12 sm:py-16">
-      <div className="section-label">( 10 · Questions, answered. )</div>
+      <div className="section-label">( 11 · Questions, answered. )</div>
       <div className="mt-4 max-w-[72ch]">
         {FAQS.map((item) => (
           <details key={item.q} className="group border-b border-mathua-division py-3">
