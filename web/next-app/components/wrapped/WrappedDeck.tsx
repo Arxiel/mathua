@@ -24,6 +24,7 @@ import {
   Shield,
   Trophy,
   Users,
+  WrappedMark,
 } from '../icons'
 import { Button } from '../ui/button'
 import { Card } from '../ui/card'
@@ -138,7 +139,6 @@ export default function WrappedDeck({
     [payload.available_chapters],
   )
   const [viewMode, setViewMode] = useState<'story' | 'cards' | 'report'>(defaultView)
-  const [demoFilmMode, setDemoFilmMode] = useState<'film' | 'live'>('film')
   const [filmModalOpen, setFilmModalOpen] = useState(false)
   const [compareModal, setCompareModal] = useState<'friend' | 'year' | null>(null)
   const [chapterIdx, setChapterIdx] = useState(0)
@@ -701,186 +701,140 @@ export default function WrappedDeck({
   const earnedTitles = payload.competitive.titles.length > 0 ? payload.competitive.titles : history?.titles ?? []
 
   return (
-    <div className="mx-auto w-full max-w-[960px] space-y-5">
-      {/* Compact responsive top bar with Curiosity soundtrack toggle + 3-way View Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex items-center justify-between gap-2 min-w-0">
-          <div className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mathua-blue">
-              λ Mathua Wrapped · {payload.year} · {isDemo ? 'Sample Preview' : payload.eligibility === 'light' ? 'Quick Recap' : 'Full Edition'}
-            </p>
-            <p className="font-serif text-lg text-mathua-primary truncate">
-              {payload.identity.display_name}
-              {viewMode !== 'report' && payload.archetype ? (
-                <>
-                  <span className="text-mathua-muted font-sans text-xs mx-1.5" aria-hidden="true">·</span>
-                  <span className="text-mathua-muted font-sans text-xs">{payload.archetype.title}</span>
-                </>
-              ) : null}
-            </p>
-          </div>
-          <button
-            ref={soundBtnRef}
-            type="button"
-            data-wrapped-sound-btn="true"
-            onClick={() => void cycleSoundTrack()}
-            aria-pressed={soundTrack !== 'off'}
-            title="Toggle Mathua soundtrack · Curiosity"
-            className={`sm:hidden shrink-0 inline-flex min-h-[36px] items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
-              soundTrack !== 'off'
-                ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
-                : 'border-mathua-border bg-mathua-surface text-mathua-secondary'
-            }`}
-          >
-            {soundTrack !== 'off' && audioPlaying ? <Pause size={12} /> : <Play size={12} />}
-            <span>
-              {soundTrack === 'mathua'
-                ? audioPlaying
-                  ? 'Sound: Curiosity'
-                  : 'Play sound'
-                : 'Sound: Off'}
+    <div className="mx-auto w-full max-w-[960px] space-y-4">
+      {/* One compact Wrapped header: identity, sound, view switcher and notices */}
+      <header className="border border-mathua-border bg-mathua-surface px-4 py-3 sm:px-5">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-mathua-border bg-mathua-bg text-mathua-blue">
+              <WrappedMark size={20} />
             </span>
-          </button>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            data-wrapped-sound-btn="true"
-            onClick={() => void cycleSoundTrack()}
-            aria-pressed={soundTrack !== 'off'}
-            title="Toggle Mathua soundtrack · Curiosity"
-            className={`hidden sm:inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-xs transition-colors ${
-              soundTrack !== 'off'
-                ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
-                : 'border-mathua-border bg-mathua-surface text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary'
-            }`}
-          >
-            {soundTrack !== 'off' && audioPlaying ? <Pause size={13} /> : <Play size={13} />}
-            <span>
-              {soundTrack === 'mathua'
-                ? audioPlaying
-                  ? 'Sound: Curiosity'
-                  : 'Tap for sound · Curiosity'
-                : 'Sound: Off'}
-            </span>
-          </button>
-
-          <div className="grid grid-cols-3 w-full sm:w-auto sm:inline-flex border border-mathua-border bg-mathua-surface p-0.5" role="group" aria-label="Wrapped view mode">
+            <div className="min-w-0">
+              <p className="font-mono text-xs text-mathua-blue">
+                Mathua Wrapped {payload.year}
+                <span className="hidden text-mathua-muted sm:inline"> — {isDemo ? 'Sample preview' : payload.eligibility === 'light' ? 'Quick recap' : 'Full edition'}</span>
+              </p>
+              <p className="truncate font-serif text-xl text-mathua-primary">
+                {payload.identity.display_name}
+                {viewMode !== 'report' && payload.archetype ? (
+                  <span className="ml-2 align-middle font-sans text-xs font-normal text-mathua-muted">
+                    {payload.archetype.title}
+                  </span>
+                ) : null}
+              </p>
+            </div>
             <button
               type="button"
-              aria-pressed={viewMode === 'story'}
-              onClick={() => {
-                ensureAudioStartedOnGesture()
-                setViewMode('story')
-              }}
-              className={`px-2.5 sm:px-3 py-1.5 font-mono text-xs transition-colors text-center ${
-                viewMode === 'story'
-                  ? 'bg-mathua-blue text-white'
-                  : 'text-mathua-secondary hover:text-mathua-primary'
+              data-wrapped-sound-btn="true"
+              onClick={() => void cycleSoundTrack()}
+              aria-pressed={soundTrack !== 'off'}
+              aria-label={
+                soundTrack === 'mathua'
+                  ? audioPlaying
+                    ? 'Sound: Curiosity'
+                    : 'Play sound (Curiosity)'
+                  : 'Sound: Off'
+              }
+              title="Toggle Mathua soundtrack (Curiosity)"
+              className={`inline-flex h-11 w-11 shrink-0 items-center justify-center border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue lg:hidden ${
+                soundTrack !== 'off'
+                  ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+                  : 'border-mathua-border bg-mathua-surface text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary'
               }`}
             >
-              Play Story
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === 'cards'}
-              onClick={() => setViewMode('cards')}
-              className={`px-2.5 sm:px-3 py-1.5 font-mono text-xs transition-colors text-center ${
-                viewMode === 'cards'
-                  ? 'bg-mathua-blue text-white'
-                  : 'text-mathua-secondary hover:text-mathua-primary'
-              }`}
-            >
-              View Cards
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === 'report'}
-              onClick={() => setViewMode('report')}
-              className={`px-2.5 sm:px-3 py-1.5 font-mono text-xs transition-colors text-center ${
-                viewMode === 'report'
-                  ? 'bg-mathua-blue text-white'
-                  : 'text-mathua-secondary hover:text-mathua-primary'
-              }`}
-            >
-              Full Report
+              {soundTrack !== 'off' && audioPlaying ? <Pause size={14} /> : <Play size={14} />}
             </button>
           </div>
-        </div>
-      </div>
 
-      {isDemo && (
-        <div className="border border-mathua-blue bg-mathua-blue-faint p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-mathua-primary">
-            You are looking at a sample Platinum recap. Sign in or start practicing to build your own {payload.year} story.
-          </p>
-          <Link
-            href="/login?tab=signup"
-            className="shrink-0 border border-mathua-blue bg-mathua-blue px-3.5 py-1.5 font-mono text-xs text-white hover:bg-mathua-blue-hover"
-          >
-            Start learning →
-          </Link>
-        </div>
-      )}
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center lg:shrink-0">
+            <button
+              type="button"
+              data-wrapped-sound-btn="true"
+              onClick={() => void cycleSoundTrack()}
+              aria-pressed={soundTrack !== 'off'}
+              title="Toggle Mathua soundtrack (Curiosity)"
+              className={`hidden min-h-[44px] items-center justify-center gap-1.5 border px-3 py-2 font-mono text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue lg:inline-flex ${
+                soundTrack !== 'off'
+                  ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+                  : 'border-mathua-border bg-mathua-surface text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary'
+              }`}
+            >
+              {soundTrack !== 'off' && audioPlaying ? <Pause size={13} /> : <Play size={13} />}
+              <span>
+                {soundTrack === 'mathua'
+                  ? audioPlaying
+                    ? 'Sound: Curiosity'
+                    : 'Tap for sound (Curiosity)'
+                  : 'Sound: Off'}
+              </span>
+            </button>
 
-      {payload.is_guest && !isDemo && (
-        <div className="border border-mathua-border bg-mathua-surface p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-mathua-secondary">
-            You are viewing a guest recap. You can save or copy any card right now, or create a free account to keep your progress and get a shareable link.
-          </p>
-          <Link
-            href="/login?tab=signup"
-            className="shrink-0 border border-mathua-blue px-3 py-1.5 font-mono text-xs text-mathua-blue hover:bg-mathua-blue-faint"
-          >
-            Save progress
-          </Link>
+            <div
+              className="grid w-full grid-cols-3 border border-mathua-border bg-mathua-surface p-0.5 sm:w-auto sm:inline-flex"
+              role="group"
+              aria-label="Wrapped view mode"
+            >
+              {(
+                [
+                  { id: 'story', label: 'Play Story' },
+                  { id: 'cards', label: 'View Cards' },
+                  { id: 'report', label: 'Full Report' },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={viewMode === item.id}
+                  onClick={() => {
+                    if (item.id === 'story') ensureAudioStartedOnGesture()
+                    setViewMode(item.id)
+                  }}
+                  className={`min-h-[44px] px-2.5 py-2 text-center font-mono text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue sm:px-3 ${
+                    viewMode === item.id
+                      ? 'bg-mathua-blue text-white'
+                      : 'text-mathua-secondary hover:text-mathua-primary'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-      )}
+
+        {(isDemo || (payload.is_guest && !isDemo)) && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-mathua-border pt-2.5">
+            <p className="max-w-[64ch] text-xs leading-relaxed text-mathua-secondary">
+              {isDemo
+                ? `You are looking at a sample Platinum recap. Sign in or start practicing to build your own ${payload.year} story.`
+                : 'You are viewing a guest recap. You can save or copy any card right now, or create a free account to keep your progress and get a shareable link.'}
+            </p>
+            <Link
+              href="/login?tab=signup"
+              className="inline-flex min-h-[44px] shrink-0 items-center font-mono text-xs text-mathua-blue underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
+            >
+              {isDemo ? 'Start learning →' : 'Save progress'}
+            </Link>
+          </div>
+        )}
+      </header>
 
       {/* =====================================================================
           VIEW 0: ANIMATED PLAY STORY (6-act reveal synced to soundtrack)
          ===================================================================== */}
       {viewMode === 'story' && (
         filmReady ? (
-          demoFilmMode === 'film' ? (
-            <section
-              aria-label="Mathua Wrapped 2026 film"
-              className="border border-mathua-border bg-mathua-surface px-4 py-5 sm:px-7 sm:py-6"
-            >
-              <div className="flex flex-col items-center gap-5">
-                <div className="w-full max-w-[420px] text-center">
-                  <h2 className="font-serif text-2xl sm:text-3xl text-mathua-primary">
-                    Your {payload.year} Wrapped film, in 36 seconds
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-mathua-secondary">
-                    A recap of your year on Mathua, set to the 108 BPM Mathua score.
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={openDemoFilm}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border border-mathua-blue bg-mathua-blue px-4 py-2.5 font-mono text-xs text-white transition-colors duration-200 hover:bg-mathua-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
-                  >
-                    <Play size={14} />
-                    Watch film
-                  </button>
-                  <a
-                    href={downloadSource}
-                    download={`mathua-wrapped-${payload.year}-${payload.identity.username}.mp4`}
-                    className="inline-flex min-h-[44px] items-center justify-center border border-mathua-border bg-mathua-surface px-4 py-2.5 font-mono text-xs text-mathua-primary transition-colors duration-200 hover:border-mathua-blue hover:text-mathua-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
-                  >
-                    Download MP4
-                  </a>
-                </div>
-
+          <section
+            aria-label="Mathua Wrapped 2026 film"
+            className="border border-mathua-border bg-mathua-surface p-4 sm:p-6"
+          >
+            <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-7">
+              <div className="mx-auto w-full max-w-[250px] lg:mx-0">
                 <button
                   type="button"
                   onClick={openDemoFilm}
                   aria-label="Play Mathua Wrapped 2026 film"
-                  className="group relative block w-full max-w-[340px] cursor-pointer overflow-hidden border border-mathua-border bg-mathua-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
+                  className="group relative block w-full cursor-pointer overflow-hidden border border-mathua-border bg-mathua-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
                 >
                   <img
                     src={posterSource}
@@ -890,45 +844,55 @@ export default function WrappedDeck({
                     className="block w-full"
                   />
                   <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/10 motion-reduce:transition-none">
-                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-mathua-blue text-white transition-colors duration-200 group-hover:bg-mathua-blue-hover motion-reduce:transition-none">
-                      <Play size={28} />
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-mathua-blue text-white transition-colors duration-200 group-hover:bg-mathua-blue-hover motion-reduce:transition-none">
+                      <Play size={24} />
                     </span>
                   </span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => setDemoFilmMode('live')}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center px-1 font-mono text-xs text-mathua-secondary transition-colors duration-200 hover:text-mathua-blue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
-                >
-                  Prefer the live story? Play the interactive version
-                </button>
-              </div>
-            </section>
-          ) : (
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border border-mathua-border bg-mathua-surface px-4 py-2">
-                <p className="text-xs text-mathua-secondary">
-                  Live story preview
+                <div className="mt-3 grid gap-2">
+                  <button
+                    type="button"
+                    onClick={openDemoFilm}
+                    className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 border border-mathua-blue bg-mathua-blue px-4 py-2.5 font-mono text-xs text-white transition-colors duration-200 hover:bg-mathua-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
+                  >
+                    <Play size={14} />
+                    Watch film
+                  </button>
+                  <a
+                    href={downloadSource}
+                    download={`mathua-wrapped-${payload.year}-${payload.identity.username}.mp4`}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center border border-mathua-border bg-mathua-surface px-4 py-2.5 font-mono text-xs text-mathua-primary transition-colors duration-200 hover:border-mathua-blue hover:text-mathua-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
+                  >
+                    Download MP4
+                  </a>
+                </div>
+                <p className="mt-2 text-center font-mono text-[11px] text-mathua-muted">
+                  {isDemo ? '36-second sample film, 1080 × 1920' : 'Your Wrapped film, 1080 × 1920'}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setDemoFilmMode('film')}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center font-mono text-xs text-mathua-blue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue"
-                >
-                  Back to film
-                </button>
               </div>
-              <WrappedStoryPlayer
-                payload={payload}
-                avatarUrl={payloadAvatarUrl}
-                avatarPreset={liveAvatar.preset ?? payload.identity.avatar_preset ?? null}
-                frameTier={effectiveFrameTier}
-                onStartAudio={ensureAudioStartedOnGesture}
-                onFinishToCards={() => setViewMode('cards')}
-              />
+
+              <div className="min-w-0 space-y-4">
+                <div>
+                  <h2 className="font-serif text-2xl text-mathua-primary sm:text-3xl">
+                    Your {payload.year} Wrapped film
+                  </h2>
+                  <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-mathua-secondary">
+                    A recap of your year on Mathua, set to the 108 BPM Mathua score. Prefer to step through it yourself? Use the live story below.
+                  </p>
+                </div>
+                <WrappedStoryPlayer
+                  embedded
+                  payload={payload}
+                  avatarUrl={payloadAvatarUrl}
+                  avatarPreset={liveAvatar.preset ?? payload.identity.avatar_preset ?? null}
+                  frameTier={effectiveFrameTier}
+                  onStartAudio={ensureAudioStartedOnGesture}
+                  onFinishToCards={() => setViewMode('cards')}
+                />
+              </div>
             </div>
-          )
+          </section>
         ) : (
           <div className="space-y-3">
             {filmPending && (
@@ -972,7 +936,7 @@ export default function WrappedDeck({
         <div className="space-y-4">
           <section
             aria-label="Wrapped card theater"
-            className="relative overflow-hidden border border-mathua-border bg-mathua-surface px-4 py-5 sm:px-7 sm:py-6 space-y-5"
+            className="relative overflow-hidden border border-mathua-border bg-mathua-surface px-4 py-5 sm:px-6 sm:py-6"
           >
             {/* Card progress: 44px hit targets with a slim visible bar */}
             {layoutOptions.length > 1 && (
@@ -1000,9 +964,11 @@ export default function WrappedDeck({
               </div>
             )}
 
-            {/* Focused Card Stage with touch-swipe, backdrop peeking cards & floating arrows */}
-            <div
-              className="relative flex items-center justify-center gap-3 sm:gap-6 py-2 overflow-hidden"
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+              <div className="min-w-0 space-y-3">
+                {/* Focused Card Stage with touch-swipe, backdrop peeking cards & floating arrows */}
+                <div
+                  className="relative flex items-center justify-center gap-3 overflow-hidden py-2 sm:gap-4"
               onTouchStart={(e) => {
                 touchStartX.current = e.touches[0]?.clientX ?? null
               }}
@@ -1023,13 +989,13 @@ export default function WrappedDeck({
                   tabIndex={-1}
                   aria-hidden="true"
                   onClick={() => stepCardLayout(-1)}
-                  className="hidden md:block absolute left-3 lg:left-8 top-1/2 -translate-y-1/2 -rotate-2 z-0 opacity-30 hover:opacity-55 transition-all duration-300"
+                  className="hidden xl:block absolute left-3 top-1/2 -translate-y-1/2 -rotate-2 z-0 opacity-25 hover:opacity-50 transition-all duration-300"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={peekPrevUrl}
                     alt=""
-                    className="max-h-[46vh] w-auto border border-mathua-border"
+                    className="max-h-[36vh] w-auto border border-mathua-border"
                   />
                 </button>
               )}
@@ -1040,13 +1006,13 @@ export default function WrappedDeck({
                   tabIndex={-1}
                   aria-hidden="true"
                   onClick={() => stepCardLayout(1)}
-                  className="hidden md:block absolute right-3 lg:right-8 top-1/2 -translate-y-1/2 rotate-2 z-0 opacity-30 hover:opacity-55 transition-all duration-300"
+                  className="hidden xl:block absolute right-3 top-1/2 -translate-y-1/2 rotate-2 z-0 opacity-25 hover:opacity-50 transition-all duration-300"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={peekNextUrl}
                     alt=""
-                    className="max-h-[46vh] w-auto border border-mathua-border"
+                    className="max-h-[36vh] w-auto border border-mathua-border"
                   />
                 </button>
               )}
@@ -1062,7 +1028,7 @@ export default function WrappedDeck({
                 </button>
               )}
 
-              <div className="relative z-10 flex shrink-0 items-center justify-center min-h-[300px] sm:min-h-[400px] max-w-full sm:max-w-[560px]">
+              <div className="relative z-10 flex min-h-[300px] max-w-full shrink-0 items-center justify-center sm:min-h-[360px]">
                 {previewUrl ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
@@ -1070,7 +1036,7 @@ export default function WrappedDeck({
                     alt={`Live preview of ${activeLayoutOption?.label ?? 'Wrapped'} card`}
                     className={
                       cardFormat === 'story' || cardFormat === 'carousel'
-                        ? 'max-h-[58vh] w-auto max-w-full border border-mathua-border'
+                        ? 'max-h-[clamp(300px,46vh,440px)] w-auto max-w-full border border-mathua-border'
                         : 'w-full h-auto border border-mathua-border'
                     }
                   />
@@ -1114,17 +1080,19 @@ export default function WrappedDeck({
                 </div>
               )}
               {activeLayoutOption && (
-                <span className="font-mono text-xs text-mathua-secondary">
-                  {activeLayoutOption.label}
-                  <span className="text-mathua-muted"> · {activeLayoutIdx + 1} / {layoutOptions.length}</span>
-                  <span className="text-mathua-muted"> · {activeThemeOption?.label}</span>
-                </span>
+                <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-xs text-mathua-secondary">
+                  <span>{activeLayoutOption.label}</span>
+                  <span className="text-mathua-muted">{activeLayoutIdx + 1} / {layoutOptions.length}</span>
+                  <span className="text-mathua-muted">{activeThemeOption?.label}</span>
+                </div>
               )}
             </div>
 
-            {/* Unified share, card and privacy panel */}
-            <div className="mx-auto w-full max-w-[640px]">
-              <Card className="bg-mathua-surface">
+              </div>
+
+              {/* Unified share, card and privacy panel */}
+              <div className="min-w-0">
+                <Card className="bg-mathua-surface">
                 <Tabs defaultValue="share" className="w-full">
                   <TabsList className="grid h-auto w-full grid-cols-3 gap-0 border-b border-mathua-border bg-mathua-bg p-0">
                     <TabsTrigger
@@ -1480,6 +1448,7 @@ export default function WrappedDeck({
                   </TabsContent>
                 </Tabs>
               </Card>
+              </div>
             </div>
           </section>
         </div>
@@ -1491,9 +1460,9 @@ export default function WrappedDeck({
       {viewMode === 'report' && (
         <div className="space-y-6">
           {/* Header banner */}
-          <div className="border border-mathua-border bg-mathua-surface p-5 sm:p-7">
+          <div className="border border-mathua-border bg-mathua-surface p-4 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="flex items-center gap-4">
+              <div className="flex min-w-0 items-center gap-4">
                 <LeagueAvatar
                   tier={effectiveFrameTier}
                   weeklyXp={Math.max(1, payload.headline.net_xp)}
@@ -1503,8 +1472,8 @@ export default function WrappedDeck({
                   url={payloadAvatarUrl}
                   preset={liveAvatar.preset ?? payload.identity.avatar_preset ?? undefined}
                 />
-                <div>
-                  <h1 className="font-serif text-2xl sm:text-3xl text-mathua-primary">
+                <div className="min-w-0">
+                  <h1 className="break-words font-serif text-2xl text-mathua-primary sm:text-3xl">
                     {payload.identity.display_name}
                   </h1>
                   <p className="mt-1 font-mono text-xs text-mathua-muted">
@@ -1519,7 +1488,7 @@ export default function WrappedDeck({
                 </div>
               </div>
               {payload.archetype && (
-                <div className="border border-mathua-blue bg-mathua-blue-faint px-3.5 py-2">
+                <div className="shrink-0 border border-mathua-blue bg-mathua-blue-faint px-3.5 py-2">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-mathua-blue">
                     {payload.archetype.is_light_fallback ? 'Early Identity' : 'Identity'}
                   </p>
@@ -1529,7 +1498,7 @@ export default function WrappedDeck({
             </div>
           </div>
 
-      {/* Story progress bar + clean scrollable chapter selector */}
+      {/* Story progress bar + wrapped chapter selector */}
       <div className="space-y-3">
         <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${chapters.length}, minmax(0, 1fr))` }} aria-hidden="true">
           {chapters.map((ch, idx) => (
@@ -1544,56 +1513,35 @@ export default function WrappedDeck({
             />
           ))}
         </div>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Wrapped chapters">
-            {chapters.map((ch, idx) => {
-              const active = idx === chapterIdx
-              return (
-                <button
-                  key={ch}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setChapterIdx(idx)}
-                  className={`shrink-0 whitespace-nowrap border px-3 py-1.5 font-mono text-xs transition-colors ${
-                    active
-                      ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
-                      : 'border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary'
-                  }`}
-                >
-                  {CHAPTER_LABELS[ch] ?? ch}
-                </button>
-              )
-            })}
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setChapterIdx((i) => Math.max(0, i - 1))}
-              disabled={chapterIdx <= 0}
-              aria-label="Previous chapter"
-              className="flex h-8 w-8 items-center justify-center border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
-            >
-              <ChevronLeft size={15} />
-            </button>
-            <span className="font-mono text-[11px] text-mathua-muted px-1">
-              {chapterIdx + 1} / {chapters.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => setChapterIdx((i) => Math.min(chapters.length - 1, i + 1))}
-              disabled={chapterIdx >= chapters.length - 1}
-              aria-label="Next chapter"
-              className="flex h-8 w-8 items-center justify-center border border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
-            >
-              <ChevronRight size={15} />
-            </button>
-          </div>
+        <div
+          role="tablist"
+          aria-label="Wrapped chapters"
+          className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4"
+        >
+          {chapters.map((ch, idx) => {
+            const active = idx === chapterIdx
+            return (
+              <button
+                key={ch}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setChapterIdx(idx)}
+                className={`min-h-[44px] border px-3 py-2 text-left font-mono text-xs leading-snug transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mathua-blue ${
+                  active
+                    ? 'border-mathua-blue bg-mathua-blue-faint text-mathua-blue'
+                    : 'border-mathua-border text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary'
+                }`}
+              >
+                {CHAPTER_LABELS[ch] ?? ch}
+              </button>
+            )
+          })}
         </div>
       </div>
 
       {/* Active chapter card */}
-      <section className="border border-mathua-border bg-mathua-surface p-6 sm:p-8">
+      <section className="border border-mathua-border bg-mathua-surface p-4 sm:p-6 lg:p-8">
         {activeChapter === 'headline' && (
           <div className="space-y-6">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-mathua-blue">
@@ -2032,7 +1980,7 @@ export default function WrappedDeck({
             type="button"
             onClick={() => setChapterIdx((i) => Math.max(0, i - 1))}
             disabled={chapterIdx <= 0}
-            className="inline-flex items-center gap-1.5 border border-mathua-border px-3 py-1.5 font-mono text-xs text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary disabled:opacity-40"
+            className="inline-flex min-h-[44px] items-center gap-1.5 border border-mathua-border px-3 py-2 font-mono text-xs text-mathua-secondary hover:border-mathua-blue hover:text-mathua-primary disabled:opacity-40"
           >
             <ChevronLeft size={14} />
             <span>Back</span>
@@ -2041,7 +1989,7 @@ export default function WrappedDeck({
             <button
               type="button"
               onClick={() => openCardViewForChapter(activeChapter)}
-              className="font-mono text-xs text-mathua-blue hover:underline"
+              className="inline-flex min-h-[44px] items-center font-mono text-xs text-mathua-blue hover:underline"
             >
               View this chapter as a card →
             </button>
@@ -2050,7 +1998,7 @@ export default function WrappedDeck({
             type="button"
             onClick={() => setChapterIdx((i) => Math.min(chapters.length - 1, i + 1))}
             disabled={chapterIdx >= chapters.length - 1}
-            className="inline-flex items-center gap-1.5 border border-mathua-blue bg-mathua-blue-faint px-3 py-1.5 font-mono text-xs text-mathua-blue hover:bg-mathua-blue hover:text-white disabled:opacity-40"
+            className="inline-flex min-h-[44px] items-center gap-1.5 border border-mathua-blue bg-mathua-blue-faint px-3 py-2 font-mono text-xs text-mathua-blue hover:bg-mathua-blue hover:text-white disabled:opacity-40"
           >
             <span>
               {chapterIdx < chapters.length - 1
