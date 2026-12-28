@@ -141,6 +141,15 @@ type WrappedSnapshotMeta struct {
 	StudentID          string
 	CalculationVersion int
 	IsGuest            bool
+	IsRegistered       bool
+}
+
+// WrappedNotifyRecipient identifies one registered learner with activity in
+// the frozen Wrapped window along with whether they have a verified email
+// address on their account or a linked identity.
+type WrappedNotifyRecipient struct {
+	StudentID        string
+	HasVerifiedEmail bool
 }
 
 // WrappedCohortRow is one non-guest, non-staff registered learner's annual XP
@@ -172,6 +181,7 @@ type WrappedStore interface {
 	LoadWrappedRawActivity(studentID string, windowStart, windowEnd time.Time) (*WrappedRawActivity, error)
 	LoadWrappedCohort(windowStart, windowEnd time.Time) ([]WrappedCohortRow, error)
 	ListWrappedActivityStudentIDs(windowStart, windowEnd time.Time) ([]string, error)
+	ListWrappedRegisteredRecipients(windowStart, windowEnd time.Time) ([]WrappedNotifyRecipient, error)
 	GetWrappedVideo(year int, studentID string, filmVersion int) (*WrappedVideo, error)
 	UpsertWrappedVideo(v WrappedVideo) error
 	ListWrappedVideos(year, limit int) ([]WrappedVideo, error)
@@ -281,6 +291,12 @@ func (s *SQLiteStore) ListWrappedActivityStudentIDs(windowStart, windowEnd time.
 }
 func (s *PostgresStore) ListWrappedActivityStudentIDs(windowStart, windowEnd time.Time) ([]string, error) {
 	return s.Wrapped().ListWrappedActivityStudentIDs(windowStart, windowEnd)
+}
+func (s *SQLiteStore) ListWrappedRegisteredRecipients(windowStart, windowEnd time.Time) ([]WrappedNotifyRecipient, error) {
+	return s.Wrapped().ListWrappedRegisteredRecipients(windowStart, windowEnd)
+}
+func (s *PostgresStore) ListWrappedRegisteredRecipients(windowStart, windowEnd time.Time) ([]WrappedNotifyRecipient, error) {
+	return s.Wrapped().ListWrappedRegisteredRecipients(windowStart, windowEnd)
 }
 
 func (s *SQLiteStore) GetWrappedVideo(year int, studentID string, filmVersion int) (*WrappedVideo, error) {
@@ -567,13 +583,16 @@ func (a wrappedAccess) ListWrappedSnapshots(year int) ([]WrappedSnapshot, error)
 	return out, nil
 }
 
-// ListWrappedSnapshotMeta returns calculation_version and guest status keyed by
-// student_id for one campaign year without transferring payload_json blobs.
+// ListWrappedSnapshotMeta returns calculation_version, guest status and current
+// account registration status keyed by student_id for one campaign year without
+// transferring payload_json blobs or running per-learner N+1 lookups.
 func (a wrappedAccess) ListWrappedSnapshotMeta(year int) (map[string]WrappedSnapshotMeta, error) {
 	rows, err := a.readDB.Query(a.rebind(`
-		SELECT student_id, calculation_version, is_guest
-		FROM wrapped_snapshots
-		WHERE year = ?
+		SELECT ws.student_id, ws.calculation_version, ws.is_guest,
+		       CASE WHEN s.id IS NOT NULL AND `+rankedStudentWhere+` THEN 1 ELSE 0 END
+		FROM wrapped_snapshots ws
+		LEFT JOIN students s ON s.id = ws.student_id
+		WHERE ws.year = ?
 	`), year)
 	if err != nil {
 		return nil, fmt.Errorf("list wrapped snapshot meta %d: %w", year, err)
@@ -582,11 +601,12 @@ func (a wrappedAccess) ListWrappedSnapshotMeta(year int) (map[string]WrappedSnap
 	out := make(map[string]WrappedSnapshotMeta)
 	for rows.Next() {
 		var meta WrappedSnapshotMeta
-		var isGuest int
-		if err := rows.Scan(&meta.StudentID, &meta.CalculationVersion, &isGuest); err != nil {
+		var isGuest, isRegistered int
+		if err := rows.Scan(&meta.StudentID, &meta.CalculationVersion, &isGuest, &isRegistered); err != nil {
 			return nil, fmt.Errorf("scan wrapped snapshot meta %d: %w", year, err)
 		}
 		meta.IsGuest = isGuest != 0
+		meta.IsRegistered = isRegistered != 0
 		out[meta.StudentID] = meta
 	}
 	if err := rows.Err(); err != nil {
@@ -974,6 +994,61 @@ func (a wrappedAccess) ListWrappedActivityStudentIDs(windowStart, windowEnd time
 	}
 	if err := rows.Err(); err != nil {
 		return nil, fmt.Errorf("iterate wrapped activity students: %w", err)
+	}
+	return out, nil
+}
+
+// ListWrappedRegisteredRecipients returns every registered account (including
+// staff accounts with activity) that has at least one verified Wrapped
+// activity signal in [windowStart, windowEnd), together with verified email
+// availability in one query.
+func (a wrappedAccess) ListWrappedRegisteredRecipients(windowStart, windowEnd time.Time) ([]WrappedNotifyRecipient, error) {
+	activeIDs, err := a.ListWrappedActivityStudentIDs(windowStart, windowEnd)
+	if err != nil {
+		return nil, err
+	}
+	if len(activeIDs) == 0 {
+		return []WrappedNotifyRecipient{}, nil
+	}
+	activeSet := make(map[string]struct{}, len(activeIDs))
+	for _, id := range activeIDs {
+		activeSet[id] = struct{}{}
+	}
+	rows, err := a.readDB.Query(a.rebind(`
+		SELECT s.id,
+		       CASE WHEN (COALESCE(s.email, '') <> '' AND s.email_verified = 1)
+		              OR EXISTS (
+		                  SELECT 1 FROM identities i
+		                  WHERE i.student_id = s.id
+		                    AND COALESCE(i.email, '') <> ''
+		                    AND i.email_verified = 1
+		              )
+		            THEN 1 ELSE 0 END
+		FROM students s
+		WHERE ` + rankedStudentWhere + `
+		ORDER BY s.id ASC
+	`))
+	if err != nil {
+		return nil, fmt.Errorf("list wrapped registered recipients: %w", err)
+	}
+	defer rows.Close()
+	out := make([]WrappedNotifyRecipient, 0)
+	for rows.Next() {
+		var id string
+		var hasEmail int
+		if err := rows.Scan(&id, &hasEmail); err != nil {
+			return nil, fmt.Errorf("scan wrapped registered recipient: %w", err)
+		}
+		if _, ok := activeSet[id]; !ok {
+			continue
+		}
+		out = append(out, WrappedNotifyRecipient{
+			StudentID:        id,
+			HasVerifiedEmail: hasEmail != 0,
+		})
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate wrapped registered recipients: %w", err)
 	}
 	return out, nil
 }

@@ -469,6 +469,7 @@ export interface AdminWrappedOverview {
   coverage: AdminWrappedCoverage
   cohort: AdminWrappedCohortSummary | null
   materialization?: AdminWrappedMaterializationResult | null
+  notification_broadcast?: AdminWrappedNotificationResult | null
   leaderboard_history: {
     started_at: string
     records: AdminLeaderboardRecord[]
@@ -567,6 +568,24 @@ export interface AdminWrappedMaterializationResult {
   finished_at?: string
 }
 
+export interface AdminWrappedNotificationResult {
+  year?: number
+  running?: boolean
+  in_progress?: boolean
+  candidates: number
+  processed?: number
+  notified: number
+  in_app_sent: number
+  email_queued: number
+  push_queued: number
+  skipped_already_sent: number
+  failed: number
+  announcement_created: boolean
+  announcement_exists: boolean
+  started_at?: string
+  finished_at?: string
+}
+
 export async function freezeAdminWrapped(year: number, refreeze = false): Promise<{
   campaign: WrappedCampaignMeta
   ranked_learners: number
@@ -598,6 +617,7 @@ export async function publishAdminWrapped(
 ): Promise<{
   campaign: WrappedCampaignMeta
   materialization?: AdminWrappedMaterializationResult
+  notification_broadcast?: AdminWrappedNotificationResult | null
 }> {
   const body: { year: number; published?: boolean; featured_in_nav?: boolean } = { year }
   if (published !== undefined) body.published = published
@@ -613,6 +633,24 @@ export async function publishAdminWrapped(
   return (await res.json()) as {
     campaign: WrappedCampaignMeta
     materialization?: AdminWrappedMaterializationResult
+    notification_broadcast?: AdminWrappedNotificationResult | null
+  }
+}
+
+export async function notifyAdminWrapped(year: number): Promise<{
+  year: number
+  notification_broadcast: AdminWrappedNotificationResult
+}> {
+  const res = await authedFetch(`${API_BASE}/api/admin/wrapped/notify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ year }),
+    timeoutMs: 60 * 1000,
+  })
+  if (!res.ok) throw await readAPIError(res, 'Could not notify learners about Wrapped')
+  return (await res.json()) as {
+    year: number
+    notification_broadcast: AdminWrappedNotificationResult
   }
 }
 

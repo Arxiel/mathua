@@ -12,6 +12,7 @@ import { getErrorMessage } from '@/lib/api'
 import {
   freezeAdminWrapped,
   getAdminWrapped,
+  notifyAdminWrapped,
   previewAdminWrapped,
   publishAdminWrapped,
   recordAdminLeaderboardCorrection,
@@ -143,14 +144,15 @@ export default function AdminWrappedPage() {
     if (!meLoading) void loadVideos(year, 1)
   }, [loadVideos, meLoading, year])
 
-  const materializationRunning = Boolean(overview?.materialization?.running)
+  const backgroundRunning =
+    Boolean(overview?.materialization?.running) || Boolean(overview?.notification_broadcast?.running)
   useEffect(() => {
-    if (!materializationRunning) return
+    if (!backgroundRunning) return
     const timer = window.setInterval(() => {
       void refreshOverview(year)
     }, 3000)
     return () => window.clearInterval(timer)
-  }, [materializationRunning, refreshOverview, year])
+  }, [backgroundRunning, refreshOverview, year])
 
   const handleRenderVideo = async (event: { preventDefault: () => void }) => {
     event.preventDefault()
@@ -266,10 +268,42 @@ export default function AdminWrappedPage() {
         nextPublished && res.materialization?.in_progress
           ? ` Remaining snapshots are materializing in the background (${res.materialization.processed ?? res.materialization.materialized}/${res.materialization.candidates} processed).`
           : ''
+      const notifNote =
+        nextPublished && res.notification_broadcast
+          ? res.notification_broadcast.in_progress
+            ? ` Notifying learners in the background (${res.notification_broadcast.processed ?? 0}/${res.notification_broadcast.candidates} processed).`
+            : ` Notified ${res.notification_broadcast.notified} learner(s) (${res.notification_broadcast.email_queued} email, ${res.notification_broadcast.push_queued} push queued).`
+          : ''
       setStatusMessage(
         nextPublished
-          ? `Mathua Wrapped ${year} is now published for learners.${matNote}`
+          ? `Mathua Wrapped ${year} is now published for learners.${matNote}${notifNote}`
           : `Mathua Wrapped ${year} was unpublished and returned to draft state.`
+      )
+      await load(year)
+    } catch (e) {
+      setError(getErrorMessage(e))
+      void refreshOverview(year)
+    } finally {
+      setBusyAction(null)
+    }
+  }
+
+  const handleNotifyLearners = async () => {
+    setBusyAction('notify')
+    setError('')
+    setStatusMessage('')
+    try {
+      const res = await notifyAdminWrapped(year)
+      const b = res.notification_broadcast
+      const annNote = b.announcement_created
+        ? ' Site announcement posted.'
+        : b.announcement_exists
+          ? ' Site announcement already live.'
+          : ''
+      setStatusMessage(
+        b.in_progress
+          ? `Notifying learners about ${year} Wrapped in the background (${b.processed ?? 0}/${b.candidates} processed).${annNote}`
+          : `Wrapped ${year} notification pass finished: ${b.notified} notified (${b.in_app_sent} in-app, ${b.email_queued} email queued, ${b.push_queued} push queued, ${b.skipped_already_sent} already notified).${annNote}`
       )
       await load(year)
     } catch (e) {
@@ -577,6 +611,14 @@ export default function AdminWrappedPage() {
                       {overview.materialization.failed} failed)
                     </p>
                   )}
+                  {overview.notification_broadcast?.running && (
+                    <p role="status" className="mt-2 border border-mathua-green bg-mathua-bg px-2.5 py-1.5 font-mono text-[11px] text-mathua-green break-words">
+                      Notifying learners in background:{' '}
+                      {overview.notification_broadcast.processed ?? 0} / {overview.notification_broadcast.candidates} processed (
+                      {overview.notification_broadcast.notified} notified, {overview.notification_broadcast.email_queued} email,{' '}
+                      {overview.notification_broadcast.push_queued} push)
+                    </p>
+                  )}
                 </div>
 
                 {canManage ? (
@@ -638,18 +680,28 @@ export default function AdminWrappedPage() {
                     </button>
 
                     {isPublished && (
-                      <button
-                        type="button"
-                        onClick={() => void handleToggleFeaturedInNav()}
-                        disabled={busyAction !== null}
-                        className="border border-mathua-border px-3.5 min-h-[44px] sm:min-h-[40px] font-mono text-xs text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
-                      >
-                        {busyAction === 'feature'
-                          ? 'Saving...'
-                          : isFeaturedInNav
-                            ? 'Archive to /profile only'
-                            : 'Feature in sidebar'}
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => void handleNotifyLearners()}
+                          disabled={busyAction !== null}
+                          className="border border-mathua-blue bg-mathua-blue px-3.5 min-h-[44px] sm:min-h-[40px] font-mono text-xs text-white disabled:opacity-50"
+                        >
+                          {busyAction === 'notify' ? 'Notifying...' : 'Notify learners'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleToggleFeaturedInNav()}
+                          disabled={busyAction !== null}
+                          className="border border-mathua-border px-3.5 min-h-[44px] sm:min-h-[40px] font-mono text-xs text-mathua-secondary hover:border-mathua-blue hover:text-mathua-blue disabled:opacity-40"
+                        >
+                          {busyAction === 'feature'
+                            ? 'Saving...'
+                            : isFeaturedInNav
+                              ? 'Archive to /profile only'
+                              : 'Feature in sidebar'}
+                        </button>
+                      </>
                     )}
                   </div>
                 ) : (
