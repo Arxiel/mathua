@@ -103,6 +103,15 @@ export default function AdminWrappedPage() {
     if (!meLoading) void load(year)
   }, [load, meLoading, year])
 
+  const refreshOverview = useCallback(async (targetYear: number) => {
+    try {
+      const data = await getAdminWrapped(targetYear)
+      setOverview(data)
+    } catch {
+      // Keep the last known overview; the action error stays visible.
+    }
+  }, [])
+
   const loadVideos = useCallback(async (targetYear: number, filmVersion: number) => {
     setVideoLoading(true)
     setVideoError('')
@@ -166,6 +175,7 @@ export default function AdminWrappedPage() {
       await loadVideos(year, filmVersion)
     } catch (e) {
       setVideoError(getErrorMessage(e))
+      void loadVideos(year, filmVersion)
     } finally {
       setVideoActionBusy(null)
     }
@@ -211,6 +221,8 @@ export default function AdminWrappedPage() {
       await load(year)
     } catch (e) {
       setError(getErrorMessage(e))
+      // Freeze may finish server-side even if the browser request fails; reflect it.
+      void refreshOverview(year)
     } finally {
       setBusyAction(null)
     }
@@ -231,6 +243,7 @@ export default function AdminWrappedPage() {
       await load(year)
     } catch (e) {
       setError(getErrorMessage(e))
+      void refreshOverview(year)
     } finally {
       setBusyAction(null)
     }

@@ -570,6 +570,8 @@ export async function freezeAdminWrapped(year: number, refreeze = false): Promis
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ year, refreeze }),
+    // Freezing materializes snapshots for every active learner before it returns.
+    timeoutMs: 5 * 60 * 1000,
   })
   if (!res.ok) throw await readAPIError(res, 'Could not freeze Wrapped campaign')
   return (await res.json()) as {
@@ -593,6 +595,8 @@ export async function publishAdminWrapped(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
+    // Publishing repairs missing snapshots before it returns.
+    timeoutMs: 5 * 60 * 1000,
   })
   if (!res.ok) throw await readAPIError(res, 'Could not update publication status')
   return (await res.json()) as { campaign: WrappedCampaignMeta }
@@ -638,6 +642,7 @@ export async function regenerateAdminWrapped(params: {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
+    timeoutMs: 2 * 60 * 1000,
   })
   if (!res.ok) throw await readAPIError(res, 'Could not regenerate learner snapshot')
   return (await res.json()) as {
@@ -794,6 +799,8 @@ export async function batchRenderAdminWrappedVideos(params: {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
+    // Batch rendering materializes missing snapshots before queueing films.
+    timeoutMs: 5 * 60 * 1000,
   })
   if (!res.ok) throw await readAPIError(res, 'Could not queue Wrapped film batch')
   return (await res.json()) as AdminWrappedVideoBatchResult
