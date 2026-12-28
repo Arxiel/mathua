@@ -110,7 +110,6 @@ interface WrappedStoryPlayerProps {
   avatarUrl?: string
   avatarPreset?: number | null
   frameTier: AvatarFrameTier
-  embedded?: boolean
   onActChange?: (act: SoundtrackActId) => void
   onStartAudio?: () => void
   onFinishToCards: () => void
@@ -132,7 +131,6 @@ export default function WrappedStoryPlayer({
   avatarUrl,
   avatarPreset,
   frameTier,
-  embedded = false,
   onActChange,
   onStartAudio,
   onFinishToCards,
@@ -394,7 +392,7 @@ export default function WrappedStoryPlayer({
   return (
     <section
       aria-label="Mathua Wrapped story player"
-      className={embedded ? 'space-y-4' : 'space-y-4 border border-mathua-border bg-mathua-surface px-4 py-5 sm:px-8 sm:py-7'}
+      className="space-y-4 border border-mathua-border bg-mathua-surface px-4 py-5 sm:px-8 sm:py-7"
     >
       {/* Story progress: 44px hit targets with a slim visible bar */}
       <div
