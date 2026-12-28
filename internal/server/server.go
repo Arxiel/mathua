@@ -1904,17 +1904,23 @@ func (s *Server) handleGoalDiagnosticStart(w http.ResponseWriter, r *http.Reques
 	s.persistDiagnosticSession(session)
 	prog := s.eng.DiagnosticProgress(session)
 	if question == nil {
-		writeJSON(w, map[string]interface{}{"session_id": session.ID, "done": true, "progress": prog})
+		writeJSON(w, map[string]interface{}{
+			"session_id": session.ID,
+			"done":       true,
+			"report":     s.eng.DiagnosticReport(session),
+			"progress":   prog,
+		})
 		return
 	}
 	startPayload := s.withAnswerFormat(map[string]interface{}{
-		"session_id":   session.ID,
-		"student_id":   studentID,
-		"concept_id":   question.ConceptID,
-		"concept_name": question.ConceptName,
-		"question":     question.Question,
-		"grading_type": s.gradingTypeOf(question.ConceptID),
-		"progress":     prog,
+		"session_id":     session.ID,
+		"student_id":     studentID,
+		"concept_id":     question.ConceptID,
+		"concept_name":   question.ConceptName,
+		"question":       question.Question,
+		"question_token": session.EnsureQuestionToken(),
+		"grading_type":   s.gradingTypeOf(question.ConceptID),
+		"progress":       prog,
 	}, question.ConceptID)
 	if question.Proof != nil {
 		startPayload["proof"] = question.Proof
@@ -1923,7 +1929,7 @@ func (s *Server) handleGoalDiagnosticStart(w http.ResponseWriter, r *http.Reques
 }
 
 // POST /api/goal/diagnostic/answer
-// Body: { "session_id": "...", "concept_id": "...", "answer": "...", "elapsed": 0.0, "dont_know": false }
+// Body: { "session_id": "...", "concept_id": "...", "question_token": "...", "answer": "...", "elapsed": 0.0, "dont_know": false }
 // dont_know records an admitted unknown as negative evidence (grader
 // bypassed, too-quick check exempt, an instant admit is honesty, not spam).
 func (s *Server) handleGoalDiagnosticAnswer(w http.ResponseWriter, r *http.Request) {
@@ -1932,11 +1938,12 @@ func (s *Server) handleGoalDiagnosticAnswer(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	var req struct {
-		SessionID string  `json:"session_id"`
-		ConceptID string  `json:"concept_id"`
-		Answer    string  `json:"answer"`
-		Elapsed   float64 `json:"elapsed"`
-		DontKnow  bool    `json:"dont_know"`
+		SessionID     string  `json:"session_id"`
+		ConceptID     string  `json:"concept_id"`
+		QuestionToken string  `json:"question_token"`
+		Answer        string  `json:"answer"`
+		Elapsed       float64 `json:"elapsed"`
+		DontKnow      bool    `json:"dont_know"`
 	}
 	if err := decodeJSON(w, r, &req); err != nil {
 		writeError(w, "invalid request", 400)
@@ -1972,27 +1979,14 @@ func (s *Server) handleGoalDiagnosticAnswer(w http.ResponseWriter, r *http.Reque
 	s.diagCreated[req.SessionID] = time.Now()
 	s.mu.Unlock()
 
-	// Grade against the stored problem (the one the user actually saw)
-	if session.LastProblem == nil {
-		// Session is already done, reject the answer
-		writeJSON(w, map[string]interface{}{
-			"done":     true,
-			"correct":  false,
-			"feedback": "diagnostic session already complete",
-		})
-		return
-	}
-	// The diagnostic has no attempt token in its wire format, so the pair of
-	// session and concept is the identity of one answer: the run never serves a
-	// concept twice. A retry after a timeout, a duplicate POST or a retry after
-	// a restart therefore replays the stored verdict instead of grading again.
-	answerKey := session.ID + ":" + req.ConceptID
-	// Only a concept the session has already moved past can be a duplicate. A
-	// retry deliberately re-serves the same concept as a new question, and
-	// replaying it there would return the first attempt's verdict instead of
-	// grading the retry.
-	if req.ConceptID != session.LastConceptID {
-		if raw, found, err := s.repo.DiagnosticAttemptResponse(answerKey); err != nil {
+	// Replay is keyed strictly by the per-served-question token so retries
+	// after a lost response replay their exact verdict (including the terminal
+	// question), while retries or later re-probes of the same concept receive
+	// a new token and cannot retrieve an older verdict.
+	reqToken := strings.TrimSpace(req.QuestionToken)
+	if reqToken != "" {
+		replayKey := session.ID + ":" + reqToken
+		if raw, found, err := s.repo.DiagnosticAttemptResponse(replayKey); err != nil {
 			writeError(w, "failed to read the previous answer", 500)
 			return
 		} else if found {
@@ -2003,10 +1997,29 @@ func (s *Server) handleGoalDiagnosticAnswer(w http.ResponseWriter, r *http.Reque
 			}
 		}
 	}
+
+	// Grade against the stored problem (the one the user actually saw)
+	if session.LastProblem == nil {
+		// Session is already done, reject the answer
+		writeJSON(w, map[string]interface{}{
+			"done":     true,
+			"correct":  false,
+			"feedback": "diagnostic session already complete",
+			"report":   s.eng.DiagnosticReport(session),
+			"progress": s.eng.DiagnosticProgress(session),
+		})
+		return
+	}
+	currentToken := session.EnsureQuestionToken()
+	if reqToken != "" && currentToken != "" && reqToken != currentToken {
+		writeError(w, "question_token does not match the current question", 400)
+		return
+	}
 	if session.LastConceptID != "" && session.LastConceptID != req.ConceptID {
 		writeError(w, "concept_id does not match the current question", 400)
 		return
 	}
+	answerKey := session.ID + ":" + currentToken
 	concept := s.eng.GetDAG().Concept(req.ConceptID)
 	timeThresh := 10.0
 	if concept != nil {
@@ -2098,16 +2111,14 @@ func (s *Server) handleGoalDiagnosticAnswer(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	nextProb, cid, err := s.eng.NextDiagnosticQuestion(session)
-	if err != nil {
-		writeError(w, "failed to get next question", 500)
-		return
-	}
-	if cid == "" || nextProb == nil {
-		// Cover exhausted (incl. supplemental): close with the report,
-		// never serve an empty question with done:false.
-		// Keep the finished run: the plan endpoint turns it into placement
-		// rows and only then deletes it. Dropping it here would 404 the plan
-		// the learner is about to request.
+	if err != nil || cid == "" || nextProb == nil {
+		// Cover exhausted or no remaining candidate could generate a question:
+		// settle the session as complete, persist it and return the report
+		// instead of stranding the learner on a 500.
+		if err != nil {
+			log.Printf("handleGoalDiagnosticAnswer: next question failed for %s: %v", session.ID, err)
+			s.eng.CompleteDiagnostic(session)
+		}
 		s.persistDiagnosticSession(session)
 		report := s.eng.DiagnosticReport(session)
 		prog := s.eng.DiagnosticProgress(session)
@@ -2127,6 +2138,7 @@ func (s *Server) handleGoalDiagnosticAnswer(w http.ResponseWriter, r *http.Reque
 				exhausted[assessmentKeyGradingFeedback] = gr.Feedback
 			}
 		}
+		s.recordDiagnosticVerdict(answerKey, exhausted)
 		writeAssessmentVerdict(w, exhausted)
 		return
 	}
@@ -2149,6 +2161,7 @@ func (s *Server) handleGoalDiagnosticAnswer(w http.ResponseWriter, r *http.Reque
 		"concept_id":      cid,
 		"concept_name":    name,
 		"question":        nextProb.Question,
+		"question_token":  session.CurrentQuestionToken(),
 		"grading_type":    s.gradingTypeOf(cid),
 		"progress":        prog,
 		"retry_available": retryAvailable,
@@ -2219,14 +2232,15 @@ func (s *Server) handleGoalDiagnosticSkip(w http.ResponseWriter, r *http.Request
 			"done":     true,
 			"correct":  false,
 			"feedback": "diagnostic session already complete",
+			"report":   s.eng.DiagnosticReport(session),
+			"progress": s.eng.DiagnosticProgress(session),
 		})
 		return
 	}
+	// Persist the settled state before attempting to serve the next question
+	// so a failure cannot leave skip stuck on the same pending concept.
+	s.persistDiagnosticSession(session)
 	if s.eng.IsDiagnosticComplete(session) {
-		// Keep the finished run: the plan endpoint turns it into placement
-		// rows and only then deletes it. Dropping it here would 404 the plan
-		// the learner is about to request.
-		s.persistDiagnosticSession(session)
 		report := s.eng.DiagnosticReport(session)
 		prog := s.eng.DiagnosticProgress(session)
 		writeJSON(w, map[string]interface{}{
@@ -2239,14 +2253,11 @@ func (s *Server) handleGoalDiagnosticSkip(w http.ResponseWriter, r *http.Request
 		return
 	}
 	nextProb, cid, err := s.eng.NextDiagnosticQuestion(session)
-	if err != nil {
-		writeError(w, "failed to get next question", 500)
-		return
-	}
-	if cid == "" || nextProb == nil {
-		// Keep the finished run: the plan endpoint turns it into placement
-		// rows and only then deletes it. Dropping it here would 404 the plan
-		// the learner is about to request.
+	if err != nil || cid == "" || nextProb == nil {
+		if err != nil {
+			log.Printf("handleGoalDiagnosticSkip: next question failed for %s: %v", session.ID, err)
+			s.eng.CompleteDiagnostic(session)
+		}
 		s.persistDiagnosticSession(session)
 		report := s.eng.DiagnosticReport(session)
 		prog := s.eng.DiagnosticProgress(session)
@@ -2267,14 +2278,15 @@ func (s *Server) handleGoalDiagnosticSkip(w http.ResponseWriter, r *http.Request
 	s.persistDiagnosticSession(session)
 	prog := s.eng.DiagnosticProgress(session)
 	skipPayload := s.withAnswerFormat(map[string]interface{}{
-		"done":         false,
-		"correct":      false,
-		"feedback":     "Skipped, no evidence recorded.",
-		"concept_id":   cid,
-		"concept_name": name,
-		"question":     nextProb.Question,
-		"grading_type": s.gradingTypeOf(cid),
-		"progress":     prog,
+		"done":           false,
+		"correct":        false,
+		"feedback":       "Skipped, no evidence recorded.",
+		"concept_id":     cid,
+		"concept_name":   name,
+		"question":       nextProb.Question,
+		"question_token": session.CurrentQuestionToken(),
+		"grading_type":   s.gradingTypeOf(cid),
+		"progress":       prog,
 	}, cid)
 	if nextProof := engine.PublicProofPayload(nextProb.Answer); nextProof != nil {
 		skipPayload["proof"] = nextProof
@@ -2339,12 +2351,13 @@ func (s *Server) handleGoalDiagnosticRetry(w http.ResponseWriter, r *http.Reques
 	s.persistDiagnosticSession(session)
 	prog := s.eng.DiagnosticProgress(session)
 	retryPayload := s.withAnswerFormat(map[string]interface{}{
-		"done":         false,
-		"concept_id":   cid,
-		"concept_name": name,
-		"question":     prob.Question,
-		"grading_type": s.gradingTypeOf(cid),
-		"progress":     prog,
+		"done":           false,
+		"concept_id":     cid,
+		"concept_name":   name,
+		"question":       prob.Question,
+		"question_token": session.CurrentQuestionToken(),
+		"grading_type":   s.gradingTypeOf(cid),
+		"progress":       prog,
 	}, cid)
 	if nextProof := engine.PublicProofPayload(prob.Answer); nextProof != nil {
 		retryPayload["proof"] = nextProof
@@ -2389,6 +2402,7 @@ func (s *Server) handleGoalDiagnosticResume(w http.ResponseWriter, r *http.Reque
 		writeJSON(w, map[string]interface{}{
 			"session_id": sid,
 			"done":       true,
+			"report":     s.eng.DiagnosticReport(session),
 			"progress":   s.eng.DiagnosticProgress(session),
 		})
 		return
@@ -2397,21 +2411,25 @@ func (s *Server) handleGoalDiagnosticResume(w http.ResponseWriter, r *http.Reque
 	prob := session.LastProblem
 	cid := session.LastConceptID
 	name := session.LastConceptName
+	hadSeq := session.QuestionSeq > 0
 	session.Unlock()
 	if prob == nil {
 		nextProb, nc, err := s.eng.NextDiagnosticQuestion(session)
-		if err != nil {
-			writeError(w, "failed to get next question", 500)
-			return
-		}
-		if nextProb == nil {
+		if err != nil || nextProb == nil || nc == "" {
+			if err != nil {
+				log.Printf("handleGoalDiagnosticResume: next question failed for %s: %v", sid, err)
+				s.eng.CompleteDiagnostic(session)
+			}
+			s.persistDiagnosticSession(session)
 			writeJSON(w, map[string]interface{}{
 				"session_id": sid,
 				"done":       true,
+				"report":     s.eng.DiagnosticReport(session),
 				"progress":   s.eng.DiagnosticProgress(session),
 			})
 			return
 		}
+		s.persistDiagnosticSession(session)
 		prob = nextProb
 		cid = nc
 		if c := s.eng.GetDAG().Concept(nc); c != nil {
@@ -2419,19 +2437,23 @@ func (s *Server) handleGoalDiagnosticResume(w http.ResponseWriter, r *http.Reque
 		} else {
 			name = nc
 		}
+	} else if !hadSeq {
+		session.EnsureQuestionToken()
+		s.persistDiagnosticSession(session)
 	}
 	// Sliding expiry: an actively resumed session doesn't age out mid-test.
 	s.mu.Lock()
 	s.diagCreated[sid] = time.Now()
 	s.mu.Unlock()
 	resumePayload := s.withAnswerFormat(map[string]interface{}{
-		"session_id":   sid,
-		"done":         false,
-		"concept_id":   cid,
-		"concept_name": name,
-		"question":     prob.Question,
-		"grading_type": s.gradingTypeOf(cid),
-		"progress":     s.eng.DiagnosticProgress(session),
+		"session_id":     sid,
+		"done":           false,
+		"concept_id":     cid,
+		"concept_name":   name,
+		"question":       prob.Question,
+		"question_token": session.EnsureQuestionToken(),
+		"grading_type":   s.gradingTypeOf(cid),
+		"progress":       s.eng.DiagnosticProgress(session),
 	}, cid)
 	if currentProof := engine.PublicProofPayload(prob.Answer); currentProof != nil {
 		resumePayload["proof"] = currentProof
@@ -5958,7 +5980,10 @@ const (
 	assessmentKeyConceptID       = "concept_id"
 	assessmentKeyConceptName     = "concept_name"
 	assessmentKeyQuestion        = "question"
+	assessmentKeyQuestionToken   = "question_token"
 	assessmentKeyGradingType     = "grading_type"
+	assessmentKeyAnswerHint      = "answer_hint"
+	assessmentKeyAnswerInputMode = "answer_input_mode"
 	assessmentKeyProof           = "proof"
 	assessmentKeyGradedProof     = "graded_proof"
 	assessmentKeyScore           = "score"
@@ -5984,7 +6009,10 @@ var assessmentVerdictKeys = map[string]bool{
 	assessmentKeyConceptID:       true,
 	assessmentKeyConceptName:     true,
 	assessmentKeyQuestion:        true,
+	assessmentKeyQuestionToken:   true,
 	assessmentKeyGradingType:     true,
+	assessmentKeyAnswerHint:      true,
+	assessmentKeyAnswerInputMode: true,
 	assessmentKeyProof:           true,
 	assessmentKeyGradedProof:     true,
 	assessmentKeyScore:           true,

@@ -18,6 +18,7 @@ import {
   submitGoalAnswer,
   skipGoalQuestion,
   retryGoalQuestion,
+  resumeGoalDiagnostic,
   getGoalPlan,
   submitQuizAnswer,
   skipQuizQuestion,
@@ -624,6 +625,81 @@ describe('onboard diagnostic flow', () => {
 
     expect(screen.queryByRole('button', { name: 'I made a silly mistake, retry' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Next →' })).toBeInTheDocument()
+  })
+
+  it('tracks question_token through pendingNext and restores it on stale concept_id recovery', async () => {
+    vi.mocked(startGoalDiagnostic).mockResolvedValueOnce({
+      session_id: 's1',
+      concept_id: 'c1',
+      concept_name: 'Q1 concept',
+      question: 'Q1 text',
+      question_token: 'q1',
+      done: false,
+      grading_type: 'numeric',
+      progress: PROG0,
+    })
+    vi.mocked(submitGoalAnswer)
+      .mockResolvedValueOnce({
+        done: false,
+        correct: true,
+        feedback: 'Nice!',
+        concept_id: 'c2',
+        concept_name: 'Q2 concept',
+        question: 'Q2 text',
+        question_token: 'q2',
+        grading_type: 'numeric',
+        progress: { ...PROG0, answered: 1 },
+      })
+      .mockRejectedValueOnce(
+        Object.assign(new Error('Goal answer failed: 400'), {
+          status: 400,
+          serverMessage: 'concept_id does not match the current question',
+        }),
+      )
+      .mockResolvedValueOnce({
+        done: false,
+        correct: true,
+        feedback: 'Recovered!',
+        concept_id: 'c3',
+        concept_name: 'Q3 concept',
+        question: 'Q3 text',
+        question_token: 'q4',
+        grading_type: 'numeric',
+        progress: { ...PROG0, answered: 2 },
+      })
+    vi.mocked(resumeGoalDiagnostic).mockResolvedValueOnce({
+      session_id: 's1',
+      done: false,
+      concept_id: 'c2',
+      concept_name: 'Q2 concept',
+      question: 'Q2 resumed',
+      question_token: 'q3',
+      grading_type: 'numeric',
+      progress: { ...PROG0, answered: 1 },
+    })
+
+    await beginDiagnostic()
+    vi.mocked(submitGoalAnswer).mockClear()
+
+    // Q1 submits with q1 and stages q2 in pendingNext.
+    typeAnswer(await findAnswerField(), '5')
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }))
+    await screen.findByText('Nice!')
+    expect(vi.mocked(submitGoalAnswer)).toHaveBeenLastCalledWith('s1', 'c1', '5', expect.any(Number), false, 'q1')
+
+    // Advancing to Q2 applies q2 from pendingNext; stale 400 triggers resume restoring q3.
+    fireEvent.click(screen.getByRole('button', { name: 'Next →' }))
+    await screen.findByText('Q2 text')
+    typeAnswer(await findAnswerField(), '7')
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }))
+    await screen.findByText('Q2 resumed')
+    expect(vi.mocked(submitGoalAnswer)).toHaveBeenCalledWith('s1', 'c2', '7', expect.any(Number), false, 'q2')
+
+    // Submitting after stale recovery echoes the resumed token q3.
+    typeAnswer(await findAnswerField(), '8')
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }))
+    await screen.findByText('Recovered!')
+    expect(vi.mocked(submitGoalAnswer)).toHaveBeenLastCalledWith('s1', 'c2', '8', expect.any(Number), false, 'q3')
   })
 })
 

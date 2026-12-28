@@ -1321,12 +1321,14 @@ export interface GoalDiagStartRes {
   concept_id?: string
   concept_name?: string
   question?: string
+  question_token?: string
   grading_type?: string
   proof?: ProofItem
   answer_hint?: string
   answer_input_mode?: 'numeric' | 'text'
   done?: boolean
   progress?: DiagnosticProgress
+  report?: GoalPlanRes
 }
 
 export interface GoalDiagAnswerRes {
@@ -1336,6 +1338,7 @@ export interface GoalDiagAnswerRes {
   concept_id?: string
   concept_name?: string
   question?: string
+  question_token?: string
   grading_type?: string
   proof?: ProofItem
   answer_hint?: string
@@ -1404,14 +1407,25 @@ export async function submitGoalAnswer(
 	answer: string,
 	elapsed: number,
 	dontKnow?: boolean,
+	questionToken?: string,
 ): Promise<GoalDiagAnswerRes> {
+	const payload: Record<string, unknown> = {
+		session_id: sessionId,
+		concept_id: conceptId,
+		answer,
+		elapsed,
+		dont_know: dontKnow ?? false,
+	}
+	if (questionToken) {
+		payload.question_token = questionToken
+	}
 	const res = await authedFetch(`${API_BASE}/api/goal/diagnostic/answer`, {
-		// The server records each verdict in diagnostic_answers, keyed by session
-		// and concept, and replays a duplicate instead of grading twice. That
-		// makes one automatic retry safe in both cases: if the first request
-		// committed, the retry receives the stored verdict; if it never arrived,
-		// the retry is graded fresh. Without it, a single dropped packet on
-		// mobile data ended the whole run.
+		// The server records each verdict in diagnostic_answers, keyed by the
+		// per-served-question token, and replays a duplicate instead of grading
+		// twice. That makes one automatic retry safe in both cases: if the first
+		// request committed, the retry receives the stored verdict; if it never
+		// arrived, the retry is graded fresh. Without it, a single dropped packet
+		// on mobile data ended the whole run.
 		//
 		// Twelve seconds, not twenty-five: with the retry the worst case is half
 		// a minute, and learners reported the screen sitting there for "a good
@@ -1421,7 +1435,7 @@ export async function submitGoalAnswer(
 		retryAttempts: 1,
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
-		body: JSON.stringify({ session_id: sessionId, concept_id: conceptId, answer, elapsed, dont_know: dontKnow ?? false }),
+		body: JSON.stringify(payload),
 	})
 	if (!res.ok) await throwWithResponse(res, `Goal answer failed: ${res.status}`)
 	return res.json()

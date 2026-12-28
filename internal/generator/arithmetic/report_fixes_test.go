@@ -386,3 +386,57 @@ func TestTriangularIndexExplanationShowsFloorSqrtMethod(t *testing.T) {
 		t.Fatalf("triangular kp2 explanation missing floor-sqrt method: %q", p.Explanation)
 	}
 }
+
+func TestSubZerosFundraiserRaisedBelowGoal(t *testing.T) {
+	// Report 570: fundraiser raised amount could exceed the goal, yielding a
+	// negative remaining amount.
+	g := &arithBridgeGen{kind: "sub_zeros"}
+	re := regexp.MustCompile(`goal of (\d+) dollars and has raised (\d+) dollars`)
+	for i := 0; i < 300; i++ {
+		p := g.Generate(generator.GeneratorContext{KPOrdinal: 3})
+		m := re.FindStringSubmatch(p.Question)
+		if m == nil {
+			t.Fatalf("unexpected sub_zeros kp3 question: %q", p.Question)
+		}
+		goal, _ := strconv.Atoi(m[1])
+		raised, _ := strconv.Atoi(m[2])
+		if raised >= goal {
+			t.Fatalf("raised (%d) must be strictly below goal (%d): %q", raised, goal, p.Question)
+		}
+		want := goal - raised
+		got, err := strconv.Atoi(p.Answer)
+		if err != nil || got != want || got <= 0 {
+			t.Fatalf("sub_zeros answer = %q, want positive %d", p.Answer, want)
+		}
+	}
+}
+
+func TestFactorAndPrimeFactAnswerFormatsAndGrader(t *testing.T) {
+	// Report 575: primeFactGen rejects 1,37 with explicit "1 is not prime"
+	// feedback and declares a comma-separated text AnswerFormat alongside
+	// factorFindGen.
+	fg := &factorFindGen{}
+	ff := fg.AnswerFormat()
+	if ff.InputMode != "text" || !strings.Contains(strings.ToLower(ff.Hint), "comma") {
+		t.Fatalf("factorFindGen.AnswerFormat() = %+v, want comma-separated text", ff)
+	}
+
+	pg := &primeFactGen{}
+	pf := pg.AnswerFormat()
+	if pf.InputMode != "text" || !strings.Contains(strings.ToLower(pf.Hint), "comma") {
+		t.Fatalf("primeFactGen.AnswerFormat() = %+v, want comma-separated text", pf)
+	}
+
+	if res := pg.Grade("37", "1,37"); res.Correct || !strings.Contains(strings.ToLower(res.Feedback), "1 is not prime") {
+		t.Fatalf("Grade(37, 1,37) = %+v, want rejected with '1 is not prime' feedback", res)
+	}
+	if res := pg.Grade("37", "37"); !res.Correct {
+		t.Fatalf("Grade(37, 37) = %+v, want correct", res)
+	}
+	if res := pg.Grade("2,2,3", "2, 2, 3"); !res.Correct {
+		t.Fatalf("Grade(2,2,3, 2, 2, 3) = %+v, want correct", res)
+	}
+	if res := pg.Grade("2,2,3", "2,6"); res.Correct {
+		t.Fatalf("Grade(2,2,3, 2,6) = %+v, want rejected", res)
+	}
+}

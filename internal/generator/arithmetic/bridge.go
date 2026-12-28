@@ -105,7 +105,7 @@ func (g *arithBridgeGen) Generate(ctx generator.GeneratorContext) generator.Prob
 			return arithProb(o, fmt.Sprintf("%d minus a number equals %d. What is the number? (enter a number)", a, c), strconv.Itoa(a-c), fmt.Sprintf("The missing subtrahend is %d - %d = %d.", a, c, a-c))
 		default:
 			a := 100 * (3 + rand.Intn(7))
-			b := 100 + rand.Intn(700)
+			b := 11 + rand.Intn(a-20)
 			return arithProb(o, fmt.Sprintf("A fundraiser has a goal of %d dollars and has raised %d dollars. How many dollars are still needed? (enter a number)", a, b), strconv.Itoa(a-b), fmt.Sprintf("Subtract the amount raised from the goal: %d - %d = %d.", a, b, a-b))
 		}
 	case "fact_families":

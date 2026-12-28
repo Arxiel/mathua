@@ -3977,6 +3977,10 @@ func (e *Engine) DecodeDiagnosticSession(data []byte) (*diagnostic.Session, erro
 	return e.diag.Decode(data)
 }
 
+func (e *Engine) CompleteDiagnostic(s *diagnostic.Session) {
+	e.diag.Complete(s)
+}
+
 func (e *Engine) IsDiagnosticComplete(s *diagnostic.Session) bool {
 	return e.diag.IsComplete(s)
 }
@@ -4010,6 +4014,9 @@ func (e *Engine) StartGoalDiagnostic(studentID string, conceptIDs []string) (*di
 	prob, cid, err := e.diag.NextQuestion(session)
 	if err != nil {
 		return nil, nil, err
+	}
+	if prob == nil || cid == "" {
+		return session, nil, nil
 	}
 	c := e.dag.Concept(cid)
 	label := cid

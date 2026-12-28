@@ -5,6 +5,7 @@ import (
 	"math"
 	"math/rand"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -482,6 +483,13 @@ func (g *factorFindGen) Generate(ctx generator.GeneratorContext) generator.Probl
 	}
 }
 
+func (g *factorFindGen) AnswerFormat() generator.AnswerFormat {
+	return generator.AnswerFormat{
+		Hint:      "Separate factors with commas, e.g. 1, 2, 3, 6",
+		InputMode: "text",
+	}
+}
+
 func (g *factorFindGen) Grade(expected, answer string) grader.Result {
 	eSet := parseFactorSet(expected)
 	aSet := parseFactorSet(answer)
@@ -521,6 +529,60 @@ func (g *primeFactGen) Generate(ctx generator.GeneratorContext) generator.Proble
 		Explanation: fmt.Sprintf("%d = %s", n, strings.Join(fStr, " x ")),
 		Facts:       map[string]string{"n": strconv.Itoa(n), "factors": strings.Join(fStr, " × ")},
 	}
+}
+
+func (g *primeFactGen) AnswerFormat() generator.AnswerFormat {
+	return generator.AnswerFormat{
+		Hint:      "Separate prime factors with commas, smallest first, e.g. 2, 2, 3",
+		InputMode: "text",
+	}
+}
+
+func parseFactorList(s string) ([]int, bool) {
+	parts := strings.Split(s, ",")
+	var out []int
+	for _, p := range parts {
+		p = strings.TrimSpace(p)
+		if p == "" {
+			return nil, false
+		}
+		n, err := strconv.Atoi(p)
+		if err != nil {
+			return nil, false
+		}
+		out = append(out, n)
+	}
+	if len(out) == 0 {
+		return nil, false
+	}
+	return out, true
+}
+
+func (g *primeFactGen) Grade(expected, answer string) grader.Result {
+	want, okWant := parseFactorList(expected)
+	got, okGot := parseFactorList(answer)
+	if !okWant || !okGot {
+		return grader.Result{Correct: false, Score: 0, Feedback: "Enter prime factors separated by commas, e.g. 2, 2, 3"}
+	}
+	for _, v := range got {
+		if v == 1 {
+			return grader.Result{Correct: false, Score: 0, Feedback: "1 is not prime; enter only prime factors"}
+		}
+		if v < 1 {
+			return grader.Result{Correct: false, Score: 0, Feedback: "Prime factors must be greater than 1"}
+		}
+	}
+	if len(want) != len(got) {
+		return grader.Result{Correct: false, Score: 0, Feedback: "Incorrect number of factors"}
+	}
+	sort.Ints(want)
+	sort.Ints(got)
+	for i := range want {
+		if want[i] != got[i] {
+			return grader.Result{Correct: false, Score: 0, Feedback: "Incorrect"}
+		}
+	}
+	return grader.Result{Correct: true, Score: 1}
 }
 
 func primeFactors(n int) []int {

@@ -77,6 +77,10 @@ type Session struct {
 	LastProblem     *generator.Problem
 	LastConceptID   string
 	LastConceptName string
+	// QuestionSeq increments every time a question is served (including retries
+	// and re-probes), producing a unique per-served-question token so verdict
+	// replay never collides across distinct probes of the same concept.
+	QuestionSeq int
 	// prevProblem tracks the superseded pending question so a "silly
 	// mistake" retry can take the student back to it (answer responses
 	// always carry the next staged question; the voidable attempt belongs
@@ -217,6 +221,7 @@ type Snapshot struct {
 	LastProblem     *generator.Problem `json:"last_problem,omitempty"`
 	LastConceptID   string             `json:"last_concept_id"`
 	LastConceptName string             `json:"last_concept_name"`
+	QuestionSeq     int                `json:"question_seq,omitempty"`
 	PrevProblem     *generator.Problem `json:"prev_problem,omitempty"`
 	PrevConceptID   string             `json:"prev_concept_id"`
 	PrevConceptName string             `json:"prev_concept_name"`
@@ -282,6 +287,7 @@ func (s *Session) Encode() ([]byte, error) {
 		LastProblem:       s.LastProblem,
 		LastConceptID:     s.LastConceptID,
 		LastConceptName:   s.LastConceptName,
+		QuestionSeq:       s.QuestionSeq,
 		PrevProblem:       s.prevProblem,
 		PrevConceptID:     s.prevConceptID,
 		PrevConceptName:   s.prevConceptName,
@@ -346,6 +352,7 @@ func (e *Engine) Decode(data []byte) (*Session, error) {
 		LastProblem:       snap.LastProblem,
 		LastConceptID:     snap.LastConceptID,
 		LastConceptName:   snap.LastConceptName,
+		QuestionSeq:       snap.QuestionSeq,
 		prevProblem:       snap.PrevProblem,
 		prevConceptID:     snap.PrevConceptID,
 		focus:             snap.Focus,
@@ -842,6 +849,43 @@ func (e *Engine) pickByInfoGain(s *Session) string {
 	return best
 }
 
+// CurrentQuestionToken returns the unique token for the currently served
+// question, or "" if no question has been served yet.
+func (s *Session) CurrentQuestionToken() string {
+	s.Lock()
+	defer s.Unlock()
+	return s.questionTokenLocked()
+}
+
+// EnsureQuestionToken returns the current served question's token, initializing
+// sequence 1 for a pre-token persisted session that still has a pending problem.
+func (s *Session) EnsureQuestionToken() string {
+	s.Lock()
+	defer s.Unlock()
+	if s.LastProblem != nil && s.QuestionSeq <= 0 {
+		s.QuestionSeq = 1
+	}
+	return s.questionTokenLocked()
+}
+
+func (s *Session) questionTokenLocked() string {
+	if s.QuestionSeq <= 0 {
+		return ""
+	}
+	return fmt.Sprintf("q%d", s.QuestionSeq)
+}
+
+// Complete marks the session done and clears any pending question. Used when
+// no further candidate can be served so a run finishes cleanly with a report.
+func (e *Engine) Complete(s *Session) {
+	s.Lock()
+	defer s.Unlock()
+	s.State = StateDone
+	s.LastProblem = nil
+	s.LastConceptID = ""
+	s.LastConceptName = ""
+}
+
 func (e *Engine) NextQuestion(s *Session) (*generator.Problem, string, error) {
 	s.Lock()
 	defer s.Unlock()
@@ -849,71 +893,94 @@ func (e *Engine) NextQuestion(s *Session) (*generator.Problem, string, error) {
 		s.LastProblem = nil
 		return nil, "", nil
 	}
-	cid := e.prerequisiteGapLocked(s)
-	if cid == "" {
-		cid = e.pickByInfoGain(s)
-	}
-	if cid == "" {
-		// Cover exhausted: run the supplemental diagnostic for
-		// low-confidence concepts before declaring done.
-		cid = e.supplementalDiagnostic(s)
-	}
-	if cid == "" {
-		s.State = StateDone
-		s.LastProblem = nil
-		return nil, "", nil
-	}
-	var concept *concepts.Concept
-	if e.dag != nil {
-		concept = e.dag.Concept(cid)
-	}
-	if concept == nil {
-		idx := s.index(cid)
-		if idx < len(s.order) {
-			concept = s.order[idx]
+	const maxCandidateAttempts = 32
+	for attempt := 0; attempt < maxCandidateAttempts; attempt++ {
+		cid := e.prerequisiteGapLocked(s)
+		if cid == "" {
+			cid = e.pickByInfoGain(s)
 		}
-	}
-	if concept == nil {
-		s.State = StateDone
-		s.LastProblem = nil
-		return nil, "", nil
-	}
-	s.probeCounts[cid]++
-	// Vary difficulty: start low, increase on later probes.
-	difficulty := 0.3
-	if s.probeCounts[cid] >= 2 {
-		difficulty = 0.6
-	}
-	if s.probeCounts[cid] >= 3 {
-		difficulty = 0.8
-	}
-	const maxDedupDraws = 16
-	var (
-		p   generator.Problem
-		err error
-	)
-	for draw := 0; draw < maxDedupDraws; draw++ {
-		p, err = e.registry.Generate(cid, difficulty)
+		if cid == "" {
+			// Cover exhausted: run the supplemental diagnostic for
+			// low-confidence concepts before declaring done.
+			cid = e.supplementalDiagnostic(s)
+		}
+		if cid == "" {
+			s.State = StateDone
+			s.LastProblem = nil
+			s.LastConceptID = ""
+			s.LastConceptName = ""
+			return nil, "", nil
+		}
+		var concept *concepts.Concept
+		if e.dag != nil {
+			concept = e.dag.Concept(cid)
+		}
+		if concept == nil {
+			idx := s.index(cid)
+			if idx < len(s.order) {
+				concept = s.order[idx]
+			}
+		}
+		if concept == nil {
+			s.doneSet[cid] = true
+			s.supplementalCount[cid] = maxSupplementalProbes
+			continue
+		}
+		s.probeCounts[cid]++
+		// Vary difficulty: start low, increase on later probes.
+		difficulty := 0.3
+		if s.probeCounts[cid] >= 2 {
+			difficulty = 0.6
+		}
+		if s.probeCounts[cid] >= 3 {
+			difficulty = 0.8
+		}
+		const maxDedupDraws = 16
+		var (
+			p   generator.Problem
+			err error
+		)
+		for draw := 0; draw < maxDedupDraws; draw++ {
+			p, err = e.registry.Generate(cid, difficulty)
+			if err != nil {
+				break
+			}
+			if !s.seenQuestions[p.Question] {
+				break
+			}
+		}
 		if err != nil {
-			return nil, "", err
+			// Settle the failing candidate so CAT moves past it instead of
+			// returning a 500 and stranding the diagnostic run.
+			if s.probeCounts[cid] > 0 {
+				s.probeCounts[cid]--
+			}
+			s.doneSet[cid] = true
+			s.supplementalCount[cid] = maxSupplementalProbes
+			continue
 		}
-		if !s.seenQuestions[p.Question] {
-			break
+		if s.seenQuestions == nil {
+			s.seenQuestions = make(map[string]bool)
 		}
+		s.seenQuestions[p.Question] = true
+		// Keep the superseded pending question: a retry voids its attempt and
+		// takes the student back to it (responses always stage the next one).
+		s.prevProblem, s.prevConceptID, s.prevConceptName = s.LastProblem, s.LastConceptID, s.LastConceptName
+		s.LastProblem = &p
+		s.LastConceptID = cid
+		s.LastConceptName = concept.Label
+		s.QuestionSeq++
+		s.retryUsed = false
+		s.retryPending = false
+		return s.LastProblem, cid, nil
 	}
-	if s.seenQuestions == nil {
-		s.seenQuestions = make(map[string]bool)
-	}
-	s.seenQuestions[p.Question] = true
-	// Keep the superseded pending question: a retry voids its attempt and
-	// takes the student back to it (responses always stage the next one).
-	s.prevProblem, s.prevConceptID, s.prevConceptName = s.LastProblem, s.LastConceptID, s.LastConceptName
-	s.LastProblem = &p
-	s.LastConceptID = cid
-	s.LastConceptName = concept.Label
-	s.retryUsed = false
-	s.retryPending = false
-	return s.LastProblem, cid, nil
+	// Candidate fallback bound reached without finding a generatable concept:
+	// finish the run cleanly so the caller can persist and return the report.
+	s.State = StateDone
+	s.LastProblem = nil
+	s.LastConceptID = ""
+	s.LastConceptName = ""
+	return nil, "", nil
 }
 
 // retryEligibleForLocked reports whether a recorded miss looks like a slip
@@ -1007,6 +1074,7 @@ func (e *Engine) RetryServe(s *Session, conceptID string) (*generator.Problem, s
 	e.updateThetaLocked(s)
 	s.LastProblem, s.LastConceptID, s.LastConceptName = s.prevProblem, s.prevConceptID, s.prevConceptName
 	s.prevProblem, s.prevConceptID, s.prevConceptName = nil, "", ""
+	s.QuestionSeq++
 	s.retryUsed = true
 	s.retryPending = true
 	if s.retryCounts == nil {
@@ -1031,6 +1099,10 @@ func (e *Engine) SettleCurrent(s *Session) string {
 		return ""
 	}
 	s.doneSet[cid] = true
+	s.supplementalCount[cid] = maxSupplementalProbes
+	s.LastProblem = nil
+	s.LastConceptID = ""
+	s.LastConceptName = ""
 	return cid
 }
 

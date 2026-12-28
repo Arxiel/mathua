@@ -861,13 +861,14 @@ func (s *Server) handleCourseMapperDiagnostic(w http.ResponseWriter, r *http.Req
 		return
 	}
 	payload := s.withAnswerFormat(map[string]any{
-		"session_id":   session.ID,
-		"map_id":       id,
-		"concept_id":   question.ConceptID,
-		"concept_name": question.ConceptName,
-		"question":     question.Question,
-		"grading_type": s.gradingTypeOf(question.ConceptID),
-		"progress":     prog,
+		"session_id":     session.ID,
+		"map_id":         id,
+		"concept_id":     question.ConceptID,
+		"concept_name":   question.ConceptName,
+		"question":       question.Question,
+		"question_token": session.EnsureQuestionToken(),
+		"grading_type":   s.gradingTypeOf(question.ConceptID),
+		"progress":       prog,
 	}, question.ConceptID)
 	if question.Proof != nil {
 		payload["proof"] = question.Proof
@@ -891,14 +892,15 @@ func (s *Server) courseMapperDiagnosticPayload(session *diagnostic.Session, mapI
 	s.diagCreated[session.ID] = time.Now()
 	s.mu.Unlock()
 	payload := s.withAnswerFormat(map[string]any{
-		"session_id":   session.ID,
-		"map_id":       mapID,
-		"done":         false,
-		"concept_id":   cid,
-		"concept_name": name,
-		"question":     prob.Question,
-		"grading_type": s.gradingTypeOf(cid),
-		"progress":     s.eng.DiagnosticProgress(session),
+		"session_id":     session.ID,
+		"map_id":         mapID,
+		"done":           false,
+		"concept_id":     cid,
+		"concept_name":   name,
+		"question":       prob.Question,
+		"question_token": session.EnsureQuestionToken(),
+		"grading_type":   s.gradingTypeOf(cid),
+		"progress":       s.eng.DiagnosticProgress(session),
 	}, cid)
 	if p := engine.PublicProofPayload(prob.Answer); p != nil {
 		payload["proof"] = p

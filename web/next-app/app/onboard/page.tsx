@@ -157,9 +157,10 @@ export default function OnboardPage() {
   const onboardInputRef = useRef<MathFocusHandle | null>(null)
   const [question, setQuestion] = useState('')
   const conceptId = useRef('')
+  const questionToken = useRef('')
   // Next question staged from the submit response, revealed by goNext(),
   // never fetched. Cleared on advance, so double-press is a no-op.
-  const pendingNext = useRef<{ question: string; conceptId: string; conceptName: string; format: AnswerFormat; proof: ProofItem | null } | null>(null)
+  const pendingNext = useRef<{ question: string; conceptId: string; questionToken: string; conceptName: string; format: AnswerFormat; proof: ProofItem | null } | null>(null)
   // Whether the last attempt was an admitted unknown. A retry that forgets this
   // posts an empty graded answer, so the learner is marked wrong for a question
   // they said they could not answer.
@@ -289,6 +290,7 @@ export default function OnboardPage() {
     setResumeError('')
     setQuestion(res.question || '')
     conceptId.current = res.concept_id || ''
+    questionToken.current = res.question_token || ''
     questionShownAt.current = Date.now()
     setConceptName(res.concept_name || '')
     setAnswerFormat(formatForQuestion(res))
@@ -390,6 +392,7 @@ export default function OnboardPage() {
       storeStep('diagnostic')
       setQuestion(data.question || '')
       conceptId.current = data.concept_id || ''
+      questionToken.current = data.question_token || ''
       questionShownAt.current = Date.now()
       setConceptName(data.concept_name || '')
       setAnswerFormat(formatForQuestion(data))
@@ -434,7 +437,10 @@ export default function OnboardPage() {
     try {
       const answer = dontKnow ? '' : answerInput.trim()
       const elapsed = Math.max(0.5, (Date.now() - (questionShownAt.current ?? Date.now())) / 1000)
-      const data = await submitGoalAnswer(sessionId.current, conceptId.current, answer, elapsed, dontKnow)
+      const token = questionToken.current
+      const data = token
+        ? await submitGoalAnswer(sessionId.current, conceptId.current, answer, elapsed, dontKnow, token)
+        : await submitGoalAnswer(sessionId.current, conceptId.current, answer, elapsed, dontKnow)
       const correct = data.correct || false
       // An admitted unknown is not a wrong answer, so it does not get the wrong answer's words.
       // This step renders the feedback and no separate verdict line, so the label goes here.
@@ -475,7 +481,7 @@ export default function OnboardPage() {
       if (dontKnow) {
         // Cleanly advance to the next probe without holding on a dead-end feedback card
         setAccuracy(prev => ({ correct: prev.correct, total: prev.total + 1 }))
-        applyQuestion(data.question, data.concept_id || '', data.concept_name || '', formatForQuestion(data), data.proof ?? null)
+        applyQuestion(data.question, data.concept_id || '', data.concept_name || '', formatForQuestion(data), data.proof ?? null, data.question_token || '')
         setLoading(false)
         return
       }
@@ -491,6 +497,7 @@ export default function OnboardPage() {
       pendingNext.current = {
         question: data.question || '',
         conceptId: data.concept_id || '',
+        questionToken: data.question_token || '',
         conceptName: data.concept_name || '',
         format: formatForQuestion(data),
         proof: data.proof ?? null,
@@ -498,9 +505,13 @@ export default function OnboardPage() {
       setLoading(false)
     } catch (e) {
       // A stale tab or replica can still submit the question that was just
-      // superseded. Reload the current staged question from the durable run
-      // instead of leaving the learner stuck on a 400.
-      if (getErrorStatus(e) === 400 && getErrorMessage(e).includes('concept_id does not match')) {
+      // superseded. Reload the current staged question and its token from the
+      // durable run instead of leaving the learner stuck on a 400.
+      const errMsg = getErrorMessage(e)
+      if (
+        getErrorStatus(e) === 400 &&
+        (errMsg.includes('concept_id does not match') || errMsg.includes('question_token does not match'))
+      ) {
         await resumeDiagnostic(sessionId.current)
         return
       }
@@ -548,9 +559,10 @@ export default function OnboardPage() {
     }
   }
 
-  function applyQuestion(question: string, cid: string, name: string, format: AnswerFormat, proofItem: ProofItem | null = null) {
+  function applyQuestion(question: string, cid: string, name: string, format: AnswerFormat, proofItem: ProofItem | null = null, token = '') {
     setQuestion(question)
     conceptId.current = cid
+    questionToken.current = token
     questionShownAt.current = Date.now()
     setConceptName(name)
     setAnswerFormat(format)
@@ -573,6 +585,7 @@ export default function OnboardPage() {
       pendingNext.current = null
       setQuestion(data.question || '')
       conceptId.current = data.concept_id || ''
+      questionToken.current = data.question_token || ''
       questionShownAt.current = Date.now()
       setConceptName(data.concept_name || '')
       setAnswerFormat(formatForQuestion(data))
@@ -600,7 +613,7 @@ export default function OnboardPage() {
         }, 800)
         return
       }
-      applyQuestion(data.question || '', data.concept_id || '', data.concept_name || '', formatForQuestion(data), data.proof ?? null)
+      applyQuestion(data.question || '', data.concept_id || '', data.concept_name || '', formatForQuestion(data), data.proof ?? null, data.question_token || '')
     } catch (e) {
       setSubmitError(toSubmitError(e, 'Failed to skip question.'))
     } finally {
@@ -627,7 +640,7 @@ export default function OnboardPage() {
     const staged = pendingNext.current
     if (!staged) return
     pendingNext.current = null
-    applyQuestion(staged.question, staged.conceptId, staged.conceptName, staged.format, staged.proof)
+    applyQuestion(staged.question, staged.conceptId, staged.conceptName, staged.format, staged.proof, staged.questionToken)
   }
 
   // Keyboard flow: put the cursor back in the answer box whenever a fresh

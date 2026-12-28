@@ -1,12 +1,15 @@
 package fractions
 
 import (
+	"encoding/json"
+	"os"
 	"regexp"
 	"strconv"
 	"strings"
 	"testing"
 
 	"github.com/chuma-beep/mathua/internal/generator"
+	"github.com/chuma-beep/mathua/internal/solutions"
 )
 
 // Report 462: the question printed 4/10, 3/10 and 4/10, so "which is largest"
@@ -130,6 +133,47 @@ func TestFractionEstimateCountsCloserToOne(t *testing.T) {
 		}
 		if !strings.Contains(p.Explanation, "3/4") {
 			t.Fatalf("explanation does not state the midpoint: %q", p.Explanation)
+		}
+	}
+}
+
+// Report 571: frac.concept.equal_parts schema uses optional d, s, n and w steps
+// so all three knowledge-point shapes render accurate explanations with no
+// missing facts.
+func TestEqualPartsSolutionSchemaRendersAllThreeKPShapes(t *testing.T) {
+	raw, err := os.ReadFile("../../../data/lessons/solutions/frac.concept.equal_parts.json")
+	if err != nil {
+		t.Fatalf("read equal_parts schema: %v", err)
+	}
+	var schema solutions.Schema
+	if err := json.Unmarshal(raw, &schema); err != nil {
+		t.Fatalf("unmarshal equal_parts schema: %v", err)
+	}
+	for kp := 1; kp <= 3; kp++ {
+		p := w10EqualParts(kp)
+		if missing := solutions.Missing(&schema, p.Facts); len(missing) > 0 {
+			t.Fatalf("kp%d missing facts %v (facts=%v)", kp, missing, p.Facts)
+		}
+		rendered, missing := solutions.Render(&schema, p.Facts)
+		if len(missing) > 0 || rendered == "" {
+			t.Fatalf("kp%d render failed: rendered=%q missing=%v", kp, rendered, missing)
+		}
+		if !strings.Contains(rendered, p.Answer) {
+			t.Fatalf("kp%d rendered solution missing answer %q: %q", kp, p.Answer, rendered)
+		}
+		switch kp {
+		case 1:
+			if !strings.Contains(rendered, p.Facts["d"]) || strings.Contains(rendered, "shaded") || strings.Contains(rendered, "Multiply") {
+				t.Fatalf("kp1 rendered wrong shape: %q", rendered)
+			}
+		case 2:
+			if !strings.Contains(rendered, p.Facts["d"]) || !strings.Contains(rendered, p.Facts["s"]) || !strings.Contains(rendered, "unshaded") {
+				t.Fatalf("kp2 rendered wrong shape: %q", rendered)
+			}
+		case 3:
+			if !strings.Contains(rendered, p.Facts["n"]) || !strings.Contains(rendered, p.Facts["w"]) || !strings.Contains(rendered, "wholes") {
+				t.Fatalf("kp3 rendered wrong shape: %q", rendered)
+			}
 		}
 	}
 }

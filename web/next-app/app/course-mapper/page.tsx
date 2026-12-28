@@ -1170,6 +1170,7 @@ export default function CourseMapperPage() {
         concept_id: res.concept_id,
         concept_name: res.concept_name,
         question: res.question,
+        question_token: res.question_token,
         grading_type: res.grading_type,
         proof: res.proof,
         answer_hint: res.answer_hint,
@@ -1201,7 +1202,9 @@ export default function CourseMapperPage() {
     setDiagError('')
     try {
       const elapsed = Math.max(0.5, (Date.now() - diagStartedAt) / 1000)
-      const res: GoalDiagAnswerRes = await submitGoalAnswer(diagSession, diagQuestion.concept_id, answer, elapsed)
+      const res: GoalDiagAnswerRes = diagQuestion.question_token
+        ? await submitGoalAnswer(diagSession, diagQuestion.concept_id, answer, elapsed, false, diagQuestion.question_token)
+        : await submitGoalAnswer(diagSession, diagQuestion.concept_id, answer, elapsed)
       if (res.done) {
         setDiagDone(true)
         setDiagProgress(res.progress ?? null)
@@ -1216,6 +1219,7 @@ export default function CourseMapperPage() {
         concept_id: res.concept_id,
         concept_name: res.concept_name,
         question: res.question,
+        question_token: res.question_token,
         grading_type: res.grading_type,
         proof: res.proof,
         answer_hint: res.answer_hint,
