@@ -216,18 +216,24 @@ type Server struct {
 	opsHistoryPrev    operationProcessCounters
 	opsHistoryPrevSet bool
 	opsHistoryReplica string
-	analyticsCache    *adminAnalyticsCache
-	authLimiter       *rateLimiter
-	authEmailLimiter  *rateLimiter
-	anonReportLimiter *rateLimiter
-	cspLimiter        *rateLimiter
-	aiLimiter         *rateLimiter
-	mcpLimiter        *rateLimiter
-	writeLimiter      *rateLimiter
-	shareLimiter      *rateLimiter
-	slowConcurrency   *userConcurrencyGuard
-	cache             cache.Store
-	loadtestMode      bool
+	wrappedMatMu      sync.Mutex
+	wrappedMatRuns    map[int]*wrappedMaterializationRun
+	// wrappedMatSyncWait bounds how long Wrapped freeze, publish and video
+	// batch handlers wait for bulk snapshot materialization before returning
+	// while workers finish in the background. Zero defaults to 8 seconds.
+	wrappedMatSyncWait time.Duration
+	analyticsCache     *adminAnalyticsCache
+	authLimiter        *rateLimiter
+	authEmailLimiter   *rateLimiter
+	anonReportLimiter  *rateLimiter
+	cspLimiter         *rateLimiter
+	aiLimiter          *rateLimiter
+	mcpLimiter         *rateLimiter
+	writeLimiter       *rateLimiter
+	shareLimiter       *rateLimiter
+	slowConcurrency    *userConcurrencyGuard
+	cache              cache.Store
+	loadtestMode       bool
 	// meter and quota are optional. Without them every route keeps working;
 	// metering is an observer, not a dependency of the learning loop.
 	meter          *metering.Meter

@@ -468,6 +468,7 @@ export interface AdminWrappedOverview {
   campaigns: WrappedCampaignMeta[]
   coverage: AdminWrappedCoverage
   cohort: AdminWrappedCohortSummary | null
+  materialization?: AdminWrappedMaterializationResult | null
   leaderboard_history: {
     started_at: string
     records: AdminLeaderboardRecord[]
@@ -552,11 +553,18 @@ export async function getAdminWrapped(year = 2026): Promise<AdminWrappedOverview
 }
 
 export interface AdminWrappedMaterializationResult {
+  year?: number
+  calculation_version?: number
+  running?: boolean
+  in_progress?: boolean
   candidates: number
+  processed?: number
   materialized: number
   skipped_current: number
   skipped_ineligible: number
   failed: number
+  started_at?: string
+  finished_at?: string
 }
 
 export async function freezeAdminWrapped(year: number, refreeze = false): Promise<{
@@ -587,7 +595,10 @@ export async function publishAdminWrapped(
   year: number,
   published?: boolean,
   featuredInNav?: boolean,
-): Promise<{ campaign: WrappedCampaignMeta }> {
+): Promise<{
+  campaign: WrappedCampaignMeta
+  materialization?: AdminWrappedMaterializationResult
+}> {
   const body: { year: number; published?: boolean; featured_in_nav?: boolean } = { year }
   if (published !== undefined) body.published = published
   if (featuredInNav !== undefined) body.featured_in_nav = featuredInNav
@@ -599,7 +610,10 @@ export async function publishAdminWrapped(
     timeoutMs: 5 * 60 * 1000,
   })
   if (!res.ok) throw await readAPIError(res, 'Could not update publication status')
-  return (await res.json()) as { campaign: WrappedCampaignMeta }
+  return (await res.json()) as {
+    campaign: WrappedCampaignMeta
+    materialization?: AdminWrappedMaterializationResult
+  }
 }
 
 export async function previewAdminWrapped(year: number, query: string): Promise<{

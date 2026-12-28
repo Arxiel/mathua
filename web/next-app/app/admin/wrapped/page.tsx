@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import AdminShell from '@/components/admin/AdminShell'
 import { Close } from '@/components/icons'
@@ -85,17 +85,27 @@ export default function AdminWrappedPage() {
   const [corrValue, setCorrValue] = useState('')
   const [corrReason, setCorrReason] = useState('')
 
+  const mountedRef = useRef(true)
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
+
   const load = useCallback(async (targetYear: number) => {
     setLoading(true)
     setError('')
     try {
       const data = await getAdminWrapped(targetYear)
+      if (!mountedRef.current) return
       setOverview(data)
     } catch (e) {
+      if (!mountedRef.current) return
       setError(getErrorMessage(e))
       setOverview(null)
     } finally {
-      setLoading(false)
+      if (mountedRef.current) setLoading(false)
     }
   }, [])
 
@@ -106,6 +116,7 @@ export default function AdminWrappedPage() {
   const refreshOverview = useCallback(async (targetYear: number) => {
     try {
       const data = await getAdminWrapped(targetYear)
+      if (!mountedRef.current) return
       setOverview(data)
     } catch {
       // Keep the last known overview; the action error stays visible.
@@ -117,18 +128,29 @@ export default function AdminWrappedPage() {
     setVideoError('')
     try {
       const res = await getAdminWrappedVideos(targetYear, filmVersion, 100)
+      if (!mountedRef.current) return
       setVideoCoverage(res)
     } catch (e) {
+      if (!mountedRef.current) return
       setVideoError(getErrorMessage(e))
       setVideoCoverage(null)
     } finally {
-      setVideoLoading(false)
+      if (mountedRef.current) setVideoLoading(false)
     }
   }, [])
 
   useEffect(() => {
     if (!meLoading) void loadVideos(year, 1)
   }, [loadVideos, meLoading, year])
+
+  const materializationRunning = Boolean(overview?.materialization?.running)
+  useEffect(() => {
+    if (!materializationRunning) return
+    const timer = window.setInterval(() => {
+      void refreshOverview(year)
+    }, 3000)
+    return () => window.clearInterval(timer)
+  }, [materializationRunning, refreshOverview, year])
 
   const handleRenderVideo = async (event: { preventDefault: () => void }) => {
     event.preventDefault()
@@ -215,8 +237,13 @@ export default function AdminWrappedPage() {
     try {
       const res = await freezeAdminWrapped(year, refreeze)
       setConfirmRefreeze(false)
+      const matNote = res.materialization
+        ? res.materialization.in_progress
+          ? ` Materializing snapshots in the background (${res.materialization.processed ?? res.materialization.materialized}/${res.materialization.candidates} processed).`
+          : ` Materialized ${res.materialization.materialized} snapshot(s) across ${res.materialization.candidates} active learner(s).`
+        : ''
       setStatusMessage(
-        `Frozen ${year} at v${res.campaign.calculation_version}: ${res.ranked_learners} ranked learners, ${res.eligible_learners} eligible and ${res.annual_titles_awarded} annual title(s) awarded.${res.materialization ? ` Materialized ${res.materialization.materialized} snapshot(s) across ${res.materialization.candidates} active learner(s).` : ''}`
+        `Frozen ${year} at v${res.campaign.calculation_version}: ${res.ranked_learners} ranked learners, ${res.eligible_learners} eligible and ${res.annual_titles_awarded} annual title(s) awarded.${matNote}`
       )
       await load(year)
     } catch (e) {
@@ -234,10 +261,14 @@ export default function AdminWrappedPage() {
     setStatusMessage('')
     try {
       const nextPublished = !isPublished
-      await publishAdminWrapped(year, nextPublished)
+      const res = await publishAdminWrapped(year, nextPublished)
+      const matNote =
+        nextPublished && res.materialization?.in_progress
+          ? ` Remaining snapshots are materializing in the background (${res.materialization.processed ?? res.materialization.materialized}/${res.materialization.candidates} processed).`
+          : ''
       setStatusMessage(
         nextPublished
-          ? `Mathua Wrapped ${year} is now published for learners.`
+          ? `Mathua Wrapped ${year} is now published for learners.${matNote}`
           : `Mathua Wrapped ${year} was unpublished and returned to draft state.`
       )
       await load(year)
@@ -536,6 +567,14 @@ export default function AdminWrappedPage() {
                       Published {formatTimestamp(campaign.published_at)}
                       {campaign.published_by ? ` by ${campaign.published_by}` : ''}
                       {isPublished ? (isFeaturedInNav ? ' · Featured in sidebar' : ' · Off-season (archived on /profile)') : ''}
+                    </p>
+                  )}
+                  {overview.materialization?.running && (
+                    <p role="status" className="mt-2 border border-mathua-blue bg-mathua-bg px-2.5 py-1.5 font-mono text-[11px] text-mathua-blue break-words">
+                      Materializing v{overview.materialization.calculation_version ?? campaign?.calculation_version ?? 1} snapshots in background:{' '}
+                      {overview.materialization.processed ?? 0} / {overview.materialization.candidates} processed (
+                      {overview.materialization.materialized} updated, {overview.materialization.skipped_current} current,{' '}
+                      {overview.materialization.failed} failed)
                     </p>
                   )}
                 </div>
