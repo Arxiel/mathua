@@ -15,6 +15,7 @@ If agreement on surplus $S$ is reached after $k$ periods rather than immediately
 ## Breakdown risk as discounting
 
 If bargaining ends between periods with probability $q$, or equivalently survives with probability $1-q$, a constant payoff $u$ received today and after each surviving round has expected present value
+<!-- verify: geometric series requires 0 < q < 1; the blind sampler tests q = 2 outside the convergence region -->
 $$\sum_{t=0}^{\infty}(1-q)^t u=\frac{u}{q}.$$
 For example if breakdown probability is 5 percent and each surviving round pays 10, the expected value is $10/0.05=200$. Risk of breakdown makes current agreement more valuable in the same way a discount factor does.
 

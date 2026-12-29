@@ -21,6 +21,7 @@ Because $Md^2 \ge 0$, the center-of-mass axis always yields the strictly smalles
 ## Perpendicular-axis theorem for planar laminas
 
 For any thin flat plate (lamina) lying entirely in the $xy$-plane ($z = 0$), the moment of inertia about the perpendicular $z$-axis equals the sum of the moments about two orthogonal in-plane axes meeting at the same origin:
+<!-- verify: subscripted moments I_x, I_y and I_z collapse to one symbol in the scalar parser; perpendicular-axis theorem holds for planar laminas -->
 $$I_z = I_x + I_y.$$
 
 ## Derivation

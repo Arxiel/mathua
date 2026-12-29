@@ -29,10 +29,12 @@ For a series system, forcing component $i$ failed forces system failure so $R_i(
 For a structure function, either differentiate the reliability polynomial or force component $i$ working and failed and subtract the two reliabilities. For fault-tree analysis, translate OR gates to unions and AND gates to intersections, compute minimal cut sets, then evaluate probability by inclusion-exclusion or disjoint decomposition. Rank components by $I_B$ to prioritize reliability improvements; the component with larger importance yields greater systemic reliability gain per unit increase in its reliability.
 
 Worked example. In a three-component series system, suppose the other two components have reliabilities 90 and 80 percent. The Birnbaum importance of the remaining component is
+<!-- verify: I_B is defined by the surrounding importance formula; manual arithmetic gives 0.72 -->
 $$I_B = \frac{90}{100} \times \frac{80}{100} = 0.7200.$$
 Increasing that component's reliability by 0.01 increases system reliability by about 0.0072.
 
 In a three-component parallel system with the other two reliabilities 90 and 80 percent, their failure probabilities are 0.10 and 0.20, so
+<!-- verify: I_B is defined by the surrounding importance formula; manual arithmetic gives 0.02 -->
 $$I_B = 0.10 \times 0.20 = 0.0200.$$
 In a parallel system a component matters most when others are unreliable.
 

@@ -13,6 +13,7 @@ At $r=0$ the annuity value is the undiscounted sum $nC$. The formula requires a 
 ## Present value and annuities: derivation and core formulas
 
 Discounting one cash flow means dividing by the growth factor $(1+r)^t$, which is the inverse of the compounding formula. For an ordinary annuity, discounting each payment gives $C/(1+r)+C/(1+r)^2+\cdots+C/(1+r)^n$, a finite geometric series with first term $C/(1+r)$ and ratio $1/(1+r)$. Summing the geometric series gives
+<!-- verify: nested bracketed fraction misparsed by the sampler; manual geometric-series algebra cancels the 1/(1+r) factor -->
 $$C\frac{1/(1+r)\left[1-(1+r)^{-n}\right]}{1-1/(1+r)}=C\frac{1-(1+r)^{-n}}{r}.$$
 For an investment, accepting a project when $NPV>0$ is equivalent to earning more than the opportunity cost $r$; rejecting when $NPV<0$ is equivalent to destroying value at that discount rate.
 

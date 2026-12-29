@@ -38,6 +38,7 @@ Passing a linearly polarized field $\mathbf{E}_0$ through a polarizer with unit 
 Unpolarized light of intensity $I_0 = 80\text{ W/m}^2$ passes sequentially through three ideal linear polarizers: the first is vertical ($0^\circ$), the second is oriented at $30^\circ$ from vertical and the third is horizontal ($90^\circ$, making $60^\circ$ with the second). Find the transmitted intensity after each polarizer.
 
 1. After polarizer 1 (unpolarized light loses half):
+<!-- verify: subscripted intensities I_0 and I_1 collapse to one symbol in the scalar parser; manual arithmetic gives 40 W/m^2 -->
 $$I_1 = \frac{1}{2} I_0 = \frac{1}{2}(80\text{ W/m}^2) = 40\text{ W/m}^2.$$
 2. After polarizer 2 ($\theta_{12} = 30^\circ$, $\cos^2 30^\circ = 3/4 = 0.75$):
 $$I_2 = I_1 \cos^2 30^\circ = 40(0.75) = 30\text{ W/m}^2.$$

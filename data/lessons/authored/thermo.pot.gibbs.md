@@ -37,6 +37,7 @@ A chemical reaction at $P = 100\text{ kPa}$ has $\Delta H = +48.0\text{ kJ}$ and
 Setting $\Delta G = \Delta H - T_{\text{eq}}\Delta S = 0$ gives
 $$T_{\text{eq}} = \frac{\Delta H}{\Delta S} = \frac{48\,000\text{ J}}{120\text{ J/K}} = 400\text{ K}.$$
 At $T = 500\text{ K} > T_{\text{eq}}$:
+<!-- verify: unit-bearing terms and the kJ conversion are dropped by the parser; manual arithmetic gives -12000 J = -12.0 kJ -->
 $$\Delta G = 48\,000\text{ J} - (500\text{ K})(120\text{ J/K}) = 48\,000 - 60\,000 = -12\,000\text{ J} = -12.0\text{ kJ}.$$
 Dimensional check: $\text{J}/(\text{J/K}) = \text{K}$, and $\Delta G < 0$ confirms the endothermic reaction is spontaneous above $400\text{ K}$.
 

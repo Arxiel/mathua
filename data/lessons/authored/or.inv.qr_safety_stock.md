@@ -29,6 +29,7 @@ $$SS = 2 \times 9 \times \sqrt{4} = 2 \times 9 \times 2 = 36 \text{ units}.$$
 If mean demand is $d = 50$ units per period, the reorder point is
 $$R = 50 \times 4 + 36 = 200 + 36 = 236 \text{ units}.$$
 If the order quantity is $Q = 400$ units, average inventory is
+<!-- verify: unit suffix and subscripted average-inventory symbol confuse the parser; manual arithmetic gives 236 units -->
 $$I_{\text{avg}} = \frac{400}{2} + 36 = 236 \text{ units}.$$
 The coincidence with the numerical reorder point is incidental to these numbers; $R$ and average inventory are distinct quantities.
 
