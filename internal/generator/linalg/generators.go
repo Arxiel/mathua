@@ -234,27 +234,101 @@ func vectorOperationProblem(ctx generator.GeneratorContext) generator.Problem {
 
 type vectorAddGen struct{}
 
+// Generate asks for a whole result vector. Each tier adds structure: a sum or a
+// single scaling in two dimensions, then a difference or a scaled vector plus
+// another, then a linear combination with two scalars in three dimensions.
+// Components are never zero and the result is never the zero vector.
 func (g *vectorAddGen) Generate(ctx generator.GeneratorContext) generator.Problem {
-	scale := int(1 + ctx.Difficulty*5)
-	a, b := rand.Intn(max(1, scale*2))-scale, rand.Intn(max(1, scale*2))-scale
-	c, d := rand.Intn(max(1, scale*2))-scale, rand.Intn(max(1, scale*2))-scale
-	if rand.Intn(2) == 0 {
-		sumX, sumY := a+c, b+d
+	tier := mathutil.DifficultyTier(ctx.Difficulty)
+	bound := 5 + tier*2
+	dim := 2
+	if tier >= 2 {
+		dim = 3
+	}
+	for attempt := 0; ; attempt++ {
+		var coefs []int
+		switch {
+		case tier >= 2:
+			coefs = []int{signed(smallInt(2, 4)), signed(smallInt(2, 4))}
+		case rand.Intn(2) == 0:
+			if tier == 0 {
+				coefs = []int{1, 1}
+			} else {
+				coefs = []int{1, -1}
+			}
+		case tier == 0:
+			coefs = []int{signed(smallInt(2, 4))}
+		default:
+			coefs = []int{signed(smallInt(2, 4)), 1}
+		}
+
+		vecs := make([][]int, len(coefs))
+		for i := range vecs {
+			vecs[i] = make([]int, dim)
+			for j := range vecs[i] {
+				vecs[i][j] = signed(smallInt(1, bound))
+			}
+		}
+
+		result := make([]int, dim)
+		steps := make([]string, dim)
+		zero := true
+		for j := range result {
+			parts := make([]string, len(coefs))
+			for i, k := range coefs {
+				result[j] += k * vecs[i][j]
+				parts[i] = fmt.Sprintf("(%d)(%d)", k, vecs[i][j])
+			}
+			zero = zero && result[j] == 0
+			steps[j] = fmt.Sprintf("Component %d: \\(%s = %d\\).", j+1, strings.Join(parts, " + "), result[j])
+		}
+
+		var expr strings.Builder
+		for i, k := range coefs {
+			if i > 0 {
+				if k < 0 {
+					expr.WriteString(" - ")
+					k = -k
+				} else {
+					expr.WriteString(" + ")
+				}
+			}
+			switch {
+			case len(coefs) == 1:
+				fmt.Fprintf(&expr, "%d \\cdot ", k)
+			case k != 1:
+				fmt.Fprintf(&expr, "%d", k)
+			}
+			expr.WriteString(formatVector(vecs[i]))
+		}
+
+		answer := formatVector(result)
+		// u - v equals v when u = 2v, which would print the answer in the question.
+		if (zero || strings.Contains(expr.String(), answer)) && retryable(attempt) {
+			continue
+		}
 		return generator.Problem{
-			Question:    fmt.Sprintf("Add vectors: \\((%d,%d) + (%d,%d) =\\) ?", a, b, c, d),
-			Answer:      fmt.Sprintf("(%d,%d)", sumX, sumY),
-			Explanation: fmt.Sprintf("(%d,%d) + (%d,%d) = (%d,%d)", a, b, c, d, sumX, sumY),
+			Question:    fmt.Sprintf("Compute the vector \\(%s\\).", expr.String()),
+			Answer:      answer,
+			Explanation: fmt.Sprintf("Work one component at a time.\n%s\nSo \\(%s = %s\\).", strings.Join(steps, "\n"), expr.String(), answer),
 		}
 	}
-	scalar := rand.Intn(max(1, scale)) + 2
+}
+
+// signed returns n or -n with equal probability.
+func signed(n int) int {
 	if rand.Intn(2) == 0 {
-		scalar = -scalar
+		return -n
 	}
-	return generator.Problem{
-		Question:    fmt.Sprintf("Compute scalar multiplication: \\(%d \\cdot (%d,%d) =\\) ?", scalar, a, b),
-		Answer:      fmt.Sprintf("(%d,%d)", scalar*a, scalar*b),
-		Explanation: fmt.Sprintf("%d * (%d,%d) = (%d,%d)", scalar, a, b, scalar*a, scalar*b),
+	return n
+}
+
+func formatVector(v []int) string {
+	parts := make([]string, len(v))
+	for i, x := range v {
+		parts[i] = strconv.Itoa(x)
 	}
+	return "(" + strings.Join(parts, ",") + ")"
 }
 
 type vectorDotGen struct{}

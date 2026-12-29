@@ -2,6 +2,7 @@ package linalg
 
 import (
 	"math/rand"
+	"regexp"
 	"strconv"
 	"strings"
 	"testing"
@@ -124,6 +125,56 @@ func TestRandomMatrixCoefficientsAreNonsingular(t *testing.T) {
 		a, b, c, d := randomMatrixCoefficients(scale)
 		if a*d-b*c == 0 {
 			t.Fatalf("singular matrix from scale %d: [[%d,%d],[%d,%d]]", scale, a, b, c, d)
+		}
+	}
+}
+
+// The answer key is recomputed from the rendered question, so the test does not
+// share arithmetic with the generator.
+func TestVectorAddGenAnswerKey(t *testing.T) {
+	g := &vectorAddGen{}
+	termRe := regexp.MustCompile(`([+-])?\s*(\d*)(?: \\cdot )?\(([-\d,]+)\)`)
+	for _, difficulty := range []float64{0, 0.2, 0.5, 0.8, 1} {
+		for i := 0; i < 500; i++ {
+			p := g.Generate(generator.GeneratorContext{Difficulty: difficulty})
+			expr := strings.TrimSuffix(strings.TrimPrefix(p.Question, `Compute the vector \(`), `\).`)
+			// A leading minus belongs to the first coefficient.
+			var want []int
+			for _, m := range termRe.FindAllStringSubmatch(expr, -1) {
+				k := 1
+				if m[2] != "" {
+					k, _ = strconv.Atoi(m[2])
+				}
+				if m[1] == "-" {
+					k = -k
+				}
+				parts := strings.Split(m[3], ",")
+				if want == nil {
+					want = make([]int, len(parts))
+				}
+				if len(parts) != len(want) {
+					t.Fatalf("mixed dimensions: %q", p.Question)
+				}
+				for j, part := range parts {
+					x, err := strconv.Atoi(part)
+					if err != nil || x == 0 {
+						t.Fatalf("bad or zero component %q: %q", part, p.Question)
+					}
+					want[j] += k * x
+				}
+			}
+			if len(want) == 0 {
+				t.Fatalf("could not parse question: %q", p.Question)
+			}
+			if got := formatVector(want); got != p.Answer {
+				t.Fatalf("answer %q, want %q: %q", p.Answer, got, p.Question)
+			}
+			if strings.Trim(p.Answer, "(0,)") == "" {
+				t.Fatalf("zero-vector answer: %q", p.Question)
+			}
+			if !strings.Contains(p.Explanation, expr+" = "+p.Answer) {
+				t.Fatalf("explanation does not match instance: %q", p.Explanation)
+			}
 		}
 	}
 }
