@@ -200,17 +200,19 @@ func huffCost(weights []int) int {
 
 func lz78Phrases(s string) int {
 	dict := map[string]bool{}
-	cur := ""
+	runes := []rune(s)
+	cur := make([]rune, 0, len(runes))
 	phrases := 0
-	for i := 0; i < len(s); i++ {
-		cur += string(s[i])
-		if !dict[cur] {
-			dict[cur] = true
+	for _, r := range runes {
+		cur = append(cur, r)
+		key := string(cur)
+		if !dict[key] {
+			dict[key] = true
 			phrases++
-			cur = ""
+			cur = cur[:0]
 		}
 	}
-	if cur != "" {
+	if len(cur) > 0 {
 		phrases++
 	}
 	return phrases

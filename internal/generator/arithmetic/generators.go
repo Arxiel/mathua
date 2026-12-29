@@ -547,10 +547,8 @@ func parseFactorInt(s string) (int, bool) {
 		return 0, false
 	}
 	intPart, fracPart := s[:dot], s[dot+1:]
-	for i := 0; i < len(fracPart); i++ {
-		if fracPart[i] != '0' {
-			return 0, false
-		}
+	if strings.Trim(fracPart, "0") != "" {
+		return 0, false
 	}
 	n, err := strconv.Atoi(intPart)
 	if err != nil {
