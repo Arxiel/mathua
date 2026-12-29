@@ -158,7 +158,7 @@ func genPolicyIteration(kp int) generator.Problem {
 		return mkF2("pi_advantage_comparison", kp, q, adv, ex, map[string]int{"r1": r1, "V1": V1, "r2": r2, "V2": V2, "b": b}, "reward")
 	default:
 		A := limit(2, 8)
-		S := limit(2, 18)
+		S := limit(2, 17)
 		ctx := pickStr([]string{"robot controller", "pricing policy", "maintenance scheduler", "routing policy", "inventory controller", "machine replacement", "call routing", "energy dispatch", "treatment plan", "advertising policy"})
 		count := powInt(A, S)
 		q := fmt.Sprintf("A finite discounted MDP has %d states and %d actions available in every state, with a %s driven by a stationary deterministic policy. How many deterministic stationary policies exist?", S, A, ctx)

@@ -754,7 +754,7 @@ func generateKind(kind string, kp int) generator.Problem {
 		ex := fmt.Sprintf("The coproduct in sets is the disjoint union. The %d sets each of size %d contribute %d times %d = %d elements.", n, k, n, k, ans)
 		return mk(kind, kp, question, ans, ex, map[string]int{"n": n, "k": k})
 	case "coproduct_set_maps":
-		n, k, m := limit(2, 5), limit(2, 5), limit(2, 5)
+		n, k, m := limit(2, 4), limit(2, 4), limit(2, 5)
 		ans := ipow(m, k*n)
 		question := fmt.Sprintf("In the category of sets, how many functions go from a coproduct of %d sets each of cardinality %d into an %d-element set?", n, k, m)
 		ex := fmt.Sprintf("The coproduct has %d times %d = %d elements. Each element of the coproduct chooses one of the %d images independently, giving %d to the %d = %d functions.", n, k, n*k, m, m, n*k, ans)
@@ -873,7 +873,7 @@ func generateKind(kind string, kp int) generator.Problem {
 		ex := fmt.Sprintf("The limit of a discrete diagram of sets is their product. Choosing one of the %d elements from each of the %d sets gives %d to the %d = %d elements.", k, n, k, n, ans)
 		return mk(kind, kp, question, ans, ex, map[string]int{"n": n, "k": k})
 	case "colimit_discrete_apex":
-		n, k, a := limit(2, 5), limit(2, 5), limit(2, 5)
+		n, k, a := limit(2, 4), limit(2, 4), limit(2, 5)
 		ans := ipow(a, k*n)
 		question := fmt.Sprintf("In the category of sets consider a discrete diagram of %d sets each of cardinality %d. How many cocones from this diagram into a %d-element apex are there?", n, k, a)
 		ex := fmt.Sprintf("A cocone is a family of maps from each of the %d diagram sets into the apex. Each map has %d to the %d choices, and the %d choices are independent, giving %d to the %d = %d cocones.", n, a, k, n, a, k*n, ans)
