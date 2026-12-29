@@ -18,7 +18,7 @@ The tank is assumed large so surface velocity is negligible and pressure at both
 
 A Venturi meter narrows a pipe from inlet diameter $d_1$ to throat diameter $d_2$. Bernoulli between inlet and throat plus continuity gives the ideal volumetric flow rate
 $$Q = A_2\sqrt{\frac{2\Delta p}{\rho(1-(A_2/A_1)^2)}},\qquad A_i = \frac{\pi d_i^2}{4}.$$
-With $d_1 = 100\text{ mm}$, $d_2 = 50\text{ mm}$, $\Delta p = 20\text{ kPa}$ and water density $1000\text{ kg/m}^3$, the area ratio is $A_2/A_1 = (50/100)^2 = 0.25$ and $A_2 = 1.963\times10^{-3}\text{ m}^2$. The ideal flow rate is 12.83\text{ L/s}. A real meter applies a discharge coefficient below one because of viscous losses and non-uniform profiles.
+With $d_1 = 100\text{ mm}$, $d_2 = 50\text{ mm}$, $\Delta p = 20\text{ kPa}$ and water density $1000\text{ kg/m}^3$, the area ratio is $A_2/A_1 = (50/100)^2 = 0.25$ and $A_2 = 1.963\times10^{-3}\text{ m}^2$. The ideal flow rate is $12.83\text{ L/s}$. A real meter applies a discharge coefficient below one because of viscous losses and non-uniform profiles.
 
 ## Definitions and governing equations
 

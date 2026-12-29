@@ -175,7 +175,7 @@ func recomputeIndependent(t *testing.T, facts map[string]string) string {
 	case "pert_z_score":
 		mean := (gf("a") + 4*gf("m") + gf("b")) / 6.0
 		sd := (gf("b") - gf("a")) / 6.0
-		return refFmt((gf("T") - mean) / sd, 2)
+		return refFmt((gf("T")-mean)/sd, 2)
 	case "crash_linear_cost":
 		return strconv.Itoa(g("normalCost") + g("c")*g("x"))
 	case "crash_slope":

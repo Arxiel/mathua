@@ -517,10 +517,10 @@ func recomputeIndependent(t *testing.T, facts map[string]string) (float64, bool)
 		return flt(float64(gi("q")) / (1.0 - a*a))
 	case "hinf_care_scalar":
 		a, b, q, r := gi("a"), gi("b"), gi("q"), gi("r")
-		return flt((float64(r)/float64(b*b)) * (-float64(a) + math.Sqrt(float64(a*a)+float64(b*b*q)/float64(r))))
+		return flt((float64(r) / float64(b*b)) * (-float64(a) + math.Sqrt(float64(a*a)+float64(b*b*q)/float64(r))))
 	case "hinf_kalman_var":
 		a, c, q, r := gi("a"), gi("c"), gi("q"), gi("r")
-		return flt((float64(r)/float64(c*c)) * (-float64(a) + math.Sqrt(float64(a*a)+float64(c*c*q)/float64(r))))
+		return flt((float64(r) / float64(c*c)) * (-float64(a) + math.Sqrt(float64(a*a)+float64(c*c*q)/float64(r))))
 	case "hinf_uncertainty_limit":
 		return flt(1.0 / gf("Ms"))
 	}

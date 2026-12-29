@@ -273,7 +273,7 @@ var extensiveFormConcepts = []concept{
 				derive: func(p map[string]int) {
 					gap := p["gap"]
 					p["d"] = p["p"] + gap
-					p["c"] = p["p"] + (p["off"]%(gap-1)) + 1
+					p["c"] = p["p"] + (p["off"] % (gap - 1)) + 1
 					del(p, "gap", "off")
 				},
 				compute: func(p map[string]int) int {

@@ -4,7 +4,7 @@ Observability asks whether the internal state of a linear system can be reconstr
 
 ## Definition
 
-A pair $(A,C)$ is observable when knowledge of the output $y(t)=Cx(t)$ plus input over a finite interval determines the initial state uniquely. The observability matrix is $O=\begin{pmatrix}C\\CA\\\vdots\\CA^{n-1}\end{pmatrix}$ and the system is observable if and only if $\operatorname{rank}(O)=n$. The unobservable subspace is the nullspace of $O$. The dual system has state matrix $A^T$ and input matrix $C^T$, and observability of $(A,C)$ equals controllability of $(A^T,C^T)$. The observability Gramian $W_o=\int_0^{\infty}e^{A^Tt}C^TCe^{At}\,dt$ is positive definite exactly when the pair is observable for stable $A$ and solves $A^TW_o+W_oA+C^TC=0$.
+A pair $(A,C)$ is observable when knowledge of the output $y(t)=Cx(t)$ plus input over a finite interval determines the initial state uniquely. The observability matrix is $O=\begin{pmatrix}C\\ CA\\ \vdots\\ CA^{n-1}\end{pmatrix}$ and the system is observable if and only if $\operatorname{rank}(O)=n$. The unobservable subspace is the nullspace of $O$. The dual system has state matrix $A^T$ and input matrix $C^T$, and observability of $(A,C)$ equals controllability of $(A^T,C^T)$. The observability Gramian $W_o=\int_0^{\infty}e^{A^Tt}C^TCe^{At}\,dt$ is positive definite exactly when the pair is observable for stable $A$ and solves $A^TW_o+W_oA+C^TC=0$.
 
 ## Observability matrix rank test
 

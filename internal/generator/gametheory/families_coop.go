@@ -163,7 +163,7 @@ var cooperativeConcepts = []concept{
 					}
 				},
 				compute: func(p map[string]int) int {
-					return (2*p["v1"] + (p["v12"] - p["v2"]) + (p["v13"] - p["v3"]) + 2*(p["vN"] - p["v23"])) / 6
+					return (2*p["v1"] + (p["v12"] - p["v2"]) + (p["v13"] - p["v3"]) + 2*(p["vN"]-p["v23"])) / 6
 				},
 				question:    "A three-player transferable-utility game has v(1)={v1}, v(2)={v2}, v(3)={v3}, v(12)={v12}, v(13)={v13}, v(23)={v23} and v(123)={vN}. Find the Shapley value of player 1.",
 				explanation: "The Shapley value of player 1 averages marginal contributions with weights determined by ordering positions. The calculation gives {answer}.",

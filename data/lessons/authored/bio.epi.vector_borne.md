@@ -14,7 +14,7 @@ Incident host infections occur at rate $mab\,z(1-h)$ because $m$ vectors per hos
 
 ## Vectorial capacity and R0
 
-The linearized system has Jacobian $\begin{pmatrix}-r&mab e^{-\mu\tau}\\ac&-\mu\end{pmatrix}$. Its next-generation matrix is obtained by moving removal rates to the denominator, giving $K=\begin{pmatrix}0&mab e^{-\mu\tau}/\mu\\ac/r&0\end{pmatrix}$. Its spectral radius is $R_0=\sqrt{\frac{m a^2 b c e^{-\mu\tau}}{r\mu}}$. The quantity $C=\frac{m a^2 b c e^{-\mu\tau}}{\mu}$ is vectorial capacity, the expected number of infectious host bites per infectious host per day if all hosts were infectious. It excludes host recovery $1/r$; including host recovery via $r$ gives $R_0^2=C/r$. Because transmission alternates between host and vector, $R_0$ contains the square root of the product of the two transmission steps.
+The linearized system has Jacobian $\begin{pmatrix}-r&mab e^{-\mu\tau}\\ ac&-\mu\end{pmatrix}$. Its next-generation matrix is obtained by moving removal rates to the denominator, giving $K=\begin{pmatrix}0&mab e^{-\mu\tau}/\mu\\ ac/r&0\end{pmatrix}$. Its spectral radius is $R_0=\sqrt{\frac{m a^2 b c e^{-\mu\tau}}{r\mu}}$. The quantity $C=\frac{m a^2 b c e^{-\mu\tau}}{\mu}$ is vectorial capacity, the expected number of infectious host bites per infectious host per day if all hosts were infectious. It excludes host recovery $1/r$; including host recovery via $r$ gives $R_0^2=C/r$. Because transmission alternates between host and vector, $R_0$ contains the square root of the product of the two transmission steps.
 
 ## Critical vector density and control
 

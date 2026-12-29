@@ -254,7 +254,7 @@ func recomputeIndependent(t *testing.T, facts map[string]string) int {
 	case "coop_bs_gap":
 		return refMax(0, 3*f("p")/2-f("V"))
 	case "coop_shapley_3player":
-		return (2*f("v1") + (f("v12") - f("v2")) + (f("v13") - f("v3")) + 2*(f("vN") - f("v23"))) / 6
+		return (2*f("v1") + (f("v12") - f("v2")) + (f("v13") - f("v3")) + 2*(f("vN")-f("v23"))) / 6
 	case "coop_shapley_quadratic":
 		return f("a") + f("b")*f("n")
 	case "coop_shapley_linearity":
