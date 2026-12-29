@@ -12,7 +12,7 @@ var continuumFluidMechanics = []Exercise{
 		ConceptLabel: "Continuum hypothesis and Knudsen number",
 		Domain:       "continuum_fluid_mechanics",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Mean free path from kinetic theory",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed to treat a fluid as a continuum with smooth density and velocity fields.",
 		Origin: Provenance{
@@ -42,7 +42,7 @@ var continuumFluidMechanics = []Exercise{
 		ConceptLabel: "Material derivative and convective acceleration",
 		Domain:       "continuum_fluid_mechanics",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Convective acceleration in a steady flow",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for the material derivative of a smooth scalar field to equal $\\partial_t \\phi + v \\cdot \\nabla \\phi$.",
 		Origin: Provenance{
@@ -72,7 +72,7 @@ var continuumFluidMechanics = []Exercise{
 		ConceptLabel: "Material derivative and convective acceleration",
 		Domain:       "continuum_fluid_mechanics",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Convective acceleration in a steady flow",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: in steady flow the material acceleration of a fluid particle is always zero. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -101,7 +101,7 @@ var continuumFluidMechanics = []Exercise{
 		ConceptLabel: "Deformation gradient and Jacobian volume change",
 		Domain:       "continuum_fluid_mechanics",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Jacobian determinant and volume ratio",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: an incompressible velocity field always has zero strain-rate tensor. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -131,7 +131,7 @@ var continuumFluidMechanics = []Exercise{
 		ConceptLabel:     "Material derivative and convective acceleration",
 		Domain:           "continuum_fluid_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Material acceleration in two and three dimensions",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that expand the material derivative of a scalar field into local and convective parts.",
 		Origin: Provenance{
@@ -159,7 +159,7 @@ var continuumFluidMechanics = []Exercise{
 		ConceptLabel:     "Finite and infinitesimal strain tensors",
 		Domain:           "continuum_fluid_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Principal strains and invariants",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that split a velocity gradient into strain rate and spin tensors.",
 		Origin: Provenance{

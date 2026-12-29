@@ -12,7 +12,7 @@ var financialMath = []Exercise{
 		ConceptLabel: "Discrete and continuous compounding conventions",
 		Domain:       "financial_math",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Definitions and conventions",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for the one-period compound balance to equal $P(1+r)$ from principal $P$ and rate $r$.",
 		Origin: Provenance{
@@ -42,7 +42,7 @@ var financialMath = []Exercise{
 		ConceptLabel: "Present value, annuities and net present value",
 		Domain:       "financial_math",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Annuity derivation and NPV rule",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for the present value of a one-period future cash flow $F$ to equal $F/(1+r)$ at rate $r$.",
 		Origin: Provenance{
@@ -72,7 +72,7 @@ var financialMath = []Exercise{
 		ConceptLabel: "Discrete and continuous compounding conventions",
 		Domain:       "financial_math",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Derivation and continuous limit",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: at a fixed positive rate, doubling the number of compounding periods always doubles the final balance. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -101,7 +101,7 @@ var financialMath = []Exercise{
 		ConceptLabel: "Macaulay and modified duration",
 		Domain:       "financial_math",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Derivative derivation of price sensitivity",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: a bond with longer Macaulay duration always has smaller price sensitivity to a yield change. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -131,7 +131,7 @@ var financialMath = []Exercise{
 		ConceptLabel:     "Discrete and continuous compounding conventions",
 		Domain:           "financial_math",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Worked example and boundaries",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that derive the one-period compound balance $A = P(1+r)$.",
 		Origin: Provenance{
@@ -159,7 +159,7 @@ var financialMath = []Exercise{
 		ConceptLabel:     "Present value, annuities and net present value",
 		Domain:           "financial_math",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Worked example and boundaries",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that derive the present value of a future cash flow by dividing by the growth factor.",
 		Origin: Provenance{

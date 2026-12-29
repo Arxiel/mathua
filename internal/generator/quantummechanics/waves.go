@@ -93,7 +93,7 @@ func genStandingWaves(kp int) generator.Problem {
 		vmax := 2.0 * (float64(amp) / 100.0) * float64(omega)
 		ans := fmt2(vmax)
 		return makeProblem("standing_antinode_speed", kp,
-			fmt.Sprintf(`A standing wave on a string is described by $y(x,t) = 2A\sin(kx)\cos(\omega t)$ with $A = %d\,\text{cm}$ and angular frequency $\omega = %d\,\text{rad/s}$. Compute the maximum transverse speed at an antinode in m/s. Round to 2 decimal places.`, amp, omega),
+			fmt.Sprintf(`A standing wave on a string has the form $y(x,t) = 2A\sin(kx)\cos(\omega t)$ with $A = %d\,\text{cm}$ and angular frequency $\omega = %d\,\text{rad/s}$. Compute the maximum transverse speed at an antinode in m/s. Round to 2 decimal places.`, amp, omega),
 			ans,
 			fmt.Sprintf(`At an antinode $\sin(kx) = \pm 1$, so the standing-wave amplitude there is $2A = %s$ m. Its transverse velocity is $\partial y/\partial t = -2A\omega\sin(\omega t)$, whose magnitude peaks at $2A\omega = %s$ m/s.`, fmt2(2*float64(amp)/100.0), ans),
 			physicsMeta{

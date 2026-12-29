@@ -334,7 +334,7 @@ var normalFormConcepts = []concept{
 				compute: func(p map[string]int) int {
 					return (p["m"] - 1) + (p["n"] - 1)
 				},
-				question:    "A two-player finite game gives player 1 {m} pure strategies and player 2 {n} pure strategies. Find the total number of free probability parameters needed to describe a completely mixed strategy pair.",
+				question:    "A two-player finite game gives player 1 {m} pure strategies and player 2 {n} pure strategies. Find the total number of free probability parameters needed to specify a completely mixed strategy pair.",
 				explanation: "Player 1 has {m}-1 free probabilities and player 2 has {n}-1. Their sum is {answer}.",
 			},
 			{

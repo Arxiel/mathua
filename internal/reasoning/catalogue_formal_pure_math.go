@@ -13,7 +13,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel:     "Natural deduction",
 		Domain:           "logic",
 		KPOrdinal:        1,
-		KPLabel:          "Definitions and notation",
+		KPLabel:          "Assumptions, open contexts and discharge",
 		Kind:             KindFormalProof,
 		Prompt:           "Assume $P \\to Q$ and $Q \\to R$. Prove $P \\to R$ in Lean 4 by introducing $P$ and chaining the two implications.",
 		Origin: Provenance{
@@ -44,7 +44,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel:     "Natural deduction",
 		Domain:           "logic",
 		KPOrdinal:        2,
-		KPLabel:          "Core result",
+		KPLabel:          "Normalization and the subformula property",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove $(P \\to Q) \\leftrightarrow (\\neg Q \\to \\neg P)$ in Lean 4. The forward direction is constructive; the reverse direction uses classical contradiction.",
 		Origin: Provenance{
@@ -74,7 +74,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel: "Validity and semantic consequence",
 		Domain:       "logic",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Semantic consequence and the semantic deduction theorem",
 		Kind:         KindFormalProof,
 		Prompt:       "Prove that $\\forall x, P(x) \\land Q(x)$ is equivalent to $(\\forall x, P(x)) \\land (\\forall x, Q(x))$ in Lean 4.",
 		Origin: Provenance{
@@ -105,7 +105,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel:     "Categories and composition",
 		Domain:           "category_theory",
 		KPOrdinal:        2,
-		KPLabel:          "Core result",
+		KPLabel:          "Composition and associativity",
 		Kind:             KindFormalProof,
 		Prompt:           "In an abstract category, assume an endomorphism $e$ at $X$ satisfies the left identity law. Prove $e$ equals the identity arrow of $X$.",
 		Origin: Provenance{
@@ -137,7 +137,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel:     "Isomorphisms and split morphisms",
 		Domain:           "category_theory",
 		KPOrdinal:        2,
-		KPLabel:          "Core result",
+		KPLabel:          "Split monomorphisms and retractions",
 		Kind:             KindFormalProof,
 		Prompt:           "In an abstract category, suppose $f : X \\to Y$ has inverse arrows $g$ and $h$. Prove $g = h$ using associativity and identity laws.",
 		Origin: Provenance{
@@ -168,7 +168,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel: "Monomorphisms and epimorphisms",
 		Domain:       "category_theory",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Epimorphisms and right cancellation",
 		Kind:         KindFormalProof,
 		Prompt:       "In an abstract category, assume $f : W \\to X$ and $g : X \\to Y$ are monomorphisms. Prove their composite is a monomorphism.",
 		Origin: Provenance{
@@ -200,7 +200,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel:     "Seminorms and gauges",
 		Domain:           "functional_analysis",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Weighted box and l1 gauges",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove in Lean 4 that a function $p : \\mathbb{R} \\to \\mathbb{R}$ satisfying subadditivity and absolute homogeneity is nonnegative everywhere.",
 		Origin: Provenance{
@@ -232,7 +232,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel:     "Frechet spaces",
 		Domain:           "functional_analysis",
 		KPOrdinal:        2,
-		KPLabel:          "Core result",
+		KPLabel:          "Completeness and the Frechet metric",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove the two-dimensional parallelogram identity $\\|(a,b)+(c,d)\\|^2 + \\|(a,b)-(c,d)\\|^2 = 2(a^2+b^2+c^2+d^2)$ in Lean 4 using `ring`.",
 		Origin: Provenance{
@@ -264,7 +264,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel:     "Vanishing ideals and ideal-variety correspondence",
 		Domain:           "algebraic_geometry",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Point set computation and radical counterexample",
 		Kind:             KindFormalProof,
 		Prompt:           "If real-valued functions $f$ and $g$ both vanish at a point $a$, prove that their pointwise sum vanishes at $a$ in Lean 4.",
 		Origin: Provenance{
@@ -296,7 +296,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel:     "Affine hypersurfaces",
 		Domain:           "algebraic_geometry",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Cusp singularity and reducible line pair",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove in Lean 4 that a real solution of $x^2 - y^2 = 0$ satisfies $x = y$ or $x = -y$ by factoring the difference of squares.",
 		Origin: Provenance{
@@ -328,7 +328,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel:     "Tangent maps and differentials",
 		Domain:           "differential_geometry",
 		KPOrdinal:        2,
-		KPLabel:          "Core result",
+		KPLabel:          "Theorem and proof",
 		Kind:             KindFormalProof,
 		Prompt:           "Suppose $D$ satisfies the Leibniz product rule at a point. Prove in Lean 4 that $D$ annihilates the constant function $1$.",
 		Origin: Provenance{
@@ -360,7 +360,7 @@ var formalPureMathCatalogue = []Exercise{
 		ConceptLabel:     "Smooth atlases and transition maps",
 		Domain:           "differential_geometry",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Worked example and pitfalls",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove in Lean 4 that composing the affine chart maps $x \\mapsto b x + c$ and $y \\mapsto a y + d$ yields an affine map with slope $a b$ and intercept $a c + d$.",
 		Origin: Provenance{

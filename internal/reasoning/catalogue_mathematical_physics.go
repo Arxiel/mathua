@@ -9,7 +9,7 @@ var mathematicalPhysicsCatalogue = []Exercise{
 		ConceptLabel: "Symplectic manifolds and nondegenerate two-forms",
 		Domain:       "mathematical_physics",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Skew-symmetric pairings and even dimension",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a skew-symmetric bilinear form $\\omega$ on a real vector space of dimension $2n$ to be a symplectic form.",
 		Origin: Provenance{
@@ -39,7 +39,7 @@ var mathematicalPhysicsCatalogue = []Exercise{
 		ConceptLabel: "Lorentzian manifolds, light cones and causal structure",
 		Domain:       "mathematical_physics",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Causal classification and the reverse Cauchy-Schwarz inequality",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a symmetric bilinear form $g$ on $\\mathbb{R}^4$ to be a Lorentzian metric of signature $(-,+,+,+)$.",
 		Origin: Provenance{
@@ -69,7 +69,7 @@ var mathematicalPhysicsCatalogue = []Exercise{
 		ConceptLabel: "Symplectic manifolds and nondegenerate two-forms",
 		Domain:       "mathematical_physics",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Closedness and the cotangent bundle prototype",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every skew-symmetric bilinear form on $\\mathbb{R}^2$ is a symplectic form. Choose one form that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -97,7 +97,7 @@ var mathematicalPhysicsCatalogue = []Exercise{
 		ConceptLabel: "Poisson brackets and Poisson manifolds",
 		Domain:       "mathematical_physics",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Symplectic Poisson bracket and Lie algebra homomorphism",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every antisymmetric bilinear bracket on $\\mathbb{R}^3$ satisfies the Jacobi identity. Choose one bracket that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -126,7 +126,7 @@ var mathematicalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Clifford algebras and gamma-matrix representations",
 		Domain:           "mathematical_physics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Gamma-matrix traces, contractions and Lorentz generators",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that verify the Pauli matrices satisfy the Clifford relations $\\sigma_i \\sigma_j + \\sigma_j \\sigma_i = 2 \\delta_{ij} I$.",
 		Origin: Provenance{
@@ -154,7 +154,7 @@ var mathematicalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Schwarzschild spacetime, event horizon and Birkhoff theorem",
 		Domain:           "mathematical_physics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Birkhoff's theorem and gravitational redshift",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that locate the Schwarzschild horizon from the vanishing of the radial metric coefficient.",
 		Origin: Provenance{

@@ -12,7 +12,7 @@ var mathBiology = []Exercise{
 		ConceptLabel: "Exponential population growth and doubling time",
 		Domain:       "math_biology",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Continuous exponential law and doubling time",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a population to follow the Malthusian model $N(t) = N_0 e^{rt}$.",
 		Origin: Provenance{
@@ -42,7 +42,7 @@ var mathBiology = []Exercise{
 		ConceptLabel: "Logistic growth and carrying capacity",
 		Domain:       "math_biology",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Closed-form logistic solution",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for $K$ to be a carrying capacity of logistic growth.",
 		Origin: Provenance{
@@ -72,7 +72,7 @@ var mathBiology = []Exercise{
 		ConceptLabel: "Logistic growth and carrying capacity",
 		Domain:       "math_biology",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Closed-form logistic solution",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: a logistic population with positive initial size always grows exponentially without bound. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -101,7 +101,7 @@ var mathBiology = []Exercise{
 		ConceptLabel: "Discrete-time Ricker and Beverton-Holt models",
 		Domain:       "math_biology",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Beverton-Holt map and compensation",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: the positive Ricker map always converges monotonically to a fixed point. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -131,7 +131,7 @@ var mathBiology = []Exercise{
 		ConceptLabel:     "Exponential population growth and doubling time",
 		Domain:           "math_biology",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Net growth rate and half-life",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that derive the per-step doubling factor from a discrete growth rate $r=1$.",
 		Origin: Provenance{
@@ -159,7 +159,7 @@ var mathBiology = []Exercise{
 		ConceptLabel:     "Logistic growth and carrying capacity",
 		Domain:           "math_biology",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Time to a target fraction and density dependence",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that find the positive equilibrium of logistic growth.",
 		Origin: Provenance{

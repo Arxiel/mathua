@@ -261,7 +261,7 @@ var formalRemainingCatalogue = []Exercise{
 		ConceptLabel:     "Pure-strategy Nash equilibrium",
 		Domain:           "game_theory",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Dominant-strategy equilibrium payoff",
 		Kind:             KindFormalProof,
 		Prompt:           "Given two integer payoff entries 3 and 2, verify the best response is at least the deviation payoff.",
 		Origin: Provenance{
@@ -292,7 +292,7 @@ var formalRemainingCatalogue = []Exercise{
 		ConceptLabel:     "Minimum-cost network flow and total unimodularity",
 		Domain:           "operations_research",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Cycle canceling and parallel-arc example",
 		Kind:             KindFormalProof,
 		Prompt:           "Given inflow plus supply equals outflow at an integer node balance, verify inflow minus outflow equals negative supply.",
 		Origin: Provenance{
@@ -354,7 +354,7 @@ var formalRemainingCatalogue = []Exercise{
 		ConceptLabel:     "Discrete and continuous compounding conventions",
 		Domain:           "financial_math",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Worked example and boundaries",
 		Kind:             KindFormalProof,
 		Prompt:           "Verify that principal plus principal times rate equals principal times one plus rate over the integers.",
 		Origin: Provenance{
@@ -385,7 +385,7 @@ var formalRemainingCatalogue = []Exercise{
 		ConceptLabel:     "Future lifetime random variable and survival probabilities",
 		Domain:           "actuarial_math",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Complete life expectancy and survival moments",
 		Kind:             KindFormalProof,
 		Prompt:           "Given survival at a later time is at most survival at an earlier time, verify the drop is nonnegative.",
 		Origin: Provenance{
@@ -417,7 +417,7 @@ var formalRemainingCatalogue = []Exercise{
 		ConceptLabel:     "Material derivative and convective acceleration",
 		Domain:           "continuum_fluid_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Material acceleration in two and three dimensions",
 		Kind:             KindFormalProof,
 		Prompt:           "Verify that multiplying a sum by a scalar distributes in a one-dimensional convective derivative term.",
 		Origin: Provenance{
@@ -481,7 +481,7 @@ var formalRemainingCatalogue = []Exercise{
 		ConceptLabel:     "Exponential population growth and doubling time",
 		Domain:           "math_biology",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Net growth rate and half-life",
 		Kind:             KindFormalProof,
 		Prompt:           "Verify that one plus one equals two, the discrete growth factor for doubling.",
 		Origin: Provenance{
@@ -609,7 +609,7 @@ var formalRemainingCatalogue = []Exercise{
 		ConceptLabel:     "Continuous and discrete signals, energy and power",
 		Domain:           "signal_control",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Energy and power classification",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove in Lean 4 that the sum of two nonnegative signal energies is nonnegative.",
 		Origin: Provenance{
@@ -641,7 +641,7 @@ var formalRemainingCatalogue = []Exercise{
 		ConceptLabel:     "Chain rules for entropy and information",
 		Domain:           "information_theory",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Mutual information chain rule and block consequences",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove in Lean 4 the algebraic regrouping step $(a+b)+c=a+(b+c)$ used when splitting entropy terms.",
 		Origin: Provenance{

@@ -397,7 +397,7 @@ func genTDSE(kp int) generator.Problem {
 		omega := constHBAR * math.Pow(float64(k)*1e9, 2) / (2.0 * float64(mRatio) * constMe) * 1e-12
 		ans := fmt2(omega)
 		return makeProblem("tdse_plane_omega", kp,
-			fmt.Sprintf(`A free particle of mass $m = %d\,m_e$ is described by the plane wave $\psi(x,t) = A e^{i(kx - \omega t)}$ with $k = %d \times 10^9\,\text{m}^{-1}$. Compute the angular frequency $\omega = \hbar k^2/(2m)$ required by the free TDSE in units of $10^{12}\,\text{rad/s}$. Round to 2 decimal places.`, mRatio, k),
+			fmt.Sprintf(`A free particle of mass $m = %d\,m_e$ has the plane wave $\psi(x,t) = A e^{i(kx - \omega t)}$ with $k = %d \times 10^9\,\text{m}^{-1}$. Compute the angular frequency $\omega = \hbar k^2/(2m)$ required by the free TDSE in units of $10^{12}\,\text{rad/s}$. Round to 2 decimal places.`, mRatio, k),
 			ans,
 			fmt.Sprintf(`Substitute $k = %d \times 10^9\,\text{m}^{-1}$ and $m = %d \times %s$ kg into $\omega = \hbar k^2/(2m)$. This gives $%s \times 10^{12}\,\text{rad/s}$.`, k, mRatio, fmt2(constMe), ans),
 			physicsMeta{

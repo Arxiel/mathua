@@ -12,7 +12,7 @@ var informationTheoryCatalogue = []Exercise{
 		ConceptLabel: "Joint and conditional Shannon entropy",
 		Domain:       "information_theory",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Joint entropy of a random pair",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for Shannon entropy $H(X)=-\\sum_x p(x)\\log_2 p(x)$ to measure the uncertainty of a finite probability distribution.",
 		Origin: Provenance{
@@ -42,7 +42,7 @@ var informationTheoryCatalogue = []Exercise{
 		ConceptLabel: "Kullback-Leibler divergence and Gibbs' inequality",
 		Domain:       "information_theory",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Gibbs' inequality and strict positivity",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for Gibbs' inequality $D_{KL}(p \\Vert q) \\ge 0$.",
 		Origin: Provenance{
@@ -72,7 +72,7 @@ var informationTheoryCatalogue = []Exercise{
 		ConceptLabel: "Mutual information and symmetry",
 		Domain:       "information_theory",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Mutual information from joint tables",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every pair of random variables has positive mutual information. Choose one pair that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -101,7 +101,7 @@ var informationTheoryCatalogue = []Exercise{
 		ConceptLabel: "Joint and conditional Shannon entropy",
 		Domain:       "information_theory",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Conditional entropy and the chain identity",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: the numerical value of entropy is the same whether logarithms use base two or base $e$. Choose one variable whose entropy differs in bits and nats.",
 		Origin: Provenance{
@@ -131,7 +131,7 @@ var informationTheoryCatalogue = []Exercise{
 		ConceptLabel:     "Chain rules for entropy and information",
 		Domain:           "information_theory",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Mutual information chain rule and block consequences",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that expand joint entropy into marginal and conditional entropy.",
 		Origin: Provenance{
@@ -159,7 +159,7 @@ var informationTheoryCatalogue = []Exercise{
 		ConceptLabel:     "Kullback-Leibler divergence and Gibbs' inequality",
 		Domain:           "information_theory",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Chain rule and information projections",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove relative entropy is nonnegative using concavity of the logarithm.",
 		Origin: Provenance{

@@ -9,7 +9,7 @@ var quantumMechanicsCatalogue = []Exercise{
 		ConceptLabel: "Quanta of light and the photoelectric effect",
 		Domain:       "quantum_mechanics",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Photon energy and frequency-wavelength conversion",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for the emitted electron to have maximum kinetic energy $K_{\\max} = h f - \\Phi$.",
 		Origin: Provenance{
@@ -39,7 +39,7 @@ var quantumMechanicsCatalogue = []Exercise{
 		ConceptLabel: "Infinite square well and quantized energies",
 		Domain:       "quantum_mechanics",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Quantized energies and transition spectra",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a particle in a one-dimensional rigid box of length $L$ to have quantized energies $E_n = n^2 h^2/(8mL^2)$.",
 		Origin: Provenance{
@@ -69,7 +69,7 @@ var quantumMechanicsCatalogue = []Exercise{
 		ConceptLabel: "Coherence and Young's double-slit interference",
 		Domain:       "quantum_mechanics",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Double-slit intensity distribution",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: for a fixed double-slit apparatus, changing the wavelength does not change the fringe spacing. Choose one experiment that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -97,7 +97,7 @@ var quantumMechanicsCatalogue = []Exercise{
 		ConceptLabel: "Dispersion relations, phase velocity and group velocity",
 		Domain:       "quantum_mechanics",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Phase velocity versus group velocity",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: for every wave with a valid dispersion relation, the group velocity equals the phase velocity. Choose one wave that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -126,7 +126,7 @@ var quantumMechanicsCatalogue = []Exercise{
 		ConceptLabel:     "de Broglie matter waves and electron diffraction",
 		Domain:           "quantum_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Bragg crystal diffraction of matter waves",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that relate the de Broglie wavelength to the kinetic energy of a nonrelativistic particle.",
 		Origin: Provenance{
@@ -154,7 +154,7 @@ var quantumMechanicsCatalogue = []Exercise{
 		ConceptLabel:     "Infinite square well and quantized energies",
 		Domain:           "quantum_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Expectation values and interval probabilities",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that derive $E_n = n^2 h^2/(8 m L^2)$ for a particle in a rigid box.",
 		Origin: Provenance{

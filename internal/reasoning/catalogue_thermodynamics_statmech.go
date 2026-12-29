@@ -9,7 +9,7 @@ var thermodynamicsStatmechCatalogue = []Exercise{
 		ConceptLabel: "Ideal gas equation of state",
 		Domain:       "thermodynamics_statmech",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Macroscopic ideal gas state relation",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a dilute gas to obey the ideal gas law $P V = n R T$.",
 		Origin: Provenance{
@@ -39,7 +39,7 @@ var thermodynamicsStatmechCatalogue = []Exercise{
 		ConceptLabel: "Heat capacities at constant volume and pressure",
 		Domain:       "thermodynamics_statmech",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Mayer relation and adiabatic index",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for an ideal gas to satisfy $C_p = C_v + nR$.",
 		Origin: Provenance{
@@ -69,7 +69,7 @@ var thermodynamicsStatmechCatalogue = []Exercise{
 		ConceptLabel: "Second law of thermodynamics: Kelvin and Clausius",
 		Domain:       "thermodynamics_statmech",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Kelvin-Planck and Clausius impossibility bounds",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every cyclic heat engine with positive efficiency is reversible. Choose one engine that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -97,7 +97,7 @@ var thermodynamicsStatmechCatalogue = []Exercise{
 		ConceptLabel: "Ideal gas equation of state",
 		Domain:       "thermodynamics_statmech",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Combined gas law across state transitions",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: when the pressure of an ideal gas doubles, its volume must halve. Choose one process that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -126,7 +126,7 @@ var thermodynamicsStatmechCatalogue = []Exercise{
 		ConceptLabel:     "Heat, internal energy and the first law",
 		Domain:           "thermodynamics_statmech",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Closed-cycle energy conservation",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove the net heat absorbed in a complete thermodynamic cycle equals the net work done by the system.",
 		Origin: Provenance{
@@ -154,7 +154,7 @@ var thermodynamicsStatmechCatalogue = []Exercise{
 		ConceptLabel:     "Carnot cycle and reversible efficiency",
 		Domain:           "thermodynamics_statmech",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Composite and cascaded Carnot engines",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that derive the efficiency $\\eta = 1 - T_C/T_H$ of a reversible engine operating between two reservoirs.",
 		Origin: Provenance{

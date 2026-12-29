@@ -513,7 +513,7 @@ func genFamily(kind, label string, kp int) generator.Problem {
 		k := rng(2, n-1)
 		ans := choose(k, 2) * (n - k)
 		return mk(kind, label, kp,
-			fmt.Sprintf("A rank-%d distribution inside an %d-dimensional manifold is described by a local frame of %d vector fields. Frobenius closure requires each frame bracket to have zero components in the %d minus %d normal directions. How many scalar integrability conditions arise from all unordered frame pairs?", k, n, k, n, k),
+			fmt.Sprintf("A rank-%d distribution inside an %d-dimensional manifold is spanned by a local frame of %d vector fields. Frobenius closure requires each frame bracket to have zero components in the %d minus %d normal directions. How many scalar integrability conditions arise from all unordered frame pairs?", k, n, k, n, k),
 			strconv.Itoa(ans),
 			fmt.Sprintf("There are %d choose two unordered pairs and each bracket gives %d minus %d normal scalar conditions, so the total is their product, which gives %d.", k, n, k, ans),
 			geoMeta{unit: "conditions", dimension: "1", signConvention: "bracket closure sign follows [X,Y] = XY - YX", coordinates: "local frame of a subbundle of the tangent bundle", modelValidity: "smooth constant-rank distribution on a finite-dimensional manifold", limitingCase: "rank equal to manifold dimension is automatically integrable"},
