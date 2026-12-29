@@ -1,45 +1,45 @@
 # Markov chains and the data-processing inequality
 
-Post-processing data along a Markov chain cannot create mutual information about the original source, bounding every estimator and channel pipeline. This lesson develops Markov chains and the data-processing inequality by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+A deterministic or stochastic processing of data cannot create new information about a source. The data-processing inequality makes this precise for KL divergence and mutual information whenever the variables form a Markov chain.
 
-## Markov chains and the data-processing inequality: definitions and notation
+## Markov chains and the data-processing inequality
 
-Post-processing data along a Markov chain cannot create mutual information about the original source, bounding every estimator and channel pipeline. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+A triple $X-Y-Z$ forms a Markov chain when $I(X;Z\mid Y)=0$, equivalently $p(x,z\mid y)=p(x\mid y)p(z\mid y)$ whenever $p(y)>0$. For any such chain the data-processing inequality states
+$$I(X;Z)\le I(X;Y)$$
+and more generally $I(X;Z)\le I(X^m;Y^n)$ under local processing. The proof uses the chain rule: $I(X;Y,Z)=I(X;Y)+I(X;Z\mid Y)=I(X;Y)$ by the Markov condition, and also $I(X;Y,Z)=I(X;Z)+I(X;Y\mid Z)\ge I(X;Z)$, because conditional mutual information is nonnegative.
 
-## Markov chains and the data-processing inequality: core result
+## Contraction of relative entropy and mutual information
 
-The central claim for Markov chains and the data-processing inequality is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Post-processing data along a Markov chain cannot create mutual information about the original source, bounding every estimator and channel pipeline. The derivation below records the structural reason this works.
+At the distribution level, processing by a channel $W(z\mid y)$ gives output laws $p_Z$ and $q_Z$. The data-processing inequality for relative entropy is
+$$D(p_Z\Vert q_Z)\le D(p_Y\Vert q_Y).$$
+It follows by writing the joint divergence $D(p_{YZ}\Vert q_{YZ})$ via the chain rule in two ways and applying nonnegativity of conditional KL divergence. Mutual information is the divergence between a joint law and the product of marginals, so it inherits contraction under any channel from $Y$ to $Z$. Equality in mutual-information contraction occurs when the processing preserves all information about $X$, which is the sufficient-statistic condition $I(X;Y\mid Z)=0$.
 
-## Markov chains and the data-processing inequality: worked patterns
+## Cascaded channels and equality conditions
 
-Practice for Markov chains and the data-processing inequality varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Markov chains and the data-processing inequality: Post-processing data along a Markov chain cannot create mutual information about the original source, bounding every estimator and channel pipeline.
-
-## Theorem
-
-Under the definitions of Markov chains and the data-processing inequality, every finite instance satisfies the characterization summarized here: Post-processing data along a Markov chain cannot create mutual information about the original source, bounding every estimator and channel pipeline.
+For binary symmetric channels in series with crossovers $e_1$ and $e_2$ the composition is again a binary symmetric channel with effective crossover
+$$e_{\mathrm{eff}}=e_1+e_2-2e_1e_2.$$
+With uniform input the mutual information after the cascade is $I(X;Z)=1-h_2(e_{\mathrm{eff}})$. Since $e_{\mathrm{eff}}\ge e_1$ for $e_2\in[0,1/2]$ the divergence loss is visible. For a general Markov chain equality $I(X;Z)=I(X;Y)$ holds if and only if $X-Y-Z$ is a Markov chain and $I(X;Y\mid Z)=0$, meaning $Z$ is a sufficient statistic for $X$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For a Markov chain $X-Y-Z$ the conditional mutual information $I(X;Z\mid Y)$ vanishes. Expanding $I(X;Y,Z)$ in two orders of the chain rule gives
+$$I(X;Y)+I(X;Z\mid Y)=I(X;Z)+I(X;Y\mid Z).$$
+Both conditional mutual informations are nonnegative, so dropping them yields $I(X;Z)\le I(X;Y)$. At the level of distributions, the same two-order expansion of $D(p_{YZ}\Vert q_{YZ})$ and nonnegativity of conditional divergence gives $D(p_Z\Vert q_Z)\le D(p_Y\Vert q_Y)$.
 
 ## Worked example
 
-A model for Markov chains and the data-processing inequality has 20 degrees of freedom and 3 independent constraints are imposed. How many remain?
-
-The answer is **17**. Each independent constraint removes one degree of freedom, so 20 minus 3 = 17 remains.
+Cascade two binary symmetric channels each with crossover $1/4$. The effective crossover is
+$$e_{\mathrm{eff}}=\tfrac14+\tfrac14-2\cdot\tfrac14\cdot\tfrac14=\tfrac12-\tfrac18=\tfrac38.$$
+The input is uniform so before the second channel $I(X;Y)=1-h_2(1/4)=0.188722$ bits. After both channels $I(X;Z)=1-h_2(3/8)=1-0.954434=0.045566$ bits. The inequality $0.045566\le 0.188722$ holds with a strict loss of $0.143156$ bits. A direct check of the effective crossover comes from enumerating whether an odd number of the two independent bit flips occurs.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Markov chains and the data-processing inequality drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The data-processing inequality requires the Markov structure or a processing channel. Let $X$ be a fair bit, let $Y$ be an independent fair noise bit and set $Z=X\oplus Y$. Then $Y$ alone gives $I(X;Y)=0$, while $Z$ determines $X$ so $I(X;Z)=1$. The triple $X,Y,Z$ does not satisfy $p(z\mid x,y)=p(z\mid y)$ in the required chain $X-Y-Z$, so there is no contradiction.
 
 ### Common mistake
 
-A common mistake in Markov chains and the data-processing inequality is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common misuse is to apply $I(X;Z)\le I(X;Y)$ when $Z$ depends on both $X$ and $Y$ in a way that violates $X-Y-Z$. Another error is to write the inequality backwards, claiming that processing increases information because the output looks cleaner. Post-processing can only discard information in the sense of expected mutual information.
 
 ## Related concepts
 
-This lesson builds on Conditional mutual information and chain rule and Markov chains. It provides the foundation for Fano's inequality and error bounds.
+This lesson builds on conditional mutual information and Markov chains and prepares Fano's inequality, channel coding converses and rate-distortion bounds.

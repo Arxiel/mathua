@@ -1,45 +1,44 @@
 # Stern-Gerlach quantization and sequential measurement
 
-An inhomogeneous magnetic field deflects spin states into discrete beams, demonstrating projective state collapse and noncommuting spin-axis measurements. This lesson develops Stern-Gerlach quantization and sequential measurement by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Passing a beam of neutral silver atoms through an inhomogeneous magnetic field $\mathbf{B}(z)$ exerts a vertical magnetic dipole force $F_z = \mu_z(\partial B_z/\partial z)$ proportional to spin projection $S_z$. Classically, randomly oriented dipoles would form one continuous band; instead Stern and Gerlach saw TWO sharp discrete spots ($S_z = \pm\hbar/2$), demonstrating space quantization directly. Chaining Stern-Gerlach (SG) filters along tilted axes exposes projective state collapse, incompatibility of spin components and beam restoration by intermediate misaligned analyzers.
 
-## Stern-Gerlach quantization and sequential measurement: definitions and notation
+## Magnetic dipole force and spatial beam splitting
 
-An inhomogeneous magnetic field deflects spin states into discrete beams, demonstrating projective state collapse and noncommuting spin-axis measurements. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+An electron carries spin magnetic moment $\boldsymbol{\mu}_s = -g_s\mu_B(\mathbf{S}/\hbar)$ ($g_s \approx 2$, Bohr magneton $\mu_B = e\hbar/(2m_e) = 9.274 \times 10^{-24}\,\mathrm{J/T}$). In gradient $G = \partial B_z/\partial z$, $m_s = \pm\frac{1}{2}$ atoms feel opposite forces $F_z = \mp\mu_B G$, separating vertically by $\Delta z_{\text{sep}} = \mu_B G L^2/(M v^2)$ across magnet length $L$.
 
-## Stern-Gerlach quantization and sequential measurement: core result
+## Tilted-analyzer transmission law ($\cos^2(\theta/2)$)
 
-The central claim for Stern-Gerlach quantization and sequential measurement is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. An inhomogeneous magnetic field deflects spin states into discrete beams, demonstrating projective state collapse and noncommuting spin-axis measurements. The derivation below records the structural reason this works.
+If Stage 1 prepares $|+z\rangle$ and Stage 2 selects $|+\theta\rangle$ tilted by angle $\theta$ from $+z$, transmission obeys $P(+\theta|+z) = \cos^2(\theta/2)$ and $P(-\theta|+z) = \sin^2(\theta/2)$. Orthogonal spin states lie $180^\circ$ apart rather than $90^\circ$ as with optical polarizers.
 
-## Stern-Gerlach quantization and sequential measurement: worked patterns
+## Sequential Stern-Gerlach cascades
 
-Practice for Stern-Gerlach quantization and sequential measurement varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Each ideal SG filter projects the beam into its output eigenstate, so an $N$-stage chain with consecutive relative angles $\theta_1, \dots, \theta_{N-1}$ transmits fraction $\prod_j \cos^2(\theta_j/2)$. Inserting a $|+x\rangle$ filter between crossed $|+z\rangle$ and $|-z\rangle$ filters raises transmission from $0\%$ to $\cos^2(45^\circ)\cos^2(45^\circ) = 25\%$.
 
 ## Definition
 
-Stern-Gerlach quantization and sequential measurement: An inhomogeneous magnetic field deflects spin states into discrete beams, demonstrating projective state collapse and noncommuting spin-axis measurements.
-
-## Theorem
-
-Under the definitions of Stern-Gerlach quantization and sequential measurement, every finite instance satisfies the characterization summarized here: An inhomogeneous magnetic field deflects spin states into discrete beams, demonstrating projective state collapse and noncommuting spin-axis measurements.
+With $\mu_B = 9.274 \times 10^{-24}\,\mathrm{J/T}$, atom mass $M$ ($\mathrm{kg}$), gradient $G = \partial B_z/\partial z$ ($\mathrm{T/m}$), magnet length $L$ ($\mathrm{m}$) and speed $v$ ($\mathrm{m/s}$): $F_z = \pm\mu_B G$ and $\Delta z_{\text{sep}} = \mu_B G L^2/(M v^2)$. For SG+ analyzers separated by angle $\theta = \arccos(\hat{\mathbf{n}}_1\cdot\hat{\mathbf{n}}_2) \in [0, \pi]$:
+$$P(+\hat{\mathbf{n}}_2\,|\,+\hat{\mathbf{n}}_1) = \cos^2\!\left(\frac{\theta}{2}\right) = \frac{1 + \hat{\mathbf{n}}_1\cdot\hat{\mathbf{n}}_2}{2}, \qquad P(-\hat{\mathbf{n}}_2\,|\,+\hat{\mathbf{n}}_1) = \sin^2\!\left(\frac{\theta}{2}\right).$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Align $\hat{\mathbf{n}}_1 = \hat{\mathbf{z}}$ ($|+z\rangle = \binom{1}{0}$) and $\hat{\mathbf{n}}_2 = (\sin\theta, 0, \cos\theta)$. Solving $(\hat{\mathbf{n}}_2\cdot\boldsymbol{\sigma})|+\theta\rangle = +|+\theta\rangle$ gives $\beta/\alpha = (1 - \cos\theta)/\sin\theta = \tan(\theta/2)$, yielding $|+\theta\rangle = \binom{\cos(\theta/2)}{\sin(\theta/2)}$ and Born probability $P(+\theta|+z) = \cos^2(\theta/2)$.
 
 ## Worked example
 
-A finite encoding for Stern-Gerlach quantization and sequential measurement uses words of length 5 over an alphabet of 5 symbols. How many words are possible?
+An unpolarized beam of $N_0 = 8000$ silver atoms passes through three SG filters: Stage 1 selects $|+z\rangle$, Stage 2 selects $|+60^\circ\rangle$ and Stage 3 selects $|-z\rangle$ ($120^\circ$ from $+60^\circ$). Find $N_1, N_2, N_3$.
 
-The answer is **3125**. Each of the 5 positions has 5 choices, giving 5 to the 5 = 3125 words.
+1. Unpolarized to $|+z\rangle$: $N_1 = 8000 \times 0.50 = 4000$.
+2. $+z \to +60^\circ$: $N_2 = 4000\cos^2(30^\circ) = 4000(0.75) = 3000$.
+3. $+60^\circ \to -z$ ($\theta = 120^\circ$): $N_3 = 3000\cos^2(60^\circ) = 3000(0.25) = 750$ atoms (versus $0$ without Stage 2).
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Stern-Gerlach quantization and sequential measurement drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+For $\theta = 0$, $\cos^2(0) = 1$ (repeatable measurement); for $\theta = \pi$, $\cos^2(\pi/2) = 0$. Using $N$ intermediate analyzers stepping from $0$ to $\pi$ by $\pi/N$ yields $[\cos^2(\pi/(2N))]^N \to 1$ as $N \to \infty$ (quantum Zeno steering). Stern-Gerlach applies to neutral atoms because Lorentz forces overwhelm dipole forces on free electrons.
 
 ### Common mistake
 
-A common mistake in Stern-Gerlach quantization and sequential measurement is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students frequently use optical Malus's law $\cos^2\theta$ instead of spin-1/2 $\cos^2(\theta/2)$, predicting $0\%$ transmission at $\theta = 90^\circ$ instead of $50\%$. Spin-1/2 orthogonal states sit at $\theta = 180^\circ$.
 
 ## Related concepts
 
-This lesson builds on Electron spin-half and Pauli matrices and Magnetic dipole moments and far fields. It provides the foundation for Quantum entanglement and Bell inequalities.
+This lesson builds on Electron spin-half and Pauli matrices and Magnetic dipole moments and far fields. It leads directly to Quantum entanglement and Bell inequalities.

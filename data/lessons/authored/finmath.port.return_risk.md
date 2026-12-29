@@ -1,45 +1,35 @@
 # Expected return, variance and covariance of portfolios
 
-Portfolio expected return is a linear combination of asset means while portfolio variance is a quadratic form in asset weights and the covariance matrix. This lesson develops Expected return, variance and covariance of portfolios by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+A portfolio combines assets into a single random return. Its expected return is the weighted average of asset expected returns, while its variance depends on individual variances and on the covariances between assets. Covariance is the channel through which diversification reduces risk below a simple weighted average of volatilities.
 
-## Expected return, variance and covariance of portfolios: definitions and notation
+## Portfolio return and risk: definition and assumptions
 
-Portfolio expected return is a linear combination of asset means while portfolio variance is a quadratic form in asset weights and the covariance matrix. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Let $n\ge 1$ assets have expected returns $\mu_i$ and weights $w_i$ satisfying $\sum_{i=1}^{n}w_i=1$. The portfolio return is $R_p=\sum_i w_i R_i$, so its expected return is
+$$E[R_p]=\sum_{i=1}^{n}w_i\mu_i.$$
+For two assets with standard deviations $\sigma_1,\sigma_2>0$ and correlation $\rho\in[-1,1]$, covariance is $\operatorname{Cov}(R_1,R_2)=\rho\sigma_1\sigma_2$ and portfolio variance is
+$$\sigma_p^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\rho\sigma_1\sigma_2.$$
+More generally $\sigma_p^2=w^\top\Sigma w$ where $\Sigma$ is the covariance matrix. The formulas require finite second moments and constant weights over the measurement period. At $\rho=1$ the portfolio volatility is the weighted average $w_1\sigma_1+w_2\sigma_2$; at $\rho=-1$ it can vanish for the right weights; at $\rho=0$ the cross term disappears.
 
-## Expected return, variance and covariance of portfolios: core result
+## Portfolio return and risk: derivation and core formulas
 
-The central claim for Expected return, variance and covariance of portfolios is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Portfolio expected return is a linear combination of asset means while portfolio variance is a quadratic form in asset weights and the covariance matrix. The derivation below records the structural reason this works.
+Expectation is linear, so $E[\sum w_iR_i]=\sum w_iE[R_i]$ with no independence assumption. For variance, write $R_p-E[R_p]=\sum_i w_i(R_i-\mu_i)$ and square it:
+$$\operatorname{Var}(R_p)=\sum_i\sum_j w_iw_j\operatorname{Cov}(R_i,R_j).$$
+Collecting diagonal terms $w_i^2\sigma_i^2$ and twice each off-diagonal covariance gives the two-asset formula. The factor of two appears because both $(1,2)$ and $(2,1)$ terms contribute $w_1w_2\operatorname{Cov}(R_1,R_2)$. Covariance scales as $\operatorname{Cov}(R_1,R_2)=\rho\sigma_1\sigma_2$, which makes correlation the unitless ingredient that determines how much the cross term offsets individual variances.
 
-## Expected return, variance and covariance of portfolios: worked patterns
+## Portfolio return and risk: worked example and boundary cases
 
-Practice for Expected return, variance and covariance of portfolios varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Let asset 1 have expected return $8$ percent and volatility $20$ percent, and asset 2 have expected return $4$ percent and volatility $10$ percent, with correlation $25$ percent. With $60$ percent in asset 1 and $40$ percent in asset 2,
+$$E[R_p]=0.6(8)+0.4(4)=6.40\text{ percent}.$$
+In decimal units, $\sigma_p^2=0.36(0.04)+0.16(0.01)+2(0.6)(0.4)(0.25)(0.2)(0.1)=0.02$, so $\sigma_p=\sqrt{0.02}=13.56$ percent. The covariance in percentage-squared units is $\rho\sigma_1\sigma_2=0.25\times 20\times 10=50.00$ percent squared. If correlation were $100$ percent instead, the cross term would rise and portfolio volatility would equal $0.6(20)+0.4(10)=16$ percent, the weighted average of volatilities.
 
-## Definition
+## Counterexample and common pitfalls
 
-Expected return, variance and covariance of portfolios: Portfolio expected return is a linear combination of asset means while portfolio variance is a quadratic form in asset weights and the covariance matrix.
-
-## Theorem
-
-Under the definitions of Expected return, variance and covariance of portfolios, every finite instance satisfies the characterization summarized here: Portfolio expected return is a linear combination of asset means while portfolio variance is a quadratic form in asset weights and the covariance matrix.
-
-## Derivation
-
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A symmetric table in a finite model for Expected return, variance and covariance of portfolios has 12 rows and 12 columns. How many independent entries does it have?
-
-The answer is **78**. A symmetric table is fixed by its diagonal and upper triangle, giving 12 times 12 plus 1 divided by 2 = 78 entries.
-
-## Counterexample
-
-A counterexample to an overbroad version of Expected return, variance and covariance of portfolios drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The claim that adding a second asset always makes a portfolio safer than its safest asset is false when correlation is high. Take weights $50$ percent each, volatilities $20$ percent and $30$ percent and correlation $100$ percent. Portfolio volatility is $0.5(20)+0.5(30)=25$ percent, which is higher than the $20$ percent volatility of asset 1 alone. The two-asset variance formula applies with $\rho=1$ and confirms that diversification lowers risk relative to the weighted average, not necessarily below every individual component.
 
 ### Common mistake
 
-A common mistake in Expected return, variance and covariance of portfolios is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to compute portfolio variance as $w_1^2\sigma_1^2+w_2^2\sigma_2^2$ while ignoring the covariance term, which is correct only when correlation is zero. Another error is to use correlation directly in place of covariance in the variance formula, or to forget the factor of two on the cross term. Weights must also be kept in decimal form rather than percentages when squaring variance.
 
 ## Related concepts
 
-This lesson builds on Variance, Variance and covariance of random variables and Matrix multiplication. It provides the foundation for Markowitz mean-variance optimization, Certainty equivalents and portfolio choice and Diversification, marginal risk contribution and risk parity.
+This lesson builds on univariate variance and covariance and on matrix multiplication for quadratic forms. It leads to Markowitz mean-variance optimization, the efficient frontier, the capital asset pricing model and risk-parity risk decomposition.

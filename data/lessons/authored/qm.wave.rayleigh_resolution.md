@@ -1,45 +1,45 @@
 # Circular apertures and the Rayleigh resolution criterion
 
-Diffraction through a circular aperture forms an Airy disk whose first dark ring sets the Rayleigh angular limit for resolving two point sources. This lesson develops Circular apertures and the Rayleigh resolution criterion by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Every telescope objective, microscope lens, camera iris and human pupil is a finite circular aperture. Diffraction prevents even a perfect lens from focusing a distant point star into a mathematical point; instead it forms a bright central Airy disk surrounded by faint concentric rings. When two point sources lie very close in angle, their Airy disks merge until indistinguishable. Lord Rayleigh's benchmark declares two equal-brightness incoherent point sources just resolved when the central peak of one Airy disk falls on the first dark ring of the other.
 
-## Circular apertures and the Rayleigh resolution criterion: definitions and notation
+## Airy disk and circular diffraction rings
 
-Diffraction through a circular aperture forms an Airy disk whose first dark ring sets the Rayleigh angular limit for resolving two point sources. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+The 2D Fraunhofer transform of a circular pupil of diameter $D$ yields $I(\theta) = I_0[2 J_1(x)/x]^2$ with $x = (\pi D\sin\theta)/\lambda$ and first-order Bessel function $J_1$. The smallest positive zero $x_1 \approx 3.8317$ places the first dark ring at $\sin\theta_1 = (x_1/\pi)(\lambda/D) \approx 1.22\,\lambda/D$.
 
-## Circular apertures and the Rayleigh resolution criterion: core result
+## Rayleigh angular resolution limit
 
-The central claim for Circular apertures and the Rayleigh resolution criterion is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Diffraction through a circular aperture forms an Airy disk whose first dark ring sets the Rayleigh angular limit for resolving two point sources. The derivation below records the structural reason this works.
+Rayleigh's criterion fixes the minimum resolvable small-angle separation at $\theta_{\min} = 1.22\,\lambda/D$ ($\mathrm{rad}$). At range $L$, minimum resolvable linear separation is $s_{\min} = L\theta_{\min} = 1.22\,\lambda L/D$. Sharper resolution demands larger diameter $D$ or shorter wavelength $\lambda$.
 
-## Circular apertures and the Rayleigh resolution criterion: worked patterns
+## Microscope numerical aperture and Abbe limit
 
-Practice for Circular apertures and the Rayleigh resolution criterion varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+For a microscope objective collecting light over half-angle $\alpha$ in refractive index $n$, numerical aperture is $\mathrm{NA} = n\sin\alpha$ and lateral resolution is $d_{\min} = 0.61\,\lambda/\mathrm{NA}$. Oil immersion boosts $n$ from $1.0$ to $\approx 1.5$, shrinking $d_{\min}$ proportionally.
 
 ## Definition
 
-Circular apertures and the Rayleigh resolution criterion: Diffraction through a circular aperture forms an Airy disk whose first dark ring sets the Rayleigh angular limit for resolving two point sources.
-
-## Theorem
-
-Under the definitions of Circular apertures and the Rayleigh resolution criterion, every finite instance satisfies the characterization summarized here: Diffraction through a circular aperture forms an Airy disk whose first dark ring sets the Rayleigh angular limit for resolving two point sources.
+For a circular aperture of diameter $D > 0$ ($\mathrm{m}$, dimension $L$) and wavelength $\lambda > 0$ ($\mathrm{m}$), set $x = (\pi D\sin\theta)/\lambda$. The Airy pattern and small-angle Rayleigh resolution limits ($\theta_{\min}$ in $\mathrm{rad}$, $s_{\min}, d_{\min}$ in $\mathrm{m}$) are
+$$I(\theta) = I_0\left[\frac{2 J_1(x)}{x}\right]^2, \qquad \theta_{\min} = 1.22\,\frac{\lambda}{D}, \qquad s_{\min} = 1.22\,\frac{\lambda L}{D}, \qquad d_{\min} = \frac{0.61\,\lambda}{\mathrm{NA}}.$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+In polar coordinates $(\rho, \phi)$ ($0 \le \rho \le D/2$), $E(\theta) = \frac{E_0}{\pi(D/2)^2}\int_0^{D/2}\rho\,\mathrm{d}\rho\int_0^{2\pi} e^{-i k\rho\sin\theta\cos\phi}\,\mathrm{d}\phi$. Using $\int_0^{2\pi} e^{-iu\cos\phi}\,\mathrm{d}\phi = 2\pi J_0(u)$ and $\int_0^x u J_0(u)\,\mathrm{d}u = x J_1(x)$ ($x = \pi D\sin\theta/\lambda$) gives $I(\theta) = I_0[2 J_1(x)/x]^2$. The first zero $x_1 = 3.8317$ gives $\sin\theta_1 \approx 1.22\,\lambda/D$.
 
 ## Worked example
 
-A paired construction for Circular apertures and the Rayleigh resolution criterion offers 9 choices in the first slot and 9 choices in the second. How many ordered pairs are possible?
+A space telescope ($D = 2.44\,\mathrm{m}$) observes $\lambda = 500\,\mathrm{nm}$ light from a binary star at distance $L = 4.0 \times 10^{16}\,\mathrm{m}$. Find $\theta_{\min}$ and $s_{\min}$.
 
-The answer is **81**. Independent choices multiply, giving 9 times 9 = 81 ordered pairs.
+1. Angular resolution ($\lambda = 5.0 \times 10^{-7}\,\mathrm{m}$):
+$$\theta_{\min} = 1.22\cdot\frac{5.0 \times 10^{-7}}{2.44} = 2.5 \times 10^{-7}\,\mathrm{rad}.$$
+Unit check: $\mathrm{m}/\mathrm{m}$ gives dimensionless radians.
+2. Linear separation: $s_{\min} = L\theta_{\min} = (4.0 \times 10^{16}\,\mathrm{m})(2.5 \times 10^{-7}) = 1.0 \times 10^{10}\,\mathrm{m}$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Circular apertures and the Rayleigh resolution criterion drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+As $\lambda/D \to 0$, $\theta_{\min} \to 0$ recovers ideal geometric-optics point imaging. Rayleigh's limit assumes aberration-free optics and equal-brightness incoherent point sources; atmospheric seeing limits ground telescopes well above $1.22\,\lambda/D$ without adaptive optics while nonlinear fluorescence super-resolution bypasses linear diffraction bounds.
 
 ### Common mistake
 
-A common mistake in Circular apertures and the Rayleigh resolution criterion is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students frequently omit the circular Bessel factor $1.22$ (using rectangular slit formula $\lambda/D$) or treat $\theta_{\min} = 1.22\,\lambda/D$ as degrees rather than radians when multiplying by target distance $L$.
 
 ## Related concepts
 
-This lesson builds on Single-slit and grating Fraunhofer diffraction.
+This lesson builds on Single-slit and grating Fraunhofer diffraction and parallels transverse localization in Heisenberg position-momentum uncertainty relation.

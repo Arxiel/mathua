@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Static and kinetic dry friction: definitions and notation",
+    "label": "Static friction threshold and slip onset",
+    "section": "Static friction threshold and slip onset",
     "subgoals": [
-      "State the definitions and notation for Static and kinetic dry friction",
-      "Identify the variables, constraints and hypotheses in Static and kinetic dry friction",
-      "Write a finite instance using the notation"
+      "Compute maximum static friction f_{s,max} = mu_s N and compare it against the applied tangential force",
+      "Determine actual static friction force when a body remains at rest below the slip threshold",
+      "Calculate the critical tilt angle tan theta_c = mu_s at which an object begins sliding down a ramp"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Static and kinetic dry friction: core result",
+    "label": "Kinetic friction and sliding acceleration",
+    "section": "Kinetic friction and sliding acceleration",
     "subgoals": [
-      "Explain the central statement for Static and kinetic dry friction in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute kinetic friction f_k = mu_k N including cases where an angled force or incline alters N",
+      "Calculate sliding acceleration along a rough horizontal floor or inclined plane",
+      "Determine the applied force required to slide a crate at constant velocity against kinetic friction"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Static and kinetic dry friction: worked patterns",
+    "label": "Braking distance and two-block traction",
+    "section": "Braking distance and two-block traction",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Static and kinetic dry friction",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute stopping distance d = v_0 squared divided by (2 mu_k g) for a skidding object",
+      "Find the maximum non-slip acceleration and pull force for two stacked blocks",
+      "Check direction reversal and rest conditions once kinetic friction brings a sliding body to a halt"
     ]
   }
 ]

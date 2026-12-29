@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Bond convexity and portfolio immunization: definitions and notation",
+    "label": "Definitions and second-order sensitivity",
+    "section": "Bond convexity and immunization: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Bond convexity and portfolio immunization",
-      "Identify the variables, constraints and hypotheses in Bond convexity and portfolio immunization",
-      "Write a finite instance using the notation"
+      "Define annual convexity as the present-value-weighted sum of t(t+1) divided by (1+y)^2",
+      "Write the duration-plus-convexity Taylor approximation for a relative price change",
+      "State the parallel-shift, flat-curve and fixed-cash-flow assumptions of immunization"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Bond convexity and portfolio immunization: core result",
+    "label": "Convexity and immunization derivation",
+    "section": "Bond convexity and immunization: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Bond convexity and portfolio immunization in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Differentiate the bond price twice with respect to yield to obtain the convexity integral sum",
+      "Solve the two-bond duration constraint for the portfolio weight w1",
+      "Explain why positive convexity makes the duration-only approximation lie below the true price curve"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Bond convexity and portfolio immunization: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Bond convexity and immunization: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Bond convexity and portfolio immunization",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute convexity for a three-year coupon bond and apply the second-order price-change estimate",
+      "Compute an immunization weight when the liability duration lies between two bond durations",
+      "Check the boundary cases where liability duration equals one of the bond durations"
     ]
   }
 ]

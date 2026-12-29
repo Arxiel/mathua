@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Fredholm index: definitions and notation",
+    "label": "Definition and kernel-cokernel formula",
+    "section": "Definition and kernel-cokernel formula",
     "subgoals": [
-      "State the definitions and notation for Fredholm index",
-      "Identify the spaces, equations and hypotheses in Fredholm index",
-      "Write a finite instance using the notation"
+      "Define the Fredholm index as dim ker minus dim coker",
+      "Compute the index from kernel and cokernel dimensions",
+      "Show the finite-dimensional index is dim V minus dim W"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Fredholm index: core result",
+    "label": "Additivity and invariance",
+    "section": "Additivity and invariance",
     "subgoals": [
-      "Explain the central statement for Fredholm index in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove additivity of index under composition",
+      "Use an exact sequence to telescope kernel and cokernel dimensions",
+      "Show index invariance under compact perturbations"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Fredholm index: worked patterns",
+    "label": "Cokernel dimension from the index",
+    "section": "Cokernel dimension from the index",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Fredholm index",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve for cokernel dimension from kernel dimension and index",
+      "Use index(T*)=-index(T)",
+      "Distinguish compact perturbations from arbitrary bounded perturbations"
     ]
   }
 ]

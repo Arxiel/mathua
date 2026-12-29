@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Weak dominance and iterated elimination: definitions and notation",
+    "label": "Weak dominance definition and boundary ties",
+    "section": "Weak dominance definition and boundary ties",
     "subgoals": [
-      "State the definitions and notation for Weak dominance and iterated elimination",
-      "Identify the variables, constraints and hypotheses in Weak dominance and iterated elimination",
-      "Write a finite instance using the notation"
+      "Check weak dominance across columns including ties",
+      "Find the boundary payoff for weak dominance",
+      "Distinguish weak dominance from strict dominance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Weak dominance and iterated elimination: core result",
+    "label": "Iterated elimination of weakly dominated strategies",
+    "section": "Iterated elimination of weakly dominated strategies",
     "subgoals": [
-      "Explain the central statement for Weak dominance and iterated elimination in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Eliminate weakly dominated strategies round by round",
+      "Compute surviving profile counts",
+      "Show by example that weak deletion can depend on order"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Weak dominance and iterated elimination: worked patterns",
+    "label": "Weak dominance and strict advantage counts",
+    "section": "Weak dominance and strict advantage counts",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Weak dominance and iterated elimination",
-      "Identify a boundary case where a hypothesis fails"
+      "Count ties and strict wins in a dominance relation",
+      "Verify the strict-improvement part of weak dominance",
+      "Identify boundary cases where only ties occur"
     ]
   }
 ]

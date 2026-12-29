@@ -79,7 +79,7 @@ export default function VectorFieldLab({ params, title, caption }: TemplateProps
   return (
     <FigureFrame
       title={title ?? 'Divergence and curl are two readings of one field'}
-      hint="Change the field and the loop. Arrows are the field at each point, the circle is the loop the integrals run around, and the streamlines follow the same arrows."
+      hint="Change the field and the loop. Arrows are the field at each point, the circle is the loop the integrals run around and the streamlines follow the same arrows."
       caption={
         caption ??
         'Each arrow is the vector at its base. The circulation is the line integral around the red loop and the flux is the flow through it. Green\'s theorem says the circulation equals the enclosed area times the curl, and the divergence theorem says the flux equals the area times the divergence.'

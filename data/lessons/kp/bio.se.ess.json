@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Evolutionarily stable strategies: definitions and notation",
+    "label": "Definition of an evolutionarily stable strategy",
+    "section": "Definition of an evolutionarily stable strategy",
     "subgoals": [
-      "State the definitions and notation for Evolutionarily stable strategies",
-      "Identify the variables, constraints and hypotheses in Evolutionarily stable strategies",
-      "Write a finite instance using the notation"
+      "State the first-order condition W(I,I)>W(J,I)",
+      "State the second-order equality condition W(I,J)>W(J,J) when payoffs tie",
+      "Apply the ESS test to a pure strategy using a 2x2 payoff matrix"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Evolutionarily stable strategies: core result",
+    "label": "Hawk-dove mixed ESS",
+    "section": "Hawk-dove mixed ESS",
     "subgoals": [
-      "Explain the central statement for Evolutionarily stable strategies in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Write the hawk-dove payoff matrix and verify neither pure strategy is ESS when C>V",
+      "Compute hawk payoff and dove payoff at hawk frequency p",
+      "Solve payoff equality to obtain the mixed ESS hawk frequency p*=V/C"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Evolutionarily stable strategies: worked patterns",
+    "label": "Invasion fitness and stability",
+    "section": "Invasion fitness and stability",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Evolutionarily stable strategies",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute rare-mutant invasion fitness c-a for a pure resident",
+      "Use b>d to resolve the neutral first-order case a=c",
+      "Connect ESS stability of an interior mixed equilibrium to a-b-c+d<0"
     ]
   }
 ]

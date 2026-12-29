@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Elastic instability and Euler column buckling: definitions and notation",
+    "label": "Pinned-pinned Euler critical load",
+    "section": "Pinned-pinned Euler critical load",
     "subgoals": [
-      "State the definitions and notation for Elastic instability and Euler column buckling",
-      "Identify the variables, constraints and hypotheses in Elastic instability and Euler column buckling",
-      "Write a finite instance using the notation"
+      "Compute the Euler critical buckling load for a pinned-pinned column",
+      "Convert second moment of area from cm^4 to m^4 in the buckling formula",
+      "Explain the inverse-square dependence on column length"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Elastic instability and Euler column buckling: core result",
+    "label": "Effective length and end conditions",
+    "section": "Effective length and end conditions",
     "subgoals": [
-      "Explain the central statement for Elastic instability and Euler column buckling in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply effective length factor K for standard column end conditions",
+      "Compute critical load for fixed-free and fixed-fixed columns",
+      "Explain how rotational restraint raises buckling load"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Elastic instability and Euler column buckling: worked patterns",
+    "label": "Slenderness ratio and critical stress",
+    "section": "Slenderness ratio and critical stress",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Elastic instability and Euler column buckling",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute radius of gyration and slenderness ratio of a solid circular column",
+      "Calculate Euler critical stress from E, radius of gyration and length",
+      "Identify when elastic buckling gives way to material yielding"
     ]
   }
 ]

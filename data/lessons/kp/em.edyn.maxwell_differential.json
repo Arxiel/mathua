@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Maxwell equations in differential form: definitions and notation",
+    "label": "Local charge density and solenoidality from divergence equations",
+    "section": "Local charge density and solenoidality from divergence equations",
     "subgoals": [
-      "State the definitions and notation for Maxwell equations in differential form",
-      "Identify the variables, constraints and hypotheses in Maxwell equations in differential form",
-      "Write a finite instance using the notation"
+      "Recover local volume charge density rho = epsilon_0 div E from an explicit electric field",
+      "Impose div B = 0 to constrain spatial coefficients of a candidate magnetic field",
+      "Explain why Faraday's law automatically preserves div B = 0 over time"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Maxwell equations in differential form: core result",
+    "label": "Faraday curl linking spatial E variation to time-varying B",
+    "section": "Faraday curl linking spatial E variation to time-varying B",
     "subgoals": [
-      "Explain the central statement for Maxwell equations in differential form in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute curl E in Cartesian coordinates to determine -dB/dt",
+      "Verify sign and component pairing between transverse E gradients and time-varying B",
+      "Check SI unit identity between V/m^2 and T/s"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Maxwell equations in differential form: worked patterns",
+    "label": "Ampere-Maxwell curl combining conduction and displacement currents",
+    "section": "Ampere-Maxwell curl combining conduction and displacement currents",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Maxwell equations in differential form",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute required conduction current density J from curl B and dE/dt",
+      "Derive local charge continuity directly from the divergence of Ampere-Maxwell",
+      "Identify the static decoupling limit where electricity and magnetism separate"
     ]
   }
 ]

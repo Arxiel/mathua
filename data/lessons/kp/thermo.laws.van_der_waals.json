@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Real gases and the van der Waals equation: definitions and notation",
+    "label": "Excluded volume and attractive pressure corrections",
+    "section": "Excluded volume and attractive pressure corrections",
     "subgoals": [
-      "State the definitions and notation for Real gases and the van der Waals equation",
-      "Identify the variables, constraints and hypotheses in Real gases and the van der Waals equation",
-      "Write a finite instance using the notation"
+      "Interpret the parameter b as molar excluded volume from short-range repulsion",
+      "Interpret the parameter a as long-range attractive cohesion reducing wall pressure",
+      "Evaluate van der Waals pressure directly from n, V, T, a and b"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Real gases and the van der Waals equation: core result",
+    "label": "Compressibility factor and deviation from ideality",
+    "section": "Compressibility factor and deviation from ideality",
     "subgoals": [
-      "Explain the central statement for Real gases and the van der Waals equation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the compressibility factor Z = Pv/(RT) for a real gas",
+      "Determine whether attractive forces (Z < 1) or repulsive forces (Z > 1) dominate",
+      "Compare van der Waals pressure with ideal gas pressure at the same state"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Real gases and the van der Waals equation: worked patterns",
+    "label": "Second virial coefficient and Boyle temperature",
+    "section": "Second virial coefficient and Boyle temperature",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Real gases and the van der Waals equation",
-      "Identify a boundary case where a hypothesis fails"
+      "Expand the van der Waals equation in powers of 1/v to extract B_2(T) = b - a/(RT)",
+      "Calculate the Boyle temperature T_B = a/(Rb) where leading non-ideal effects cancel",
+      "Predict the sign of B_2(T) above and below T_B"
     ]
   }
 ]

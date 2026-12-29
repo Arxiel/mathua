@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Reflexive Banach spaces: definitions and notation",
+    "label": "Canonical embedding and reflexivity",
+    "section": "Canonical embedding and reflexivity",
     "subgoals": [
-      "State the definitions and notation for Reflexive Banach spaces",
-      "Identify the spaces, equations and hypotheses in Reflexive Banach spaces",
-      "Write a finite instance using the notation"
+      "Define the canonical embedding J and prove it is an isometry",
+      "Relate reflexivity to surjectivity onto the bidual",
+      "Check reflexivity in finite dimensions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Reflexive Banach spaces: core result",
+    "label": "Dual norms and Riesz representation",
+    "section": "Dual norms and Riesz representation",
     "subgoals": [
-      "Explain the central statement for Reflexive Banach spaces in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Use Riesz representation to compute a dual norm in Hilbert space",
+      "Compute the dual norm of a functional on l1^2",
+      "Verify reflexivity of l^p for 1 < p < infinity"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Reflexive Banach spaces: worked patterns",
+    "label": "Reflexivity, weak compactness and finite-dimensional checks",
+    "section": "Reflexivity, weak compactness and finite-dimensional checks",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Reflexive Banach spaces",
-      "Identify a boundary case where a hypothesis fails"
+      "State James' characterization by weak compactness of the ball",
+      "Distinguish weak and weak-star topologies using reflexivity",
+      "Explain why c0 and l1 fail reflexivity"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Whole-life insurance present value: definitions and notation",
+    "label": "Whole-life insurance present value from geometric survival",
+    "section": "Whole-life insurance present value from geometric survival",
     "subgoals": [
-      "State the definitions and notation for Whole-life insurance present value",
-      "Identify the variables, constraints and hypotheses in Whole-life insurance present value",
-      "Write a finite instance using the notation"
+      "Write $Z=v^{K_x+1}$ and condition on $K_x=k$ to form the whole-life sum",
+      "Evaluate $A_x=qv/(1-pv)$ for given $p$ and $i$",
+      "Check that $A_x\\to1$ as the interest rate approaches zero"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Whole-life insurance present value: core result",
+    "label": "Annuity-insurance identity for whole life",
+    "section": "Annuity-insurance identity for whole life",
     "subgoals": [
-      "Explain the central statement for Whole-life insurance present value in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive $A_x=1-d\\ddot a_x$ from $1-v^{K_x+1}=d\\ddot a_{\\overline{K_x+1}|}$",
+      "Compute $\\ddot a_x=1/(1-pv)$ and the discount rate $d=i/(1+i)$",
+      "Use the identity to recover $A_x$ from an annuity-due value"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Whole-life insurance present value: worked patterns",
+    "label": "Benefit scaling for a whole-life policy",
+    "section": "Benefit scaling for a whole-life policy",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Whole-life insurance present value",
-      "Identify a boundary case where a hypothesis fails"
+      "Scale a unit insurance value to a face amount $B$",
+      "Compute a single benefit premium for a specified policy face",
+      "Explain why the single premium is linear in the death benefit"
     ]
   }
 ]

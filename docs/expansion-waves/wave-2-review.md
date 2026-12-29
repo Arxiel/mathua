@@ -75,11 +75,11 @@ read. All were fixed before closeout.
 Wave 2 increased the corpus by 50 concepts and the band-width-3 partition from 138 units to 139.
 Singleton units rose from 24 to 25. The extra singleton comes from the new subdomain and band
 distribution, not from a change to the mastery algorithm. `data/mastery_units.report.md` owns the
-live figure, the band width remains 3, and the singleton anomaly is reported without failing
+live figure; the band width remains 3; the singleton anomaly is reported without failing
 `make validate`.
 
 ## Validation
 
 Wave 2 closed with `go test ./...`, `make validate`, `git diff --check` and the documentation
-sweep passing. The additive baseline remains frozen at the 1,500-concept snapshot, and no
+sweep passing. The additive baseline remains frozen at the 1,500-concept snapshot; no
 exemption was added.

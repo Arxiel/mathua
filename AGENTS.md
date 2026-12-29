@@ -154,13 +154,13 @@ checker can verify without knowing which subset is meant.
 
 ## 8. No Oxford comma in copy we author
 
-**Join the last two items of a list with "and", never ", and".** So: "tokens, passwords and
-sessions", not "tokens, passwords, and sessions". The same applies to "or".
+**Join the last two items of a list with "and", never ", and".** So write "tokens, passwords and
+sessions" without a comma before the final "and". The same applies to "or".
 
 ### Why
 
 This is a voice decision, not a grammar one. Both forms are correct English; mixing them is what
-reads as unedited. Mathua's copy is short, mostly one sentence at a time, and a list that ends in
+reads as unedited. Mathua's copy is short, mostly one sentence at a time. A list that ends in
 ", and" pulls the eye to the conjunction as though it were a new clause. The owner asked for one
 consistent form, and consistency is the whole benefit, a rule applied to half the sentences
 delivers none of it.

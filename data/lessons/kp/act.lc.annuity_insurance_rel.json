@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Annuity-insurance identity and continuous annuities: definitions and notation",
+    "label": "Discrete annuity-insurance relation",
+    "section": "Discrete annuity-insurance relation",
     "subgoals": [
-      "State the definitions and notation for Annuity-insurance identity and continuous annuities",
-      "Identify the variables, constraints and hypotheses in Annuity-insurance identity and continuous annuities",
-      "Write a finite instance using the notation"
+      "Derive $A_x=1-d\\ddot a_x$ from the finite annuity identity",
+      "Compute the discount rate $d=i/(1+i)$ from an effective rate",
+      "Convert a given annuity-due value to an insurance present value"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Annuity-insurance identity and continuous annuities: core result",
+    "label": "Continuous annuity-insurance identity",
+    "section": "Continuous annuity-insurance identity",
     "subgoals": [
-      "Explain the central statement for Annuity-insurance identity and continuous annuities in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Use the continuous identity with force $\\delta=\\ln(1+i)$",
+      "Evaluate $\\bar A_x=1-\\delta\\bar a_x$ for a given continuous annuity",
+      "Explain why $\\bar A_x$ is smaller than the discrete end-of-year value"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Annuity-insurance identity and continuous annuities: worked patterns",
+    "label": "Recovering annuity-due from insurance and discount",
+    "section": "Recovering annuity-due from insurance and discount",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Annuity-insurance identity and continuous annuities",
-      "Identify a boundary case where a hypothesis fails"
+      "Reverse the identity to compute $\\ddot a_x=(1-A_x)/d$",
+      "Compare using $d$ versus the common error of using $i$",
+      "Identify why term contracts need additional components"
     ]
   }
 ]

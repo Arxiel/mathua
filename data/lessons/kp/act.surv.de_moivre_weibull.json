@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "De Moivre and Weibull survival models: definitions and notation",
+    "label": "De Moivre survival to age x plus t",
+    "section": "De Moivre survival to age x plus t",
     "subgoals": [
-      "State the definitions and notation for De Moivre and Weibull survival models",
-      "Identify the variables, constraints and hypotheses in De Moivre and Weibull survival models",
-      "Write a finite instance using the notation"
+      "Derive De Moivre survival $1-y/\\omega$ and density $1/\\omega$",
+      "Compute conditional survival $(\\omega-x-t)/(\\omega-x)$ within the support",
+      "Evaluate De Moivre force $1/(\\omega-y)$ at a given age"
     ]
   },
   {
-    "label": "Core result",
-    "section": "De Moivre and Weibull survival models: core result",
+    "label": "De Moivre force and expected lifetime",
+    "section": "De Moivre force and expected lifetime",
     "subgoals": [
-      "Explain the central statement for De Moivre and Weibull survival models in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Differentiate the Weibull survival to obtain hazard $\\frac{k}{\\lambda}(t/\\lambda)^{k-1}$",
+      "Evaluate Weibull survival and hazard at specified $t,\\lambda,k$",
+      "Identify the exponential special case $k=1$"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "De Moivre and Weibull survival models: worked patterns",
+    "label": "Weibull survival model",
+    "section": "Weibull survival model",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for De Moivre and Weibull survival models",
-      "Identify a boundary case where a hypothesis fails"
+      "Compare De Moivre bounded support with Weibull unbounded support",
+      "Check the De Moivre negative-probability boundary beyond $\\omega$",
+      "Explain how Weibull shape $k<1$ produces decreasing mortality"
     ]
   }
 ]

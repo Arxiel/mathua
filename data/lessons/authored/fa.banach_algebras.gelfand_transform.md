@@ -1,45 +1,37 @@
 # Gelfand transform
 
-The Gelfand transform sends each element of a commutative Banach algebra to a continuous function on its maximal ideal space. This lesson develops Gelfand transform by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The Gelfand transform represents a commutative unital Banach algebra as continuous functions on its space of characters. It is a contractive algebra homomorphism whose norm equals the spectral radius and whose kernel is the radical of the algebra.
 
-## Gelfand transform: definitions and notation
+## Characters and the Gelfand transform
 
-The Gelfand transform sends each element of a commutative Banach algebra to a continuous function on its maximal ideal space. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
-
-## Gelfand transform: core result
-
-The central claim for Gelfand transform is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Gelfand transform sends each element of a commutative Banach algebra to a continuous function on its maximal ideal space. The proof below records the structural reason this works.
-
-## Gelfand transform: worked patterns
-
-Practice for Gelfand transform varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Gelfand transform: The Gelfand transform sends each element of a commutative Banach algebra to a continuous function on its maximal ideal space.
+Let $\mathbb{A}$ be a commutative unital complex Banach algebra with identity $1$. A **character** is a nonzero algebra homomorphism $\varphi:\mathbb{A}\to\mathbb{C}$, so $\varphi(ab)=\varphi(a)\varphi(b)$ and $\varphi(\alpha a+\beta b)=\alpha\varphi(a)+\beta\varphi(b)$. Every character satisfies $\varphi(1)=1$ and $\|\varphi\|=1$: if $|\varphi(a)|>\|a\|$ then $1-a/\varphi(a)$ is invertible by the Neumann series, while $\varphi(1-a/\varphi(a))=0$, impossible for a unital homomorphism. The **maximal ideal space** is $\Delta(\mathbb{A})=\{\varphi\text{ character}\}$ with the weak-star topology inherited from the algebraic dual. The **Gelfand transform** is $\Gamma:\mathbb{A}\to C(\Delta(\mathbb{A}))$, $\Gamma(a)(\varphi)=\varphi(a)$. It is a unital algebra homomorphism and is contractive: $\|\Gamma(a)\|_\infty\le\|a\|$. For $\mathbb{A}=\mathbb{C}^3$ the characters are the three coordinate evaluations; the element $(13,8,-12)$ has Gelfand transform value $13$ at the first coordinate character.
 
 ## Theorem
 
-Under the definitions of Gelfand transform, every finite instance satisfies the characterization summarized here: The Gelfand transform sends each element of a commutative Banach algebra to a continuous function on its maximal ideal space.
+In a commutative unital complex Banach algebra, $\|\Gamma(a)\|_\infty=\sup_{\varphi\in\Delta(\mathbb{A})}|\varphi(a)|=\rho(a)$ for every $a\in\mathbb{A}$.
 
-## Proof
+## Gelfand transform norm and spectral radius
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+### Proof sketch
+
+**Proof sketch:** for any character $\varphi$ the value $\varphi(a)$ belongs to $\sigma(a)$. Indeed, putting $\lambda=\varphi(a)$, the element $a-\lambda1$ maps to $0$ and cannot be invertible because a character sends an invertible element to a nonzero scalar. Hence $|\varphi(a)|\le\rho(a)$. Conversely, for every $\lambda\in\sigma(a)$ the element $a-\lambda1$ is not invertible, so it generates a proper ideal contained in a maximal ideal $M$; in a commutative unital Banach algebra $M$ is closed and $\mathbb{A}/M\cong\mathbb{C}$ by Gelfand-Mazur, producing a character $\varphi$ with $\ker\varphi=M$ and $\varphi(a)=\lambda$. Therefore the supremum of $|\varphi(a)|$ over characters equals $\rho(a)$.
 
 ## Worked example
 
-A finite map associated with Gelfand transform has domain size 4 and codomain size 4. How many functions are there?
+For the element $(8,14,-8)\in\mathbb{C}^3$ the norm is $\max(8,14,8)=14$.
 
-The answer is **256**. Each of the 4 inputs chooses one of 4 outputs independently, giving 4 to the 4 = 256 functions.
+## Radical and finite-dimensional examples
+
+The kernel of the Gelfand transform is the **radical** $\operatorname{rad}(\mathbb{A})=\bigcap_{\varphi\in\Delta(\mathbb{A})}\ker\varphi$, equal to the set of elements with $\rho(a)=0$ in the commutative case. In the finite-dimensional algebra $\mathbb{A}=\mathbb{C}[x]/(x^n)$ of dimension $n$, the element $x$ is nilpotent: $x^n=0$. Any character $\varphi$ satisfies $\varphi(x)^n=\varphi(x^n)=0$, so $\varphi(x)=0$; hence the only character is evaluation at $0$ and $\Gamma(p)$ is the constant term of $p$. The kernel is the ideal $(x)$ spanned by $x,x^2,\dots,x^{n-1}$, which has dimension $n-1$. For $n=59$ the radical has dimension $58$. This algebra is local: every element with zero constant term is nilpotent, while elements with nonzero constant term are invertible by the Neumann series, so the ideal $(x)$ is the unique maximal ideal.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Gelfand transform drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+On the noncommutative algebra $M_2(\mathbb{C})$ there are no nonzero algebra homomorphisms to $\mathbb{C}$. The kernel of such a homomorphism would be a proper two-sided ideal, but the only two-sided ideals of $M_2(\mathbb{C})$ are $0$ and the whole algebra. A nonzero homomorphism with zero kernel would be injective, which is impossible for dimension reasons. Hence $\Delta(M_2(\mathbb{C}))$ is empty and the Gelfand transform is the zero map, showing that the Gelfand transform does not capture the spectrum of a noncommutative Banach algebra.
 
 ### Common mistake
 
-A common mistake in Gelfand transform is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Thinking that the Gelfand transform is isometric for every commutative Banach algebra. The norm inequality $\|\Gamma(a)\|_\infty\le\|a\|$ can be strict for general commutative Banach algebras; equality of spectral radius with the norm comes from the C-star identity, not from commutativity alone. Also do not confuse the radical with the set of nilpotent elements in infinite dimensions.
 
 ## Related concepts
 
-This lesson builds on Banach algebras and Spectrum of an element. It provides the foundation for Characters and maximal ideals and Holomorphic functional calculus.
+This lesson builds on Spectrum of an element, Spectral radius formula and Banach algebras. It prepares Characters and maximal ideals, Gelfand-Naimark theorem and the functional calculus on commutative algebras.

@@ -15,7 +15,7 @@ They cannot reproduce:
 | behavior | why emulation misses it |
 |---|---|
 | native / OS keyboard suppression | Chromium has no OS keyboard to suppress |
-| iOS Safari viewport units | `100vh`, `dvh` and the URL bar behave differently, and only on Safari |
+| iOS Safari viewport units | `100vh`, `dvh` and the URL bar behave differently only on Safari |
 | safe-area insets | a desktop browser reports zero insets |
 | keyboard open/close animation | instantaneous in emulation |
 | iOS focus zoom | a 16px threshold Safari enforces and Chromium does not |

@@ -1,45 +1,35 @@
 # Cotangent bundle
 
-The cotangent bundle assembles all cotangent spaces into a vector bundle whose sections are differential one-forms and whose transitions are Jacobian inverses. This lesson develops Cotangent bundle by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Cotangent bundle: definitions and notation
-
-The cotangent bundle assembles all cotangent spaces into a vector bundle whose sections are differential one-forms and whose transitions are Jacobian inverses. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Cotangent bundle: core result
-
-The central claim for Cotangent bundle is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The cotangent bundle assembles all cotangent spaces into a vector bundle whose sections are differential one-forms and whose transitions are Jacobian inverses. The proof below records the structural reason this works.
-
-## Cotangent bundle: worked patterns
-
-Practice for Cotangent bundle varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+The cotangent bundle is dual to the tangent bundle and carries a canonical one-form and symplectic form. These structures require no metric or coordinate choice.
 
 ## Definition
 
-Cotangent bundle: The cotangent bundle assembles all cotangent spaces into a vector bundle whose sections are differential one-forms and whose transitions are Jacobian inverses.
+For a smooth $n$-manifold $M$, the cotangent space is $T_p^*M=\operatorname{Hom}_{\mathbb R}(T_pM,\mathbb R)$ and the cotangent bundle is
+$$T^*M=\{(p,\alpha):p\in M,\ \alpha\in T_p^*M\}$$
+with projection $\pi(p,\alpha)=p$. It is a smooth rank-$n$ vector bundle and a manifold of dimension $2n$. In local coordinates $(x^1,\dots,x^n)$, a covector is $\alpha=\sum_i p_i\,dx^i$, and on overlaps $p'_j=\sum_i p_i\,\partial x^i/\partial y^j$.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Cotangent bundle, every finite instance satisfies the characterization summarized here: The cotangent bundle assembles all cotangent spaces into a vector bundle whose sections are differential one-forms and whose transitions are Jacobian inverses.
+**Theorem.** The cotangent bundle is a smooth rank-$n$ vector bundle. The Liouville one-form
+$$\theta=\sum_{i=1}^n p_i\,dx^i$$
+is defined invariantly by $\theta_{(p,\alpha)}(v)=\alpha(d\pi_{(p,\alpha)}v)$. Its exterior derivative $\omega=-d\theta=\sum_i dx^i\wedge dp_i$ is closed and nondegenerate, hence a symplectic form on $T^*M$.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** The transition law for $p_i$ is the dual of the tangent transformation law because $\alpha(v)$ is invariant. The cocycle identity for inverse transpose Jacobians follows from the chain rule. Under a coordinate change, the term from transforming $dx^i$ cancels the transformation of $p_i$, so $\theta$ is global. In cotangent coordinates $-d\theta=\sum_i dx^i\wedge dp_i$ is a constant nondegenerate skew form, and $d\omega=0$ follows from $d^2=0$.
 
 ## Worked example
 
-A finite coordinate array associated with Cotangent bundle has 7 rows and 7 columns. How many entries does it have?
-
-The answer is **49**. The entries fill 7 rows of 7 columns, giving 7 times 7 = 49 entries.
+On $T^*\mathbb R^2$ with coordinates $(x,y,p_x,p_y)$ the Liouville form is $\theta=p_x\,dx+p_y\,dy$. At the point $(0,0,3,-1)$ apply $\theta$ to the tangent vector $v=(2,4,5,6)$. Since $d\pi(v)=(2,4)$,
+$$\theta(v)=p_x\cdot2+p_y\cdot4=3\cdot2+(-1)\cdot4=2.$$
+The momentum components $5$ and $6$ do not contribute because $\theta$ vanishes on vertical vectors.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Cotangent bundle drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The tangent and cotangent bundles of a general manifold are not canonically isomorphic. In polar coordinates tangent components transform contravariantly while covector components transform covariantly. Also, with $\theta=\sum p_i\,dx^i$ the symplectic form is $\omega=-d\theta$; some texts use $\theta=-\sum p_i\,dx^i$ and $\omega=d\theta$.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Cotangent bundle is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+A covector is not a tangent vector with the same coordinate transformation law. The fiber of $T_p^*M$ has dimension $n$, not $2n$; the total space has dimension $2n$ because the base contributes another $n$ dimensions.
 
 ## Related concepts
 
-This lesson builds on Tangent maps and differentials and Differential forms. It provides the foundation for Tensor bundles and differential forms, Riemannian metrics and Vector bundles.
+Builds on tangent maps and differential forms. It leads to tensor bundles, the metric identification of tangent and cotangent spaces and symplectic geometry.

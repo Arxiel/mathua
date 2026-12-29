@@ -29,7 +29,7 @@ transitions as **"Same"**.
 The model the brief describes, independent demonstrations, varied problem instances,
 increasing difficulty, consistent quality, **already exists in this repository**, at
 `web/next-app/lib/progression.ts:masteryEstimate`, and its comment says *"Streak is one
-input, not the decision."* It is client-side, it only produces a label, and the server
+input, not the decision."* It is client-side; it only produces a label; the server
 gates progression on the streak counter instead. **Three of its four inputs are already
 persisted server-side.** The fourth, difficulty, is the only missing piece.
 
@@ -135,7 +135,7 @@ So three of four inputs already exist per attempt, and the fourth is one column.
 
 **The gap is authority, not invention.** `masteryEstimate` renders a label in the
 `/learn` sticky header (`· <band>`); `Machine.Next` decides everything else. Two models
-of the same fact, one of them far better informed, and they do not talk.
+of the same fact, one of them far better informed; they do not talk.
 
 ---
 
@@ -198,7 +198,7 @@ model cannot currently express:
   clock, it cannot be overloaded.
 
 Making the three tiers require a minimum gap therefore needs a new column. It is a real
-migration, not a threshold, and per this brief it should not be added speculatively.
+migration, not a threshold; per this brief it should not be added speculatively.
 
 **Recommendation: do not add the migration yet.** `sm2_repetitions` already grows with
 each successful review and `next_review_due` already moves out, so durability improves
@@ -267,7 +267,7 @@ attempt 6: PRACTICING  score 0.640  instances 1   ← MASTERED, one good answer 
 attempt 7: MASTERED    score 0.658  instances 1
 ```
 
-**Six answers to master, from any starting `required_streak`, and the exit holds.** The
+**Six answers to master from any starting `required_streak`; the exit holds.** The
 per-concept threshold no longer affects the cost at all: the score is already normalized
 against the concept's own difficulty and time threshold, so concepts differ in what counts
 as hard, not in how much evidence proves competence.
@@ -362,7 +362,7 @@ What it cannot do is make mastery unreachable.
 **The decay clock was gated on the rule being replaced.** `LastReviewed` was set only when
 `streak >= required_streak && avg time <= threshold`, a proxy for "a tier was just
 advanced" back when that was what advancement meant. Under the ladder a concept can reach
-MASTERED with a streak of 1, leaving `LastReviewed` nil, and `GetProgress` treats a nil
+MASTERED with a streak of 1, leaving `LastReviewed` nil; `GetProgress` treats a nil
 `LastReviewed` as fully decayed. The engine tests showed the ladder passing **through
 DECAYING on its way up**: a concept simultaneously stored as MASTERED and read as DECAYING.
 The decay clock now starts on tier attainment, which is what it was always a proxy for.
@@ -386,7 +386,7 @@ study answer, which is the class of divergence ADR-037 exists to prevent.
 
 ### Difficulty belongs to the question, not to the host that graded it
 
-Worth its own section, because it was a correctness bug rather than a design gap, and because
+Worth its own section, because it was a correctness bug rather than a design gap and because
 the symptom appeared in the wrong place.
 
 **The number.** `BuildEvidence` scored an attempt with no recorded difficulty as though the

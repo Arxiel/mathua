@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Option Greeks: Delta and Gamma: definitions and notation",
+    "label": "Definitions of delta and gamma",
+    "section": "Option delta and gamma: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Option Greeks: Delta and Gamma",
-      "Identify the variables, constraints and hypotheses in Option Greeks: Delta and Gamma",
-      "Write a finite instance using the notation"
+      "Define delta and gamma as first and second partial derivatives of option value with respect to stock price",
+      "Write the Black-Scholes call and put delta formulas using N(d1)",
+      "Write the gamma formula using the standard normal density and state the European no-dividend assumptions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Option Greeks: Delta and Gamma: core result",
+    "label": "Differentiation derivation",
+    "section": "Option delta and gamma: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Option Greeks: Delta and Gamma in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Differentiate the call formula with respect to S using the relation between d1 and d2 derivatives",
+      "Use the identity S phi(d1) equals K e^{-rT} phi(d2) to cancel the terms that yield N(d1)",
+      "Derive gamma by differentiating delta and show it is identical for calls and puts"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Option Greeks: Delta and Gamma: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Option delta and gamma: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Option Greeks: Delta and Gamma",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute call and put delta and gamma for an at-the-money one-year option",
+      "Verify the call-minus-put delta relation and interpret gamma as change in delta",
+      "Check deep in-the-money, deep out-of-the-money and near-expiry gamma limits"
     ]
   }
 ]

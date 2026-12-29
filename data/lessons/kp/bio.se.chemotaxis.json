@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Keller-Segel chemotaxis and cellular aggregation: definitions and notation",
+    "label": "Keller-Segel chemotaxis model",
+    "section": "Keller-Segel chemotaxis model",
     "subgoals": [
-      "State the definitions and notation for Keller-Segel chemotaxis and cellular aggregation",
-      "Identify the variables, constraints and hypotheses in Keller-Segel chemotaxis and cellular aggregation",
-      "Write a finite instance using the notation"
+      "Write the Keller-Segel cell and attractant equations and interpret each term",
+      "Compute the chemotactic flux magnitude chi rho |grad c|",
+      "Explain why uniform attractant causes no chemotactic movement"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Keller-Segel chemotaxis and cellular aggregation: core result",
+    "label": "Critical mass in two dimensions",
+    "section": "Critical mass in two dimensions",
     "subgoals": [
-      "Explain the central statement for Keller-Segel chemotaxis and cellular aggregation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the two-dimensional critical mass Mc=8 pi D/chi",
+      "Explain how increasing D or chi shifts the aggregation threshold",
+      "Distinguish the parabolic-elliptic classical model from other variants"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Keller-Segel chemotaxis and cellular aggregation: worked patterns",
+    "label": "Chemotactic Peclet number",
+    "section": "Chemotactic Peclet number",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Keller-Segel chemotaxis and cellular aggregation",
-      "Identify a boundary case where a hypothesis fails"
+      "Form the dimensionless group chi rho L/D and identify its numerator and denominator",
+      "Interpret Pe much larger than one as chemotaxis-dominated transport",
+      "Explain why larger diffusion lowers the Peclet number"
     ]
   }
 ]

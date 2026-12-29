@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Extreme points and faces: definitions and notation",
+    "label": "Extreme points and faces of convex sets",
+    "section": "Extreme points and faces of convex sets",
     "subgoals": [
-      "State the definitions and notation for Extreme points and faces",
-      "Identify the spaces, equations and hypotheses in Extreme points and faces",
-      "Write a finite instance using the notation"
+      "Test an extreme point by solving a midpoint equation",
+      "Define a face by the splitting property for all points of K",
+      "Give an example of a boundary point that is not extreme"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Extreme points and faces: core result",
+    "label": "Faces of polytopes and incidence counts",
+    "section": "Faces of polytopes and incidence counts",
     "subgoals": [
-      "Explain the central statement for Extreme points and faces in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Count edges of an n-dimensional cube",
+      "Compute the dimension of a coordinate face",
+      "Prove the product formula for extreme points"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Extreme points and faces: worked patterns",
+    "label": "Products of convex sets and their vertices",
+    "section": "Products of convex sets and their vertices",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Extreme points and faces",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply the product vertex count to a ball times an interval",
+      "Check the dimension of a face after fixing coordinates",
+      "Compare side-length scaling with combinatorial invariants"
     ]
   }
 ]

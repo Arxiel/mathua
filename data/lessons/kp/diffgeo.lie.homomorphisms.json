@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Lie group homomorphisms and Lie functor: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Lie group homomorphisms and Lie functor",
-      "Identify the spaces, equations and hypotheses in Lie group homomorphisms and Lie functor",
-      "Write a finite instance using the notation"
+      "State the definition of Lie group homomorphisms and Lie functor using the Lie functor, differentials and integration from simply connected groups",
+      "Identify the ambient space, dimension and edge conditions in the Lie functor, differentials and integration from simply connected groups",
+      "Distinguish the intrinsic notion in Lie group homomorphisms and Lie functor from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Lie group homomorphisms and Lie functor: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Lie group homomorphisms and Lie functor in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Lie group homomorphisms and Lie functor with every hypothesis on the Lie functor, differentials and integration from simply connected groups",
+      "Reconstruct the proof step for the Lie functor, differentials and integration from simply connected groups in Lie group homomorphisms and Lie functor",
+      "Locate where each hypothesis on the Lie functor, differentials and integration from simply connected groups is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Lie group homomorphisms and Lie functor: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Lie group homomorphisms and Lie functor",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Lie group homomorphisms and Lie functor step by step",
+      "Test a limiting case or counterexample for the Lie functor, differentials and integration from simply connected groups",
+      "Correct the misconception about the Lie functor, differentials and integration from simply connected groups with explicit conditions"
     ]
   }
 ]

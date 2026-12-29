@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Continuity equation for mass conservation: definitions and notation",
+    "label": "Continuity in one-dimensional steady flow",
+    "section": "Continuity in one-dimensional steady flow",
     "subgoals": [
-      "State the definitions and notation for Continuity equation for mass conservation",
-      "Identify the variables, constraints and hypotheses in Continuity equation for mass conservation",
-      "Write a finite instance using the notation"
+      "Apply A1 v1 = A2 v2 to a contracting or expanding pipe",
+      "Compute outlet speed from diameter ratio and inlet speed",
+      "State the steady uniform-profile assumptions behind the one-dimensional relation"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Continuity equation for mass conservation: core result",
+    "label": "Continuity equation in differential form",
+    "section": "Continuity equation in differential form",
     "subgoals": [
-      "Explain the central statement for Continuity equation for mass conservation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Write the differential continuity equation for compressible and incompressible flow",
+      "Compute the divergence of a three-dimensional velocity field",
+      "Interpret positive divergence as volumetric expansion rate"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Continuity equation for mass conservation: worked patterns",
+    "label": "Unsteady continuity and density change",
+    "section": "Unsteady continuity and density change",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Continuity equation for mass conservation",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply integral mass conservation to a well-mixed tank of fixed volume",
+      "Compute the rate of density change from inlet and outlet mass flow rates",
+      "Explain the uniform density and rigid volume assumptions"
     ]
   }
 ]

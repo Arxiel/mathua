@@ -1,46 +1,41 @@
 # Essentially surjective functors
 
-A functor is essentially surjective when every target object is isomorphic to an object in its image. This lesson develops Essentially surjective functors by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Essential surjectivity relaxes surjectivity on objects to surjectivity up to isomorphism: every target object must be isomorphic to an object in the image. Together with fully faithfulness it characterizes equivalences of categories. This lesson defines essential surjectivity, counts essentially surjective functors between discrete categories and groupoids and proves the characterization of equivalences.
 
-## Essentially surjective functors: definitions and notation
+## Definition and notation
 
-A functor is essentially surjective when every target object is isomorphic to an object in its image. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+A functor $F:\mathcal{C}\to\mathcal{D}$ is **essentially surjective** if for every object $d$ of $\mathcal{D}$ there exists an object $c$ of $\mathcal{C}$ and an isomorphism $F(c)\cong d$. Essential surjectivity concerns isomorphism classes of objects rather than the objects themselves.
 
-## Essentially surjective functors: core result
+## Essential surjectivity up to isomorphism
 
-The central claim for Essentially surjective functors is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A functor is essentially surjective when every target object is isomorphic to an object in its image. The proof below records the structural reason this works.
+For two discrete categories, isomorphisms are only identities, so essential surjectivity is ordinary surjectivity on objects. A functor from the discrete category on $n$ objects to the discrete category on $m$ objects is essentially surjective exactly when its object map is surjective and the number of such functors is the number of surjections from an $n$-element set onto an $m$-element set. This is $\sum_{i=0}^{m}(-1)^i\binom{m}{i}(m-i)^n$.
 
-## Essentially surjective functors: worked patterns
+## Equivalences of discrete categories
 
-Practice for Essentially surjective functors varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+A functor is an equivalence of categories when it is fully faithful and essentially surjective. Between discrete categories, fully faithful means injective on objects and essentially surjective means surjective on isomorphism classes, which in a discrete category are single objects. Hence an equivalence between discrete categories is exactly a bijection on objects, so it exists only when $n=m$ and then there are $n!$ equivalences.
 
-## Definition
+## Essentially surjective functors into groupoids
 
-Essentially surjective functors: A functor is essentially surjective when every target object is isomorphic to an object in its image.
+Let $D$ be a disjoint union of $m$ connected groupoids each with $k$ objects. A functor from the discrete category on $n$ objects to $D$ chooses an object of $D$ for each source object. It is essentially surjective exactly when its induced function to the $m$ connected components is surjective, because objects in the same component are isomorphic. The count is therefore the number of surjections from $n$ objects onto $m$ components times $k^n$ choices of an object within the chosen component for each source object.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Essentially surjective functors, every finite instance satisfies the characterization summarized here: A functor is essentially surjective when every target object is isomorphic to an object in its image.
+**Theorem.** A functor $F:\mathcal{C}\to\mathcal{D}$ is an equivalence of categories if and only if it is fully faithful and essentially surjective.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Sketch. If $F$ is an equivalence with quasi-inverse $G$, natural isomorphisms $GF\cong 1_{\mathcal{C}}$ and $FG\cong 1_{\mathcal{D}}$ imply that $F$ is fully faithful, since conjugation by natural isomorphisms gives bijections on hom-sets. Essential surjectivity follows because every $d$ is isomorphic to $F(G(d))$. Conversely, if $F$ is fully faithful and essentially surjective, choose for each $d$ an object $c_d$ and an isomorphism $\varepsilon_d:F(c_d)\to d$. Fullness and faithfulness let one define $G$ on objects and morphisms so that the chosen isomorphisms form a natural isomorphism $FG\cong 1_{\mathcal{D}}$ and the other triangle gives $GF\cong 1_{\mathcal{C}}$.
 
 ## Worked example
 
-In the category of finite sets, how many epimorphisms go from an 4-element set to a 3-element set in a check for Essentially surjective functors?
+For discrete categories, the number of essentially surjective functors from a $4$-element discrete category to a $2$-element discrete category is $2^4-2=14$, since there are $16$ functions and two constant functions fail surjectivity. There are $4!=24$ equivalences from a $4$-object discrete category to itself. For a groupoid consisting of $2$ connected components with $3$ objects each, an essentially surjective functor from a $3$-object discrete category has $2^3-2=6$ surjective component maps and $3^3=27$ object choices within components, giving $162$ functors.
 
-The answer is **36**. An epimorphism in the category of sets is a surjection. Counting all functions and subtracting those that miss one or more of the 3 target elements gives 36 surjections.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Essentially surjective functors drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+A functor from the category with one object and trivial automorphism group to a category with two nonisomorphic objects cannot be essentially surjective: its image meets only one isomorphism class and misses the other. Essential surjectivity requires every isomorphism class of the target to be represented in the image up to isomorphism, so missing a class violates the condition.
 
 ### Common mistake
 
-A common mistake in Essentially surjective functors is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to define essential surjectivity as ordinary surjectivity on objects. In a groupoid with two isomorphic objects, a functor from a one-object category can be essentially surjective without being surjective on objects because its image object is isomorphic to the missed object. Table-of-objects surjectivity is too strong in the presence of nontrivial isomorphisms.
 
 ## Related concepts
 
-This lesson builds on Covariant functors. It provides the foundation for Equivalence of categories.
-
+This lesson builds on covariant functors and isomorphisms. It leads to equivalence of categories, skeletons and adjoint equivalences.

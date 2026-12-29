@@ -1,46 +1,41 @@
 # Monomorphisms and epimorphisms
 
-A monomorphism cancels on the left and an epimorphism cancels on the right, generalising injective and surjective maps from concrete categories. This lesson develops Monomorphisms and epimorphisms by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Monomorphisms and epimorphisms are the categorical versions of injective and surjective maps. They are defined by cancellation rather than by inspecting elements, so they make sense in any category. In the category of sets they coincide with injections and surjections and that concrete setting supplies finite counts for practice.
 
-## Monomorphisms and epimorphisms: definitions and notation
+## Definition and notation
 
-A monomorphism cancels on the left and an epimorphism cancels on the right, generalising injective and surjective maps from concrete categories. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+A morphism $f:x\to y$ is a **monomorphism** when $f\circ g=f\circ h$ implies $g=h$ for every pair of morphisms $g,h:z\to x$. It is an **epimorphism** when $g\circ f=h\circ f$ implies $g=h$ for every pair $g,h:y\to z$. A morphism that is both a monomorphism and an epimorphism is called a **bimorphism**. In a concrete category these are left-cancellable and right-cancellable morphisms respectively.
 
-## Monomorphisms and epimorphisms: core result
+## Monomorphisms and left cancellation
 
-The central claim for Monomorphisms and epimorphisms is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A monomorphism cancels on the left and an epimorphism cancels on the right, generalising injective and surjective maps from concrete categories. The proof below records the structural reason this works.
+In $\mathbf{Set}$, a function $f:X\to Y$ is a monomorphism exactly when it is injective. If $f(x_1)=f(x_2)$ for distinct $x_1,x_2$, take two maps from a singleton into $X$ with values $x_1$ and $x_2$; composing with $f$ gives the same map, violating left cancellation. Conversely, injectivity gives left cancellation immediately. The number of monomorphisms from an $a$-element set to a $b$-element set is the falling factorial $b(b-1)\cdots(b-a+1)$.
 
-## Monomorphisms and epimorphisms: worked patterns
+## Epimorphisms and right cancellation
 
-Practice for Monomorphisms and epimorphisms varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+In $\mathbf{Set}$, a function is an epimorphism exactly when it is surjective. If $f$ omits a point $y\in Y$, two maps $Y\to\{0,1\}$ that differ only at $y$ have equal composites with $f$, violating right cancellation. Conversely, surjectivity gives right cancellation. The number of epimorphisms from an $n$-element set onto a $k$-element set is counted by inclusion-exclusion as $\sum_{i=0}^{k}(-1)^i\binom{k}{i}(k-i)^n$.
 
-## Definition
+## Monomorphisms and epimorphisms in finite sets
 
-Monomorphisms and epimorphisms: A monomorphism cancels on the left and an epimorphism cancels on the right, generalising injective and surjective maps from concrete categories.
+In $\mathbf{Set}$ the bimorphisms are exactly the bijections. A map that is both injective and surjective is bijective and any bijection is both. Between an $n$-element set and an $m$-element set a bijection exists only when $n=m$ and then there are $n!$ bijections. In a general category this coincidence can fail: a monomorphism need not be an epimorphism and a bimorphism need not be an isomorphism.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Monomorphisms and epimorphisms, every finite instance satisfies the characterization summarized here: A monomorphism cancels on the left and an epimorphism cancels on the right, generalising injective and surjective maps from concrete categories.
+**Proposition.** Every split monomorphism is a monomorphism and every split epimorphism is an epimorphism.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Suppose $f:x\to y$ has a left inverse $r:y\to x$ with $r\circ f=1_x$. If $f\circ g=f\circ h$, compose on the left with $r$ to obtain $r\circ f\circ g=r\circ f\circ h$, hence $g=h$. Thus $f$ is a monomorphism. The dual argument shows that a morphism with a right inverse is an epimorphism.
 
 ## Worked example
 
-In the category of finite sets, how many monomorphisms go from a 3-element set to an 6-element set in a check for Monomorphisms and epimorphisms?
+In $\mathbf{Set}$, take $a=3$ and $b=5$. The number of monomorphisms from a $3$-element set to a $5$-element set is $5\cdot 4\cdot 3=60$. The number of epimorphisms from a $5$-element set to a $3$-element set is counted by inclusion-exclusion: $3^5-3\cdot 2^5+3\cdot 1^5=243-96+3=150$.
 
-The answer is **120**. A monomorphism in the category of sets is an injection. Choose distinct images for the 3 elements in order: 6 times 6 minus 1 and so on for 3 factors, giving 120 injections.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Monomorphisms and epimorphisms drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The inclusion $\mathbb{Z}\hookrightarrow\mathbb{Q}$ in the category of rings with unital ring homomorphisms is an epimorphism but not a surjection: any ring homomorphism out of $\mathbb{Q}$ is determined by its values on $\mathbb{Z}^{-1}$, so it is right-cancellable. Thus in categories outside $\mathbf{Set}$, epimorphism cannot be tested by checking surjectivity on underlying sets.
 
 ### Common mistake
 
-A common mistake in Monomorphisms and epimorphisms is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A frequent error is to assume that every monomorphism splits. The inclusion of the even integers $2\mathbb{Z}\hookrightarrow\mathbb{Z}$ is injective and hence a monomorphism in abelian groups, but it has no retraction: a group homomorphism $r:\mathbb{Z}\to2\mathbb{Z}$ with $r(2k)=2k$ for all $k$ would have to satisfy $r(1)\cdot2=2$, forcing $r(1)=1$, which is not in the image $2\mathbb{Z}$.
 
 ## Related concepts
 
-This lesson builds on Categories and composition. It provides the foundation for Isomorphisms and split morphisms and Equalizers.
-
+This lesson builds on categories and composition. It leads to isomorphisms and split morphisms, equalizers and the duality between monomorphisms and epimorphisms in opposite categories.

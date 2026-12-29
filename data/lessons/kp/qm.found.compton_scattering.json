@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Compton scattering and photon momentum: definitions and notation",
+    "label": "Photon momentum and Compton wavelength",
+    "section": "Photon momentum and Compton wavelength",
     "subgoals": [
-      "State the definitions and notation for Compton scattering and photon momentum",
-      "Identify the variables, constraints and hypotheses in Compton scattering and photon momentum",
-      "Write a finite instance using the notation"
+      "Compute photon momentum p = E/c = h/lambda and radiation pressure force from absorbed or reflected beams",
+      "Evaluate the Compton wavelength h/(mc) for electrons, protons or other target particles",
+      "Convert between photon wavelength in picometers and X-ray energy in keV"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Compton scattering and photon momentum: core result",
+    "label": "Compton wavelength shift formula",
+    "section": "Compton wavelength shift formula",
     "subgoals": [
-      "Explain the central statement for Compton scattering and photon momentum in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute Compton wavelength shift delta lambda = lambda_C (1 - cos theta) and scattered wavelength lambda'",
+      "Determine scattering angle theta from measured initial and final X-ray wavelengths",
+      "Calculate the maximum backscattering shift 2 lambda_C at theta = 180 degrees"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Compton scattering and photon momentum: worked patterns",
+    "label": "Scattered photon energy and electron recoil",
+    "section": "Scattered photon energy and electron recoil",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Compton scattering and photon momentum",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute scattered photon energy E' = E / [1 + (E/(m_e c^2))(1 - cos theta)]",
+      "Calculate electron recoil kinetic energy K_e = E - E' and the Compton edge energy at theta = 180 degrees",
+      "Determine fractional energy loss (E - E')/E across X-ray and gamma-ray regimes"
     ]
   }
 ]

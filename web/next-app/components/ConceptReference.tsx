@@ -124,7 +124,7 @@ export default function ConceptReference({ conceptId, variant = 'panel', emptyAc
         <>
           <p role="note" className="font-mono text-xs text-mathua-secondary">
             Detailed study material is not available for this concept yet. You can still explore
-            its prerequisites and related concepts, return to your original topic, or check
+            its prerequisites and related concepts, return to your original topic or check
             whether practice is available.
           </p>
           {emptyActions && <div className="mt-4 flex flex-wrap gap-3">{emptyActions}</div>}

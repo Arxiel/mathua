@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Root systems and Cartan matrices: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Root systems and Cartan matrices",
-      "Identify the spaces, equations and hypotheses in Root systems and Cartan matrices",
-      "Write a finite instance using the notation"
+      "State the definition of Root systems and Cartan matrices using root spaces, Cartan matrices and Dynkin classification",
+      "Identify the ambient space, dimension and edge conditions in root spaces, Cartan matrices and Dynkin classification",
+      "Distinguish the intrinsic notion in Root systems and Cartan matrices from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Root systems and Cartan matrices: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Root systems and Cartan matrices in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Root systems and Cartan matrices with every hypothesis on root spaces, Cartan matrices and Dynkin classification",
+      "Reconstruct the proof step for root spaces, Cartan matrices and Dynkin classification in Root systems and Cartan matrices",
+      "Locate where each hypothesis on root spaces, Cartan matrices and Dynkin classification is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Root systems and Cartan matrices: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Root systems and Cartan matrices",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Root systems and Cartan matrices step by step",
+      "Test a limiting case or counterexample for root spaces, Cartan matrices and Dynkin classification",
+      "Correct the misconception about root spaces, Cartan matrices and Dynkin classification with explicit conditions"
     ]
   }
 ]

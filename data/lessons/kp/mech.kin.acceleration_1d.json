@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Acceleration and constant-acceleration kinematics: definitions and notation",
+    "label": "Instantaneous and average acceleration",
+    "section": "Instantaneous and average acceleration",
     "subgoals": [
-      "State the definitions and notation for Acceleration and constant-acceleration kinematics",
-      "Identify the variables, constraints and hypotheses in Acceleration and constant-acceleration kinematics",
-      "Write a finite instance using the notation"
+      "Compute average acceleration from initial velocity, final velocity and elapsed time",
+      "Differentiate a polynomial position or velocity function to obtain instantaneous acceleration",
+      "Determine whether a particle speeds up or slows down by comparing the signs of v and a"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Acceleration and constant-acceleration kinematics: core result",
+    "label": "Constant-acceleration kinematic equations",
+    "section": "Constant-acceleration kinematic equations",
     "subgoals": [
-      "Explain the central statement for Acceleration and constant-acceleration kinematics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate final velocity from initial velocity, constant acceleration and time",
+      "Evaluate displacement using initial velocity, constant acceleration and elapsed time",
+      "Solve for travel time when displacement and acceleration are specified"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Acceleration and constant-acceleration kinematics: worked patterns",
+    "label": "Time-independent velocity-displacement relation",
+    "section": "Time-independent velocity-displacement relation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Acceleration and constant-acceleration kinematics",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply v squared equals v_0 squared plus 2a Delta x to compute stopping distance or launch speed",
+      "Find constant acceleration directly from initial speed, final speed and displacement",
+      "Cross-check time-independent results against the time-explicit position formula"
     ]
   }
 ]

@@ -1,45 +1,41 @@
 # Unitary operators
 
-A unitary operator is an invertible isometry whose adjoint is its inverse, with spectrum contained in the unit circle. This lesson develops Unitary operators by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A unitary operator is a surjective isometry of a Hilbert space, equivalently a bounded operator satisfying $U^*U=UU^*=I$. Unitaries preserve inner products, have spectrum on the unit circle and form a topological group whose finite-dimensional component has dimension $n^2$.
 
-## Unitary operators: definitions and notation
+## Unitary operators preserve inner products
 
-A unitary operator is an invertible isometry whose adjoint is its inverse, with spectrum contained in the unit circle. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
-
-## Unitary operators: core result
-
-The central claim for Unitary operators is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A unitary operator is an invertible isometry whose adjoint is its inverse, with spectrum contained in the unit circle. The proof below records the structural reason this works.
-
-## Unitary operators: worked patterns
-
-Practice for Unitary operators varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Unitary operators: A unitary operator is an invertible isometry whose adjoint is its inverse, with spectrum contained in the unit circle.
+Let $H$ be a complex Hilbert space and $U\in B(H)$. Then $U$ is **unitary** when $U^*U=UU^*=I$, equivalently $U$ is a surjective isometry.
 
 ## Theorem
 
-Under the definitions of Unitary operators, every finite instance satisfies the characterization summarized here: A unitary operator is an invertible isometry whose adjoint is its inverse, with spectrum contained in the unit circle.
+If $U$ is unitary then $U^{-1}=U^*$ and $\langle Ux,Uy\rangle=\langle x,y\rangle$ for all $x,y$; setting $y=x$ gives $\|Ux\|=\|x\|$. Conversely a surjective isometry preserves inner products by the polarization identity and satisfies $U^*U=I$ and $UU^*=I$.
 
-## Proof
+### Proof sketch
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For a unitary $U$ we have $\langle Ux,Uy\rangle=\langle x,U^*Uy\rangle=\langle x,y\rangle$; setting $y=x$ gives $\|Ux\|=\|x\|$, and the converse follows from polarization.
 
 ## Worked example
 
-A vector in a finite coordinate model for Unitary operators has coordinates 6 and 6. What is its squared Euclidean norm?
+For the vector $x=s(p,q)$ with scale $s=10$ and Pythagorean legs $p=9$, $q=40$ of hypotenuse $41$, the norm is $10\cdot41=410$ and $\|Ux\|=410$ for every unitary $U$.
 
-The answer is **72**. Sum the squares of the coordinates: 6 squared plus 6 squared = 72.
+The spectrum of a unitary operator lies on the unit circle $\{\lambda\in\mathbb{C}:|\lambda|=1\}$: if $Ux=\lambda x$ with $x\ne0$ then $\|x\|=\|Ux\|=|\lambda|\|x\|$, and the spectral theorem extends the conclusion to the whole spectrum.
+
+## The unitary group and its dimension
+
+The unitary operators on a Hilbert space form a group under composition with identity $I$ and inverse $U^*$. On $\mathbb{C}^n$ the group $U(n)$ is a compact Lie group of real dimension $n^2$: its tangent space at the identity consists of skew-Hermitian $n\times n$ matrices, a real vector space of dimension $n^2$. A direct product of $k$ copies of $U(n)$ has real dimension $kn^2$; with $k=3$ and $n=29$ this is $3\cdot29^2=2523$. The group operation and inversion are continuous in the operator norm, so $U(H)$ is a topological group. In finite dimensions every isometry is surjective, hence unitary; in infinite dimensions an isometry need only satisfy $U^*U=I$, and its range can be a proper closed subspace.
+
+## Fixed spaces and moving subspaces
+
+Let $U$ be unitary on $\mathbb{C}^n$ and suppose the eigenvalue $1$ has multiplicity $m$. The fixed subspace $\ker(U-I)$ then has dimension $m$. Because $U-I$ is normal and the space is finite-dimensional, its range is the orthogonal complement of its kernel, so $\operatorname{ran}(U-I)=(\ker(U-I))^\perp$ and $\dim\operatorname{ran}(U-I)=n-m$. With $n=29$ and $m=19$ the dimension of the range of $U-I$ is $10$. More generally the spectral projections of a unitary operator are orthogonal, distinct eigenspaces are orthogonal and the sum of all spectral projections on the unit circle is the identity. The Cayley transform $U=(I-iA)^{-1}(I+iA)$ maps self-adjoint operators with no eigenvalue $1$ to unitaries and explains why unitaries and self-adjoint operators have parallel spectral theories.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Unitary operators drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The unilateral shift $S$ on $\ell^2$ defined by $Se_n=e_{n+1}$ is an isometry: $\|Sx\|=\|x\|$ for every $x$ and $S^*S=I$. However $SS^*$ is the orthogonal projection onto $\{e_1\}^\perp$, not $I$, so $S$ is not surjective and not unitary. This refutes the claim that every isometry of a Hilbert space is unitary; surjectivity or the second identity $SS^*=I$ is essential in infinite dimensions.
 
 ### Common mistake
 
-A common mistake in Unitary operators is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Assuming every unitary matrix has eigenvalues only $\pm1$, or forgetting that on a complex Hilbert space an isometry in infinite dimensions need not be onto. Unitary eigenvalues lie anywhere on the unit circle, and the shift is the standard isometry that is not unitary.
 
 ## Related concepts
 
-This lesson builds on Normal operators and Polar form of complex numbers.
+This lesson builds on Normal operators and the polar decomposition of complex numbers. It prepares Stone's theorem, spectral theorem for normal operators and the spectral theory of groups of symmetries.

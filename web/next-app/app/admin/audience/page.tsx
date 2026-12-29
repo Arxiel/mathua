@@ -523,7 +523,7 @@ export default function AdminAudiencePage() {
                 <div className="mt-3 border border-mathua-border bg-mathua-surface">
                   <Table className="block md:table" role="table">
                     <TableCaption className="sr-only">
-                      Countries with known accounts, active learners in the selected window and the window before it, and new accounts
+                      Countries with known accounts, active learners in the selected window and the window before it and new accounts
                     </TableCaption>
                     <TableHeader className="hidden md:table-header-group" role="rowgroup">
                       <TableRow className="hover:bg-transparent" role="row">

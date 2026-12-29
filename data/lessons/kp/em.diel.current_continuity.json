@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Electric current density and charge continuity: definitions and notation",
+    "label": "Current density, drift velocity and total current",
+    "section": "Current density, drift velocity and total current",
     "subgoals": [
-      "State the definitions and notation for Electric current density and charge continuity",
-      "Identify the variables, constraints and hypotheses in Electric current density and charge continuity",
-      "Write a finite instance using the notation"
+      "Calculate current density J = n q v_d from carrier density, charge and drift speed",
+      "Compute macroscopic current I from current density flux through an area",
+      "Relate conventional current direction to the drift velocity of negative electrons"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Electric current density and charge continuity: core result",
+    "label": "Local charge conservation via the continuity equation",
+    "section": "Local charge conservation via the continuity equation",
     "subgoals": [
-      "Explain the central statement for Electric current density and charge continuity in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute div J for a spatially varying current density field",
+      "Apply partial rho / partial t = -div J to find local charge accumulation rate",
+      "Identify steady-current regimes where div J = 0"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Electric current density and charge continuity: worked patterns",
+    "label": "Net outward current and enclosed charge decay rate",
+    "section": "Net outward current and enclosed charge decay rate",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Electric current density and charge continuity",
-      "Identify a boundary case where a hypothesis fails"
+      "Relate net outward current through a closed surface to -dQ_enc/dt",
+      "Compute exponential charge relaxation time tau = epsilon / sigma in a conductor",
+      "Verify SI units connecting A/m^3 and C/(m^3 s)"
     ]
   }
 ]

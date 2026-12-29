@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Second law of thermodynamics: Kelvin and Clausius: definitions and notation",
+    "label": "Heat engine energy balance and thermal efficiency",
+    "section": "Heat engine energy balance and thermal efficiency",
     "subgoals": [
-      "State the definitions and notation for Second law of thermodynamics: Kelvin and Clausius",
-      "Identify the variables, constraints and hypotheses in Second law of thermodynamics: Kelvin and Clausius",
-      "Write a finite instance using the notation"
+      "Relate hot heat intake Q_H, rejected heat Q_C and net work W = Q_H - Q_C",
+      "Compute thermal efficiency eta = W / Q_H = 1 - Q_C / Q_H",
+      "Solve for rejected heat or input heat given efficiency and mechanical work output"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Second law of thermodynamics: Kelvin and Clausius: core result",
+    "label": "Kelvin-Planck and Clausius impossibility bounds",
+    "section": "Kelvin-Planck and Clausius impossibility bounds",
     "subgoals": [
-      "Explain the central statement for Second law of thermodynamics: Kelvin and Clausius in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply the Kelvin-Planck statement to rule out cyclic engines with Q_C = 0",
+      "Apply the Clausius statement to rule out spontaneous cold-to-hot heat transfer",
+      "Establish logical equivalence between Kelvin-Planck and Clausius violations"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Second law of thermodynamics: Kelvin and Clausius: worked patterns",
+    "label": "Spontaneous heat flow and entropy sign",
+    "section": "Spontaneous heat flow and entropy sign",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Second law of thermodynamics: Kelvin and Clausius",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute net reservoir entropy change Delta S = Q(1/T_C - 1/T_H) for direct heat flow",
+      "Verify that natural processes require non-negative total entropy change",
+      "Classify proposed heat engines as impossible, reversible or irreversible"
     ]
   }
 ]

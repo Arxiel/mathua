@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Electric displacement D and linear dielectrics: definitions and notation",
+    "label": "Electric displacement and permittivity in linear dielectrics",
+    "section": "Electric displacement and permittivity in linear dielectrics",
     "subgoals": [
-      "State the definitions and notation for Electric displacement D and linear dielectrics",
-      "Identify the variables, constraints and hypotheses in Electric displacement D and linear dielectrics",
-      "Write a finite instance using the notation"
+      "Relate electric displacement D, electric field E and dielectric constant kappa",
+      "Convert between susceptibility chi_e, relative permittivity kappa and absolute permittivity epsilon",
+      "Verify SI units of C/m^2 for D and V/m for E"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Electric displacement D and linear dielectrics: core result",
+    "label": "Polarization and electric susceptibility",
+    "section": "Polarization and electric susceptibility",
     "subgoals": [
-      "Explain the central statement for Electric displacement D and linear dielectrics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute polarization P from susceptibility chi_e and macroscopic field E",
+      "Express the bound-to-free surface charge ratio as (kappa - 1)/kappa",
+      "Check the vacuum limit kappa = 1 where polarization vanishes"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Electric displacement D and linear dielectrics: worked patterns",
+    "label": "Free-charge Gauss law in a dielectric-filled capacitor",
+    "section": "Free-charge Gauss law in a dielectric-filled capacitor",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Electric displacement D and linear dielectrics",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply Gauss's law for D using only enclosed free charge",
+      "Determine field reduction and plate voltage inside a dielectric-filled capacitor",
+      "Identify when symmetry allows D to be found directly from free charge alone"
     ]
   }
 ]

@@ -446,7 +446,7 @@ export default function AdminUsersPage() {
         {users !== null && users.length > 0 && (
           <div className="border border-mathua-border bg-mathua-surface">
             <Table className="block md:table" role="table">
-              <TableCaption className="sr-only">Accounts, their roles, badge visibility, and the action available on each</TableCaption>
+              <TableCaption className="sr-only">Accounts, their roles, badge visibility and the action available on each</TableCaption>
               <TableHeader className="hidden md:table-header-group" role="rowgroup">
                 <TableRow className="hover:bg-transparent" role="row">
                   <TableHead className="px-4 py-2" role="columnheader">Account</TableHead>

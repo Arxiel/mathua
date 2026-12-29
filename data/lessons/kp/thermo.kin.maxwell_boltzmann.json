@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Maxwell-Boltzmann speed distribution: definitions and notation",
+    "label": "Characteristic speeds v_p, v_avg and v_rms",
+    "section": "Characteristic speeds v_p, v_avg and v_rms",
     "subgoals": [
-      "State the definitions and notation for Maxwell-Boltzmann speed distribution",
-      "Identify the variables, constraints and hypotheses in Maxwell-Boltzmann speed distribution",
-      "Write a finite instance using the notation"
+      "Evaluate most probable speed v_p = sqrt(2 k_B T / m) and mean speed v_avg = sqrt(8 k_B T / (pi m))",
+      "Order the three speeds correctly as v_p < v_avg < v_rms for every gas and temperature",
+      "Use molar mass form sqrt(2RT/M) cleanly in coherent SI units"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Maxwell-Boltzmann speed distribution: core result",
+    "label": "Ratio of molecular speeds and temperature scaling",
+    "section": "Ratio of molecular speeds and temperature scaling",
     "subgoals": [
-      "Explain the central statement for Maxwell-Boltzmann speed distribution in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Use universal dimensionless ratios v_avg/v_p = 2/sqrt(pi) and v_rms/v_p = sqrt(3/2)",
+      "Scale characteristic speeds as sqrt(T/m) across temperature or isotope changes",
+      "Explain how raising T broadens the distribution and lowers its peak height"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Maxwell-Boltzmann speed distribution: worked patterns",
+    "label": "Gaussian velocity components and speed probability",
+    "section": "Gaussian velocity components and speed probability",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Maxwell-Boltzmann speed distribution",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the 1D velocity variance <v_x^2> = k_B T / m from the Gaussian factor",
+      "Interpret the 4 pi v^2 Jacobian factor causing f(v) to vanish at v = 0",
+      "Evaluate probability ratios f(v_2)/f(v_1) between two molecular speeds"
     ]
   }
 ]

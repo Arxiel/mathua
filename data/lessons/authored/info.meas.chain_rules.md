@@ -1,45 +1,45 @@
 # Chain rules for entropy and information
 
-The entropy chain rule expands the joint entropy of a sequence into a sum of conditional entropies, reducing to additive sums for independent variables. This lesson develops Chain rules for entropy and information by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The chain rule expands the entropy of a sequence or a conditional tuple into a sum of one-dimensional conditional entropies. It is the exact algebraic identity behind source coding limits, mutual-information decompositions and the entropy rate of a stochastic process.
 
-## Chain rules for entropy and information: definitions and notation
+## Block entropy chain rule
 
-The entropy chain rule expands the joint entropy of a sequence into a sum of conditional entropies, reducing to additive sums for independent variables. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For any finite sequence $X_1,\dots,X_n$ on finite alphabets the joint probability factors as $p(x^n)=\prod_{i=1}^n p(x_i\mid x^{i-1})$, where $x^{i-1}=(x_1,\dots,x_{i-1})$. Taking $-\log_2$ and expectation gives
+$$H(X_1,\dots,X_n)=\sum_{i=1}^n H(X_i\mid X^{i-1}),$$
+with the convention $H(X_1\mid\varnothing)=H(X_1)$. If the variables are independent the conditional terms collapse to $H(X_i)$ and the block entropy is the sum of the marginal entropies.
 
-## Chain rules for entropy and information: core result
+## Conditional chain rules for joint and conditional entropy
 
-The central claim for Chain rules for entropy and information is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The entropy chain rule expands the joint entropy of a sequence into a sum of conditional entropies, reducing to additive sums for independent variables. The derivation below records the structural reason this works.
+Conditioning every entropy on the same variable $Z$ preserves the telescoping argument because $p(x^n,y\mid z)=\prod p(x_i\mid x^{i-1},y,z)p(y\mid z)$. The resulting rules include
+$$H(X,Y\mid Z)=H(X\mid Z)+H(Y\mid X,Z)$$
+and, more generally, $H(X_1,\dots,X_n\mid Z)=\sum H(X_i\mid X^{i-1},Z)$. These identities hold whenever the relevant conditioning events have positive probability, and extended values are handled by continuity.
 
-## Chain rules for entropy and information: worked patterns
+## Mutual information chain rule and block consequences
 
-Practice for Chain rules for entropy and information varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Chain rules for entropy and information: The entropy chain rule expands the joint entropy of a sequence into a sum of conditional entropies, reducing to additive sums for independent variables.
-
-## Theorem
-
-Under the definitions of Chain rules for entropy and information, every finite instance satisfies the characterization summarized here: The entropy chain rule expands the joint entropy of a sequence into a sum of conditional entropies, reducing to additive sums for independent variables.
+Mutual information is a difference of entropies, so the chain rule transfers to it. Expanding $H(X_1,X_2,Y)$ in two orders yields
+$$I(X_1,X_2;Y)=I(X_1;Y)+I(X_2;Y\mid X_1).$$
+Iterating gives $I(X^n;Y)=\sum_i I(X_i;Y\mid X^{i-1})$. For an iid source with symbol entropy $h$ bits, the block entropy of $n$ symbols is $nh$ bits, which is the finite-length form of the source coding rate $h$ bits per symbol.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Factor the block probability as $p(x^n)=\prod_{i=1}^n p(x_i\mid x^{i-1})$ and take $-\log_2$. Taking expectation gives
+$$H(X_1,\dots,X_n)=\sum_{i=1}^n H(X_i\mid X^{i-1}),$$
+because each summand averages $-\log_2 p(X_i\mid X^{i-1})$. Conditioning every factor on $Z$ preserves the triangular factorization, so $H(X,Y\mid Z)=H(X\mid Z)+H(Y\mid X,Z)$. Expanding the joint entropy in two orders and subtracting yields $I(X_1,X_2;Y)=I(X_1;Y)+I(X_2;Y\mid X_1)$.
 
 ## Worked example
 
-A finite sum associated with Chain rules for entropy and information adds the integers from 1 through 25. What is the total?
-
-The answer is **325**. The arithmetic sum formula gives 25 times 25 plus 1 divided by 2 = 325.
+Take an iid source with symbol distribution $(1/2,1/4,1/4)$. Its single-symbol entropy is $H(X)=1.5$ bits. For a block of four independent symbols the chain rule gives
+$$H(X_1,X_2,X_3,X_4)=\sum_{i=1}^4 H(X_i)=4\cdot 1.5=6\text{ bits}.$$
+Now add conditioning. Suppose $H(X\mid Z)=2$ bits and $H(X,Y\mid Z)=5$ bits. The conditional chain rule says $H(X,Y\mid Z)=H(X\mid Z)+H(Y\mid X,Z)$, hence $H(Y\mid X,Z)=5-2=3$ bits. The same value is obtained by writing the conditional joint mass on each fixed $z$ and summing the two conditional terms.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Chain rules for entropy and information drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The additive formula $H(X,Y)=H(X)+H(Y)$ fails without independence. Let $X$ be a fair bit and set $Y=X$. Then $H(X)=H(Y)=1$ bit but $H(X,Y)=H(X)=1$ bit, not $2$ bits. A dependency-aware version of the expansion must include the conditional term $H(Y\mid X)=0$.
 
 ### Common mistake
 
-A common mistake in Chain rules for entropy and information is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A frequent error is to drop conditioning in the mutual-information chain rule and claim $I(X_1,X_2;Y)=I(X_1;Y)+I(X_2;Y)$. If $X_1=X_2$ is a fair bit and $Y=X_1$ then the left side is $1$ bit while the right side is $2$ bits. The second term must be $I(X_2;Y\mid X_1)$.
 
 ## Related concepts
 
-This lesson builds on Joint and conditional Shannon entropy. It provides the foundation for Conditional mutual information and chain rule and Entropy rate of stationary stochastic processes.
+This lesson follows joint and conditional entropy and prepares mutual information, conditional mutual information and the entropy rate of stationary processes.

@@ -1,44 +1,42 @@
 # Degenerate perturbation theory and fine structure
 
-Within a degenerate energy subspace, diagonalizing the perturbation matrix lifts degeneracy and selects the good zero-order basis, explaining Stark and Zeeman splittings. This lesson develops Degenerate perturbation theory and fine structure by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+When an unperturbed energy level $E^{(0)}$ is $g$-fold degenerate—like the hydrogen $n = 2$ shell—nondegenerate perturbation theory diverges because energy denominators vanish inside the degenerate manifold. Even a weak perturbation $\hat{H}'$ selects specific "good" linear combinations and splits the level into distinct sublevels. Degenerate perturbation theory solves this by diagonalizing the $g\times g$ matrix $W_{ab} = \langle a|\hat{H}'|b\rangle$ within the degenerate subspace, quantitatively explaining hydrogen fine structure, the linear Stark effect and the anomalous Zeeman effect.
 
-## Degenerate perturbation theory and fine structure: definitions and notation
+## Secular matrix diagonalization in a degenerate subspace
 
-Within a degenerate energy subspace, diagonalizing the perturbation matrix lifts degeneracy and selects the good zero-order basis, explaining Stark and Zeeman splittings. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+On a $g$-fold degenerate subspace $\{|a\rangle\}$, first-order shifts $E^{(1)}$ are eigenvalues of $W_{ab} = \langle a|\hat{H}'|b\rangle$ ($\det(W - E^{(1)}I) = 0$). For $g = 2$, $E_\pm^{(1)} = \frac{1}{2}(W_{11} + W_{22}) \pm \frac{1}{2}\sqrt{(W_{11} - W_{22})^2 + 4|W_{12}|^2}$. Any Hermitian $\hat{A}$ commuting with both $\hat{H}_0$ and $\hat{H}'$ provides a good basis with zero off-diagonal couplings between distinct $\hat{A}$ eigenvalues.
 
-## Degenerate perturbation theory and fine structure: core result
+## Hydrogen fine structure (relativistic and spin-orbit)
 
-The central claim for Degenerate perturbation theory and fine structure is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Within a degenerate energy subspace, diagonalizing the perturbation matrix lifts degeneracy and selects the good zero-order basis, explaining Stark and Zeeman splittings. The derivation below records the structural reason this works.
+In hydrogen, relativistic kinetic $-\hat{p}^4/(8m_e^3 c^2)$, spin-orbit $\propto \hat{\mathbf{L}}\cdot\hat{\mathbf{S}}/r^3$ and Darwin terms are diagonal in $|n, \ell, j, m_j\rangle$ and combine into one shift depending solely on $n$ and $j$: $E_{\text{fs}}(n, j) = \frac{E_n^2}{2 m_e c^2}(3 - \frac{4n}{j + 1/2})$.
 
-## Degenerate perturbation theory and fine structure: worked patterns
+## Linear Stark effect and weak-field Zeeman splitting
 
-Practice for Degenerate perturbation theory and fine structure varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+An electric field $\mathcal{E}\hat{\mathbf{z}}$ couples hydrogen $2s$ and $2p_0$ via $W_{12} = -3 e a_0\mathcal{E}$, splitting $n = 2$ into $\pm 3 e a_0\mathcal{E}, 0, 0$. In a weak magnetic field ($\mu_B B \ll E_{\text{fs}}$), coupled $|j, m_j\rangle$ states shift by $\Delta E_Z = g_J \mu_B B m_j$ with Lande factor $g_J = 1 + \frac{j(j+1) + s(s+1) - \ell(\ell+1)}{2j(j+1)}$.
 
 ## Definition
 
-Degenerate perturbation theory and fine structure: Within a degenerate energy subspace, diagonalizing the perturbation matrix lifts degeneracy and selects the good zero-order basis, explaining Stark and Zeeman splittings.
-
-## Theorem
-
-Under the definitions of Degenerate perturbation theory and fine structure, every finite instance satisfies the characterization summarized here: Within a degenerate energy subspace, diagonalizing the perturbation matrix lifts degeneracy and selects the good zero-order basis, explaining Stark and Zeeman splittings.
+With $W_{ab} = \langle\phi_a|\hat{H}'|\phi_b\rangle$ ($\mathrm{J}$ or $\mathrm{eV}$) on a $g$-fold degenerate subspace, $\det(W - E^{(1)}I) = 0$; for $g = 2$, $E_\pm^{(1)} = \frac{1}{2}(W_{11} + W_{22}) \pm \sqrt{(\frac{W_{11} - W_{22}}{2})^2 + |W_{12}|^2}$. In hydrogen:
+$$E_{\text{fs}}(n, j) = \frac{E_n^2}{2 m_e c^2}\left(3 - \frac{4n}{j + 1/2}\right), \qquad g_J = 1 + \frac{j(j+1) + s(s+1) - \ell(\ell+1)}{2 j(j+1)}, \qquad \Delta E_Z = g_J\mu_B B m_j.$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Insert $|\psi\rangle = \sum_{b=1}^g c_b|\phi_b\rangle + \lambda|\psi^{(1)}_\perp\rangle$ and $E = E^{(0)} + \lambda E^{(1)}$ into $(\hat{H}_0 + \lambda\hat{H}')|\psi\rangle = E|\psi\rangle$. At $\mathcal{O}(\lambda^1)$, projecting onto $\langle\phi_a|$ annihilates $(\hat{H}_0 - E^{(0)})|\psi^{(1)}_\perp\rangle$ and leaves $\sum_b W_{ab} c_b = E^{(1)} c_a$.
 
 ## Worked example
 
-A symmetric table in a finite model for Degenerate perturbation theory and fine structure has 12 rows and 12 columns. How many independent entries does it have?
+(a) A doubly degenerate level ($E^{(0)} = 10.0\,\mathrm{eV}$) has $W = \begin{pmatrix} 0.40 & 0.30 \\ 0.30 & -0.40 \end{pmatrix}\,\mathrm{eV}$. Find $E_\pm^{(1)}$ and splitting. (b) Compute $g_J$ for $2p_{3/2}$ ($\ell = 1, s = \frac{1}{2}, j = \frac{3}{2}$).
 
-The answer is **78**. A symmetric table is fixed by its diagonal and upper triangle, giving 12 times 12 plus 1 divided by 2 = 78 entries.
+1. Eigenvalues of $W$: $E_\pm^{(1)} = 0 \pm \sqrt{0.40^2 + 0.30^2} = \pm 0.50\,\mathrm{eV}$ (levels $10.50$ and $9.50\,\mathrm{eV}$; splitting $1.00\,\mathrm{eV}$).
+2. Lande $g$-factor: $g_J = 1 + (15/4 + 3/4 - 2)/(30/4) = 1 + 1/3 = 4/3 \approx 1.333$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Degenerate perturbation theory and fine structure drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+When $W$ is already diagonal ($W_{ab} = 0$ for $a \neq b$), shifts reduce to $E_a^{(1)} = W_{aa}$. In strong magnetic fields ($\mu_B B \gg E_{\text{fs}}$, Paschen-Back limit), $\hat{H}_Z$ dominates in the uncoupled $|m_\ell, m_s\rangle$ basis and fine structure becomes the perturbation. In hydrogen, $2s_{1/2}$ and $2p_{1/2}$ stay degenerate in fine structure until QED splits them via the Lamb shift.
 
 ### Common mistake
 
-A common mistake in Degenerate perturbation theory and fine structure is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often compute only diagonal entries $W_{aa}$ in an arbitrary degenerate basis. In the hydrogen $n = 2$ Stark effect, both $\langle 2s|z|2s\rangle = 0$ and $\langle 2p_0|z|2p_0\rangle = 0$ vanish so ignoring $W_{12}$ misses the entire linear splitting.
 
 ## Related concepts
 

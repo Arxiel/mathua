@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Alternating-offer Rubinstein bargaining: definitions and notation",
+    "label": "Equilibrium division with equal discount factors",
+    "section": "Equilibrium division with equal discount factors",
     "subgoals": [
-      "State the definitions and notation for Alternating-offer Rubinstein bargaining",
-      "Identify the variables, constraints and hypotheses in Alternating-offer Rubinstein bargaining",
-      "Write a finite instance using the notation"
+      "Compute the Rubinstein proposer share from a discount factor",
+      "Check responder indifference between accepting and rejecting",
+      "Compare payoffs for different discount factors and pie sizes"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Alternating-offer Rubinstein bargaining: core result",
+    "label": "Delayed agreements and discounting",
+    "section": "Delayed agreements and discounting",
     "subgoals": [
-      "Explain the central statement for Alternating-offer Rubinstein bargaining in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Discount a delayed bargaining agreement",
+      "Explain why equilibrium agreement is immediate",
+      "Compute present values for multi-period delays"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Alternating-offer Rubinstein bargaining: worked patterns",
+    "label": "Breakdown risk as discounting",
+    "section": "Breakdown risk as discounting",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Alternating-offer Rubinstein bargaining",
-      "Identify a boundary case where a hypothesis fails"
+      "Represent breakdown risk as an effective discount factor",
+      "Compute expected present value under geometric survival",
+      "Relate bargaining impatience to offer acceptance thresholds"
     ]
   }
 ]

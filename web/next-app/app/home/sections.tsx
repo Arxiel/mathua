@@ -961,7 +961,7 @@ export function CourseToolsSection() {
                 <p className="font-mono text-[10px] uppercase tracking-wide text-mathua-blue">Bring Your Own AI &amp; MCP</p>
                 <h3 className="mt-2 font-serif text-lg text-mathua-primary">30+ AI providers or your local model</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-mathua-secondary">
-                  Connect your own API key (OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter) or a local Ollama server with per-task routing, or connect ChatGPT, Claude, Cursor and VS Code read-only to your study plan via MCP.
+                  Connect your own API key (OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter) or a local Ollama server with per-task routing. Or connect ChatGPT, Claude, Cursor and VS Code read-only to your study plan via MCP.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-1.5 font-mono text-[10px] text-mathua-secondary">
                   {['OpenAI', 'Anthropic', 'Gemini', 'DeepSeek', 'OpenRouter', 'Ollama (local)', 'MCP read-only'].map((item) => (
@@ -1066,7 +1066,7 @@ const FAQS = [
   },
   {
     q: 'Is it free?',
-    a: 'Yes. The complete curriculum, diagnostic, lessons, generated practice, mastery checks and FSRS-6 reviews are free forever, and the engine is MIT licensed. Mathua Plus is an optional paid tier for extra learning tools like Course Mapper, Socratic Tutoring, Document Q&A and AI-assisted workflows.',
+    a: 'Yes. The complete curriculum, diagnostic, lessons, generated practice, mastery checks and FSRS-6 reviews are free forever. The engine is MIT licensed. Mathua Plus is an optional paid tier for extra learning tools like Course Mapper, Socratic Tutoring, Document Q&A and AI-assisted workflows.',
   },
   {
     q: 'Does AI grade my answers or invent lessons?',

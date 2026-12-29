@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Herd immunity and critical vaccination threshold: definitions and notation",
+    "label": "Herd immunity threshold",
+    "section": "Herd immunity threshold",
     "subgoals": [
-      "State the definitions and notation for Herd immunity and critical vaccination threshold",
-      "Identify the variables, constraints and hypotheses in Herd immunity and critical vaccination threshold",
-      "Write a finite instance using the notation"
+      "Derive the herd immunity threshold p_c=1-1/R0 from R0(1-p)<1",
+      "Interpret the threshold as one minus the critical susceptible fraction",
+      "Compute the threshold for a given R0"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Herd immunity and critical vaccination threshold: core result",
+    "label": "Vaccination coverage and efficacy",
+    "section": "Vaccination coverage and efficacy",
     "subgoals": [
-      "Explain the central statement for Herd immunity and critical vaccination threshold in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute required coverage p_c=(1-1/R0)/e for imperfect efficacy",
+      "Recognize when required coverage exceeds 100 percent",
+      "Explain why efficacy enters the denominator"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Herd immunity and critical vaccination threshold: worked patterns",
+    "label": "Effective reproduction number after vaccination",
+    "section": "Effective reproduction number after vaccination",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Herd immunity and critical vaccination threshold",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate R_e=R0(1-ep) for given R0, coverage and efficacy",
+      "Decide whether the population is above or below herd immunity from R_e",
+      "Identify the combinations of coverage and efficacy that achieve R_e<1"
     ]
   }
 ]

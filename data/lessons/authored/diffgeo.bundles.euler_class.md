@@ -1,45 +1,35 @@
 # Euler class and Gauss-Bonnet
 
-The Euler class of an oriented real vector bundle pairs with fundamental cycles, and for tangent bundles its evaluation recovers the Gauss-Bonnet curvature integral. This lesson develops Euler class and Gauss-Bonnet by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Euler class and Gauss-Bonnet: definitions and notation
-
-The Euler class of an oriented real vector bundle pairs with fundamental cycles, and for tangent bundles its evaluation recovers the Gauss-Bonnet curvature integral. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Euler class and Gauss-Bonnet: core result
-
-The central claim for Euler class and Gauss-Bonnet is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Euler class of an oriented real vector bundle pairs with fundamental cycles, and for tangent bundles its evaluation recovers the Gauss-Bonnet curvature integral. The proof below records the structural reason this works.
-
-## Euler class and Gauss-Bonnet: worked patterns
-
-Practice for Euler class and Gauss-Bonnet varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+The Euler class is the top characteristic class of an oriented real vector bundle. It obstructs nowhere-zero sections and, for the tangent bundle, integrates to the Euler characteristic.
 
 ## Definition
 
-Euler class and Gauss-Bonnet: The Euler class of an oriented real vector bundle pairs with fundamental cycles, and for tangent bundles its evaluation recovers the Gauss-Bonnet curvature integral.
+Let $E\to M$ be an oriented real vector bundle of even rank $r=2k$ over a closed oriented $n$-manifold, with Euler class $e(E)\in H^r(M;\mathbb Z)$. It can be defined via the Pfaffian of the curvature form of an oriented metric connection or as the primary obstruction to a nowhere-zero section. For the tangent bundle of a closed oriented even-dimensional Riemannian manifold, the Gauss-Bonnet-Chern theorem identifies
+$$e(TM)=\left[\frac{1}{(2\pi)^k}\operatorname{Pf}(\Omega)\right]\in H^r(M;\mathbb R)$$
+with the top Chern class of the complexified tangent bundle in the complex case. For an oriented odd-rank real bundle the Euler class is two-torsion and vanishes rationally because reversing orientation of the fibers changes its sign.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Euler class and Gauss-Bonnet, every finite instance satisfies the characterization summarized here: The Euler class of an oriented real vector bundle pairs with fundamental cycles, and for tangent bundles its evaluation recovers the Gauss-Bonnet curvature integral.
+**Theorem.** The Euler class satisfies naturality $f^*e(E)=e(f^*E)$, the Whitney product formula $e(E\oplus F)=e(E)\cup e(F)$ when both bundles are oriented and ranks add appropriately, and $e(E)=0$ if $E$ admits a nowhere-zero section. For a closed oriented surface of genus $g$,
+$$\int_\Sigma e(T\Sigma)=\chi(\Sigma)=2-2g.$$
+More generally for a closed oriented even-dimensional manifold $M$, $\int_M e(TM)=\chi(M)$. For a closed nonorientable surface the ordinary integral Euler class is replaced by twisted coefficients or by a Stiefel-Whitney class $w_2$ modulo $2$.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** Over the sphere bundle $S(E)$ of an oriented rank-$r$ bundle, the pullback of the Euler class is the obstruction to a section of the sphere bundle; by obstruction theory the primary obstruction lies in $H^r(M;\mathbb Z)$, and a globally nonvanishing section trivializes the sphere bundle so the class vanishes. For a Whitney sum of oriented bundles the sphere bundle construction factors through the join, giving the multiplicative Euler class. Chern-Weil proof of Gauss-Bonnet: for a closed oriented even-dimensional Riemannian manifold, the Pfaffian of the curvature matrix of the Levi-Civita connection is a closed $r$-form whose de Rham class is $e(TM)$; its integral equals the Euler characteristic by the Gauss-Bonnet-Chern theorem, proved by locally integrating over a triangulation using the Gauss-Bonnet formula on geodesic simplices. In dimension two the Pfaffian reduces to $K\,dA$, recovering the classical Gauss-Bonnet theorem.
 
 ## Worked example
 
-Two disjoint pieces of a construction in Euler class and Gauss-Bonnet have sizes 12 and 12. What is the size of their union?
-
-The answer is **24**. Disjointness makes the union size 12 plus 12 = 24.
+For a closed orientable surface of genus $g=2$, the Euler characteristic is
+$$\chi=2-2g=2-4=-2,$$
+so $\int_\Sigma e(T\Sigma)=-2$. For $g=3$ the value is $2-6=-4$, and for the sphere $g=0$ it is $2$. For a compact orientable surface of genus $1$ with $2$ boundary components, the Euler characteristic is $2-2\cdot1-2=-2$, and the tangent bundle Euler number relative to the boundary gives the same value.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Euler class and Gauss-Bonnet drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+On a nonorientable surface such as the real projective plane $\mathbb{RP}^2$ there is no integral Euler class of the tangent bundle with ordinary integer coefficients because the tangent bundle is not orientable; one uses the twisted Euler class or $w_2$. Also, the Euler class of an oriented odd-rank real bundle vanishes rationally: orientation reversal changes its sign, and the fiber dimension is odd so the rational class must be zero.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Euler class and Gauss-Bonnet is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+The Euler class is not defined for nonorientable real bundles without twisted coefficients, and for odd-rank real bundles it vanishes rationally. Also, vanishing of the Euler class is necessary but not sufficient in general for a nowhere-zero section when the rank is smaller than the dimension of the base; obstruction theory has higher obstructions in general, though for the top-rank case on a closed oriented manifold the Euler class is the primary obstruction.
 
 ## Related concepts
 
-This lesson builds on Characteristic classes introduction and Gauss-Bonnet theorem.
+Builds on characteristic classes, Gauss-Bonnet and Chern classes. It leads to Poincare-Hopf, index theory and the Gauss-Bonnet-Chern theorem in higher dimensions.

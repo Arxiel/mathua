@@ -1,45 +1,29 @@
 # Metric completeness of Riemannian manifolds
 
-A Riemannian manifold is metrically complete when its induced distance metric is complete, so Cauchy sequences of points always have limits. This lesson develops Metric completeness of Riemannian manifolds by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Metric completeness of Riemannian manifolds: definitions and notation
-
-A Riemannian manifold is metrically complete when its induced distance metric is complete, so Cauchy sequences of points always have limits. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Metric completeness of Riemannian manifolds: core result
-
-The central claim for Metric completeness of Riemannian manifolds is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A Riemannian manifold is metrically complete when its induced distance metric is complete, so Cauchy sequences of points always have limits. The proof below records the structural reason this works.
-
-## Metric completeness of Riemannian manifolds: worked patterns
-
-Practice for Metric completeness of Riemannian manifolds varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Metric completeness means that every Cauchy sequence converges in the manifold. It is a global property and is equivalent to geodesic completeness for connected Riemannian manifolds by Hopf-Rinow.
 
 ## Definition
 
-Metric completeness of Riemannian manifolds: A Riemannian manifold is metrically complete when its induced distance metric is complete, so Cauchy sequences of points always have limits.
+A Riemannian manifold $(M,g)$ is metrically complete if every Cauchy sequence in the metric space $(M,d_g)$ converges to a point of $M$. It is geodesically complete if every geodesic can be extended to a geodesic defined for all $t\in\mathbb R$. A closed subset of a complete metric space is complete; a compact Riemannian manifold is complete because every metric space that is compact is complete. The open unit ball and the punctured plane with their Euclidean metrics are incomplete models.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Metric completeness of Riemannian manifolds, every finite instance satisfies the characterization summarized here: A Riemannian manifold is metrically complete when its induced distance metric is complete, so Cauchy sequences of points always have limits.
+**Theorem.** For a connected Riemannian manifold $(M,g)$, metric completeness is equivalent to geodesic completeness: every Cauchy sequence with respect to $d_g$ converges if and only if every maximal geodesic extends to all real times. This equivalence is the core of the Hopf-Rinow theorem. Closed bounded subsets are compact in complete Riemannian manifolds.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** If geodesics are complete, then every tangent vector $v\in T_pM$ yields a geodesic defined through time one, so $\exp_p$ is defined on all of $T_pM$. For any Cauchy sequence, use the exponential map and local compactness of closed balls in $T_pM$ to extract a convergent subsequence along minimizing geodesic directions; local Euclidean estimates show the limit lies in $M$. Conversely, if a maximal geodesic stops at finite time without reaching the boundary of the manifold, its parameter values form a Cauchy sequence whose limit would be a point where local existence extends the geodesic, a contradiction. Hence completeness forces geodesic extension. The closed bounded compactness statement follows by covering the manifold with finitely many coordinate balls and using local compactness and normal coordinates.
 
 ## Worked example
 
-In a finite chart model for Metric completeness of Riemannian manifolds, a set has 11 open sets. How many subsets does it have?
-
-The answer is **2048**. Each of the 11 open sets is either included or excluded, so there are 2 to the 11 = 2048 subsets.
+On a round sphere of radius $R$ completeness follows from compactness, and every geodesic extends indefinitely. A full great circle has length $2\pi R$, so at $R=3$ the period is $6\pi$. In the punctured Euclidean plane $\mathbb R^2\setminus\{0\}$, the sequence $(1/n,0)$ is Cauchy because its pairwise distances tend to zero, but it has no limit in the punctured plane, so the space is incomplete. The radial geodesic at distance $2$ from the origin cannot reach the missing origin even though its remaining radial length would be $2$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Metric completeness of Riemannian manifolds drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The open interval $(0,1)$ with the usual metric is bounded and every geodesic of the form $\gamma(t)=t$ stays inside only for limited time, while the sequence $1/n$ is Cauchy with limit $0$ outside the space. Thus boundedness does not imply completeness. The punctured plane also shows that completeness can fail from removing a single point.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Metric completeness of Riemannian manifolds is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Bounded metric spaces need not be complete; compactness, not boundedness, gives completeness. A closed subset of a complete metric space is complete, but an open subset usually is not. Also, geodesic completeness is a statement about all real parameter times, not just about local existence.
 
 ## Related concepts
 
-This lesson builds on Length and distance and Completeness. It provides the foundation for Hopf-Rinow theorem.
+Builds on length and distance plus metric completeness. It leads to the Hopf-Rinow theorem and comparison theorems.

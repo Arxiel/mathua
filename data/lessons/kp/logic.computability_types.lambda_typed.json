@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Simply typed lambda calculus: definitions and notation",
+    "label": "Types, contexts and typing rules",
+    "section": "Types, contexts and typing rules",
     "subgoals": [
-      "State the definitions and domain for Simply typed lambda calculus",
-      "Identify every hypothesis and quantifier in Simply typed lambda calculus",
-      "Write a finite instance using the notation"
+      "Infer simple types from variable, application and abstraction rules in a given context",
+      "Reject an untypable self-application using the occurs check in unification",
+      "Count inhabitants of finite function, product and sum types from base cardinalities"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Simply typed lambda calculus: core result",
+    "label": "Normalization, subject reduction and denotational semantics",
+    "section": "Normalization, subject reduction and denotational semantics",
     "subgoals": [
-      "Explain the central statement for Simply typed lambda calculus in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove subject reduction for beta substitution using the substitution lemma",
+      "Interpret function, product and sum types denotationally in a Cartesian closed category or finite sets",
+      "Explain the Tait reducibility candidate proof that every typable term is strongly normalizing"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Simply typed lambda calculus: worked patterns",
+    "label": "Strong normalization and the Church-Rosser property",
+    "section": "Strong normalization and the Church-Rosser property",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Simply typed lambda calculus",
-      "Identify a boundary case where a hypothesis fails"
+      "Verify strong normalization for a sample typable term by measuring the candidate type",
+      "Prove confluence and uniqueness of beta normal forms via the Church-Rosser theorem",
+      "Contrast the termination of simply typed terms with the nontermination of untyped Omega and Y"
     ]
   }
 ]

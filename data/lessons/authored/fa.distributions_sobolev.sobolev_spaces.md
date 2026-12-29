@@ -1,45 +1,39 @@
 # Sobolev spaces on domains
 
-A Sobolev space on a domain consists of functions whose distributional derivatives up to a fixed order belong to a chosen Lebesgue space. This lesson develops Sobolev spaces on domains by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Sobolev spaces $W^{k,p}(\Omega)$ consist of $L^p$ functions whose weak derivatives up to order $k$ also lie in $L^p$. They are Banach spaces, generalize both smooth functions and finite-energy functions and provide the natural setting for weak solutions of partial differential equations.
 
-## Sobolev spaces on domains: definitions and notation
+## Definition and the Sobolev norm
 
-A Sobolev space on a domain consists of functions whose distributional derivatives up to a fixed order belong to a chosen Lebesgue space. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $\Omega\subseteq\mathbb{R}^n$ be open, let $1\le p\le\infty$ and let $k\ge0$ be an integer. The Sobolev space $W^{k,p}(\Omega)$ consists of functions $u\in L^p(\Omega)$ such that for every multi-index $\alpha$ with $|\alpha|\le k$ there exists a weak derivative $D^\alpha u\in L^p(\Omega)$ satisfying $\int_\Omega u\,D^\alpha\varphi=(-1)^{|\alpha|}\int_\Omega D^\alpha u\,\varphi$ for every $\varphi\in C_c^\infty(\Omega)$. The norm is $\|u\|_{W^{k,p}}=\big(\sum_{|\alpha|\le k}\|D^\alpha u\|_p^p\big)^{1/p}$ for finite $p$, with the usual supremum modification for $p=\infty$. The space is complete, hence a Banach space, because a Cauchy sequence in the norm is Cauchy in $L^p$ together with all its weak derivatives and the limits satisfy the integration-by-parts identities. For $k=1$ and $p=2$ on $(0,1)$, the squared $H^1$ norm of $u(x)=ax+b$ is $\|u\|_2^2+\|u'\|_2^2=a^2/3+ab+b^2+a^2$. Multiplying by $3$ gives $4a^2+3ab+3b^2$; with $a=-4$ and $b=6$ this is $64-72+108=100$.
 
-## Sobolev spaces on domains: core result
+## Weak derivatives and integration by parts
 
-The central claim for Sobolev spaces on domains is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A Sobolev space on a domain consists of functions whose distributional derivatives up to a fixed order belong to a chosen Lebesgue space. The proof below records the structural reason this works.
-
-## Sobolev spaces on domains: worked patterns
-
-Practice for Sobolev spaces on domains varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Sobolev spaces on domains: A Sobolev space on a domain consists of functions whose distributional derivatives up to a fixed order belong to a chosen Lebesgue space.
+The weak derivative is unique almost everywhere and agrees with the classical derivative when $u$ is sufficiently smooth.
 
 ## Theorem
 
-Under the definitions of Sobolev spaces on domains, every finite instance satisfies the characterization summarized here: A Sobolev space on a domain consists of functions whose distributional derivatives up to a fixed order belong to a chosen Lebesgue space.
+If $u(x)=c|x|$ on $(-a,a)$, then $u'=c\operatorname{sgn}(x)$ weakly, and for the test integral $\int_{-a}^a u'(x)x\,dx=c\int_{-a}^a|x|\,dx=c a^2$. With $c=15$ and $a=7$ this is $15\cdot49=735$.
 
-## Proof
+### Proof sketch
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof of the weak derivative:** for a test function $\varphi\in C_c^\infty(-a,a)$, splitting at zero and integrating by parts gives $\int_0^a c x\varphi'(x)\,dx=-c\int_0^a\varphi(x)\,dx$ and $\int_{-a}^0 c(-x)\varphi'(x)\,dx=c\int_{-a}^0\varphi(x)\,dx$. Adding gives $-\int_{-a}^a c\operatorname{sgn}(x)\varphi(x)\,dx$, which is the weak derivative identity. Functions in $W^{1,p}$ on an interval are absolutely continuous after modification on a null set, so they cannot have jump discontinuities; in higher dimensions functions in $W^{1,p}$ need not be continuous when $p\le n$.
+
+## Multi-index counts and structure of the Sobolev norm
+
+The Sobolev norm of order $k$ contains one term for each multi-index $\alpha=(\alpha_1,\dots,\alpha_n)$ with $|\alpha|\le k$. The number of such multi-indices is the stars-and-bars count $\binom{n+k}{k}$: writing $|\alpha|+\alpha_{n+1}=k$ with a nonnegative slack variable $\alpha_{n+1}$ gives $\binom{n+k}{k}$ solutions.
 
 ## Worked example
 
-A derivative estimate in Sobolev spaces on domains trades 3 derivative orders for 4 orders of integrability gain. What is the resulting regularity order?
-
-The answer is **7**. Add the two regularity contributions: 4 plus 3 = 7.
+For $n=6$ and $k=8$ this is $\binom{14}{8}=3003$. In the Hilbert case $H^k(\Omega)=W^{k,2}(\Omega)$ the norm comes from the inner product $\langle u,v\rangle_{H^k}=\sum_{|\alpha|\le k}\int_\Omega D^\alpha u\,\overline{D^\alpha v}$, and Fourier transform gives the equivalent weight representation $\|u\|_{H^k}^2=\int(1+|\xi|^2)^k|\widehat u(\xi)|^2\,d\xi$ on $\mathbb{R}^n$. The count $\binom{n+k}{k}$ grows polynomially in $n$ and $k$ and gives the number of jet components needed to state the Sobolev norm.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Sobolev spaces on domains drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The sign function $\operatorname{sgn}(x)$ on $(-1,1)$ lies in $L^p$ for every $p<\infty$, but it does not belong to $W^{1,p}(-1,1)$. Its distributional derivative is $2\delta_0$, which is not a function in $L^p$; equivalently, integrating by parts across the jump produces a boundary term that cannot be represented by an $L^p$ function. Thus membership in $L^p$ does not imply weak differentiability with an $L^p$ weak derivative, and weak derivatives cannot be defined merely as almost-everywhere classical derivatives.
 
 ### Common mistake
 
-A common mistake in Sobolev spaces on domains is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Thinking that every $L^p$ function has a weak derivative, or assuming a function with a jump discontinuity belongs to $W^{1,p}$. Also forgetting to check all derivatives up to order $k$; a function may have one weak derivative in $L^p$ and fail to have all mixed partial derivatives required for a higher-order Sobolev space.
 
 ## Related concepts
 
-This lesson builds on Sobolev spaces and Distributional derivatives. It provides the foundation for Sobolev embedding theorem and Lax-Milgram theorem.
+This lesson builds on Distributional derivatives, Lebesgue integration and multi-index calculus. It prepares Sobolev embedding theorem, Rellich-Kondrachov theorem and Lax-Milgram theorem.

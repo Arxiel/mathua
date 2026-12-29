@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Lax-Milgram theorem: definitions and notation",
+    "label": "Coercive bilinear forms and the theorem",
+    "section": "Coercive bilinear forms and the theorem",
     "subgoals": [
-      "State the definitions and notation for Lax-Milgram theorem",
-      "Identify the spaces, equations and hypotheses in Lax-Milgram theorem",
-      "Write a finite instance using the notation"
+      "State the boundedness and coercivity hypotheses for Lax-Milgram",
+      "Prove uniqueness and the stability estimate from coercivity",
+      "Outline the Riesz representation proof of existence"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Lax-Milgram theorem: core result",
+    "label": "Energy identity and the symmetric variational case",
+    "section": "Energy identity and the symmetric variational case",
     "subgoals": [
-      "Explain the central statement for Lax-Milgram theorem in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the energy identity B(u,u)=f(u)",
+      "Minimize the symmetric energy functional and prove coercivity implies uniqueness",
+      "Compute the energy B(u,u) for a scalar coercive form"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Lax-Milgram theorem: worked patterns",
+    "label": "Finite-dimensional diagonal systems",
+    "section": "Finite-dimensional diagonal systems",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Lax-Milgram theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve the Lax-Milgram equation for a diagonal positive definite matrix",
+      "Check coercivity and boundedness constants from eigenvalues",
+      "Contrast a symmetric form with a nonsymmetric coercive form"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Sobolev spaces on domains: definitions and notation",
+    "label": "Definition and the Sobolev norm",
+    "section": "Definition and the Sobolev norm",
     "subgoals": [
-      "State the definitions and notation for Sobolev spaces on domains",
-      "Identify the spaces, equations and hypotheses in Sobolev spaces on domains",
-      "Write a finite instance using the notation"
+      "Define W^{k,p} using weak derivatives tested against C_c^infty",
+      "Prove that the first weak derivative is unique almost everywhere",
+      "Compute the scaled H1 norm of a linear function"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Sobolev spaces on domains: core result",
+    "label": "Weak derivatives and integration by parts",
+    "section": "Weak derivatives and integration by parts",
     "subgoals": [
-      "Explain the central statement for Sobolev spaces on domains in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Verify the weak derivative of absolute value on an interval",
+      "Integrate a weak derivative against a coordinate test moment",
+      "Explain why functions in W^{1,p} on an interval are absolutely continuous"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Sobolev spaces on domains: worked patterns",
+    "label": "Multi-index counts and structure of the Sobolev norm",
+    "section": "Multi-index counts and structure of the Sobolev norm",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Sobolev spaces on domains",
-      "Identify a boundary case where a hypothesis fails"
+      "Count multi-indices with total order at most k",
+      "Write the Sobolev norm as a sum over multi-indices",
+      "Use the Fourier weight formula for H^k on R^n"
     ]
   }
 ]

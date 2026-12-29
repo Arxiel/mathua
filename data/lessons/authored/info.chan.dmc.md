@@ -1,45 +1,43 @@
 # Discrete memoryless channels and transition matrices
 
-A discrete memoryless channel maps each input symbol independently to an output distribution specified by a row-stochastic transition matrix. This lesson develops Discrete memoryless channels and transition matrices by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+A discrete memoryless channel specifies the conditional law of one output symbol given one input symbol, and successive uses are conditionally independent. Its transition matrix is the central object for computing output distributions, conditional entropy and mutual information.
 
-## Discrete memoryless channels and transition matrices: definitions and notation
+## Discrete memoryless channels and transition matrices
 
-A discrete memoryless channel maps each input symbol independently to an output distribution specified by a row-stochastic transition matrix. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+A discrete memoryless channel consists of a finite input alphabet $\mathcal X$, a finite output alphabet $\mathcal Y$ and a stochastic matrix $W(y\mid x)$ with $W(y\mid x)\ge 0$ and $\sum_{y\in\mathcal Y}W(y\mid x)=1$ for every input $x$. Memorylessness means that for a sequence of inputs $x^n$ the output law factors as
+$$p(y^n\mid x^n)=\prod_{i=1}^n W(y_i\mid x_i).$$
+For an input distribution $p(x)$ the joint law is $p(x,y)=p(x)W(y\mid x)$ and the output marginal is $r(y)=\sum_x p(x)W(y\mid x)$.
 
-## Discrete memoryless channels and transition matrices: core result
+## Channel composition and conditional output entropy
 
-The central claim for Discrete memoryless channels and transition matrices is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A discrete memoryless channel maps each input symbol independently to an output distribution specified by a row-stochastic transition matrix. The derivation below records the structural reason this works.
+Given an input distribution $p(x)$ the conditional output entropy is the average row entropy
+$$H(Y\mid X)=\sum_x p(x)H(W(\cdot\mid x))=-\sum_{x,y}p(x)W(y\mid x)\log_2 W(y\mid x).$$
+The mutual information per channel use is $I(X;Y)=H(Y)-H(Y\mid X)$ where $H(Y)$ uses the output marginal $r$. If a channel $W_1$ is followed by a channel $W_2$ the composition is $W_2(y\mid x)=\sum_z W_1(z\mid x)W_2(y\mid z)$ and remains a discrete memoryless channel because the inner state is summed out at each use.
 
-## Discrete memoryless channels and transition matrices: worked patterns
+## Worked evaluations and zero-error support
 
-Practice for Discrete memoryless channels and transition matrices varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Discrete memoryless channels and transition matrices: A discrete memoryless channel maps each input symbol independently to an output distribution specified by a row-stochastic transition matrix.
-
-## Theorem
-
-Under the definitions of Discrete memoryless channels and transition matrices, every finite instance satisfies the characterization summarized here: A discrete memoryless channel maps each input symbol independently to an output distribution specified by a row-stochastic transition matrix.
+To evaluate a channel on an input distribution first form the joint masses $p(x)W(y\mid x)$ and sum rows for the output marginal. A channel has zero-error distinguishability only when output sets are disjoint: if two inputs share a positive-probability output some ambiguity remains. For a binary channel with transition probabilities $W(1\mid 0)$ and $W(1\mid 1)$ the output one-probability is $r(1)=p(0)W(1\mid 0)+p(1)W(1\mid 1)$ and the two conditional entropies are $h_2(W(1\mid 0))$ and $h_2(W(1\mid 1))$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For a discrete memoryless channel, memorylessness factors the block law as $p(y^n\mid x^n)=\prod_{i=1}^n W(y_i\mid x_i)$. For an input distribution $p(x)$ the output marginal is $r(y)=\sum_x p(x)W(y\mid x)$, and averaging the row entropies gives
+$$H(Y\mid X)=\sum_x p(x)H(W(\cdot\mid x))=-\sum_{x,y}p(x)W(y\mid x)\log_2 W(y\mid x).$$
+Hence $I(X;Y)=H(Y)-H(Y\mid X)=\sum_{x,y}p(x)W(y\mid x)\log_2(W(y\mid x)/r(y))$. Composing $W_1$ followed by $W_2$ gives $W_2(y\mid x)=\sum_z W_1(z\mid x)W_2(y\mid z)$.
 
 ## Worked example
 
-A finite array in a model for Discrete memoryless channels and transition matrices has 8 rows and 8 columns. How many entries does it contain?
-
-The answer is **64**. The array fills 8 rows of 8 entries, giving 8 times 8 = 64 entries.
+Consider a binary memoryless channel with $W(1\mid 0)=1/4$, $W(1\mid 1)=3/4$ and input distribution $p(0)=3/4$, $p(1)=1/4$. The output one-probability is
+$$r(1)=\tfrac34\cdot\tfrac14+\tfrac14\cdot\tfrac34=\tfrac{3}{16}+\tfrac{3}{16}=\tfrac38.$$
+The joint probability $P(X=1,Y=0)$ is $p(1)W(0\mid 1)=\tfrac14\cdot\tfrac14=\tfrac1{16}$. The output entropy is $H(Y)=h_2(3/8)=0.954434$ bits and $H(Y\mid X)=\tfrac34 h_2(1/4)+\tfrac14 h_2(3/4)=h_2(1/4)=0.811278$ bits because $h_2(3/4)=h_2(1/4)$. Thus $I(X;Y)=0.954434-0.811278=0.143156$ bits.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Discrete memoryless channels and transition matrices drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Uniform input does not always maximize mutual information. For a binary channel with $W(1\mid 0)=0$ and $W(1\mid 1)=1/2$, uniform input gives output probability $1/4$ and mutual information $h_2(1/4)-\tfrac12 h_2(1/2)=0.811278-0.5=0.311278$ bits. Choosing $p(1)=0.4$ gives output probability $0.2$ and $I=h_2(0.2)-0.4=0.721928-0.4=0.321928$ bits, which is larger. The channel is not symmetric so uniform input is not optimal.
 
 ### Common mistake
 
-A common mistake in Discrete memoryless channels and transition matrices is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to compute mutual information as $H(Y)-H(X)$ instead of $H(Y)-H(Y\mid X)$, or to forget the input distribution when forming the output marginal. Another error is to assume memoryless factorization for a channel with feedback or memory; the product law $p(y^n\mid x^n)=\prod W(y_i\mid x_i)$ is part of the definition and must be checked.
 
 ## Related concepts
 
-This lesson builds on Mutual information and symmetry and Transition matrices. It provides the foundation for Binary symmetric and binary erasure channels and Jointly typical sequences and packing lemma.
+This lesson builds on mutual information and transition matrices and leads to binary symmetric and erasure channels, channel capacity and joint typicality.

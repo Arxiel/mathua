@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Signaling games and Spence education: definitions and notation",
+    "label": "Mimicry cost and separation condition",
+    "section": "Mimicry cost and separation condition",
     "subgoals": [
-      "State the definitions and notation for Signaling games and Spence education",
-      "Identify the variables, constraints and hypotheses in Signaling games and Spence education",
-      "Write a finite instance using the notation"
+      "Compute the low type's net gain from mimicking a separating signal",
+      "State the incentive condition that makes separation possible",
+      "Explain the role of single crossing in signaling"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Signaling games and Spence education: core result",
+    "label": "Separating payoffs net of education cost",
+    "section": "Separating payoffs net of education cost",
     "subgoals": [
-      "Explain the central statement for Signaling games and Spence education in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute a high type's payoff under separation",
+      "Verify that education costs reduce net separating payoff",
+      "Compare separating and pooling payoffs for each type"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Signaling games and Spence education: worked patterns",
+    "label": "Minimum education for credible separation",
+    "section": "Minimum education for credible separation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Signaling games and Spence education",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve for the minimum integer education level deterring mimicry",
+      "Apply the ceiling rule when the ratio is not an integer",
+      "Check the high type's participation at the separating education level"
     ]
   }
 ]

@@ -1,46 +1,41 @@
 # Preservation of limits
 
-A functor preserves limits when it sends every limit cone to a limit cone, and creates limits when limits and the lifting property both reflect. This lesson develops Preservation of limits by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A functor preserves limits when it carries limiting cones to limiting cones. Right adjoints always preserve limits and many familiar functors such as products and hom functors preserve limits in one variance. This lesson defines preservation of limits, computes images of products and pullbacks under limit-preserving functors and proves the general preservation statement for representable functors.
 
-## Preservation of limits: definitions and notation
+## Definition and notation
 
-A functor preserves limits when it sends every limit cone to a limit cone, and creates limits when limits and the lifting property both reflect. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+A functor $F:\mathcal{C}\to\mathcal{D}$ **preserves limits** of a shape $I$ if whenever $(L,\lambda_i)$ is a limit of a diagram $D:I\to\mathcal{C}$, the image cone $(F(L),F(\lambda_i))$ is a limit of $F\circ D$ in $\mathcal{D}$. It **preserves all limits** if it preserves limits of every small shape. Dually, preservation of colimits is defined via cocones.
 
-## Preservation of limits: core result
+## Preservation of products
 
-The central claim for Preservation of limits is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A functor preserves limits when it sends every limit cone to a limit cone, and creates limits when limits and the lifting property both reflect. The proof below records the structural reason this works.
+If $F$ preserves products, then for any objects $A,B$ the canonical map $F(A\times B)\to F(A)\times F(B)$ is an isomorphism. Consequently, if $F$ sends an $a$-element set $A$ to a set of $p$ elements and a $b$-element set $B$ to a set of $q$ elements, then $F(A\times B)$ has $pq$ elements. The cardinalities of $A$ and $B$ do not directly appear in the product formula except through the images under $F$.
 
-## Preservation of limits: worked patterns
+## Preservation of powers
 
-Practice for Preservation of limits varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+If $F$ preserves products and sends a $k$-element set to a set of $m$ elements, then it sends the $n$-fold product of a $k$-element set to the $n$-fold product of an $m$-element set. The $n$-fold product of a $k$-element set has $k^n$ elements, while its image has $m^n$ elements. This is why a functor preserving finite products satisfies $F(A^n)\cong F(A)^n$.
 
-## Definition
+## Preservation of pullbacks
 
-Preservation of limits: A functor preserves limits when it sends every limit cone to a limit cone, and creates limits when limits and the lifting property both reflect.
+The functor $F(X)=X\times X$ on sets is the diagonal product functor and preserves limits because limits commute with limits. If a pullback $P$ of two maps over a $c$-element base has fibers of sizes $p$ and $q$ over each base point, then $|P|=cpq$ and $F(P)=P\times P$ has $(cpq)^2$ elements. This illustrates how a limit-preserving functor transports a limit cardinality by applying the same construction to the limit object.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Preservation of limits, every finite instance satisfies the characterization summarized here: A functor preserves limits when it sends every limit cone to a limit cone, and creates limits when limits and the lifting property both reflect.
+**Theorem.** Every representable hom functor $\operatorname{Hom}(c,-):\mathcal{C}\to\mathbf{Set}$ preserves limits and every right adjoint preserves limits.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. For the hom functor, a limit cone $(L,\lambda_i)$ of $D$ gives a cone $\operatorname{Hom}(c,L)\to\operatorname{Hom}(c,D(i))$ by postcomposition. A cone from a set $X$ into $\operatorname{Hom}(c,D(i))$ is a family of functions $X\to\operatorname{Hom}(c,D(i))$, equivalently a family of morphisms $c\to D(i)$ indexed by $X$ and natural in $X$; the limit property of $L$ supplies a unique morphism $c\to L$ for each point of $X$, which is a unique function $X\to\operatorname{Hom}(c,L)$. Hence the image cone is limiting. For a right adjoint $G$ with left adjoint $F$, the adjunction bijection $\operatorname{Hom}(F(-),-)\cong\operatorname{Hom}(-,G(-))$ converts cones into cones and shows $G$ takes limiting cones to limiting cones.
 
 ## Worked example
 
-A limit-preserving functor for Preservation of limits sends a discrete diagram of 4 sets each of size 3 in the category of sets to a limit with how many elements?
+If a limit-preserving functor $F$ sends a $3$-element set to a $5$-element set and a $4$-element set to a $2$-element set, then $F(A\times B)$ has $5\cdot2=10$ elements. A functor preserving products that sends a $2$-element set to a set of $3$ elements sends the product of $4$ copies of a $2$-element set to a set of $3^4=81$ elements. Applying $F(X)=X\times X$ to a pullback of cardinality $2\cdot3\cdot4=24$ gives a set of cardinality $24^2=576$.
 
-The answer is **81**. The limit of a discrete diagram of sets is their product. Choosing one element from each of the 4 sets of size 3 gives 3 to the 4 = 81 tuples.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Preservation of limits drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+A left adjoint does not generally preserve limits. The free group functor from sets to groups is a left adjoint and preserves coproducts, sending a disjoint union of generating sets to a free product, but it does not preserve products: the free group on a product of two sets is not the product of the free groups. Similarly the forgetful functor from groups to sets preserves limits but not all colimits.
 
 ### Common mistake
 
-A common mistake in Preservation of limits is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to assume that every functor preserves limits because it preserves identities and composition. Preservation of limits is an extra exactness condition. For example the functor $A\mapsto A\otimes\mathbb{Z}/2$ on abelian groups preserves finite direct sums and finite direct sums are finite products in abelian groups, but it does not preserve equalizers: the kernel of multiplication by $2$ on $\mathbb{Z}$ is $0$, while the kernel of multiplication by $2$ on $\mathbb{Z}/2$ is $\mathbb{Z}/2$. Thus preserving products alone does not imply preserving all limits.
 
 ## Related concepts
 
-This lesson builds on Cones and categorical limits and Cocones and colimits. It provides the foundation for Right adjoints preserve limits and Additive functors and abelian categories.
-
+This lesson builds on limits and adjunctions. It leads to right adjoints preserving limits, exact functors, sheaf conditions and the preservation of limits by the Yoneda embedding.

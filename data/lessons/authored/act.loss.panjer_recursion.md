@@ -1,44 +1,45 @@
 # Ab0 class and Panjer recursion for aggregate claims
 
-When claim frequency lies in the (a, b, 0) family, Panjer's recursion computes exact discrete aggregate claim probabilities without full convolutions. This lesson develops Ab0 class and Panjer recursion for aggregate claims by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Panjer recursion computes the aggregate claim distribution exactly for frequency distributions in the $(a,b,0)$ class, including Poisson, binomial and negative binomial. The recursion expresses the probability that aggregate claims equal $k$ in terms of lower aggregate probabilities and the severity probabilities. It is the standard exact algorithm for compound distributions before resorting to simulation or normal approximations.
 
-## Ab0 class and Panjer recursion for aggregate claims: definitions and notation
+## Panjer recursion with Poisson frequency and two-point severity
 
-When claim frequency lies in the (a, b, 0) family, Panjer's recursion computes exact discrete aggregate claim probabilities without full convolutions. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+The $(a,b,0)$ frequency class satisfies $p_n=(a+b/n)p_{n-1}$ for $n\ge1$, with $p_0$ fixed by normalization. Poisson frequency has $a=0$, $b=\lambda$ and $p_0=e^{-\lambda}$. For aggregate $S$ with severity probabilities $f_j$ for positive integer claims and no mass at zero, Panjer's recursion is $P(S=0)=p_0$ and $P(S=k)=\sum_{j=1}^k(a+bj/k)f_jP(S=k-j)$ for $k\ge1$. For Poisson frequency and two-point severity taking 1 with probability $f_1$ and 2 with probability $1-f_1$, this gives $P(S=0)=e^{-\lambda}$, $P(S=1)=\lambda f_1P(S=0)$ and $P(S=2)=(\lambda/2)f_1P(S=1)+\lambda(1-f_1)P(S=0)$. With $\lambda=2$ and $f_1=0.6$, the values are $P(S=0)=0.135335$, $P(S=1)=0.162402$ and $P(S=2)=0.205710$.
 
-## Ab0 class and Panjer recursion for aggregate claims: core result
+## Panjer recursion with negative binomial frequency
 
-The central claim for Ab0 class and Panjer recursion for aggregate claims is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. When claim frequency lies in the (a, b, 0) family, Panjer's recursion computes exact discrete aggregate claim probabilities without full convolutions. The derivation below records the structural reason this works.
+For negative binomial frequency with shape $r$ and probability parameter $p$, the $(a,b)$ parameters are $a=1-p$ and $b=(r-1)(1-p)$, with $p_0=p^r$. The Panjer recursion then applies with the same severity probabilities. With $r=2$, $p=0.5$ and severity probabilities $f_1=0.6$ and $f_2=0.4$, $a=0.5$, $b=0.5$ and $P(S=0)=0.25$. Then $P(S=1)=(a+b)f_1P(S=0)=(1.0)(0.6)(0.25)=0.15$, and $P(S=2)=(a+b/2)f_1P(S=1)+(a+b)(1-f_1)P(S=0)=(0.75)(0.6)(0.15)+(1.0)(0.4)(0.25)=0.0675+0.1=0.1675$.
 
-## Ab0 class and Panjer recursion for aggregate claims: worked patterns
+## Panjer recursion with binomial frequency
 
-Practice for Ab0 class and Panjer recursion for aggregate claims varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Binomial frequency with $n$ trials and success probability $p$ belongs to the $(a,b,0)$ class with $a=-p/(1-p)$, $b=(n+1)p/(1-p)$ and $p_0=(1-p)^n$. With $n=4$, $p=0.3$ and $f_1=0.6$, $a=-0.428571$, $b=2.142857$ and $P(S=0)=0.7^4=0.2401$. Then $P(S=1)=(a+b)f_1P(S=0)=1.714286(0.6)(0.2401)=0.246960$, and $P(S=2)=(a+b/2)f_1P(S=1)+(a+b)(1-f_1)P(S=0)=(0.642857)(0.6)(0.246960)+(1.714286)(0.4)(0.2401)=0.095256+0.164640=0.259896$.
 
-## Definition
+## Definition and notation
 
-Ab0 class and Panjer recursion for aggregate claims: When claim frequency lies in the (a, b, 0) family, Panjer's recursion computes exact discrete aggregate claim probabilities without full convolutions.
+A frequency distribution on the nonnegative integers belongs to the $(a,b,0)$ class if there are constants $a,b$ such that $p_n=(a+b/n)p_{n-1}$ for $n\ge1$. The Panjer recursion for aggregate loss $S=\sum_{i=1}^N X_i$ with positive integer severities having probabilities $f_j$ is $P(S=0)=p_0$ and $P(S=k)=\sum_{j=1}^k(a+bj/k)f_jP(S=k-j)$ for $k\ge1$. Poisson frequency has $(a,b)=(0,\lambda)$ with $p_0=e^{-\lambda}$, negative binomial with shape $r$ and probability $p$ has $(a,b)=(1-p,(r-1)(1-p))$ with $p_0=p^r$, and binomial with parameters $(n,p)$ has $(a,b)=(-p/(1-p),(n+1)p/(1-p))$ with $p_0=(1-p)^n$.
 
-## Theorem
+## Assumptions and scope
 
-Under the definitions of Ab0 class and Panjer recursion for aggregate claims, every finite instance satisfies the characterization summarized here: When claim frequency lies in the (a, b, 0) family, Panjer's recursion computes exact discrete aggregate claim probabilities without full convolutions.
+- The frequency $N$ belongs to the $(a,b,0)$ class with nonnegative probabilities summing to one, and is independent of the severity distribution.
+- Claim severities are positive integers so the recursion indexes discrete probabilities $f_j$; a mass at zero can be handled separately by splitting severity and zero-claim components.
+- The severity probabilities $f_j$ for $j\ge1$ are known and sum to at most one when zero severity mass is excluded.
+- The parameter $p$ for binomial and negative binomial must satisfy $0<p<1$, and $n$ in the binomial case must be a positive integer.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For aggregate sum $S$ and count $N$, the probability generating function satisfies $G_S(z)=G_N(\tilde F(z))$ where $\tilde F(z)=\sum_{j\ge1}f_jz^j$. A frequency in the $(a,b,0)$ class has probability generating function satisfying $(1-az)G_N'(z)=(a+b)G_N(z)$; differentiating the composition $G_S(z)=G_N(\tilde F(z))$ and equating coefficients of $z^{k-1}$ yields the Panjer recursion. Concretely, the recurrence $p_n=(a+b/n)p_{n-1}$ translates into the coefficient identity $kP(S=k)=\sum_{j=1}^k(a k+b j)f_jP(S=k-j)$, and dividing by $k$ gives the recursion. Setting $k=0$ gives $P(S=0)=P(N=0)$ because all positive severities contribute nothing to a zero sum.
 
 ## Worked example
 
-A finite sum associated with Ab0 class and Panjer recursion for aggregate claims adds the integers from 1 through 25. What is the total?
-
-The answer is **325**. The arithmetic sum formula gives 25 times 25 plus 1 divided by 2 = 325.
+Poisson example: $\lambda=2$, $f_1=0.6$, $f_2=0.4$. Then $P(S=0)=e^{-2}=0.135335$, $P(S=1)=2(0.6)(0.135335)=0.162402$, and $P(S=2)=(2/2)(0.6)(0.162402)+2(0.4)(0.135335)=0.205710$. Negative binomial example: $r=2$, $p=0.5$, $f_1=0.6$, so $a=1-p=0.5$, $b=(r-1)(1-p)=0.5$ and $P(S=0)=0.5^2=0.25$. Then $P(S=1)=(a+b)f_1P(S=0)=(1.0)(0.6)(0.25)=0.15$, and $P(S=2)=(a+b/2)f_1P(S=1)+(a+b)(1-f_1)P(S=0)=(0.75)(0.6)(0.15)+(1.0)(0.4)(0.25)=0.0675+0.1=0.1675$. Binomial example: $n=4$, $p=0.3$, $a=-0.428571$, $b=2.142857$, $P(S=0)=0.2401$ and $P(S=2)=0.259896$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Ab0 class and Panjer recursion for aggregate claims drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Panjer recursion requires the frequency distribution to be in the $(a,b,0)$ class. If $N$ has a two-point distribution, for example $N=0$ with probability $0.5$ and $N=5$ with probability $0.5$, then no constants $a,b$ satisfy $p_n=(a+b/n)p_{n-1}$ for all $n\ge1$, and applying the Panjer formula with Poisson or binomial parameters produces wrong probabilities. Another failure is a severity distribution with a mass at zero: if $P(X=0)>0$, then $P(S=0)$ is not simply $P(N=0)$ and $f_0$ appears in the denominator $(1-af_0)$ of the recursion, so the zero-atom recursion must be modified. Finally, using the recursion for a non-$(a,b,0)$ frequency such as a logarithmic series distribution with unsupported parameters can yield negative probabilities.
 
-### Common mistake
+## Common mistake
 
-A common mistake in Ab0 class and Panjer recursion for aggregate claims is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common error is to use $a+b$ in place of $a+bj/k$ for all $j$ in the recursion, which ignores the $j/k$ term and gives wrong higher-order probabilities. Another mistake is to mix parameterizations of the negative binomial: with shape $r$ and probability $p$, $b=(r-1)(1-p)$, not $(r)(1-p)$ or $r(1-p)/p$. In the binomial case $a$ is negative, so learners who drop the minus sign compute $P(S=1)$ incorrectly; with $n=4$, $p=0.3$, $f_1=0.6$ the correct $P(S=1)$ is $0.246960$. Finally, forgetting to normalize or forgetting that severity probabilities for $j\ge1$ may sum to less than one when zero claims are possible changes the boundary terms.
 
 ## Related concepts
 

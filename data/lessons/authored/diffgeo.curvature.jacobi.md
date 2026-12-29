@@ -1,45 +1,31 @@
 # Jacobi fields
 
-A Jacobi field is a variation field of a family of geodesics and satisfies the Jacobi equation governing conjugate points and second variation of energy. This lesson develops Jacobi fields by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Jacobi fields: definitions and notation
-
-A Jacobi field is a variation field of a family of geodesics and satisfies the Jacobi equation governing conjugate points and second variation of energy. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Jacobi fields: core result
-
-The central claim for Jacobi fields is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A Jacobi field is a variation field of a family of geodesics and satisfies the Jacobi equation governing conjugate points and second variation of energy. The proof below records the structural reason this works.
-
-## Jacobi fields: worked patterns
-
-Practice for Jacobi fields varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Jacobi fields are infinitesimal variations of geodesics. They satisfy a linear second-order equation driven by curvature and determine conjugate points and the local focusing of geodesics.
 
 ## Definition
 
-Jacobi fields: A Jacobi field is a variation field of a family of geodesics and satisfies the Jacobi equation governing conjugate points and second variation of energy.
+Let $\gamma$ be a geodesic in a Riemannian manifold and let $F(t,s)$ be a smooth variation of $\gamma$ by geodesics with $F(t,0)=\gamma(t)$. The variation field $J(t)=\partial_sF(t,0)\big|_{s=0}$ is a Jacobi field along $\gamma$ and satisfies the Jacobi equation
+$$J''+R(J,\gamma')\gamma'=0,$$
+where $J''$ is the covariant derivative along $\gamma$. A Jacobi field is determined by initial data $J(0)$ and $J'(0)$. Two points $\gamma(0)$ and $\gamma(t_0)$ are conjugate along $\gamma$ if there is a nonzero Jacobi field along $\gamma$ with $J(0)=0=J(t_0)$. The multiplicity is the dimension of the space of such Jacobi fields.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Jacobi fields, every finite instance satisfies the characterization summarized here: A Jacobi field is a variation field of a family of geodesics and satisfies the Jacobi equation governing conjugate points and second variation of energy.
+**Theorem.** The space of Jacobi fields along a geodesic in an $n$-manifold has dimension $2n$. The subspace of Jacobi fields vanishing at $t=0$ has dimension $n$ and corresponds to variations through geodesics starting at $\gamma(0)$. In flat Euclidean space $R(J,\gamma')\gamma'=0$, so Jacobi fields are $J(t)=A+tB$. On a round sphere of radius $R$ the first conjugate point along a unit-speed geodesic occurs at distance $\pi R$ with multiplicity $n-1$.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** The Jacobi equation is a linear second-order ODE system for the components of $J$ in a parallel frame along $\gamma$. The coefficients are smooth because the curvature tensor is smooth. Existence and uniqueness for each initial pair $(J(0),J'(0))$ gives a $2n$-dimensional solution space. If $J(0)=0$, the parameter $J'(0)$ alone determines $J$, giving dimension $n$. In flat space the curvature term vanishes and integrating $J''=0$ gives linear fields. On the sphere of radius $R$, curvature is $K=1/R^2$, so in a parallel normal frame the equation is $J''+(1/R^2)J=0$; the solutions vanishing at $0$ are multiples of $\sin(t/R)$, which first vanishes at $t=\pi R$ in each of the $n-1$ normal directions, giving multiplicity $n-1$.
 
 ## Worked example
 
-A finite metric growth rule in Jacobi fields has value 7 times the radius plus 10. What is the value when the radius is 13?
-
-The answer is **101**. Substitute the radius 13: 7 times 13 plus 10 = 101.
+In flat Euclidean space let $J(t)=A+tB$. If in one coordinate $A=3$ and $B=4$, then at $t=2$ that coordinate is $J(2)=3+2\cdot4=11$. On $S^2$ a normal Jacobi field along a geodesic has the form $J(t)=A\cos t+B\sin t$. With $A=5$ and $B=-2$, at $t=\pi/2$ we get $J(\pi/2)=B=-2$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Jacobi fields drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+On a flat plane the nonzero Jacobi field $J(t)=t\,e_1$ vanishes only at $t=0$, so there are no conjugate points and every Jacobi field vanishing at the start stays nonzero for $t>0$. On the unit sphere the Jacobi field $J(t)=\sin t\,e_2$ vanishes at $t=\pi$, showing that nonzero Jacobi fields can vanish again and that geodesics stop being locally minimizing at conjugate points.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Jacobi fields is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+The scalar equation $J''+KJ=0$ is valid only in dimension two or for constant sectional curvature in a suitable parallel frame; in higher dimensions the curvature operator acts on the vector-valued Jacobi field. Also, a conjugate point is not always the cut point: the cut point can occur earlier than the first conjugate point in some directions.
 
 ## Related concepts
 
-This lesson builds on Geodesics on Riemannian manifolds and Curvature tensor on a manifold. It provides the foundation for Comparison theorems and Bonnet-Myers.
+Builds on geodesics and the curvature tensor. It leads to comparison theorems, the Bonnet-Myers theorem and index form arguments.

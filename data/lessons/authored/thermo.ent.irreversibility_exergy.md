@@ -1,44 +1,51 @@
 # Irreversible entropy production and lost work
 
-Every irreversible process increases total entropy of system plus surroundings, reducing extractable work by ambient temperature times entropy generated. This lesson develops Irreversible entropy production and lost work by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Every real process — heat leaking through insulation, fluid throttling through a valve or friction in a bearing — generates entropy $S_{\text{gen}} > 0$. Although the first law guarantees no energy is destroyed, the second law reveals that irreversibility permanently destroys *available work* (exergy): energy degrades into low-grade ambient heat that can no longer drive a turbine. The Gouy-Stodola theorem quantifies this penalty cleanly as $W_{\text{lost}} = T_0 S_{\text{gen}}$.
 
-## Irreversible entropy production and lost work: definitions and notation
+## Entropy production in thermal conduction
 
-Every irreversible process increases total entropy of system plus surroundings, reducing extractable work by ambient temperature times entropy generated. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+When heat $Q > 0$ conducts irreversibly from a body at $T_H$ to a cooler body at $T_C < T_H$ without doing work, the entropy generated is
+$$S_{\text{gen}} = \Delta S_{\text{tot}} = Q\left(\frac{1}{T_C} - \frac{1}{T_H}\right) = \frac{Q(T_H - T_C)}{T_H T_C} > 0.$$
+For a steady heat current $\dot{Q}$ (in watts), the entropy production rate is $\dot{S}_{\text{gen}} = \dot{Q}(1/T_C - 1/T_H)$ in $\text{W/K}$.
 
-## Irreversible entropy production and lost work: core result
+## Gouy-Stodola lost work theorem
 
-The central claim for Irreversible entropy production and lost work is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Every irreversible process increases total entropy of system plus surroundings, reducing extractable work by ambient temperature times entropy generated. The derivation below records the structural reason this works.
+Relative to an ambient environment (dead state) at fixed temperature $T_0$, any process generating total entropy $S_{\text{gen}} = \Delta S_{\text{sys}} + \Delta S_{\text{env}} \ge 0$ forfeits an exact amount of mechanical work compared to a reversible process between the same system states:
+$$W_{\text{lost}} = W_{\text{rev}} - W_{\text{actual}} = T_0 S_{\text{gen}}.$$
 
-## Irreversible entropy production and lost work: worked patterns
+## Available work and exergy of a finite body
 
-Practice for Irreversible entropy production and lost work varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Consider a solid of constant heat capacity $C$ at initial temperature $T_1$ surrounded by an ambient reservoir at $T_0$. Cooling the body reversibly via infinitesimal Carnot engines down to $T_0$ yields maximum work (its thermal **exergy**):
+$$W_{\max} = C(T_1 - T_0) - C T_0 \ln\!\left(\frac{T_1}{T_0}\right).$$
+If the body instead cools directly by conduction into the bath ($W_{\text{actual}} = 0$), all of $W_{\max}$ is destroyed as lost work $T_0 S_{\text{gen}}$.
 
 ## Definition
 
-Irreversible entropy production and lost work: Every irreversible process increases total entropy of system plus surroundings, reducing extractable work by ambient temperature times entropy generated.
-
-## Theorem
-
-Under the definitions of Irreversible entropy production and lost work, every finite instance satisfies the characterization summarized here: Every irreversible process increases total entropy of system plus surroundings, reducing extractable work by ambient temperature times entropy generated.
+**Entropy production** $S_{\text{gen}} = \Delta S_{\text{univ}} \ge 0$ has SI units $\text{J/K}$. **Lost work** $W_{\text{lost}} = T_0 S_{\text{gen}}$ and **exergy (availability)** $B = (U - U_0) + P_0(V - V_0) - T_0(S - S_0)$ have SI units $\text{J}$ (dimension $\text{M L}^2\text{T}^{-2}$), where $(T_0, P_0)$ specify the reference ambient environment.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Consider a system transitioning from state $1$ to state $2$ while exchanging heat $Q_0$ with the environment at $T_0$ (taking $Q_0 > 0$ into the system) and performing actual work $W_{\text{actual}}$. By the first law, $W_{\text{actual}} = Q_0 - \Delta U$. Meanwhile, the entropy generated is $S_{\text{gen}} = \Delta S_{\text{sys}} - Q_0 / T_0$, so $Q_0 = T_0 \Delta S_{\text{sys}} - T_0 S_{\text{gen}}$. Substituting $Q_0$ into the work equation gives
+$$W_{\text{actual}} = (-\Delta U + T_0 \Delta S_{\text{sys}}) - T_0 S_{\text{gen}}.$$
+For a reversible process ($S_{\text{gen}} = 0$) between the same states, $W_{\text{rev}} = -\Delta U + T_0 \Delta S_{\text{sys}}$. Subtracting the two yields the Gouy-Stodola theorem $W_{\text{lost}} = W_{\text{rev}} - W_{\text{actual}} = T_0 S_{\text{gen}}$. Setting $\Delta U = C(T_0 - T_1)$ and $\Delta S_{\text{sys}} = C \ln(T_0/T_1)$ immediately yields the finite-body exergy $W_{\max} = C(T_1 - T_0) - C T_0 \ln(T_1/T_0)$.
 
 ## Worked example
 
-A model for Irreversible entropy production and lost work has 20 degrees of freedom and 3 independent constraints are imposed. How many remain?
+Heat $Q = 6000\text{ J}$ conducts directly across a metal bar from a reservoir at $T_H = 600\text{ K}$ to a sink at $T_C = 400\text{ K}$, while the ambient surroundings sit at $T_0 = 300\text{ K}$. Find $S_{\text{gen}}$ and the lost work $W_{\text{lost}}$.
 
-The answer is **17**. Each independent constraint removes one degree of freedom, so 20 minus 3 = 17 remains.
+The entropy generated by conduction is
+$$S_{\text{gen}} = Q\left(\frac{1}{T_C} - \frac{1}{T_H}\right) = 6000\left(\frac{1}{400} - \frac{1}{600}\right) = 6000\left(\frac{1}{1200}\right) = 5.0\text{ J/K}.$$
+By the Gouy-Stodola theorem,
+$$W_{\text{lost}} = T_0 S_{\text{gen}} = (300\text{ K})(5.0\text{ J/K}) = 1500\text{ J}.$$
+Dimensional check: $\text{K}\cdot(\text{J/K}) = \text{J}$. Notice that $W_{\text{lost}} = 1500\text{ J}$ equals the difference between the Carnot work available from $Q$ at $600\text{ K}$ ($6000 \times (1 - 300/600) = 3000\text{ J}$) and at $400\text{ K}$ ($6000 \times (1 - 300/400) = 1500\text{ J}$).
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Irreversible entropy production and lost work drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+When $T_1 \to T_0$ (small temperature excess $\Delta T = T_1 - T_0 \ll T_0$), expanding $\ln(1 + \Delta T/T_0) \approx \Delta T/T_0 - \Delta T^2/(2T_0^2)$ yields $W_{\max} \approx C \Delta T^2 / (2T_0) > 0$, quadratic in $\Delta T$ and strictly positive for both hot ($\Delta T > 0$) and cold ($\Delta T < 0$) bodies. When $S_{\text{gen}} = 0$ (reversible process), $W_{\text{lost}} = 0$. The Gouy-Stodola formula requires a well-defined dead-state temperature $T_0$ and assumes no unmodeled external reservoirs.
 
 ### Common mistake
 
-A common mistake in Irreversible entropy production and lost work is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Multiplying $S_{\text{gen}}$ by $T_H$ or $T_C$ instead of the ambient environment temperature $T_0$ miscalculates lost work. Because $T_0$ is the sink where rejected heat ultimately ends up, $W_{\text{lost}}$ always scales with $T_0$.
 
 ## Related concepts
 

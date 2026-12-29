@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Finite square well and bound-state parity: definitions and notation",
+    "label": "Symmetric well parity and evanescent tails",
+    "section": "Symmetric well parity and evanescent tails",
     "subgoals": [
-      "State the definitions and notation for Finite square well and bound-state parity",
-      "Identify the variables, constraints and hypotheses in Finite square well and bound-state parity",
-      "Write a finite instance using the notation"
+      "Compute evanescent decay constant kappa = sqrt(-2mE)/hbar and 1/e penetration depth 1/kappa outside a finite well",
+      "Use parity symmetry V(-x) = V(x) to assign alternating even and odd wavefunctions to bound states",
+      "Verify that every finite-well energy lies strictly below the corresponding infinite-well level"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Finite square well and bound-state parity: core result",
+    "label": "Transcendental quantization conditions",
+    "section": "Transcendental quantization conditions",
     "subgoals": [
-      "Explain the central statement for Finite square well and bound-state parity in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate dimensionless well parameter z_0 = a sqrt(2 m V_0) / hbar from half-width a and depth V_0",
+      "Compute bound-state energy E = -V_0 (1 - z^2 / z_0^2) and kappa*a = sqrt(z_0^2 - z^2) from a root z",
+      "Check even tan(z) = kappa*a / z and odd -cot(z) = kappa*a / z matching conditions numerically"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Finite square well and bound-state parity: worked patterns",
+    "label": "Bound-state counting and threshold depths",
+    "section": "Bound-state counting and threshold depths",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Finite square well and bound-state parity",
-      "Identify a boundary case where a hypothesis fails"
+      "Determine total number of bound states N = ceil(2 z_0 / pi) from well strength parameter z_0",
+      "Compute the minimum well depth V_0 required to bind a target number of even and odd states",
+      "Separate the bound-state count into even-parity and odd-parity eigenstates"
     ]
   }
 ]

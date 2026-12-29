@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Cash-flow profit testing and asset shares: definitions and notation",
+    "label": "Annual profit from reserve roll-forward",
+    "section": "Annual profit from reserve roll-forward",
     "subgoals": [
-      "State the definitions and notation for Cash-flow profit testing and asset shares",
-      "Identify the variables, constraints and hypotheses in Cash-flow profit testing and asset shares",
-      "Write a finite instance using the notation"
+      "Set up the one-year profit equation with reserve roll-forward",
+      "Compute annual profit from $V_0,G,E,i,q,B,V_1$",
+      "Explain why the ending reserve is an expected outflow for survivors"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Cash-flow profit testing and asset shares: core result",
+    "label": "Present value of profit signature",
+    "section": "Present value of profit signature",
     "subgoals": [
-      "Explain the central statement for Cash-flow profit testing and asset shares in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Discount a sequence of projected profits by $v^t$",
+      "Compute the present value of a three-year profit signature",
+      "Interpret the sign of the present value for project profitability"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Cash-flow profit testing and asset shares: worked patterns",
+    "label": "Asset share roll-forward per surviving policy",
+    "section": "Asset share roll-forward per surviving policy",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Cash-flow profit testing and asset shares",
-      "Identify a boundary case where a hypothesis fails"
+      "Roll forward an asset share per surviving policy",
+      "Compute $AS_1$ from starting share, premium, expense, interest and claims",
+      "Identify the error of omitting the survival denominator"
     ]
   }
 ]

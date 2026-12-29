@@ -5,7 +5,7 @@ each license obligation; this file records the work that established it, which p
 what was verified there, and what was corrected as a result. Keep it: an obligation whose audit
 trail is gone cannot be defended or re-verified.
 
-Rounds are newest first. Each round names its batch, the sources opened, and the findings. A
+Rounds are newest first. Each round names its batch, the sources opened and the findings. A
 term counts as source-verified only when a claim was checked against a page that was opened, not
 against a search result.
 
@@ -80,7 +80,7 @@ open source this run), trace-class/Hilbert–Schmidt operators
 
 ### Method
 Taxonomy of 21 areas (MSC-coded) in `web/next-app/scripts/glossary-coverage.json` with
-per-area inventories, entry mapping, and honest statuses (20
+per-area inventories, entry mapping and honest statuses (20
 verified_complete relative to their documented inventories; 1
 gaps_remaining). Existing 229 audited automatically (no dup names, no
 same-category dup symbols, all readings present and prefix-free,
@@ -124,7 +124,7 @@ or a documented derivation.
 ### Scope
 Genuine gaps only; the three still-excluded v1 candidates (standalone nabla,
 slash-vs-fraction, per-letter Greek variants, standalone Stirling,
-sheaf/scheme) remain excluded as duplicates, by design, or out of band.
+sheaf/scheme) remain excluded as duplicates, by design or out of band.
 Resolved two deferred exclusions with dedicated sources: aleph-null
 (Britannica) and big-Theta/big-Omega (NIST DADS formal pages).
 
@@ -234,7 +234,7 @@ Playwright spec; the ledger distinguishes the two.
   (OpenStax Calculus Vol 3, section 6.5): div F = Px+Qy+Rz (scalar);
   curl F = (Ry-Qz)i + (Pz-Rx)j + (Qx-Py)k (vector); curl-as-rotation with
   paddlewheel interpretation; div(curl F) = 0. Confirms the `divergence`
-  example (1+1 = 2), the `curl` example (1-(-1) = 2k), and both definitions.
+  example (1+1 = 2), the `curl` example (1-(-1) = 2k) and both definitions.
 - https://tutorial.math.lamar.edu/classes/calciii/curldivergence.aspx
   (Lamar University, Paul's Online Notes): nabla operator, curl as cross
   product, divergence as dot product. Second confirmation of the same

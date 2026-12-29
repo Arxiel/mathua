@@ -1,46 +1,41 @@
-# Yoneda embedding
+# The Yoneda embedding
 
-The Yoneda embedding sends an object to its representable presheaf and a morphism to the induced natural transformation. This lesson develops Yoneda embedding by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Every category embeds fully faithfully into its category of presheaves through the Yoneda embedding, which sends an object to its representable presheaf. This embedding turns abstract objects into concrete set-valued functors and is the categorical version of the Cayley representation. This lesson defines the embedding, computes its action on hom-sets and counts representable presheaves up to natural isomorphism.
 
-## Yoneda embedding: definitions and notation
+## Definition and notation
 
-The Yoneda embedding sends an object to its representable presheaf and a morphism to the induced natural transformation. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+The **Yoneda embedding** $y:\mathcal{C}\to[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$ sends an object $A$ to the presheaf $y(A)=\operatorname{Hom}_{\mathcal{C}}(-,A)$ and a morphism $f:A\to B$ to the natural transformation $y(A)\Rightarrow y(B)$ given by postcomposition with $f$. The presheaf category $[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$ is also called the category of presheaves on $\mathcal{C}$.
 
-## Yoneda embedding: core result
+## The Yoneda embedding and representable presheaves
 
-The central claim for Yoneda embedding is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Yoneda embedding sends an object to its representable presheaf and a morphism to the induced natural transformation. The proof below records the structural reason this works.
+The category of elements of $y(A)=\operatorname{Hom}(-,A)$ is the slice category over $A$: its objects are morphisms $x\to A$. In a finite category with $n$ objects, $k$ endomorphisms at each object and $m$ morphisms from each other object into $A$, this slice has $k+(n-1)m$ objects. This identifies the concrete data of a representable presheaf as the generalized elements of $A$.
 
-## Yoneda embedding: worked patterns
+## Fully faithful embedding and natural transformations
 
-Practice for Yoneda embedding varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+The Yoneda embedding is fully faithful: natural transformations $y(A)\Rightarrow y(B)$ are in bijection with morphisms $A\to B$. In the category of finite sets, a morphism $A\to B$ is a function and the number of natural transformations between the representable presheaves is $b^a$ where $|A|=a$ and $|B|=b$. The direction reverses twice because the hom functor is contravariant in its first variable and the natural transformation is covariant in the morphism.
 
-## Definition
+## Representable presheaves up to isomorphism
 
-Yoneda embedding: The Yoneda embedding sends an object to its representable presheaf and a morphism to the induced natural transformation.
+Representable presheaves $y(A)$ and $y(B)$ are naturally isomorphic exactly when $A$ and $B$ are isomorphic. Hence the number of representable presheaves up to natural isomorphism equals the number of isomorphism classes of objects in the category. If a finite category has $n$ objects partitioned into isomorphism classes of size $k$ each, there are $n/k$ representable presheaves up to isomorphism, one for each class.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Yoneda embedding, every finite instance satisfies the characterization summarized here: The Yoneda embedding sends an object to its representable presheaf and a morphism to the induced natural transformation.
+**Theorem.** The Yoneda embedding $y:\mathcal{C}\to[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$ is fully faithful and an object $A$ is uniquely determined up to isomorphism by the representable presheaf $y(A)$.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Full faithfulness is the Yoneda lemma applied to the presheaf $\operatorname{Hom}(-,B)$: natural transformations $\operatorname{Hom}(-,A)\Rightarrow\operatorname{Hom}(-,B)$ correspond bijectively to elements of $\operatorname{Hom}(A,B)$ by evaluating at $1_A$ and naturality recovers the transformation from the morphism. Faithfulness follows because two morphisms giving the same natural transformation agree on $1_A$ and fullness because every morphism $A\to B$ gives a natural transformation by postcomposition. If $y(A)\cong y(B)$, full faithfulness turns the natural isomorphism into a pair of morphisms $A\to B$ and $B\to A$ whose composites correspond to identity natural transformations, hence are identities, so $A\cong B$.
 
 ## Worked example
 
-A functor category for Yoneda embedding has as objects functors from the discrete category on 3 objects to a discrete category with 3 objects. How many objects does the functor category have?
+Let a finite category have $6$ objects in isomorphism classes of size $2$ each, so it has $3$ representable presheaves up to isomorphism. If the category has $4$ objects, $2$ endomorphisms at each object and $3$ morphisms from each other object into a fixed object $A$, the category of elements of $y(A)$ has $2+3\cdot3=11$ objects. In the presheaf category on finite sets, the number of natural transformations $y(A)\Rightarrow y(B)$ is $5^3=125$ when $|A|=3$ and $|B|=5$.
 
-The answer is **27**. Each of the 3 source objects chooses one of the 3 target objects, and there are no morphism constraints. The functor category therefore has 3 to the 3 = 27 objects.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Yoneda embedding drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The Yoneda embedding is not essentially surjective in general. On finite sets let $F(X)$ be the set of subsets of $X$ of cardinality at most one; pullback makes $F$ a presheaf. If $F$ were representable by a finite set $A$, then $|F(X)|=|X|^{|A|}$ for every finite $X$. At a one-element set $X$, $F(X)$ has two elements, the empty set and the singleton, while $|X|^{|A|}=1$ for every $A$. Thus $F$ is not representable.
 
 ### Common mistake
 
-A common mistake in Yoneda embedding is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to think that the Yoneda embedding is an isomorphism of categories. It is fully faithful but its essential image consists only of representable presheaves, a small subclass of all presheaves. On finite sets the presheaf of subsets of cardinality at most one is not representable, so the Yoneda embedding is not essentially surjective and hence not an isomorphism of categories.
 
 ## Related concepts
 
-This lesson builds on Yoneda lemma and Functor categories. It provides the foundation for Fully faithful Yoneda embedding, Cayley embedding via Yoneda and Dedekind-MacNeille completion via Yoneda.
-
+This lesson builds on the Yoneda lemma and presheaves. It leads to presheaf categories, the Cayley embedding of groups via Yoneda, the Dedekind-MacNeille completion and density of representables among presheaves.

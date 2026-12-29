@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Discrete Fourier transform and circular convolution: definitions and notation",
+    "label": "DC bin and sum of samples",
+    "section": "DC bin and sum of samples",
     "subgoals": [
-      "State the definitions and notation for Discrete Fourier transform and circular convolution",
-      "Identify the variables, constraints and hypotheses in Discrete Fourier transform and circular convolution",
-      "Write a finite instance using the notation"
+      "Compute the zero-frequency DFT bin as the sum of all samples",
+      "Sum an affine sequence over a finite DFT record",
+      "Relate DC bin magnitude to record length and mean value"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Discrete Fourier transform and circular convolution: core result",
+    "label": "Two-tap transforms and bin magnitude",
+    "section": "Two-tap transforms and bin magnitude",
     "subgoals": [
-      "Explain the central statement for Discrete Fourier transform and circular convolution in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate a specific DFT bin from two nonzero samples",
+      "Combine real and imaginary sample contributions into a magnitude",
+      "Use fourth roots of unity to compute a four-point bin"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Discrete Fourier transform and circular convolution: worked patterns",
+    "label": "Circular convolution and wraparound",
+    "section": "Circular convolution and wraparound",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Discrete Fourier transform and circular convolution",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute a circular convolution sample with modulo index wrapping",
+      "Compare circular and linear convolution for short sequences",
+      "Choose a zero-padded length that avoids wraparound"
     ]
   }
 ]

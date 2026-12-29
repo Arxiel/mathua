@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Free-body diagrams and force decomposition: definitions and notation",
+    "label": "Weight decomposition on an inclined plane",
+    "section": "Weight decomposition on an inclined plane",
     "subgoals": [
-      "State the definitions and notation for Free-body diagrams and force decomposition",
-      "Identify the variables, constraints and hypotheses in Free-body diagrams and force decomposition",
-      "Write a finite instance using the notation"
+      "Resolve weight into ramp-parallel mg sin theta and ramp-normal mg cos theta components",
+      "Compute normal force and acceleration of a block on a frictionless incline with applied tension",
+      "Verify ramp decomposition formulas against the theta = 0 and theta = 90 degree limits"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Free-body diagrams and force decomposition: core result",
+    "label": "Angled pulling forces and modified normal force",
+    "section": "Angled pulling forces and modified normal force",
     "subgoals": [
-      "Explain the central statement for Free-body diagrams and force decomposition in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute modified normal force N = mg minus or plus F sin phi for an angled pull or push",
+      "Calculate horizontal acceleration from F cos phi divided by mass on a smooth floor",
+      "Check the lift-off threshold where F sin phi exceeds mg"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Free-body diagrams and force decomposition: worked patterns",
+    "label": "Multi-force vector decomposition in two dimensions",
+    "section": "Multi-force vector decomposition in two dimensions",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Free-body diagrams and force decomposition",
-      "Identify a boundary case where a hypothesis fails"
+      "Project multiple angled forces onto Cartesian axes to find net force components",
+      "Solve symmetric or asymmetric cable tension systems supporting a hanging mass",
+      "Determine acceleration components from summed 2D forces on an isolated free body"
     ]
   }
 ]

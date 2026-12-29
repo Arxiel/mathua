@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Riemannian metrics: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Riemannian metrics",
-      "Identify the spaces, equations and hypotheses in Riemannian metrics",
-      "Write a finite instance using the notation"
+      "State the definition of Riemannian metrics using positive definite symmetric inner products varying smoothly",
+      "Identify the ambient space, dimension and edge conditions in positive definite symmetric inner products varying smoothly",
+      "Distinguish the intrinsic notion in Riemannian metrics from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Riemannian metrics: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Riemannian metrics in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Riemannian metrics with every hypothesis on positive definite symmetric inner products varying smoothly",
+      "Reconstruct the proof step for positive definite symmetric inner products varying smoothly in Riemannian metrics",
+      "Locate where each hypothesis on positive definite symmetric inner products varying smoothly is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Riemannian metrics: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Riemannian metrics",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Riemannian metrics step by step",
+      "Test a limiting case or counterexample for positive definite symmetric inner products varying smoothly",
+      "Correct the misconception about positive definite symmetric inner products varying smoothly with explicit conditions"
     ]
   }
 ]

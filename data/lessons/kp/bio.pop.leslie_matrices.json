@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Age-structured Leslie matrix dynamics: definitions and notation",
+    "label": "Leslie matrix construction",
+    "section": "Leslie matrix construction",
     "subgoals": [
-      "State the definitions and notation for Age-structured Leslie matrix dynamics",
-      "Identify the variables, constraints and hypotheses in Age-structured Leslie matrix dynamics",
-      "Write a finite instance using the notation"
+      "Build a two-stage Leslie matrix from fecundities and survival",
+      "Project an age vector one step by matrix multiplication",
+      "Verify that survival entries lie in [0,1] and fecundities are nonnegative"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Age-structured Leslie matrix dynamics: core result",
+    "label": "Eigenvalues and asymptotic growth",
+    "section": "Eigenvalues and asymptotic growth",
     "subgoals": [
-      "Explain the central statement for Age-structured Leslie matrix dynamics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the characteristic equation of a two-stage Leslie matrix",
+      "Solve the quadratic for the dominant eigenvalue",
+      "Explain why the dominant eigenvalue determines long-run growth"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Age-structured Leslie matrix dynamics: worked patterns",
+    "label": "Stable age distribution",
+    "section": "Stable age distribution",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Age-structured Leslie matrix dynamics",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve Lv=lambda v for the eigenvector of a two-stage matrix",
+      "Normalize the eigenvector to obtain age-class fractions",
+      "Show how survival and the dominant eigenvalue set the older stage share"
     ]
   }
 ]

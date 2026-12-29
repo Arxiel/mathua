@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Maxwell equations in integral form and media: definitions and notation",
+    "label": "Macroscopic Gauss flux for free charge and magnetic flux closure",
+    "section": "Macroscopic Gauss flux for free charge and magnetic flux closure",
     "subgoals": [
-      "State the definitions and notation for Maxwell equations in integral form and media",
-      "Identify the variables, constraints and hypotheses in Maxwell equations in integral form and media",
-      "Write a finite instance using the notation"
+      "Evaluate closed-surface electric displacement flux from enclosed free charge Q_f,enc",
+      "Enforce zero closed-surface magnetic flux for B across arbitrary media",
+      "Distinguish free-charge flux laws from microscopic total-charge laws"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Maxwell equations in integral form and media: core result",
+    "label": "Faraday circulation around a loop enclosing time-varying flux",
+    "section": "Faraday circulation around a loop enclosing time-varying flux",
     "subgoals": [
-      "Explain the central statement for Maxwell equations in integral form and media in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute electric field loop circulation from -dPhi_B/dt inside permeable cores",
+      "Verify that Faraday's law retains identical form in vacuum and material media",
+      "Apply integral loop rules across sharp interfaces where derivatives fail"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Maxwell equations in integral form and media: worked patterns",
+    "label": "Macroscopic Ampere-Maxwell circulation in a dielectric medium",
+    "section": "Macroscopic Ampere-Maxwell circulation in a dielectric medium",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Maxwell equations in integral form and media",
-      "Identify a boundary case where a hypothesis fails"
+      "Combine free conduction current and dielectric displacement flux rate dPhi_D/dt",
+      "Compute auxiliary field H from total enclosed free and displacement currents",
+      "Account for the polarization current dP/dt absorbed inside dD/dt"
     ]
   }
 ]

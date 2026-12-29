@@ -13,7 +13,7 @@ one changes the schema if guessed at.
 
 Read this before writing any migration. Two of these (D1, D2) determine the table shape.
 
-**Measurement note, 2026-11-09.** The counts in this document were taken at the 666 concepts then held by the corpus. It now holds 1,650, and the generated partition and its report own the current values: width 3 gives 140 units and 23 singleton units. The tables below are kept as the record of the analysis that produced the finding, not as current state.
+**Measurement note, 2026-11-09.** The counts in this document were taken at the 666 concepts then held by the corpus. It now holds 1,650; the generated partition and its report own the current values: width 3 gives 140 units and 23 singleton units. The tables below are kept as the record of the analysis that produced the finding, not as current state.
 
 ---
 
@@ -53,7 +53,7 @@ retake policy (D5) needs the log; the dashboard needs only the latest.
 - **Option A, one row per (unit, student), overwritten.** Simplest; retake policy has to
   infer history from a counter.
 - **Option B, append-only `mastery_unit_attempts`.** Every attempt is a row; the current state
-  is a query. Retake policy, analytics, and "attempts" in the spec all fall out.
+  is a query. Retake policy, analytics and "attempts" in the spec all fall out.
 - **Option C, a row per attempt *plus* a materialised current-state row.** B's history with
   A's cheap read, at the cost of two things that can disagree.
 
@@ -115,7 +115,7 @@ answer rather than a missing one**, which is the failure mode this ADR exists to
 | Observation | Value | Consequence |
 |---|---|---|
 | `subdomain` values | 125 |, |
-| **Subdomain condensation depth** | **does not exist for 60 of 125** | 26 subdomains sit inside 9 cycles (`abstract_algebra.{fields,groups,rings,structures}`, `calculus.{advanced,derivatives,integrals,limits}`, `algebra.{factoring,polynomials,quadratics}` ↔ `complex_numbers.basics`, `topology.{algebraic,covering,manifolds}`, `linear_algebra.{determinants,matrices,vectors}`, and three more) and 34 more sit downstream, which Kahn cannot order either because ordering requires predecessors first. |
+| **Subdomain condensation depth** | **does not exist for 60 of 125** | 26 subdomains sit inside 9 cycles (`abstract_algebra.{fields,groups,rings,structures}`, `calculus.{advanced,derivatives,integrals,limits}`, `algebra.{factoring,polynomials,quadratics}` ↔ `complex_numbers.basics`, `topology.{algebraic,covering,manifolds}`, `linear_algebra.{determinants,matrices,vectors}` and three more) and 34 more sit downstream, which Kahn cannot order either because ordering requires predecessors first. |
 | Domain condensation depth | **does not exist for 14 of 17** | Only 3 domains level. Grouping loses the DAG's acyclicity. |
 | Concept depth | resolves **666 of 666**, max 44 | The only well-defined depth function. |
 | `(domain, floor(conceptDepth/3))` | **91 units**, median 5, 18 singletons (666 concepts) | Violates §12: 18 singletons is a quiz per concept. |
@@ -155,7 +155,7 @@ are, they cannot be "one per domain" or "one per subdomain" and still inherit th
 no authored prerequisite edges, band width recorded in the file rather than in a constant.
 `data/mastery_units.report.md` carries the table above and the unit list.
 `go run ./cmd/masteryunits -band N` regenerates at any width; `make validate` checks coverage,
-duplicate membership, referential integrity, and drift from the declared rule.
+duplicate membership, referential integrity and drift from the declared rule.
 
 ### Now the open decision
 
@@ -191,7 +191,7 @@ evidence of effort rather than of competence.
 
 ### D5, What clears a failed assessment?
 
-**Blocks:** the retake policy, `ProgressionGate`, and the remediation UI.
+**Blocks:** the retake policy, `ProgressionGate` and the remediation UI.
 
 Spec requires `FAIL → remediation → sufficient new evidence → available again`, and forbids
 immediate retakes. Open: what counts as "sufficient new evidence"?
@@ -229,7 +229,7 @@ Settings, and remediation all stay reachable. The remaining question is whether
 One half of that question is answered by closure rather than by decision. Study used to be a
 reference surface with its own embedded practice, and it asked whether that practice should
 refuse. Study is closed as a learner workflow (ADR-047), so the question no longer has two
-halves: there is one learning path, it asks one question, and whether *it* refuses is the
+halves: there is one learning path; it asks one question; whether *it* refuses is the
 question above.
 
 ---

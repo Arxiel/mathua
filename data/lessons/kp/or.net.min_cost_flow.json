@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Minimum-cost network flow and total unimodularity: definitions and notation",
+    "label": "Flow definitions and total unimodularity",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Minimum-cost network flow and total unimodularity",
-      "Identify the variables, constraints and hypotheses in Minimum-cost network flow and total unimodularity",
-      "Write a finite instance using the notation"
+      "Write the node-arc incidence matrix and flow conservation constraints for a directed network",
+      "State the conditions on supplies and capacities that make the LP relaxation integral",
+      "Identify the objective, bounds and sign convention for supplies and demands"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Minimum-cost network flow and total unimodularity: core result",
+    "label": "Integrality proof and optimality conditions",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Minimum-cost network flow and total unimodularity in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove total unimodularity of the node-arc incidence matrix by induction on submatrices",
+      "Derive integral basic feasible solutions from Cramer's rule and integer right-hand sides",
+      "Explain why negative residual cycles characterize nonoptimal flows and how potentials certify optimality"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Minimum-cost network flow and total unimodularity: worked patterns",
+    "label": "Cycle canceling and parallel-arc example",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Minimum-cost network flow and total unimodularity",
-      "Identify a boundary case where a hypothesis fails"
+      "Construct the residual network with forward and backward residual capacities",
+      "Compute the minimum cost of sending flow across two parallel arcs by filling cheaper capacity first",
+      "Check capacity bounds and flow conservation on the resulting routing"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Gelfand-Naimark theorem: definitions and notation",
+    "label": "Commutative Gelfand-Naimark theorem",
+    "section": "Commutative Gelfand-Naimark theorem",
     "subgoals": [
-      "State the definitions and notation for Gelfand-Naimark theorem",
-      "Identify the spaces, equations and hypotheses in Gelfand-Naimark theorem",
-      "Write a finite instance using the notation"
+      "State the commutative Gelfand-Naimark theorem with all hypotheses",
+      "Show that the Gelfand transform preserves the involution",
+      "Identify the character space of C(X) as X"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Gelfand-Naimark theorem: core result",
+    "label": "Norm from character values and spectral radius",
+    "section": "Norm from character values and spectral radius",
     "subgoals": [
-      "Explain the central statement for Gelfand-Naimark theorem in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove the norm formula from character values in a commutative C-star algebra",
+      "Check the norm of a coordinate element in C^n",
+      "Distinguish this isometry from the contractive general Banach-algebra Gelfand transform"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Gelfand-Naimark theorem: worked patterns",
+    "label": "Maximal ideals and finite-dimensional quotients",
+    "section": "Maximal ideals and finite-dimensional quotients",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Gelfand-Naimark theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute codimension and dimension of evaluation maximal ideals in C^n",
+      "Describe the noncommutative faithful Hilbert-space representation statement",
+      "Explain why M_2(C) is not isomorphic to any C(X)"
     ]
   }
 ]

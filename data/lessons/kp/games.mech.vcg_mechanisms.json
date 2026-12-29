@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Vickrey-Clarke-Groves mechanisms: definitions and notation",
+    "label": "Welfare-maximizing allocation",
+    "section": "Welfare-maximizing allocation",
     "subgoals": [
-      "State the definitions and notation for Vickrey-Clarke-Groves mechanisms",
-      "Identify the variables, constraints and hypotheses in Vickrey-Clarke-Groves mechanisms",
-      "Write a finite instance using the notation"
+      "Compute total welfare of candidate assignments",
+      "Select the welfare-maximizing assignment in a two-by-two market",
+      "Explain how VCG generalizes second-price allocation"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Vickrey-Clarke-Groves mechanisms: core result",
+    "label": "VCG payments as externalities",
+    "section": "VCG payments as externalities",
     "subgoals": [
-      "Explain the central statement for Vickrey-Clarke-Groves mechanisms in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute a VCG payment as an externality on others",
+      "Evaluate payment when the winner does not harm others",
+      "Explain why VCG payments encourage truthful reporting"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Vickrey-Clarke-Groves mechanisms: worked patterns",
+    "label": "Pivotal agents in public projects",
+    "section": "Pivotal agents in public projects",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Vickrey-Clarke-Groves mechanisms",
-      "Identify a boundary case where a hypothesis fails"
+      "Identify a pivotal agent in a public-project decision",
+      "Compute a pivotal VCG payment C minus others' value",
+      "Check individual rationality for the pivotal agent"
     ]
   }
 ]

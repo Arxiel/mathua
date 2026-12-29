@@ -1,44 +1,38 @@
 # Finitely repeated games and unraveling
 
-When a stage game has a unique Nash equilibrium, finite repetition unravels by backward induction, whereas multiple stage equilibria allow late-stage rewards. This lesson develops Finitely repeated games and unraveling by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Finite repetition allows players to condition current play on past actions, but a known terminal date creates backward-induction pressure. In finitely repeated games with a unique stage-game equilibrium, cooperation unravels from the last period to the first. Total payoffs are undiscounted sums of stage payoffs over the known number of periods.
 
-## Finitely repeated games and unraveling: definitions and notation
+## Stage payoffs over a finite horizon
 
-When a stage game has a unique Nash equilibrium, finite repetition unravels by backward induction, whereas multiple stage equilibria allow late-stage rewards. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+If a stage game is played for $T$ periods and yields payoff $u$ in every period, total payoff is $Tu$. For example $T=8$ and $u=6$ give $48$. When payoffs vary across periods, total payoff is the sum $u_1+u_2+\dots+u_T$ rather than the product. Repetition with observable past actions enlarges the strategy space because a player's action can depend on the history of play.
 
-## Finitely repeated games and unraveling: core result
+## Unraveling and backward induction
 
-The central claim for Finitely repeated games and unraveling is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. When a stage game has a unique Nash equilibrium, finite repetition unravels by backward induction, whereas multiple stage equilibria allow late-stage rewards. The derivation below records the structural reason this works.
+Suppose a stage game has a unique Nash equilibrium payoff $d$ and mutual cooperation would pay $c>d$. In the final period cooperation cannot be sustained because it is the last chance and the stage Nash action is dominant there. Knowing the final period yields $d$, the penultimate period also has no future reward for cooperation and therefore yields $d$, and induction unravels cooperation across all $T$ periods. The unique subgame-perfect equilibrium payoff is $Td$. For example with $T=5$ and $d=3$ total payoff is $15$ even if cooperation would pay $5$ per period.
 
-## Finitely repeated games and unraveling: worked patterns
+## Last-period deviation incentives
 
-Practice for Finitely repeated games and unraveling varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+In the final period there is no continuation payoff to punish or reward play, so a player compares immediate deviation payoff $t$ with cooperation payoff $c$. The one-period gain from deviating is $t-c$. For example if cooperation pays $4$ and deviation pays $9$, the final-period gain is $5$. In earlier periods this gain can be offset by future punishment, but with a sure end date backward induction removes that offset period by period.
 
 ## Definition
 
-Finitely repeated games and unraveling: When a stage game has a unique Nash equilibrium, finite repetition unravels by backward induction, whereas multiple stage equilibria allow late-stage rewards.
-
-## Theorem
-
-Under the definitions of Finitely repeated games and unraveling, every finite instance satisfies the characterization summarized here: When a stage game has a unique Nash equilibrium, finite repetition unravels by backward induction, whereas multiple stage equilibria allow late-stage rewards.
+Let $G$ be a finite stage game played in periods $t=1,\dots,T$ where $T$ is finite and known. A repeated-game strategy for player $i$ maps every public history of past actions to an action in the stage game. Total undiscounted payoff is $\sum_{t=1}^T u_i(a^t)$. A strategy profile is a subgame-perfect equilibrium of the repeated game if its restriction to every history is a Nash equilibrium of the continuation game.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Prove by induction on the number of remaining periods that the stage-game Nash equilibrium is played in every remaining period. With one period left the statement is the definition of a stage-game equilibrium. Suppose it holds whenever at most $k$ periods remain and consider a history with $k+1$ periods left. Whatever action a player takes today, play in all later periods is determined by the induction hypothesis and yields the same continuation payoff independent of today's action. Hence today's optimal action must maximize the current period payoff and therefore must be a stage-game best response. Induction gives unraveling to the first period.
 
 ## Worked example
 
-A finite encoding for Finitely repeated games and unraveling uses words of length 5 over an alphabet of 5 symbols. How many words are possible?
-
-The answer is **3125**. Each of the 5 positions has 5 choices, giving 5 to the 5 = 3125 words.
+A prisoner's dilemma stage game pays $3$ under mutual cooperation, $5$ for unilateral defection against a cooperator, $2$ under mutual defection and $0$ for being exploited. The unique stage Nash equilibrium is mutual defection with payoff $2$ each. In a game repeated $T=7$ times, backward induction says both defect in every period, so total payoff is $7\cdot2=14$ each. In the last period alone, deviating from cooperation would gain $5-3=2$ immediately with no future loss.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Finitely repeated games and unraveling drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Finite repetition does not always force unraveling when the stage game has multiple Nash equilibria or when players have imperfect monitoring and private information. For example in a stage game with two equilibria, an equilibrium can use one as reward and another as punishment, so history-dependent beliefs can sustain different outcomes even though the horizon is finite. The unraveling argument requires the stage continuation value to be uniquely determined at the end.
 
 ### Common mistake
 
-A common mistake in Finitely repeated games and unraveling is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students sometimes think a long finite repetition behaves like an infinite one, or forget that the last period has no future punishment. Backward induction starts at the known terminal period and works backward, so the terminal condition determines whether cooperation survives.
 
 ## Related concepts
 

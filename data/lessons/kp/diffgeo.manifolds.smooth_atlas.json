@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Smooth atlases and transition maps: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Smooth atlases and transition maps",
-      "Identify the spaces, equations and hypotheses in Smooth atlases and transition maps",
-      "Write a finite instance using the notation"
+      "State the definition of Smooth atlases and transition maps using transition maps and the cocycle identity",
+      "Identify the ambient space, dimension and edge conditions in transition maps and the cocycle identity",
+      "Distinguish the intrinsic notion in Smooth atlases and transition maps from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Smooth atlases and transition maps: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Smooth atlases and transition maps in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Smooth atlases and transition maps with every hypothesis on transition maps and the cocycle identity",
+      "Reconstruct the proof step for transition maps and the cocycle identity in Smooth atlases and transition maps",
+      "Locate where each hypothesis on transition maps and the cocycle identity is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Smooth atlases and transition maps: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Smooth atlases and transition maps",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Smooth atlases and transition maps step by step",
+      "Test a limiting case or counterexample for transition maps and the cocycle identity",
+      "Correct the misconception about transition maps and the cocycle identity with explicit conditions"
     ]
   }
 ]

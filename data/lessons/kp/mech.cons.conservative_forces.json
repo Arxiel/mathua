@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Conservative forces and potential energy: definitions and notation",
+    "label": "Path independence and curl test",
+    "section": "Path independence and curl test",
     "subgoals": [
-      "State the definitions and notation for Conservative forces and potential energy",
-      "Identify the variables, constraints and hypotheses in Conservative forces and potential energy",
-      "Write a finite instance using the notation"
+      "Compute conservative work W = U(r_1) - U(r_2) from endpoints independent of path shape",
+      "Test whether a 2D force field is conservative by evaluating partial F_y/partial x minus partial F_x/partial y",
+      "Distinguish conservative fields from nonconservative dissipative forces around closed loops"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Conservative forces and potential energy: core result",
+    "label": "Gravitational and elastic potential energies",
+    "section": "Gravitational and elastic potential energies",
     "subgoals": [
-      "Explain the central statement for Conservative forces and potential energy in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate gravitational potential energy change Delta U_g = mg Delta y relative to a chosen datum",
+      "Calculate elastic potential energy stored in a stretched or compressed Hookean spring",
+      "Verify invariance of physical work and force under shifting potential energy by an additive constant"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Conservative forces and potential energy: worked patterns",
+    "label": "Recovering force from a potential energy gradient",
+    "section": "Recovering force from a potential energy gradient",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Conservative forces and potential energy",
-      "Identify a boundary case where a hypothesis fails"
+      "Differentiate a 1D or 2D potential energy function U with a minus sign to obtain force components",
+      "Determine force direction as pointing strictly toward decreasing potential energy",
+      "Integrate a 1D conservative force F(x) to construct its potential energy function U(x)"
     ]
   }
 ]

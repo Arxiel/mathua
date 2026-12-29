@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Multiple-access channel capacity region: definitions and notation",
+    "label": "Gaussian multiple-access channel model",
+    "section": "Gaussian multiple-access channel model",
     "subgoals": [
-      "State the definitions and notation for Multiple-access channel capacity region",
-      "Identify the variables, constraints and hypotheses in Multiple-access channel capacity region",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Gaussian multiple-access channel model",
+      "Work through the derivation or bound in Gaussian multiple-access channel model",
+      "Apply Gaussian multiple-access channel model to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Multiple-access channel capacity region: core result",
+    "label": "Capacity region and corner points",
+    "section": "Capacity region and corner points",
     "subgoals": [
-      "Explain the central statement for Multiple-access channel capacity region in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Capacity region and corner points",
+      "Work through the derivation or bound in Capacity region and corner points",
+      "Apply Capacity region and corner points to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Multiple-access channel capacity region: worked patterns",
+    "label": "Achievability: successive cancellation and time sharing",
+    "section": "Achievability: successive cancellation and time sharing",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Multiple-access channel capacity region",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Achievability: successive cancellation and time sharing",
+      "Work through the derivation or bound in Achievability: successive cancellation and time sharing",
+      "Apply Achievability: successive cancellation and time sharing to a concrete finite instance"
     ]
   }
 ]

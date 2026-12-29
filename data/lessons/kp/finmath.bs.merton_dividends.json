@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Continuous dividends and Garman-Kohlhagen FX options: definitions and notation",
+    "label": "Definitions of dividend-yield and FX models",
+    "section": "Continuous dividends and Garman-Kohlhagen FX options: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Continuous dividends and Garman-Kohlhagen FX options",
-      "Identify the variables, constraints and hypotheses in Continuous dividends and Garman-Kohlhagen FX options",
-      "Write a finite instance using the notation"
+      "Write the Merton call and put formulas with continuous dividend yield q and drift r minus q in d1",
+      "Write the Garman-Kohlhagen call formula with domestic rate on the strike and foreign rate on the spot",
+      "State the continuous-yield, constant-rate, European-exercise and no-jump assumptions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Continuous dividends and Garman-Kohlhagen FX options: core result",
+    "label": "Risk-neutral drift derivation and parity",
+    "section": "Continuous dividends and Garman-Kohlhagen FX options: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Continuous dividends and Garman-Kohlhagen FX options in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the risk-neutral stock drift r minus q from the dividend-paying asset and the lognormal integral",
+      "Explain the foreign currency as a dividend-paying asset under the domestic numeraire",
+      "Derive dividend-adjusted put-call parity from the call and put formulas"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Continuous dividends and Garman-Kohlhagen FX options: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Continuous dividends and Garman-Kohlhagen FX options: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Continuous dividends and Garman-Kohlhagen FX options",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute Merton call and put prices and compare with the zero-dividend Black-Scholes values",
+      "Compute a Garman-Kohlhagen FX call price from spot, strike and both rates",
+      "Check the zero-dividend and equal-domestic-foreign-rate boundary cases and verify adjusted parity"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Groebner bases and normal forms: definitions and notation",
+    "label": "Monomial orders, initial ideals and normal forms",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Groebner bases and normal forms",
-      "Identify the spaces, equations and hypotheses in Groebner bases and normal forms",
-      "Write a finite instance using the notation"
+      "Fix a monomial order and compute leading monomials",
+      "Define the initial ideal and standard monomials",
+      "Reduce a polynomial by a list of generators"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Groebner bases and normal forms: core result",
+    "label": "Groebner basis theorem and standard monomial basis",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Groebner bases and normal forms in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Relate ideal membership to vanishing normal form",
+      "Prove standard monomials form a basis of the quotient",
+      "Use Buchberger's S-polynomial criterion"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Groebner bases and normal forms: worked patterns",
+    "label": "Complete intersection count and non-basis failure",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Groebner bases and normal forms",
-      "Identify a boundary case where a hypothesis fails"
+      "Verify a Groebner basis for (x^2 minus y, y^2) and count standard monomials",
+      "Reduce x^2 y to zero in that basis",
+      "Show (x^2 minus y, xy) is not a Groebner basis in lex order"
     ]
   }
 ]

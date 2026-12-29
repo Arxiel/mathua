@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Quantum entanglement and Bell inequalities: definitions and notation",
+    "label": "Separable product states versus entangled Bell states",
+    "section": "Separable product states versus entangled Bell states",
     "subgoals": [
-      "State the definitions and notation for Quantum entanglement and Bell inequalities",
-      "Identify the variables, constraints and hypotheses in Quantum entanglement and Bell inequalities",
-      "Write a finite instance using the notation"
+      "Test separability of a two-qubit pure state using the determinant criterion c_00 c_11 - c_01 c_10 = 0",
+      "Compute concurrence C = 2|c_00 c_11 - c_01 c_10| and identify maximally entangled Bell states (C = 1)",
+      "Compute joint computational-basis measurement probabilities for entangled superpositions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Quantum entanglement and Bell inequalities: core result",
+    "label": "Singlet spin correlations and reduced density matrices",
+    "section": "Singlet spin correlations and reduced density matrices",
     "subgoals": [
-      "Explain the central statement for Quantum entanglement and Bell inequalities in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate singlet spin correlation E(a, b) = -cos(theta) and same/opposite outcome probabilities sin^2(theta/2) and cos^2(theta/2)",
+      "Compute reduced density matrix rho_A = Tr_B(|Psi><Psi|) and subsystem purity Tr(rho_A^2) in [1/2, 1]",
+      "Verify that local marginal probabilities on Alice's subsystem are independent of Bob's measurement axis"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Quantum entanglement and Bell inequalities: worked patterns",
+    "label": "CHSH inequality and Tsirelson quantum bound",
+    "section": "CHSH inequality and Tsirelson quantum bound",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Quantum entanglement and Bell inequalities",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate the CHSH parameter S = E(a, b) - E(a, b') + E(a', b) + E(a', b') for arbitrary coplanar detector angles",
+      "Compare quantum |S| against the local hidden-variable bound 2 and Tsirelson maximum 2 sqrt(2)",
+      "Compute Werner-state visibility threshold p > 1/sqrt(2) needed to violate the CHSH inequality under noise"
     ]
   }
 ]

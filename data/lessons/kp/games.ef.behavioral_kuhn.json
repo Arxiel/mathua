@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Perfect recall and Kuhn's equivalence theorem: definitions and notation",
+    "label": "Pure strategies versus behavior strategies",
+    "section": "Pure strategies versus behavior strategies",
     "subgoals": [
-      "State the definitions and notation for Perfect recall and Kuhn's equivalence theorem",
-      "Identify the variables, constraints and hypotheses in Perfect recall and Kuhn's equivalence theorem",
-      "Write a finite instance using the notation"
+      "Count pure strategies from information sets and actions",
+      "Define a behavioral strategy as a collection of local randomizations",
+      "Explain the independence of local behavioral choices"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Perfect recall and Kuhn's equivalence theorem: core result",
+    "label": "Path probabilities under behavioral play",
+    "section": "Path probabilities under behavioral play",
     "subgoals": [
-      "Explain the central statement for Perfect recall and Kuhn's equivalence theorem in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute path probabilities as products of behavioral probabilities",
+      "Convert path probabilities to expected counts in trials",
+      "Verify that path probabilities lie between zero and one"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Perfect recall and Kuhn's equivalence theorem: worked patterns",
+    "label": "Expected payoff of a behavior strategy",
+    "section": "Expected payoff of a behavior strategy",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Perfect recall and Kuhn's equivalence theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate expected payoff under a two-stage behavioral strategy",
+      "Compute continuation values recursively from terminal payoffs",
+      "Distinguish behavioral randomization from randomizing over complete plans"
     ]
   }
 ]

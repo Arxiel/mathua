@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Argument principle and Nyquist stability criterion: definitions and notation",
+    "label": "Encirclement count and closed-loop pole count",
+    "section": "Encirclement count and closed-loop pole count",
     "subgoals": [
-      "State the definitions and notation for Argument principle and Nyquist stability criterion",
-      "Identify the variables, constraints and hypotheses in Argument principle and Nyquist stability criterion",
-      "Write a finite instance using the notation"
+      "State Z = P + N with clockwise encirclement convention",
+      "Solve N = Z - P for a desired closed-loop pole count",
+      "Identify that N = 0 suffices when the open loop is stable"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Argument principle and Nyquist stability criterion: core result",
+    "label": "Open-loop right-half-plane poles",
+    "section": "Open-loop right-half-plane poles",
     "subgoals": [
-      "Explain the central statement for Argument principle and Nyquist stability criterion in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply P unstable open-loop poles to require negative N",
+      "Find critical gain for K/(s-p) via root crossing or encirclements",
+      "Count net direction of encirclements needed to stabilize"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Argument principle and Nyquist stability criterion: worked patterns",
+    "label": "Critical gain and graphical interpretation",
+    "section": "Critical gain and graphical interpretation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Argument principle and Nyquist stability criterion",
-      "Identify a boundary case where a hypothesis fails"
+      "Explain gain scaling of a Nyquist plot about the origin",
+      "Locate the gain at which the locus crosses minus one",
+      "Describe indentation of imaginary-axis poles on the contour"
     ]
   }
 ]

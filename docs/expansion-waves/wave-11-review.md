@@ -58,8 +58,8 @@ including every family that was found to be wrong. `TestFactsAndVariety` checks 
 than three distinct answers in sixty draws.
 
 The remaining families are covered by the parser gates, which reject a non-integer
-answer, a question that names a theorem and a missing explanation, and by the
-variety floor. They are not independently recomputed. An earlier version of this
+answer, a question that names a theorem and a missing explanation. The variety floor
+covers them too. They are not independently recomputed. An earlier version of this
 document claimed that every answer was recomputed; that claim was wrong, because
 the test only parsed the number, and it is retracted here.
 

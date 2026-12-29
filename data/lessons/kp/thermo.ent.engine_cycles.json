@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Otto, Diesel and Brayton thermodynamic cycles: definitions and notation",
+    "label": "Air-standard Otto cycle thermal efficiency",
+    "section": "Air-standard Otto cycle thermal efficiency",
     "subgoals": [
-      "State the definitions and notation for Otto, Diesel and Brayton thermodynamic cycles",
-      "Identify the variables, constraints and hypotheses in Otto, Diesel and Brayton thermodynamic cycles",
-      "Write a finite instance using the notation"
+      "Compute Otto cycle efficiency eta_Otto = 1 - r^(1 - gamma) from compression ratio r",
+      "Track temperatures across the two isentropic and two isochoric legs",
+      "Calculate net work output from heat addition Q_in and Otto efficiency"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Otto, Diesel and Brayton thermodynamic cycles: core result",
+    "label": "Brayton cycle efficiency from pressure ratio",
+    "section": "Brayton cycle efficiency from pressure ratio",
     "subgoals": [
-      "Explain the central statement for Otto, Diesel and Brayton thermodynamic cycles in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute Brayton efficiency eta_Brayton = 1 - r_p^((1 - gamma)/gamma) from pressure ratio r_p",
+      "Analyze gas-turbine cycles built from two isentropic and two isobaric processes",
+      "Compare compressor work and turbine work using the back-work ratio"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Otto, Diesel and Brayton thermodynamic cycles: worked patterns",
+    "label": "Diesel cycle cutoff ratio and work output",
+    "section": "Diesel cycle cutoff ratio and work output",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Otto, Diesel and Brayton thermodynamic cycles",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate Diesel cycle efficiency in terms of compression ratio r and cutoff ratio r_c",
+      "Distinguish constant-pressure combustion in the Diesel cycle from constant-volume Otto combustion",
+      "Compare Otto and Diesel efficiencies at identical compression ratios"
     ]
   }
 ]

@@ -1,45 +1,39 @@
 # Dual pairs
 
-A dual pair is a pair of vector spaces with a bilinear pairing that separates points on both sides, producing weak and weak-star topologies. This lesson develops Dual pairs by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A dual pair $(X,Y,\langle\cdot,\cdot\rangle)$ is a vector space $X$ paired with a space $Y$ of linear functionals through a nondegenerate bilinear form. Dual pairs organize weak topologies, polar sets and the Hahn-Banach duality between subspaces and annihilators without choosing a norm.
 
-## Dual pairs: definitions and notation
+## Bilinear pairings and weak topology
 
-A dual pair is a pair of vector spaces with a bilinear pairing that separates points on both sides, producing weak and weak-star topologies. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $X$ and $Y$ be vector spaces over the same field. A bilinear form $\langle\cdot,\cdot\rangle:X\times Y\to\mathbb{F}$ is **separating** when for every nonzero $x\in X$ there exists $y\in Y$ with $\langle x,y\rangle\ne0$, and for every nonzero $y\in Y$ there exists $x\in X$ with $\langle x,y\rangle\ne0$. A dual pair is a triple $(X,Y,\langle\cdot,\cdot\rangle)$ satisfying this condition. The weak topology $\sigma(X,Y)$ is the initial topology for the maps $x\mapsto\langle x,y\rangle$ with $y\in Y$; its basic neighborhoods of $x_0$ are finite intersections of sets $\{x:|\langle x-x_0,y_i\rangle|<\varepsilon\}$. Separation of points makes $\sigma(X,Y)$ Hausdorff. On a normed space the usual dual pair is $(X,X^*)$ with $\langle x,f\rangle=f(x)$, and the weak topology $\sigma(X,X^*)$ is exactly the weak topology of $X$.
 
-## Dual pairs: core result
+## Polar sets and the bipolar theorem
 
-The central claim for Dual pairs is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A dual pair is a pair of vector spaces with a bilinear pairing that separates points on both sides, producing weak and weak-star topologies. The proof below records the structural reason this works.
-
-## Dual pairs: worked patterns
-
-Practice for Dual pairs varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Dual pairs: A dual pair is a pair of vector spaces with a bilinear pairing that separates points on both sides, producing weak and weak-star topologies.
+For a subset $A\subseteq X$ its polar in $Y$ is $A^\circ=\{y\in Y:\sup_{x\in A}|\langle x,y\rangle|\le1\}$. Polar sets are always closed, convex and balanced in $Y$ under $\sigma(Y,X)$.
 
 ## Theorem
 
-Under the definitions of Dual pairs, every finite instance satisfies the characterization summarized here: A dual pair is a pair of vector spaces with a bilinear pairing that separates points on both sides, producing weak and weak-star topologies.
+The **bipolar theorem** states that $A^{\circ\circ}=\overline{\operatorname{conv}}(A\cup\{0\})$ where the closure is taken in $\sigma(X,Y)$, provided the pairing is a dual pair and the convex hull includes $0$.
 
-## Proof
+### Proof sketch
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch:** every element of $\operatorname{conv}(A\cup\{0\})$ has nonnegative convex coefficients summing to $1$, so it satisfies every inequality defining $A^{\circ\circ}$. Conversely, if $x_0$ is outside the closed convex set, Hahn-Banach separation in the locally convex space $(X,\sigma(X,Y))$ gives $y\in Y$ with $\sup_{a\in A}\langle a,y\rangle<\langle x_0,y\rangle$ and after rescaling $y\in A^\circ$ with $\langle x_0,y\rangle>1$. Thus $x_0\notin A^{\circ\circ}$.
+
+## Holder conjugation and pairing bounds
+
+In the dual pair $(\ell^p,\ell^q)$ the pairing is $\sum x_n y_n$, where $1<p<\infty$ and $q=p/(p-1)$ is the conjugate exponent. Holders inequality gives $|\langle x,y\rangle|\le\|x\|_p\|y\|_q$, and equality is attained for suitable nonzero vectors.
 
 ## Worked example
 
-A pairing construction in Dual pairs offers 8 choices for the first slot and 8 choices for the second slot. How many ordered pairs can be formed?
-
-The answer is **64**. The slots are chosen independently, so the number of ordered pairs is 8 times 8 = 64.
+For $p=3$ the conjugate exponent is $q=3/2=1.50$; multiplying by $m=8$ gives $12.00$. On $\mathbb{R}^3$ with the usual dot pairing, $x=(-2,4,1)$ and $f=(3,-1,5)$ pair to $(-2)(3)+4(-1)+1(5)=-5$. For the box $A=\{|x_1|\le a,\ |x_2|\le b\}$ its support function is $h_A(f)=a|f_1|+b|f_2|$; with $a=3$, $b=2$ and $f=(4,-5)$ this is $12+10=22$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Dual pairs drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+In $(\mathbb{R},\{0\},\langle x,y\rangle=0)$ the bilinear form does not separate points because every nonzero $x$ pairs to zero with every $y$. The weak topology generated by this form is the indiscrete topology, not Hausdorff. Thus nondegeneracy of the pairing is not a cosmetic condition; dropping it destroys separation and the bipolar theorem in its stated form.
 
 ### Common mistake
 
-A common mistake in Dual pairs is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Confusing the polar $A^\circ$ with the annihilator $A^\perp=\{y:\langle x,y\rangle=0\ \forall x\in A\}$. Polar sets are defined by a uniform bound $\le1$ and encode closed convex hulls, while annihilators depend only on linear span and are used for quotient and closure formulas.
 
 ## Related concepts
 
-This lesson builds on The dual space and Locally convex spaces. It provides the foundation for Weak topology and Weak-star topology.
+This lesson builds on Dual spaces and Locally convex spaces. It prepares Weak topology, Weak-star topology and the duality arguments behind Hahn-Banach separation.

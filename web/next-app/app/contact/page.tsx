@@ -9,7 +9,7 @@ import { SUPPORT_URL } from '../../lib/creatorLinks'
 export const metadata: Metadata = {
   title: 'Contact, Mathua',
   description:
-    'How to report a problem with a question, a bug in the site, or your account, and who reads it.',
+    'How to report a problem with a question, a bug in the site or your account, plus who reads it.',
 }
 
 const monoFont = "var(--font-jetbrains-mono), 'JetBrains Mono', monospace"
@@ -77,7 +77,7 @@ export default function ContactPage() {
 
         <p style={textStyle}>
           Mathua is built and run by one person, so the same person reads all of this. Which
-          channel to use depends on what went wrong: a question, the site, or your account.
+          channel to use depends on what went wrong: a question, the site or your account.
         </p>
 
         <h2 style={h2Style}>Leave a message</h2>
@@ -150,12 +150,12 @@ export default function ContactPage() {
           or a concept reference. Choose <em>Report a problem</em>, then say what you expected.
           The report keeps the question, the answer you gave, the answer Mathua expected and how
           your answer was being read, so the problem can be replayed exactly instead of guessed
-          at from a description. In History, open the concept and report from there, or use the
+          at from a description. In History, open the concept and report from there. Alternatively, use the
           message box and include the concept and question.
         </p>
         <p style={textStyle}>
           That is the right route for a wrong expected answer, a question that cannot be typed
-          into the box, a figure that does not load, or a mistake in an explanation.
+          into the box, a figure that does not load or a mistake in an explanation.
         </p>
 
         <h2 style={h2Style}>The site is broken, or your account is</h2>
@@ -179,8 +179,8 @@ export default function ContactPage() {
 
         <h2 style={h2Style}>A bug in Mathua itself</h2>
         <p style={textStyle}>
-          If a page does not load, a layout breaks, or a button does nothing, and the problem is
-          safe to discuss in public, open an issue:{' '}
+          If a page does not load, a layout breaks or a button does nothing, open an issue when
+          the problem is safe to discuss in public:{' '}
           <a
             href="https://github.com/chuma-beep/mathua/issues"
             target="_blank"
@@ -189,7 +189,7 @@ export default function ContactPage() {
           >
             github.com/chuma-beep/mathua/issues
           </a>
-          . Include the page address, what you did, what you expected, what happened, and your
+          . Include the page address, what you did, what you expected, what happened and your
           browser and device if you know them.
         </p>
 

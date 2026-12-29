@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Linear equivalence and divisor class groups: definitions and notation",
+    "label": "Linear equivalence and divisor class group",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Linear equivalence and divisor class groups",
-      "Identify the spaces, equations and hypotheses in Linear equivalence and divisor class groups",
-      "Write a finite instance using the notation"
+      "Define D linearly equivalent to D prime via a principal divisor",
+      "Define Cl(C) and its degree-zero Picard group",
+      "Relate linear systems |D| to projectivized L(D)"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Linear equivalence and divisor class groups: core result",
+    "label": "Complete linear systems as projective spaces",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Linear equivalence and divisor class groups in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Show |D| is a projective space of dimension l(D) minus one",
+      "Analyze divisors of negative and zero degree",
+      "Prove all effective degree d divisors on P^1 are equivalent"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Linear equivalence and divisor class groups: worked patterns",
+    "label": "Quintessential P1 equivalence and elliptic non-equivalence",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Linear equivalence and divisor class groups",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the divisor of t as [0] minus [infinity]",
+      "Show |2[infinity]| is a projective plane",
+      "Argue that distinct degree-one divisors on an elliptic curve are inequivalent"
     ]
   }
 ]

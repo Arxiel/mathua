@@ -1,46 +1,41 @@
 # Universal properties
 
-A universal property characterises an object together with a structure map by a unique factorisation condition for every compatible family. This lesson develops Universal properties by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A universal property characterizes an object by a bijection of hom-sets or by a unique factorization through a universal morphism. Products, coproducts, equalizers and terminal objects are all examples. This lesson states the universal property of products and coproducts in sets, counts their elements and explains how maps into a product correspond to tuples of maps.
 
-## Universal properties: definitions and notation
+## Definition and notation
 
-A universal property characterises an object together with a structure map by a unique factorisation condition for every compatible family. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+Given a diagram $D$, a **cone** with apex $x$ is a family of morphisms $f_i:x\to D_i$ compatible with every arrow in the diagram. A **limit** is a terminal cone: for every cone $(g_i)$ with apex $y$ there is a unique morphism $u:y\to x$ with $f_i\circ u=g_i$ for all $i$. A **colimit** is the dual initial cocone. In particular a **product** is the limit of a discrete diagram and a **coproduct** is its colimit.
 
-## Universal properties: core result
+## Universal property of products
 
-The central claim for Universal properties is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A universal property characterises an object together with a structure map by a unique factorisation condition for every compatible family. The proof below records the structural reason this works.
+In $\mathbf{Set}$ the product of a family of sets $A_1,\dots,A_n$ is their Cartesian product, with projections to each factor. It satisfies the universal property that for every set $X$ and maps $g_i:X\to A_i$ there is a unique map $X\to\prod_i A_i$ whose $i$-th component is $g_i$. If each $A_i$ has $k$ elements, the product has $k^n$ elements because an element is an $n$-tuple choosing one element from each factor independently.
 
-## Universal properties: worked patterns
+## Universal property of coproducts
 
-Practice for Universal properties varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+In $\mathbf{Set}$ the coproduct of sets $A_1,\dots,A_n$ is their disjoint union, with canonical inclusions. For every set $Y$ and maps $h_i:A_i\to Y$ there is a unique map $\coprod_i A_i\to Y$ restricting to $h_i$ on each summand. If each $A_i$ has $k$ elements, the coproduct has $nk$ elements. This is the dual universal property to the product.
 
-## Definition
+## Cones and maps into products
 
-Universal properties: A universal property characterises an object together with a structure map by a unique factorisation condition for every compatible family.
+Forming a map from a set $X$ into a product of $n$ sets each of size $k$ is equivalent to giving $n$ maps from $X$ into a $k$-element set. If $|X|=a$, the product has $k^n$ elements and a map from $X$ into it chooses one of those elements at each of the $a$ points, so there are $(k^n)^a=k^{na}$ maps. The universal property is what turns the construction of a map into a tuple of coordinate maps.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Universal properties, every finite instance satisfies the characterization summarized here: A universal property characterises an object together with a structure map by a unique factorisation condition for every compatible family.
+**Theorem.** In any category, products are unique up to a unique isomorphism and a morphism into a product is determined by its components.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Suppose $(P,p_i)$ and $(Q,q_i)$ are both products of the same diagram. By the universal property of $P$ applied to the cone $(Q,q_i)$ there is a unique $u:Q\to P$ with $p_i\circ u=q_i$. By the universal property of $Q$ applied to $(P,p_i)$ there is a unique $v:P\to Q$ with $q_i\circ v=p_i$. Then $p_i\circ(u\circ v)=q_i\circ v=p_i$, so $u\circ v$ and $1_P$ are both factorizations of the cone $(P,p_i)$ through $P$; uniqueness gives $u\circ v=1_P$. Similarly $v\circ u=1_Q$, so $u$ and $v$ are inverse isomorphisms. For the second claim, two maps $f,g:X\to P$ with $p_i\circ f=p_i\circ g$ for all $i$ are both factorizations of the same cone, hence $f=g$.
 
 ## Worked example
 
-In the category of sets, a product for Universal properties is formed from 4 sets each of size 3. What is the cardinality of the product?
+In $\mathbf{Set}$ the product of $3$ sets each of size $4$ has $4^3=64$ elements. A product of $3$ sets each of size $4$ has $3\cdot4=12$ elements as a coproduct. The number of maps from a $2$-element set into the product is $64^2=4^6=4096$, while the number of maps from the coproduct into a $5$-element set is $5^{12}$.
 
-The answer is **81**. A tuple in the product chooses one of the 3 elements of each of the 4 sets independently, giving 3 to the 4 = 81 tuples.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Universal properties drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+In the category of vector spaces over a field, the product and coproduct of two finite-dimensional spaces happen to be isomorphic as vector spaces, both being the direct sum. In the category of groups the coproduct is the free product, which is much larger than the direct product. This shows that the universal property must be checked in the specific category rather than assumed from underlying sets.
 
 ### Common mistake
 
-A common mistake in Universal properties is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common error is to confuse a product with a coproduct when working with sets, counting $nk$ instead of $k^n$. In a product a tuple selects one element in each factor, giving $k^n$; in a coproduct one element is placed in one summand, giving $nk$. Remembering which universal property involves projections and which involves inclusions prevents the swap.
 
 ## Related concepts
 
-This lesson builds on Isomorphisms and split morphisms. It provides the foundation for Universal elements, Initial and terminal objects and Categorical products.
-
+This lesson builds on isomorphisms and split morphisms. It leads to categorical products, coproducts, limits, colimits and the universal properties that define adjoint functors.

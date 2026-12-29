@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Causality and impulse-response support: definitions and notation",
+    "label": "Impulse-response support test",
+    "section": "Impulse-response support test",
     "subgoals": [
-      "State the definitions and notation for Causality and impulse-response support",
-      "Identify the variables, constraints and hypotheses in Causality and impulse-response support",
-      "Write a finite instance using the notation"
+      "State the necessary and sufficient support condition for LTI causality",
+      "Identify a noncausal impulse response from its negative-time support",
+      "Connect the support condition to the lower integration limit"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Causality and impulse-response support: core result",
+    "label": "Delayed inputs and outputs",
+    "section": "Delayed inputs and outputs",
     "subgoals": [
-      "Explain the central statement for Causality and impulse-response support in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute a delayed exponential response using elapsed time T minus delay",
+      "Evaluate a delayed discrete impulse response from h[N-n0]",
+      "Explain why a causal output vanishes before the input delay"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Causality and impulse-response support: worked patterns",
+    "label": "Finite windows and causal sums",
+    "section": "Finite windows and causal sums",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Causality and impulse-response support",
-      "Identify a boundary case where a hypothesis fails"
+      "Count active taps in a causal FIR window at a given sample",
+      "Evaluate a constant-amplitude step response before and after saturation",
+      "Relate finite support to finite memory in the convolution sum"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Traction vector and Cauchy stress tensor: definitions and notation",
+    "label": "Traction vector from Cauchy stress",
+    "section": "Traction vector from Cauchy stress",
     "subgoals": [
-      "State the definitions and notation for Traction vector and Cauchy stress tensor",
-      "Identify the variables, constraints and hypotheses in Traction vector and Cauchy stress tensor",
-      "Write a finite instance using the notation"
+      "Compute a traction vector by multiplying the stress tensor by a unit normal",
+      "Evaluate the magnitude of traction on an inclined plane",
+      "Recognise that stress has units of force per area and tension positive"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Traction vector and Cauchy stress tensor: core result",
+    "label": "Normal and shear traction components",
+    "section": "Normal and shear traction components",
     "subgoals": [
-      "Explain the central statement for Traction vector and Cauchy stress tensor in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Project a traction vector onto the plane normal to get normal stress",
+      "Apply the plane-stress normal stress transformation formula",
+      "Obtain shear traction from the Pythagorean relation between traction and normal stress"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Traction vector and Cauchy stress tensor: worked patterns",
+    "label": "Hydrostatic pressure and mean stress",
+    "section": "Hydrostatic pressure and mean stress",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Traction vector and Cauchy stress tensor",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute hydrostatic pressure from the negative trace of stress",
+      "Recognise isotropic compressive stress sigma = -p I",
+      "Keep tension-positive and pressure-positive conventions distinct"
     ]
   }
 ]

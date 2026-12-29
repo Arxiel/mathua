@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Method of types and empirical distributions: definitions and notation",
+    "label": "Types and type classes",
+    "section": "Types and type classes",
     "subgoals": [
-      "State the definitions and notation for Method of types and empirical distributions",
-      "Identify the variables, constraints and hypotheses in Method of types and empirical distributions",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Types and type classes",
+      "Work through the derivation or bound in Types and type classes",
+      "Apply Types and type classes to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Method of types and empirical distributions: core result",
+    "label": "Number of types and size of type classes",
+    "section": "Number of types and size of type classes",
     "subgoals": [
-      "Explain the central statement for Method of types and empirical distributions in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Number of types and size of type classes",
+      "Work through the derivation or bound in Number of types and size of type classes",
+      "Apply Number of types and size of type classes to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Method of types and empirical distributions: worked patterns",
+    "label": "Probability of a type class",
+    "section": "Probability of a type class",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Method of types and empirical distributions",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Probability of a type class",
+      "Work through the derivation or bound in Probability of a type class",
+      "Apply Probability of a type class to a concrete finite instance"
     ]
   }
 ]

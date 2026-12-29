@@ -37,7 +37,7 @@ The public payload never contains required answers, dependency graphs, verdicts 
 
 Every id is unique across the `steps`, `assumptions` and `candidates` namespaces, because a
 submission names ids without a namespace. The prompt is non-empty. Unknown fields are
-rejected, the document is capped at 16 KiB, and trailing data is an error.
+rejected; the document is capped at 16 KiB; trailing data is an error.
 
 ### Private answer key
 

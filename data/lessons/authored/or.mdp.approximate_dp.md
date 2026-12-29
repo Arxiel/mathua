@@ -1,45 +1,56 @@
 # Approximate dynamic programming and curse of dimensionality
 
-High-dimensional state spaces grow exponentially in state variables, motivating linear value-function approximation and rollout policies. This lesson develops Approximate dynamic programming and curse of dimensionality by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Exact dynamic programming enumerates every state and action, but the number of states grows exponentially with the number of state variables, a phenomenon called the curse of dimensionality. Approximate dynamic programming replaces exact value tables or expectations with compact function approximations and sampled estimates. Linear basis function approximations, state aggregation and Monte Carlo evaluation make large dynamic programs tractable while introducing approximation and sampling error that must be controlled.
 
-## Approximate dynamic programming and curse of dimensionality: definitions and notation
+## Definition and notation
 
-High-dimensional state spaces grow exponentially in state variables, motivating linear value-function approximation and rollout policies. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+The curse of dimensionality appears when $k$ state variables each take $m$ possible values: the joint state space contains
+$$m^k$$
+states. For a tabular value function this is the number of entries to store and update. A linear value-function approximation represents value as
+$$V_\theta(s) = \sum_{i=1}^{d} \theta_i \phi_i(s) = \theta^\top \phi(s),$$
+where $\phi_1,\dots,\phi_d$ are basis functions and $\theta \in \mathbb{R}^d$ are fitted weights. If basis functions are all monomials in $n$ state variables of total degree at most $d$, the number of basis functions equals the stars-and-bars count
+$$\binom{n+d}{d}.$$
+Approximation quality can be summarized by a weighted sup-norm error $\|V - \hat V\|$, while sampled value estimates have standard error
+$$\mathrm{SE} = \frac{s}{\sqrt{M}},$$
+where $s$ is the sample standard deviation of individual samples and $M$ is the number of independent samples used in the average.
 
-## Approximate dynamic programming and curse of dimensionality: core result
+## Assumptions and derivation
 
-The central claim for Approximate dynamic programming and curse of dimensionality is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. High-dimensional state spaces grow exponentially in state variables, motivating linear value-function approximation and rollout policies. The derivation below records the structural reason this works.
+Linear approximation assumes the value function lies close to the span of chosen basis functions over states visited under relevant policies. It assumes features can be evaluated cheaply and fitting weights can be done by regression, temporal-difference updates or least squares. Sampled backups assume samples are independent or have known correlation structure, rewards are integrable with finite variance and simulation can draw transitions from the model. Exact error guarantees typically require bounded rewards, discounted problems and bounded approximation error at each Bellman step.
 
-## Approximate dynamic programming and curse of dimensionality: worked patterns
+The state-space count $m^k$ follows from the multiplication principle: each of $k$ coordinates has $m$ independent choices, so ordered state tuples number $m^k$. Adding a single state dimension multiplies the table size by $m$, which is why exact tables become infeasible for high-dimensional inventory, routing or resource allocation models.
 
-Practice for Approximate dynamic programming and curse of dimensionality varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+The monomial basis count follows from stars and bars. A monomial has the form $x_1^{e_1} x_2^{e_2} \cdots x_n^{e_n}$ with nonnegative integer exponents satisfying $e_1 + \dots + e_n \le d$. Introducing a slack variable converts the inequality to $e_1 + \dots + e_n + e_{\text{slack}} = d$ with $n+1$ nonnegative integers summing to $d$. The number of solutions is $\binom{d + n}{n} = \binom{n+d}{d}$.
 
-## Definition
+For value iteration with an approximate representation, each backup applies the Bellman operator and then projects the result back onto the basis span. Even if one-step approximation error is at most $\epsilon$, the discounted fixed-point error can amplify to $\epsilon/(1-\beta)$ because repeated Bellman backups accumulate approximation error across time. With Monte Carlo estimation, averaging $M$ independent unbiased samples has standard deviation $s/\sqrt{M}$, so variance decreases as $1/M$ while standard error decreases as $1/\sqrt{M}$, requiring quadrupling samples to halve error.
 
-Approximate dynamic programming and curse of dimensionality: High-dimensional state spaces grow exponentially in state variables, motivating linear value-function approximation and rollout policies.
+## Algorithm and worked example
 
-## Theorem
+Choose a compact feature map or aggregation scheme. Initialize weights $\theta$. Repeatedly sample states or trajectories, compute Bellman targets using current weights and sampled transitions, fit weights by minimizing squared error or applying stochastic gradient updates and monitor projected Bellman residual and validation error. For Monte Carlo evaluation of a fixed policy, draw $M$ independent trajectories or samples, compute sample mean and sample standard deviation $s$ and report estimate with uncertainty $s/\sqrt{M}$.
 
-Under the definitions of Approximate dynamic programming and curse of dimensionality, every finite instance satisfies the characterization summarized here: High-dimensional state spaces grow exponentially in state variables, motivating linear value-function approximation and rollout policies.
+Worked example. An approximate dynamic programming model discretizes $k = 6$ state variables, each taking $m = 5$ possible values. The exact state space size is
+$$5^6 = 15{,}625 \text{ states}.$$
+Even a modest grid with $k = 10$ variables and $m = 5$ would have $5^{10} = 9{,}765{,}625$ states, showing exponential growth.
 
-## Derivation
+For monomial basis functions in $n = 4$ state variables of total degree at most $d = 2$, the number of basis functions is
+$$\binom{4+2}{2} = \binom{6}{2} = 15.$$
+This includes constant, linear terms $x_i$, squared terms $x_i^2$ and cross terms $x_i x_j$.
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A finite encoding for Approximate dynamic programming and curse of dimensionality uses words of length 5 over an alphabet of 5 symbols. How many words are possible?
-
-The answer is **3125**. Each of the 5 positions has 5 choices, giving 5 to the 5 = 3125 words.
+For a Monte Carlo value estimate using $M = 100$ independent samples with sample standard deviation $s = 20$, the standard error is
+$$\mathrm{SE} = \frac{20}{\sqrt{100}} = \frac{20}{10} = 2.000.$$
 
 ## Counterexample
 
-A counterexample to an overbroad version of Approximate dynamic programming and curse of dimensionality drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The curse of dimensionality can make a state table impossible even when the underlying model has very few decision variables. If each of $20$ binary variables defines a state coordinate, the full table has $2^{20} \approx 10^6$ states; with $40$ variables it has $2^{40} \approx 1.1 \times 10^{12}$ states and cannot be stored. Approximate dynamic programming is necessary, but a fixed low-dimensional linear basis cannot represent arbitrary value functions on such a space without potentially large approximation error; the number of features must grow or structure must be exploited.
 
-### Common mistake
+A second counterexample is treating a Monte Carlo average as exact or using correlated simulation samples as if they were independent. If samples are positively correlated due to using the same random stream or common queue warm-up, the naive standard error $s/\sqrt{M}$ underestimates true error and confidence intervals are too narrow. Similarly, if the sample standard deviation is infinite (heavy-tailed rewards with finite mean but infinite variance), the standard error formula does not hold.
 
-A common mistake in Approximate dynamic programming and curse of dimensionality is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+## Common mistakes
+
+Students often assume the number of basis functions equals the number of state variables or that linear features remove the curse of dimensionality automatically. The basis dimension $\binom{n+d}{d}$ grows polynomially in $n$ for fixed degree $d$, which is much better than exponential, but expressiveness is limited and approximation error may grow.
+
+Another common mistake confuses variance with standard error and reports $s/M$ or $s^2/M$ as uncertainty; standard error of a mean is $s/\sqrt{M}$. In approximate policy iteration, forgetting the discount amplification $1/(1-\beta)$ leads to overestimating accuracy. Finally, optimizing surrogate value functions on sampled states can overfit visited states and perform poorly on unvisited parts of the state space unless exploration or regularization is included.
 
 ## Related concepts
 
-This lesson builds on Value iteration and contraction error bounds.
+Approximate dynamic programming extends value iteration and policy iteration to large state spaces using function approximation. It builds on linear algebra and regression, Monte Carlo sampling and concentration inequalities and it connects simulation optimization and reinforcement learning methods such as temporal-difference learning.

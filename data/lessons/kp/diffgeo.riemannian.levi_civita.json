@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Levi-Civita connection: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Levi-Civita connection",
-      "Identify the spaces, equations and hypotheses in Levi-Civita connection",
-      "Write a finite instance using the notation"
+      "State the definition of Levi-Civita connection using torsion-free metric-compatible connection and Christoffel symbols",
+      "Identify the ambient space, dimension and edge conditions in torsion-free metric-compatible connection and Christoffel symbols",
+      "Distinguish the intrinsic notion in Levi-Civita connection from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Levi-Civita connection: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Levi-Civita connection in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Levi-Civita connection with every hypothesis on torsion-free metric-compatible connection and Christoffel symbols",
+      "Reconstruct the proof step for torsion-free metric-compatible connection and Christoffel symbols in Levi-Civita connection",
+      "Locate where each hypothesis on torsion-free metric-compatible connection and Christoffel symbols is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Levi-Civita connection: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Levi-Civita connection",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Levi-Civita connection step by step",
+      "Test a limiting case or counterexample for torsion-free metric-compatible connection and Christoffel symbols",
+      "Correct the misconception about torsion-free metric-compatible connection and Christoffel symbols with explicit conditions"
     ]
   }
 ]

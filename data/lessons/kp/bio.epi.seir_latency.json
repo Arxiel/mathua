@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "SEIR latency and serial-interval dynamics: definitions and notation",
+    "label": "SEIR model and latent class",
+    "section": "SEIR model and latent class",
     "subgoals": [
-      "State the definitions and notation for SEIR latency and serial-interval dynamics",
-      "Identify the variables, constraints and hypotheses in SEIR latency and serial-interval dynamics",
-      "Write a finite instance using the notation"
+      "Write the SEIR equations and verify conservation of N",
+      "Interpret sigma and gamma as inverse mean latent and infectious times",
+      "Show that the threshold for disease growth at the disease-free state is still beta/gamma>1"
     ]
   },
   {
-    "label": "Core result",
-    "section": "SEIR latency and serial-interval dynamics: core result",
+    "label": "Serial interval and latent survival",
+    "section": "Serial interval and latent survival",
     "subgoals": [
-      "Explain the central statement for SEIR latency and serial-interval dynamics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the mean serial interval 1/sigma+1/gamma for independent exponential stages",
+      "Evaluate latent survival P(T_E>t)=exp(-sigma t)",
+      "Explain how latency stretches the time between successive generations"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "SEIR latency and serial-interval dynamics: worked patterns",
+    "label": "Transmission rate from R0",
+    "section": "Transmission rate from R0",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for SEIR latency and serial-interval dynamics",
-      "Identify a boundary case where a hypothesis fails"
+      "Rearrange R0=beta/gamma to find beta from R0 and gamma",
+      "Explain why R0 is independent of sigma when exposed individuals do not transmit",
+      "Compare the SEIR early growth rate with the SIR growth rate at the same R0"
     ]
   }
 ]

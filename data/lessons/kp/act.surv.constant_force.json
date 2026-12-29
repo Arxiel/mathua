@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Constant force and Balducci fractional-age assumptions: definitions and notation",
+    "label": "Constant force implied by annual mortality",
+    "section": "Constant force implied by annual mortality",
     "subgoals": [
-      "State the definitions and notation for Constant force and Balducci fractional-age assumptions",
-      "Identify the variables, constraints and hypotheses in Constant force and Balducci fractional-age assumptions",
-      "Write a finite instance using the notation"
+      "Invert $p_x=e^{-\\mu}$ to obtain the constant force $\\mu$",
+      "Compute fractional survival $(1-q_x)^s$ under constant force",
+      "Extend constant force over $t$ years as $(1-q_x)^t$"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Constant force and Balducci fractional-age assumptions: core result",
+    "label": "Survival over t years under constant force",
+    "section": "Survival over t years under constant force",
     "subgoals": [
-      "Explain the central statement for Constant force and Balducci fractional-age assumptions in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive Balducci survival from $q_{x+s}=(1-s)q_x$",
+      "Evaluate Balducci ${}_s p_x$ and compare it with UDD at the midpoint",
+      "Check the Balducci endpoints at $s=0$ and $s=1$"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Constant force and Balducci fractional-age assumptions: worked patterns",
+    "label": "Balducci fractional survival",
+    "section": "Balducci fractional survival",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Constant force and Balducci fractional-age assumptions",
-      "Identify a boundary case where a hypothesis fails"
+      "Compare UDD, constant force and Balducci at the same $q_x$ and $s$",
+      "Explain the ordering of the three fractional survival curves",
+      "Identify boundary failure at $q_x=1$"
     ]
   }
 ]

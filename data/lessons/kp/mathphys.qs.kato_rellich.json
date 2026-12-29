@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Relative boundedness and the Kato-Rellich theorem: definitions and notation",
+    "label": "Operator-bounded perturbations and relative bounds",
+    "section": "Operator-bounded perturbations and relative bounds",
     "subgoals": [
-      "State the definitions and notation for Relative boundedness and the Kato-Rellich theorem",
-      "Identify the variables, constraints and hypotheses in Relative boundedness and the Kato-Rellich theorem",
-      "Write a finite instance using the notation"
+      "Identify the relative bound constants (a, b) in ||B psi|| <= a ||A psi|| + b ||psi||",
+      "Distinguish infinitesimally A-bounded perturbations (a_0 = 0) from perturbations with a_0 >= 1",
+      "Check the domain inclusion D(A) subset D(B) before applying relative boundedness"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Relative boundedness and the Kato-Rellich theorem: core result",
+    "label": "The Kato-Rellich theorem and Neumann series resolvent",
+    "section": "The Kato-Rellich theorem and Neumann series resolvent",
     "subgoals": [
-      "Explain the central statement for Relative boundedness and the Kato-Rellich theorem in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the threshold parameter mu > b/(1-a) making ||B(A +/- i mu)^(-1)|| < 1",
+      "Compute the Kato-Rellich lower spectral bound -b/(1-a) for a perturbed positive Hamiltonian",
+      "Verify why the boundary case a = 1 fails on B = -A or the critical 1/r^2 potential"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Relative boundedness and the Kato-Rellich theorem: worked patterns",
+    "label": "Application to Coulomb and L^2 + L^infinity potentials",
+    "section": "Application to Coulomb and L^2 + L^infinity potentials",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Relative boundedness and the Kato-Rellich theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Split a singular potential into L^2 and L^infinity pieces to establish infinitesimal (-Delta)-boundedness",
+      "Verify domain preservation D(-Delta + V) = H^2(R^3) for Kato-class atomic potentials",
+      "Compare critical inverse-square coupling thresholds against Hardy's inequality"
     ]
   }
 ]

@@ -1,45 +1,33 @@
 # Veronese embeddings
 
-The Veronese embedding uses all monomials of fixed degree to embed projective space into a larger projective space. This lesson develops Veronese embeddings by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The Veronese embedding sends projective space into a larger projective space using all monomials of a fixed degree. It is a closed embedding that makes every hyperplane section correspond to a degree d hypersurface in the original space. The construction turns arbitrary degree d equations into linear equations in the new coordinates and is therefore a standard tool for reducing nonlinear projective problems to linear algebra on symmetric powers.
 
-## Veronese embeddings: definitions and notation
+## Definitions and hypotheses
 
-The Veronese embedding uses all monomials of fixed degree to embed projective space into a larger projective space. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $k$ be a field and fix an integer $d\ge1$. Let $M_d$ be the set of monomials of degree $d$ in the variables $x_0,\dots,x_n$; its cardinality is
+$$N_d=\binom{n+d}{d}.$$
+The degree $d$ Veronese map is
+$$\nu_d:\mathbb{P}^n_k\longrightarrow\mathbb{P}^{N_d-1}_k,\qquad [x_0:\dots:x_n]\longmapsto [m(x) : m\in M_d],$$
+where each monomial of degree $d$ is evaluated at $x$ and the resulting list is taken in a fixed order.
 
-## Veronese embeddings: core result
+**Definition.** All monomials of degree $d$ scale by $\lambda^d$ under $x\mapsto\lambda x$, so $\nu_d$ is well defined. The image is the degree $d$ Veronese variety. For $n=1$ the image is the rational normal curve of degree $d$ in $\mathbb{P}^d_k$.
 
-The central claim for Veronese embeddings is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Veronese embedding uses all monomials of fixed degree to embed projective space into a larger projective space. The proof below records the structural reason this works.
+## Theorem and proof
 
-## Veronese embeddings: worked patterns
+**Theorem.** The Veronese map $\nu_d:\mathbb{P}^n_k\to\mathbb{P}^{N_d-1}_k$ is a closed embedding. Its image has dimension $n$ and degree $d^n$. Every closed subvariety of $\mathbb{P}^n_k$ cut out by degree $d$ equations becomes a linear section of the Veronese variety, so $\nu_d$ identifies degree $d$ hypersurfaces in $\mathbb{P}^n_k$ with hyperplane sections of $\nu_d(\mathbb{P}^n_k)$.
 
-Practice for Veronese embeddings varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+**Proof sketch.** Choose the monomial $x_i^d$ to exhibit the inverse on the chart where $x_i\neq0$. If $x_i=1$, the coordinate $x_i^{d-1}x_j$ equals $x_j$, so the original projective coordinates are recovered rationally as ratios of Veronese coordinates. Thus $\nu_d$ is injective and its inverse is regular on each chart, which proves it is a closed embedding. A degree $d$ homogeneous polynomial is a linear combination of degree $d$ monomials, hence becomes a linear form in the target coordinates, which proves the linear-section statement. The degree computation uses the leading coefficient of the Hilbert polynomial of the image or the intersection number of $n$ general hyperplanes, each pulling back to a degree $d$ divisor; the product is $d^n$. This derivation shows how the Veronese map linearizes homogeneous equations of degree $d$.
 
-## Definition
+## Worked example and failure modes
 
-Veronese embeddings: The Veronese embedding uses all monomials of fixed degree to embed projective space into a larger projective space.
+**Worked example.** For $n=1$ and $d=2$ the map is
+$$\nu_2:\mathbb{P}^1_k\to\mathbb{P}^2_k,\qquad [s:t]\longmapsto [s^2:st:t^2].$$
+Writing target coordinates $[x:y:z]$, the image satisfies $xz-y^2=0$, because $s^2t^2-(st)^2=0$. The conic is smooth and the map is an isomorphism from $\mathbb{P}^1$ onto it. Over $\mathbb{F}_2$ the source has three points $[1:0],[0:1],[1:1]$, mapping to $[1:0:0]$, $[0:0:1]$ and $[1:1:1]$, which are three points on the conic $xz=y^2$.
 
-## Theorem
+**Counterexample.** A map that uses only a proper subset of degree $d$ monomials need not be an embedding. For example over a field of characteristic not two the map $\mathbb{P}^1\to\mathbb{P}^1$ given by $[s:t]\mapsto[s^2:t^2]$ is well defined, has degree $2$ and is not injective: $[1:1]$ and $[1:-1]$ map to the same point $[1:1]$. The full degree $2$ Veronese map includes the monomial $st$, which separates these points. Thus taking all monomials of degree $d$ is essential for the embedding property.
 
-Under the definitions of Veronese embeddings, every finite instance satisfies the characterization summarized here: The Veronese embedding uses all monomials of fixed degree to embed projective space into a larger projective space.
-
-## Proof
-
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-The Veronese embedding in Veronese embeddings maps projective 2-space by all monomials of degree 3. What is the dimension of the target projective space?
-
-The answer is **9**. There are C(2 + 3, 3) monomials of degree 3 in 2 plus 1 variables, so the target projective space has dimension C(2 + 3, 3) minus 1 = 9.
-
-## Counterexample
-
-A counterexample to an overbroad version of Veronese embeddings drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Veronese embeddings is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** Students frequently misstate the target dimension as the number of degree $d$ monomials rather than one less. The projective target has $\binom{n+d}{d}-1$ dimensions because the monomial list is homogeneous coordinates on a projective space. For $n=1$ and $d=2$ there are three monomials, so the target is $\mathbb{P}^2$ dimension two, not dimension three.
 
 ## Related concepts
 
-This lesson builds on Projective space and Homogeneous ideals and graded coordinate rings.
+This lesson builds on projective space, homogeneous coordinate rings and quadric geometry. It feeds symmetric powers, rational normal curves and linear systems on projective space.

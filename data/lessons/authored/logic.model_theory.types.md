@@ -1,44 +1,47 @@
 # Types and type spaces
 
-A complete type over a parameter set is a maximal consistent collection of formulas with free variables, realized by an element or tuple in a model. This lesson develops Types and type spaces by fixing the definitions, proving the central finite statement and checking the result on a worked example before testing a counterexample.
+An element $a$ inside a model $\mathcal{M}$ is known to first-order logic only through the formulas it satisfies over a parameter set $A \subseteq M$. Collecting all such formulas yields the **complete type** $\mathrm{tp}^{\mathcal{M}}(a/A)$, which acts as a first-order blueprint for an element—whether or not that element currently exists inside $\mathcal{M}$. Organizing all complete $n$-types over $A$ into a topological space $S_n^{\mathcal{M}}(A)$ turns model-theoretic compactness into Stone-space compactness and underpins saturation, omitting types and stability theory.
 
-## Types and type spaces: definitions and notation
+## Partial types, complete $n$-types and realization
 
-A complete type over a parameter set is a maximal consistent collection of formulas with free variables, realized by an element or tuple in a model. The notation fixes the objects, relations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the domain of discourse and $n$ denotes a finite size when counting instances.
+Let $\mathcal{M}$ be an $\mathcal{L}$-structure and $A \subseteq M$ a parameter set. Let $\mathcal{L}_A$ expand $\mathcal{L}$ by constants for $A$, and let $\mathrm{Th}_A(\mathcal{M})$ be the complete $\mathcal{L}_A$-theory of $\mathcal{M}$. A **partial $n$-type** over $A$ is a set $p(x_1, \dots, x_n)$ of $\mathcal{L}_A$-formulas finitely satisfiable in $\mathcal{M}$. A **complete $n$-type** over $A$ is a maximal consistent $n$-type: for every $\mathcal{L}_A$-formula $\varphi(\bar{x})$, either $\varphi \in p$ or $\neg\varphi \in p$. A tuple $\bar{b} \in M^n$ **realizes** $p$ in $\mathcal{M}$ if $\mathcal{M} \models \varphi(\bar{b})$ for all $\varphi \in p$; otherwise $\mathcal{M}$ **omits** $p$.
 
-## Types and type spaces: core result
+## Isolated types and the Stone topology on $S_n(A)$
 
-The central claim for Types and type spaces is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A complete type over a parameter set is a maximal consistent collection of formulas with free variables, realized by an element or tuple in a model. The proof below records the structural reason this works.
+The set $S_n^{\mathcal{M}}(A)$ of all complete $n$-types over $A$ carries the **Stone topology**, whose basic clopen sets are $[\varphi] = \{p \in S_n^{\mathcal{M}}(A) : \varphi \in p\}$ as $\varphi(\bar{x})$ ranges over $\mathcal{L}_A$-formulas. Because $\mathrm{Form}_n(\mathcal{L}_A)$ modulo equivalence in $\mathrm{Th}_A(\mathcal{M})$ forms a Boolean algebra, $S_n^{\mathcal{M}}(A)$ is a compact, Hausdorff, totally disconnected space. A type $p \in S_n^{\mathcal{M}}(A)$ is **isolated** (principal) if $\{p\} = [\theta]$ for a single consistent formula $\theta(\bar{x})$ (meaning $\mathrm{Th}_A(\mathcal{M}) \models \forall\bar{x}\,(\theta(\bar{x}) \to \varphi(\bar{x}))$ for every $\varphi \in p$). Every isolated type is automatically realized in *every* model of $\mathrm{Th}_A(\mathcal{M})$.
 
-## Types and type spaces: worked patterns
+## Counting types over finite parameter sets and stability
 
-Practice for Types and type spaces varies the size of the finite domain and the number of labels or steps, then asks for the resulting count or truth pattern. Work the concrete example first, then change one parameter and check the same reasoning.
+Over a finite parameter set $A \subseteq M$ of size $m$, the cardinality of $S_1^{\mathcal{M}}(A)$ measures how intricately the theory slices the universe using parameters. In DLO, $m$ ordered parameters $a_1 < \dots < a_m$ create exactly $m$ realized point types ($x = a_i$) and $m + 1$ non-realized interval (cut) types ($x < a_1$, $a_i < x < a_{i+1}$ and $a_m < x$), giving $|S_1^{\mathrm{DLO}}(A)| = 2m + 1$ types total! In $\mathrm{ACF}_0$, over $A = \mathbb{Q}$, there are $\aleph_0$ algebraic 1-types (one per irreducible polynomial over $\mathbb{Q}$) and exactly 1 generic transcendental type.
 
 ## Definition
 
-Types and type spaces: A complete type over a parameter set is a maximal consistent collection of formulas with free variables, realized by an element or tuple in a model.
+Let $T$ be a complete $\mathcal{L}$-theory, $\mathcal{M} \models T$ and $A \subseteq M$.
+1. A set $p(\bar{x})$ of $\mathcal{L}_A$-formulas in free variables $\bar{x} = (x_1, \dots, x_n)$ is a **complete $n$-type over $A$** iff $p(\bar{x}) \cup \mathrm{Th}_A(\mathcal{M})$ is finitely satisfiable and for every $\mathcal{L}_A$-formula $\varphi(\bar{x})$, either $\varphi \in p$ or $\neg\varphi \in p$.
+2. $S_n^{\mathcal{M}}(A)$ denotes the set of all complete $n$-types over $A$, equipped with the topology generated by the clopen basis $\{[\varphi] : \varphi(\bar{x}) \in \mathrm{Form}_n(\mathcal{L}_A)\}$.
+3. A type $p \in S_n^{\mathcal{M}}(A)$ is **isolated** iff $\{p\}$ is open in $S_n^{\mathcal{M}}(A)$, i.e. $\{p\} = [\theta]$ for some formula $\theta(\bar{x})$.
 
 ## Theorem
 
-Under the definitions of Types and type spaces, every finite instance satisfies the characterization summarized here: A complete type over a parameter set is a maximal consistent collection of formulas with free variables, realized by an element or tuple in a model.
+**Compactness of $S_n^{\mathcal{M}}(A)$ and Realization in Elementary Extensions.**
+1. The Stone space $S_n^{\mathcal{M}}(A)$ is compact, Hausdorff and totally disconnected.
+2. Every partial $n$-type $p(\bar{x})$ over $A$ is realized in some elementary extension $\mathcal{N} \succeq \mathcal{M}$.
 
 ## Proof
 
-Unpack the definition. The objects and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary element or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For Hausdorffness of $S_n^{\mathcal{M}}(A)$, if $p \neq q$, pick $\varphi \in p \setminus q$; then $p \in [\varphi]$, $q \in [\neg\varphi]$ and $[\varphi] \cap [\neg\varphi] = \emptyset$, and since $[\varphi]^c = [\neg\varphi]$, every basic open set is clopen (hence totally disconnected). For compactness, suppose a family of closed sets $\{C_i : i \in I\}$ has the finite intersection property. Each closed set is an intersection of basic closed sets $[\varphi]$, so replace $\{C_i\}$ by a family $\{[\varphi_j] : j \in J\}$ with the finite intersection property. Then for any finite $J_0 \subseteq J$, there exists $p \in \bigcap_{j \in J_0} [\varphi_j]$, so $\mathrm{Th}_A(\mathcal{M}) \cup \{\varphi_j(\bar{c}) : j \in J_0\}$ is satisfiable (for fresh constants $\bar{c}$). By the First-Order Compactness Theorem, $\mathrm{ElDiag}(\mathcal{M}) \cup \{\varphi_j(\bar{c}) : j \in J\}$ has a model $\mathcal{N} \succeq \mathcal{M}$ with tuple $\bar{c}^{\mathcal{N}} \in N^n$. The complete type $q = \mathrm{tp}^{\mathcal{N}}(\bar{c}^{\mathcal{N}}/A)$ then lies in $\bigcap_{j \in J} [\varphi_j]$, proving compactness. Applying the exact same compactness step to $\mathrm{ElDiag}(\mathcal{M}) \cup p(\bar{c})$ proves (2).
 
 ## Worked example
 
-How many truth assignments are there to 8 proposition letters in a case analysis for Types and type spaces?
-
-The answer is **256**. Each of the 8 letters is true or false, so there are 2 to the 8, which is 256 assignments.
+Count the complete 1-types over a finite subset $A = \{a_1 < \dots < a_m\}$ of $(\mathbb{Q}, <)$ and also compute the number of complete 2-types over $A$ with distinct coordinates. By quantifier elimination for DLO, a 1-type over $A$ is uniquely determined by how $x$ compares with $a_1, \dots, a_m$: either $x = a_i$ ($m$ isolated point types) or $x$ falls in one of the $m + 1$ open intervals ($m + 1$ isolated interval types because each interval is defined by $a_i < x < a_{i+1}$), giving $|S_1(A)| = 2m + 1$ (for $m = 5$, 11 types). Over an infinite set $A = \mathbb{Q}$ in $\mathbb{R}$, by contrast, irrational Dedekind cuts like $\{x > q : q < \sqrt{2}\} \cup \{x < q : q > \sqrt{2}\}$ are **non-isolated** 1-types omitted by $(\mathbb{Q}, <)$ and realized in $(\mathbb{R}, <)$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Types and type spaces drops one of the hypotheses in its definition or uses a domain where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+A complete non-isolated type need *not* be realized in a given model, even though it is consistent with $\mathrm{Th}_A(\mathcal{M})$. In $\mathcal{M} = (\mathbb{N}, 0, S, +, \cdot, <)$, the partial type $p(x) = \{x > \underline{n} : n \in \mathbb{N}\}$ is finitely satisfiable over $\emptyset$, so it extends to a complete non-isolated 1-type $q \in S_1(\emptyset)$ omitted by the standard model $\mathbb{N}$ (though realized in every non-standard elementary extension). Indeed, by the Omitting Types Theorem, any countable collection of non-isolated types over a countable theory can be simultaneously omitted by a countable model.
 
 ### Common mistake
 
-A common mistake in Types and type spaces is to confuse the formal condition with an informal paraphrase. Write the quantifiers, domains and hypotheses explicitly before counting or concluding.
+Students often confuse **isolated types** with **realized types**. Every isolated type over $A \subseteq M$ *must* be realized in $\mathcal{M}$ (since $\mathcal{M} \models \exists \bar{x}\,\theta(\bar{x})$), but the converse is false: in $(\mathbb{R}, <)$ over $A = \mathbb{Q}$, the type of $\sqrt{2}$ is realized by $\sqrt{2} \in \mathbb{R}$, yet it is non-isolated because no single rational inequality isolates $\sqrt{2}$.
 
 ## Related concepts
 

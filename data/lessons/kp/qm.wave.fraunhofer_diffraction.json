@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Single-slit and grating Fraunhofer diffraction: definitions and notation",
+    "label": "Single-slit diffraction minima and central width",
+    "section": "Single-slit diffraction minima and central width",
     "subgoals": [
-      "State the definitions and notation for Single-slit and grating Fraunhofer diffraction",
-      "Identify the variables, constraints and hypotheses in Single-slit and grating Fraunhofer diffraction",
-      "Write a finite instance using the notation"
+      "Compute single-slit dark minimum angles and positions from a sin(theta) = m lambda",
+      "Calculate central maximum linear width W = 2 lambda L / a and compare it with secondary lobe widths",
+      "Count missing double-slit interference orders caused by a finite slit width ratio d/a"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Single-slit and grating Fraunhofer diffraction: core result",
+    "label": "Single-slit Fraunhofer intensity profile",
+    "section": "Single-slit Fraunhofer intensity profile",
     "subgoals": [
-      "Explain the central statement for Single-slit and grating Fraunhofer diffraction in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate single-slit phase parameter beta = pi a sin(theta) / lambda and intensity ratio (sin beta / beta)^2",
+      "Relate aperture width changes to inverse broadening of the far-field diffraction envelope",
+      "Verify the Fraunhofer far-field validity condition L much greater than a^2 / lambda"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Single-slit and grating Fraunhofer diffraction: worked patterns",
+    "label": "Diffraction gratings and chromatic resolving power",
+    "section": "Diffraction gratings and chromatic resolving power",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Single-slit and grating Fraunhofer diffraction",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute grating principal maximum angles from d sin(theta) = m lambda and maximum order floor(d/lambda)",
+      "Calculate chromatic resolving power R = m * N and minimum resolvable wavelength separation delta lambda",
+      "Evaluate angular dispersion d theta / d lambda = m / (d cos theta) for a spectrometer grating"
     ]
   }
 ]

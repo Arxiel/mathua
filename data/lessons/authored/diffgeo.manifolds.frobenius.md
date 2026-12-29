@@ -1,45 +1,36 @@
 # Frobenius theorem and distributions
 
-The Frobenius theorem states that an involutive smooth distribution is tangent to the leaves of a foliation, making integral manifolds exist locally. This lesson develops Frobenius theorem and distributions by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Frobenius theorem and distributions: definitions and notation
-
-The Frobenius theorem states that an involutive smooth distribution is tangent to the leaves of a foliation, making integral manifolds exist locally. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Frobenius theorem and distributions: core result
-
-The central claim for Frobenius theorem and distributions is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Frobenius theorem states that an involutive smooth distribution is tangent to the leaves of a foliation, making integral manifolds exist locally. The proof below records the structural reason this works.
-
-## Frobenius theorem and distributions: worked patterns
-
-Practice for Frobenius theorem and distributions varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+The Frobenius theorem characterizes when a smooth subbundle of the tangent bundle integrates to a foliation. The test is closure of brackets, or equivalently a Pfaffian exterior derivative condition.
 
 ## Definition
 
-Frobenius theorem and distributions: The Frobenius theorem states that an involutive smooth distribution is tangent to the leaves of a foliation, making integral manifolds exist locally.
+A rank-$k$ distribution $D$ on a smooth $n$-manifold $M$ is a smooth rank-$k$ subbundle of $TM$. A local frame $X_1,\dots,X_k$ spans $D$. The distribution is involutive if $[X_i,X_j]\in\Gamma(D)$ for all $i,j$ for every local frame. An integral manifold $L$ satisfies $T_pL=D_p$ for all $p\in L$. If $D$ is the common kernel of independent $1$-forms $\omega^1,\dots,\omega^{n-k}$, the Pfaffian condition is
+$$d\omega^a\wedge\omega^1\wedge\cdots\wedge\omega^{n-k}=0.$$
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Frobenius theorem and distributions, every finite instance satisfies the characterization summarized here: The Frobenius theorem states that an involutive smooth distribution is tangent to the leaves of a foliation, making integral manifolds exist locally.
+**Theorem.** Frobenius theorem: a smooth constant-rank distribution $D$ is integrable if and only if it is involutive. In local coordinates adapted to $D$,
+$$D=\operatorname{span}\{\partial_{x^1},\dots,\partial_{x^k}\},$$
+and the integral manifolds are the slices $x^{k+1}=\text{const},\dots,x^n=\text{const}$. The Pfaffian condition is equivalent to involutivity.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** If $X,Y$ are tangent to an integral manifold $L$, their commutator is tangent to $L$ in local coordinates on $L$, so integrability implies involutivity. Conversely, choose a local frame $X_1,\dots,X_k$ of an involutive $D$. Use the flows of the frame fields to construct adapted coordinates: set $x^1=t$ along the flow of $X_1$ and complete to coordinates $x^2,\dots,x^n$. Involution ensures the coordinate vector fields commute on $D$ and span the slices $x^{k+1},\dots,x^n$ constants. In the Pfaffian formulation, apply the Cartan lemma to $d\omega^a\wedge\omega^1\wedge\cdots\wedge\omega^{n-k}=0$ to find local functions $y^a$ with $\omega^a=\sum_b A^a_b\,dy^b$; their level sets are the integral leaves.
 
 ## Worked example
 
-A finite coordinate set in Frobenius theorem and distributions has 14 elements. How many subsets of size 3 does it contain?
-
-The answer is **364**. Choosing 3 elements from 14 gives the binomial coefficient for 14 choose 3, which is 364.
+On $\mathbb R^3$ the horizontal planes $D=\operatorname{span}\{\partial_x,\partial_y\}$ are involutive because $[\partial_x,\partial_y]=0$, and integrate to the slices $z=\text{const}$. By contrast let $X=\partial_x$ and $Y=\partial_y+x\partial_z$. Then
+$$[X,Y]f=\partial_x(f_y+xf_z)-\partial_y f_x-x\partial_zf_x=f_z,$$
+so $[X,Y]=\partial_z\notin D$. If a vector field $aX+bY$ equaled $\partial_z$, the $\partial_y$ component would force $b=0$ and then the $\partial_x$ component would force $a=0$, impossible. Thus $D$ is not involutive and has no integral surfaces.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Frobenius theorem and distributions drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Take $D=\ker(dz-y\,dx)$ on $\mathbb R^3$. Here $\omega=dz-y\,dx$ and $d\omega=dx\wedge dy$, so
+$$d\omega\wedge\omega=dx\wedge dy\wedge dz\ne0.$$
+A local frame is $\partial_y$ and $\partial_x+y\partial_z$; their bracket is $\partial_z$, and $\omega(\partial_z)=1$, so the bracket leaves $D$. This contact distribution is not integrable.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Frobenius theorem and distributions is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+A smooth nonzero $1$-form does not always define surfaces; the Pfaffian condition involves $d\omega$. Also, checking brackets for one frame pair is insufficient: every pair of sections of $D$ must close up.
 
 ## Related concepts
 
-This lesson builds on Lie derivative and flows, Closed and exact forms and Transversality.
+Builds on the Lie derivative and closed and exact forms, with transversality as a related prerequisite. It is the geometric basis of involutivity in Lie theory.

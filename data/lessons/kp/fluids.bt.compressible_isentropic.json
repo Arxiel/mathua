@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Compressible gas dynamics and sound speed: definitions and notation",
+    "label": "Speed of sound in an ideal gas",
+    "section": "Speed of sound in an ideal gas",
     "subgoals": [
-      "State the definitions and notation for Compressible gas dynamics and sound speed",
-      "Identify the variables, constraints and hypotheses in Compressible gas dynamics and sound speed",
-      "Write a finite instance using the notation"
+      "Derive sound speed from the isentropic bulk modulus of an ideal gas",
+      "Compute sound speed from gamma, gas constant and temperature",
+      "Explain why ideal-gas sound speed is independent of pressure at fixed temperature"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Compressible gas dynamics and sound speed: core result",
+    "label": "Isentropic stagnation temperature",
+    "section": "Isentropic stagnation temperature",
     "subgoals": [
-      "Explain the central statement for Compressible gas dynamics and sound speed in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute stagnation temperature from static temperature, Mach number and gamma",
+      "Interpret stagnation temperature as total enthalpy per unit specific heat",
+      "Explain why aerodynamic heating grows quadratically with Mach number at low Mach"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Compressible gas dynamics and sound speed: worked patterns",
+    "label": "Isentropic stagnation pressure",
+    "section": "Isentropic stagnation pressure",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Compressible gas dynamics and sound speed",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute isentropic stagnation pressure from static pressure, Mach number and gamma",
+      "Use the exponent gamma/(gamma-1) correctly",
+      "Distinguish conserved stagnation temperature from lossy stagnation pressure"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Wiener measure and the Feynman-Kac formula: definitions and notation",
+    "label": "Wiener measure and the free heat kernel",
+    "section": "Wiener measure and the free heat kernel",
     "subgoals": [
-      "State the definitions and notation for Wiener measure and the Feynman-Kac formula",
-      "Identify the variables, constraints and hypotheses in Wiener measure and the Feynman-Kac formula",
-      "Write a finite instance using the notation"
+      "Evaluate the free heat kernel p_beta(x, y) and Brownian quadratic variation E[|B_t - x|^2] = d t",
+      "Compute finite-dimensional transition densities along discrete time slices",
+      "Explain why differentiable paths carry zero Wiener measure"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Wiener measure and the Feynman-Kac formula: core result",
+    "label": "Feynman-Kac path integral representation",
+    "section": "Feynman-Kac path integral representation",
     "subgoals": [
-      "Explain the central statement for Wiener measure and the Feynman-Kac formula in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the Feynman-Kac expectation for constant, linear and quadratic potentials using Gaussian moments",
+      "Evaluate the variance of integrated Brownian motion int_0^beta B_s ds = beta^3 / 3",
+      "Identify why potentials growing like -x^4 cause divergence of the Feynman-Kac functional"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Wiener measure and the Feynman-Kac formula: worked patterns",
+    "label": "Positivity improving, ground-state energy and diamagnetic bounds",
+    "section": "Positivity improving, ground-state energy and diamagnetic bounds",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Wiener measure and the Feynman-Kac formula",
-      "Identify a boundary case where a hypothesis fails"
+      "Extract the ground-state energy E_0 from the large-beta decay rate of <psi, e^(-beta H) psi>",
+      "Deduce nondegeneracy and strict positivity of the ground state from positivity of the Feynman-Kac kernel",
+      "Compare upper and lower potential bounds inside the path expectation"
     ]
   }
 ]

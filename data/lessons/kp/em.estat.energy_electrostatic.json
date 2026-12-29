@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Electrostatic potential energy and field energy density: definitions and notation",
+    "label": "Assembly energy of discrete point charges",
+    "section": "Assembly energy of discrete point charges",
     "subgoals": [
-      "State the definitions and notation for Electrostatic potential energy and field energy density",
-      "Identify the variables, constraints and hypotheses in Electrostatic potential energy and field energy density",
-      "Write a finite instance using the notation"
+      "Sum interaction energies over all unordered charge pairs without double counting",
+      "Account for charge signs to determine whether assembly energy is positive or negative",
+      "Verify SI joule dimensions from k_e q_i q_j / r_ij"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Electrostatic potential energy and field energy density: core result",
+    "label": "Electrostatic field energy density in vacuum",
+    "section": "Electrostatic field energy density in vacuum",
     "subgoals": [
-      "Explain the central statement for Electrostatic potential energy and field energy density in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute electric field energy density u_E = (1/2) epsilon_0 E^2",
+      "Predict quadratic scaling of energy density with electric field magnitude",
+      "Check SI units of J/m^3 from epsilon_0 and (V/m)^2"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Electrostatic potential energy and field energy density: worked patterns",
+    "label": "Total field energy in a uniform-field region or charged shell",
+    "section": "Total field energy in a uniform-field region or charged shell",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Electrostatic potential energy and field energy density",
-      "Identify a boundary case where a hypothesis fails"
+      "Integrate uniform field energy density over a specified volume",
+      "Evaluate the electrostatic self-energy k_e Q^2 / (2R) of a conducting spherical shell",
+      "Explain why total field energy is not linear in superposed electric fields"
     ]
   }
 ]

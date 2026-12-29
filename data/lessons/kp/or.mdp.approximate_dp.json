@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Approximate dynamic programming and curse of dimensionality: definitions and notation",
+    "label": "Curse of dimensionality and approximation definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Approximate dynamic programming and curse of dimensionality",
-      "Identify the variables, constraints and hypotheses in Approximate dynamic programming and curse of dimensionality",
-      "Write a finite instance using the notation"
+      "Count states as m^k for k variables with m levels each",
+      "Write linear value approximation and count monomial basis functions C(n+d,d)",
+      "Define Monte Carlo standard error from sample standard deviation and sample count"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Approximate dynamic programming and curse of dimensionality: core result",
+    "label": "Approximation error and sampling derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Approximate dynamic programming and curse of dimensionality in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive exponential state growth from independent coordinate choices",
+      "Derive monomial count C(n+d,d) by stars and bars with a slack variable",
+      "Explain discount amplification of approximation error and square-root sample error reduction"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Approximate dynamic programming and curse of dimensionality: worked patterns",
+    "label": "Approximation and sampling calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Approximate dynamic programming and curse of dimensionality",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute full state-space size from variables and levels",
+      "Count polynomial basis functions for given variable and degree parameters",
+      "Calculate Monte Carlo standard error from sample standard deviation and sample count"
     ]
   }
 ]

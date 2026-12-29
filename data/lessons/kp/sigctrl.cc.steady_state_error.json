@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "System type and steady-state tracking errors: definitions and notation",
+    "label": "Type 0 and step tracking",
+    "section": "Type 0 and step tracking",
     "subgoals": [
-      "State the definitions and notation for System type and steady-state tracking errors",
-      "Identify the variables, constraints and hypotheses in System type and steady-state tracking errors",
-      "Write a finite instance using the notation"
+      "Compute type-0 step error A/(1+Kp) from DC gain",
+      "Identify that a type-0 loop cannot track a step with zero error",
+      "Relate position error constant to open-loop DC gain"
     ]
   },
   {
-    "label": "Core result",
-    "section": "System type and steady-state tracking errors: core result",
+    "label": "Type 1 and ramp tracking",
+    "section": "Type 1 and ramp tracking",
     "subgoals": [
-      "Explain the central statement for System type and steady-state tracking errors in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate velocity error constant as lim sG(s)",
+      "Compute ramp steady-state error R/Kv",
+      "Explain why a type-1 loop has zero step error"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "System type and steady-state tracking errors: worked patterns",
+    "label": "Type 2 and parabolic tracking",
+    "section": "Type 2 and parabolic tracking",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for System type and steady-state tracking errors",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate acceleration error constant as lim s^2 G(s)",
+      "Compute parabolic error C/Ka for a type-2 loop",
+      "Compare tracking performance across types zero, one and two"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Cut elimination: definitions and notation",
+    "label": "The cut rule and its direct consequences",
+    "section": "The cut rule and its direct consequences",
     "subgoals": [
-      "State the definitions and domain for Cut elimination",
-      "Identify every hypothesis and quantifier in Cut elimination",
-      "Write a finite instance using the notation"
+      "Identify the cut formula and the two premise sequents in an instance of the cut rule",
+      "Derive the subformula property and consistency from cut elimination",
+      "Compose a proof of a sequent with a proof of an implication to simulate a cut"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Cut elimination: core result",
+    "label": "Cut rank, proof height and termination measures",
+    "section": "Cut rank, proof height and termination measures",
     "subgoals": [
-      "Explain the central statement for Cut elimination in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the logical size and cut rank of a formula and a derivation",
+      "Perform a principal cut reduction on conjunction, disjunction, implication and quantifier cases",
+      "Explain why commuting conversions preserve rank while lowering the height measure"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Cut elimination: worked patterns",
+    "label": "Constructive content and bounds",
+    "section": "Constructive content and bounds",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Cut elimination",
-      "Identify a boundary case where a hypothesis fails"
+      "State the midsequent theorem and its role in first-order cut elimination",
+      "Estimate the size increase when a cut duplicates a proof into multiple uses",
+      "Distinguish the cut-free derivation produced by reduction from the original derivation tree"
     ]
   }
 ]

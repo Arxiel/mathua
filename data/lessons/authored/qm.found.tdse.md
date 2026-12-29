@@ -1,45 +1,46 @@
 # Time-dependent Schrodinger equation
 
-The time-dependent Schrodinger equation governs unitary complex wave evolution driven by the kinetic and potential Hamiltonian operator. This lesson develops Time-dependent Schrodinger equation by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Whereas Newton's second law evolves classical trajectories $(x(t), p(t))$, the time-dependent Schrodinger equation (TDSE) governs the continuous deterministic evolution of the quantum wavefunction $\psi(x,t)$. Erwin Schrodinger constructed this first-order-in-time, second-order-in-space PDE in 1926 by matching $E = \hbar\omega$ and $p = \hbar k$ to nonrelativistic energy $E = p^2/(2m) + V(x)$. Its linearity and explicit imaginary unit $i$ allow wave interference while strictly conserving total probability $\int |\psi(x,t)|^2\,\mathrm{d}x = 1$ for all time.
 
-## Time-dependent Schrodinger equation: definitions and notation
+## Structure of the time-dependent Schrodinger equation
 
-The time-dependent Schrodinger equation governs unitary complex wave evolution driven by the kinetic and potential Hamiltonian operator. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For mass $m$ in a real potential $V(x,t)$, the 1D TDSE reads $i\hbar\,\partial\psi/\partial t = [-\frac{\hbar^2}{2m}\partial^2/\partial x^2 + V(x,t)]\psi = \hat{H}\psi$. Because it is first-order in time, specifying $\psi(x,0)$ alone fixes $\psi(x,t)$ uniquely for all $t$.
 
-## Time-dependent Schrodinger equation: core result
+## Time evolution of energy superpositions
 
-The central claim for Time-dependent Schrodinger equation is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The time-dependent Schrodinger equation governs unitary complex wave evolution driven by the kinetic and potential Hamiltonian operator. The derivation below records the structural reason this works.
+For time-independent $V(x)$ with eigenstates $\hat{H}\psi_n = E_n\psi_n$, an initial state $\psi(x,0) = \sum_n c_n \psi_n(x)$ evolves as $\psi(x,t) = \sum_n c_n \psi_n(x) e^{-i E_n t/\hbar}$. Energy weights $|c_n|^2$ stay constant while cross terms in $|\psi(x,t)|^2$ oscillate at Bohr frequencies $\omega_{mn} = |E_m - E_n|/\hbar$.
 
-## Time-dependent Schrodinger equation: worked patterns
+## Unitarity and norm conservation
 
-Practice for Time-dependent Schrodinger equation varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Hermiticity of $\hat{H}$ for real $V(x,t)$ guarantees $\frac{\mathrm{d}}{\mathrm{d}t}\int |\psi(x,t)|^2\,\mathrm{d}x = 0$: once normalized at $t = 0$, a wavefunction stays normalized forever.
 
 ## Definition
 
-Time-dependent Schrodinger equation: The time-dependent Schrodinger equation governs unitary complex wave evolution driven by the kinetic and potential Hamiltonian operator.
-
-## Theorem
-
-Under the definitions of Time-dependent Schrodinger equation, every finite instance satisfies the characterization summarized here: The time-dependent Schrodinger equation governs unitary complex wave evolution driven by the kinetic and potential Hamiltonian operator.
+For $x \in \mathbb{R}$ ($\mathrm{m}$), $t \in \mathbb{R}$ ($\mathrm{s}$), mass $m > 0$ ($\mathrm{kg}$) and real potential $V(x,t)$ ($\mathrm{J}$ or $\mathrm{eV}$), the 1D TDSE (each term in $\mathrm{J\cdot m^{-1/2}}$) is
+$$i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} + V(x,t)\psi = \hat{H}\psi.$$
+For static $\hat{H}$ with eigenstates $\psi_n$ of energy $E_n$:
+$$\psi(x,t) = \sum_n c_n \psi_n(x) e^{-i E_n t/\hbar}, \qquad \omega_{mn} = \frac{|E_m - E_n|}{\hbar}, \qquad T_{mn} = \frac{2\pi\hbar}{|E_m - E_n|}.$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For a free plane wave $\psi = A e^{i(kx - \omega t)}$ obeying $E = \hbar\omega = p^2/(2m)$ and $p = \hbar k$, we have $i\hbar\,\partial_t\psi = E\psi$ and $-\frac{\hbar^2}{2m}\partial_x^2\psi = \frac{p^2}{2m}\psi$; adding $V(x,t)\psi$ yields $i\hbar\,\partial_t\psi = \hat{H}\psi$. Substituting the TDSE and its conjugate into $\frac{\mathrm{d}}{\mathrm{d}t}\int|\psi|^2\,\mathrm{d}x$ cancels real $V\psi^*\psi$ and leaves $\frac{i\hbar}{2m}[\psi^*\psi_x - \psi\psi_x^*]_{-\infty}^\infty = 0$ for normalizable states.
 
 ## Worked example
 
-A two-variable contribution to Time-dependent Schrodinger equation equals 6 times first count plus 6 times second count. What is the total when the counts are 11 and 8?
+At $t = 0$, $\psi(x,0) = \frac{1}{\sqrt{2}}[\psi_1(x) + \psi_2(x)]$ with $E_1 = 1.50\,\mathrm{eV}$ and $E_2 = 4.79\,\mathrm{eV}$. Using $\hbar = 6.58 \times 10^{-16}\,\mathrm{eV\cdot s}$, find $\omega_{21}$ and revival period $T_{21}$.
 
-The answer is **114**. Substitute the counts: 6 times 11 plus 6 times 8 = 114.
+1. Splitting: $\Delta E = 4.79 - 1.50 = 3.29\,\mathrm{eV}$.
+2. Angular frequency: $\omega_{21} = \Delta E/\hbar = 3.29/(6.58 \times 10^{-16}) = 5.00 \times 10^{15}\,\mathrm{rad/s}$. Unit check: $\mathrm{eV}/(\mathrm{eV\cdot s}) = \mathrm{s^{-1}}$.
+3. Revival period: $T_{21} = 2\pi/\omega_{21} \approx 1.26 \times 10^{-15}\,\mathrm{s} = 1.26\,\mathrm{fs}$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Time-dependent Schrodinger equation drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+For a single eigenstate ($c_n = \delta_{nk}$), $|\psi(x,t)|^2 = |\psi_k(x)|^2$ is static. As $\hbar \to 0$, setting $\psi = \sqrt{\rho}e^{iS/\hbar}$ reduces the TDSE to the classical Hamilton-Jacobi equation. The TDSE is nonrelativistic ($v \ll c$); relativistic spinors obey the Dirac equation.
 
 ### Common mistake
 
-A common mistake in Time-dependent Schrodinger equation is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A frequent error is attaching a single phase $e^{-i\langle E\rangle t/\hbar}$ to an entire superposition or flipping the sign to $e^{+iEt/\hbar}$. Each eigenstate must carry its own negative phase $e^{-i E_n t/\hbar}$ so cross-term interference evolves properly.
 
 ## Related concepts
 
-This lesson builds on Wavefunctions and the Born probability interpretation, Heat equation and separation of variables and Exponential form of complex numbers (Euler's formula). It provides the foundation for Stationary states and the time-independent Schrodinger equation, Probability current and local conservation and Unitary time evolution and Heisenberg picture.
+This lesson builds on Wavefunctions and the Born probability interpretation, Heat equation and separation of variables and Exponential form of complex numbers (Euler's formula). It leads to Stationary states and the time-independent Schrodinger equation, Probability current and local conservation, Unitary time evolution and Heisenberg picture and Dirac equation, spinors and antiparticles.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Cauchy momentum equation: definitions and notation",
+    "label": "Material form of Cauchy momentum",
+    "section": "Material form of Cauchy momentum",
     "subgoals": [
-      "State the definitions and notation for Cauchy momentum equation",
-      "Identify the variables, constraints and hypotheses in Cauchy momentum equation",
-      "Write a finite instance using the notation"
+      "Write the Cauchy momentum equation in material differential form",
+      "Solve the one-dimensional balance for acceleration from body force and pressure gradient",
+      "Explain how the stress divergence generalises pressure gradient to viscous and elastic stress"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Cauchy momentum equation: core result",
+    "label": "Control-volume momentum balance",
+    "section": "Control-volume momentum balance",
     "subgoals": [
-      "Explain the central statement for Cauchy momentum equation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the integral momentum balance from the Reynolds transport theorem",
+      "Compute the force on a nozzle or bend from mass flow and velocity change",
+      "Apply Newton's third law to the force exerted on the boundary"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Cauchy momentum equation: worked patterns",
+    "label": "Pressure-gradient acceleration in a conduit",
+    "section": "Pressure-gradient acceleration in a conduit",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Cauchy momentum equation",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute acceleration from a pressure drop, density and conduit length",
+      "Identify the direction of pressure-gradient acceleration",
+      "Explain how wall shear modifies the balance in a real pipe"
     ]
   }
 ]

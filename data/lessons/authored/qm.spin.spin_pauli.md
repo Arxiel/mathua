@@ -1,45 +1,44 @@
 # Electron spin-half and Pauli matrices
 
-Intrinsic spin-half occupies a two-dimensional complex Hilbert space acted on by traceless Hermitian Pauli matrices obeying anticommutation and SU(2) rules. This lesson develops Electron spin-half and Pauli matrices by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+In 1922 Otto Stern and Walther Gerlach split a beam of silver atoms into two discrete spots in an inhomogeneous magnetic field, and in 1925 Goudsmit and Uhlenbeck explained anomalous Zeeman doublets via intrinsic electron spin $s = \frac{1}{2}$. Rather than classical spinning of a charged sphere, spin lives in an internal two-dimensional space $\mathbb{C}^2$ governed by the $2\times 2$ Pauli matrices $\sigma_x, \sigma_y, \sigma_z$. Together with the identity matrix, they span every single-qubit observable and generate all $SU(2)$ spinor rotations.
 
-## Electron spin-half and Pauli matrices: definitions and notation
+## Spin-1/2 operators and Pauli matrix algebra
 
-Intrinsic spin-half occupies a two-dimensional complex Hilbert space acted on by traceless Hermitian Pauli matrices obeying anticommutation and SU(2) rules. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+With $\hat{\mathbf{S}} = \frac{\hbar}{2}\boldsymbol{\sigma}$, the Hermitian unitary traceless Pauli matrices $\sigma_x, \sigma_y, \sigma_z$ obey $\sigma_i\sigma_j = \delta_{ij}I + i\epsilon_{ijk}\sigma_k$ and $[\hat{S}_i, \hat{S}_j] = i\hbar\epsilon_{ijk}\hat{S}_k$.
 
-## Electron spin-half and Pauli matrices: core result
+## Eigenstates along arbitrary directions and Bloch sphere
 
-The central claim for Electron spin-half and Pauli matrices is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Intrinsic spin-half occupies a two-dimensional complex Hilbert space acted on by traceless Hermitian Pauli matrices obeying anticommutation and SU(2) rules. The derivation below records the structural reason this works.
+Every directional spin $\hat{S}_{\hat{n}} = \frac{\hbar}{2}(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})$ has eigenvalues $\pm\frac{\hbar}{2}$ since $(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})^2 = I$. Normalized $|\chi\rangle = \cos(\theta/2)|\uparrow\rangle + e^{i\phi}\sin(\theta/2)|\downarrow\rangle$ points along Bloch vector $\hat{\mathbf{n}} = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$.
 
-## Electron spin-half and Pauli matrices: worked patterns
+## Spin-1/2 expectation values and $SU(2)$ rotations
 
-Practice for Electron spin-half and Pauli matrices varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Rotating a spinor by $\alpha$ around $\hat{\mathbf{n}}$ acts via $\hat{U}_{\hat{n}}(\alpha) = \cos(\frac{\alpha}{2})I - i\sin(\frac{\alpha}{2})(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})$. A $2\pi$ rotation sends $|\chi\rangle \to -|\chi\rangle$; a $4\pi$ rotation restores $+1$.
 
 ## Definition
 
-Electron spin-half and Pauli matrices: Intrinsic spin-half occupies a two-dimensional complex Hilbert space acted on by traceless Hermitian Pauli matrices obeying anticommutation and SU(2) rules.
-
-## Theorem
-
-Under the definitions of Electron spin-half and Pauli matrices, every finite instance satisfies the characterization summarized here: Intrinsic spin-half occupies a two-dimensional complex Hilbert space acted on by traceless Hermitian Pauli matrices obeying anticommutation and SU(2) rules.
+In $\{|\uparrow\rangle = \binom{1}{0}, |\downarrow\rangle = \binom{0}{1}\}$, $\hat{S}_i = \frac{\hbar}{2}\sigma_i$ ($\mathrm{J\cdot s}$) and $\hat{S}^2 = \frac{3}{4}\hbar^2 I$ use
+$$\sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad \sigma_i\sigma_j = \delta_{ij}I + i\epsilon_{ijk}\sigma_k.$$
+For normalized $\binom{a}{b}$: $\langle\sigma_x\rangle = 2\mathrm{Re}(a^*b)$, $\langle\sigma_y\rangle = 2\mathrm{Im}(a^*b)$ and $\langle\sigma_z\rangle = |a|^2 - |b|^2$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Expanding $(\mathbf{a}\cdot\boldsymbol{\sigma})(\mathbf{b}\cdot\boldsymbol{\sigma}) = \sum a_i b_j(\delta_{ij}I + i\epsilon_{ijk}\sigma_k) = (\mathbf{a}\cdot\mathbf{b})I + i(\mathbf{a}\times\mathbf{b})\cdot\boldsymbol{\sigma}$ gives $(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})^2 = I$. Splitting even and odd powers of $\exp(-i\frac{\alpha}{2}\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})$ yields $\cos(\frac{\alpha}{2})I - i\sin(\frac{\alpha}{2})(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})$.
 
 ## Worked example
 
-A paired construction for Electron spin-half and Pauli matrices offers 9 choices in the first slot and 9 choices in the second. How many ordered pairs are possible?
+For $|\chi\rangle = \frac{1}{5}\binom{3}{4i}$, find $P(\pm\hbar/2)$ for $\hat{S}_z$, $\langle\boldsymbol{\sigma}\rangle$ and $|\langle\boldsymbol{\sigma}\rangle|$.
 
-The answer is **81**. Independent choices multiply, giving 9 times 9 = 81 ordered pairs.
+1. $P(+\hbar/2) = 9/25 = 0.36$ and $P(-\hbar/2) = 16/25 = 0.64$.
+2. $a^* b = \frac{12}{25}i \implies \langle\sigma_x\rangle = 0$, $\langle\sigma_y\rangle = 0.96$ and $\langle\sigma_z\rangle = -0.28$, checking $\sqrt{0^2 + 0.96^2 + 0.28^2} = 1$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Electron spin-half and Pauli matrices drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Every pure spin-1/2 state lies on the Bloch sphere ($|\langle\boldsymbol{\sigma}\rangle| = 1$) while mixed thermal ensembles lie inside ($|\mathbf{P}| < 1$). Notice $\sqrt{\langle\hat{S}^2\rangle} = \frac{\sqrt{3}}{2}\hbar > \frac{1}{2}\hbar$. Higher spins ($s \ge 1$) require $(2s + 1)\times(2s + 1)$ matrices where $S_i^2 \not\propto I$.
 
 ### Common mistake
 
-A common mistake in Electron spin-half and Pauli matrices is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Learners often omit the $\frac{1}{2}$ in $\hat{S}_i = \frac{\hbar}{2}\sigma_i$ (reporting eigenvalues $\pm\hbar$ instead of $\pm\hbar/2$) or equate $|\langle\mathbf{S}\rangle| = \frac{\hbar}{2}$ with the total spin length $\sqrt{\langle\hat{S}^2\rangle} = \frac{\sqrt{3}}{2}\hbar$.
 
 ## Related concepts
 
-This lesson builds on Orbital angular momentum algebra. It provides the foundation for Stern-Gerlach quantization and sequential measurement and Addition of angular momentum and Clebsch-Gordan series.
+This lesson builds on Orbital angular momentum algebra. It leads directly to Stern-Gerlach quantization and sequential measurement, Addition of angular momentum and Clebsch-Gordan series and SU(2) double cover of SO(3) and spinor representations.

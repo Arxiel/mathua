@@ -1,45 +1,45 @@
 # Jensen and log-sum inequalities in information theory
 
-Convexity yields the log-sum inequality, proving convexity of KL divergence and concavity of entropy across distributions. This lesson develops Jensen and log-sum inequalities in information theory by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Convexity of the negative logarithm gives Jensen's inequality, and a two-line comparison of $\ln u$ with $u-1$ produces the log-sum inequality. Both inequalities underpin entropy concavity, subadditivity and KL divergence nonnegativity.
 
-## Jensen and log-sum inequalities in information theory: definitions and notation
+## Concavity of entropy and Jensen's inequality
 
-Convexity yields the log-sum inequality, proving convexity of KL divergence and concavity of entropy across distributions. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Entropy is concave on the probability simplex: for distributions $p$ and $q$ and $\lambda\in[0,1]$,
+$$H(\lambda p+(1-\lambda)q)\ge \lambda H(p)+(1-\lambda)H(q).$$
+This is Jensen's inequality applied to the concave function $\phi(t)=-t\log_2 t$, since $H(p)=\sum_x\phi(p(x))$. More generally, for a probability distribution over convex combinations, $\phi(\mathbb E Z)\ge\mathbb E\phi(Z)$ when $\phi$ is concave. The gap is zero only if all mixed distributions agree on the support involved.
 
-## Jensen and log-sum inequalities in information theory: core result
+## The log-sum inequality
 
-The central claim for Jensen and log-sum inequalities in information theory is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Convexity yields the log-sum inequality, proving convexity of KL divergence and concavity of entropy across distributions. The derivation below records the structural reason this works.
+For nonnegative sequences $a_i$ and strictly positive $b_i$ the log-sum inequality states
+$$\sum_i a_i\log_2\frac{a_i}{b_i}\ge \left(\sum_i a_i\right)\log_2\frac{\sum_i a_i}{\sum_i b_i},$$
+with $0\log_2 0=0$. Dividing by $\sum_i a_i$ reduces the claim to Gibbs' inequality for the normalized distributions $a_i/\sum a$ and $b_i/\sum b$. It is the inequality that controls the exponential-change-of-measure step in Sanov's theorem and in the Chernoff bound.
 
-## Jensen and log-sum inequalities in information theory: worked patterns
+## Data-processing and convexity consequences
 
-Practice for Jensen and log-sum inequalities in information theory varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Jensen and log-sum inequalities in information theory: Convexity yields the log-sum inequality, proving convexity of KL divergence and concavity of entropy across distributions.
-
-## Theorem
-
-Under the definitions of Jensen and log-sum inequalities in information theory, every finite instance satisfies the characterization summarized here: Convexity yields the log-sum inequality, proving convexity of KL divergence and concavity of entropy across distributions.
+Applying the log-sum inequality to joint and marginal probabilities yields subadditivity and the nonnegativity of KL divergence. It also shows that $D(p\Vert q)$ is convex in the pair $(p,q)$: for mixtures $p_\lambda=\lambda p_1+(1-\lambda)p_2$ and $q_\lambda=\lambda q_1+(1-\lambda)q_2$ one has $D(p_\lambda\Vert q_\lambda)\le \lambda D(p_1\Vert q_1)+(1-\lambda)D(p_2\Vert q_2)$. When $p$ is fixed the divergence is linear in $p$ and convex in $q$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+The function $\phi(t)=-t\log_2 t$ is concave on $[0,1]$. For a mixture $p_\lambda=\lambda p+(1-\lambda)q$,
+$$H(p_\lambda)=\sum_x\phi(\lambda p(x)+(1-\lambda)q(x))\ge\lambda H(p)+(1-\lambda)H(q),$$
+which is Jensen's inequality. For the log-sum inequality apply Gibbs' inequality to the normalized sequences $a_i/A$ and $b_i/B$ with $A=\sum_i a_i$ and $B=\sum_i b_i$:
+$$0\le\sum_i\frac{a_i}{A}\log_2\frac{a_i/A}{b_i/B}=\frac1A\sum_i a_i\log_2\frac{a_i B}{b_i A},$$
+and multiplying by $A$ gives $\sum_i a_i\log_2(a_i/b_i)\ge A\log_2(A/B)$.
 
 ## Worked example
 
-A decomposition for Jensen and log-sum inequalities in information theory has three pieces of sizes 6, 6 and 6. What is the total size?
-
-The answer is **18**. The sizes add across the three pieces, so the total is 6 plus 6 plus 6 = 18.
+Mix the binary distributions $p=(1/4,3/4)$ and $q=(3/4,1/4)$ with weight $\lambda=1/2$. The mixture is $r=(1/2,1/2)$ with entropy $H(r)=1$ bit. The average entropy is
+$$\tfrac12 H(1/4)+\tfrac12 H(3/4)=H(1/4)=h_2(1/4)=0.811278\text{ bits}.$$
+Thus the concavity gap is $1-0.811278=0.188722$ bits, which is nonnegative as Jensen requires. As a second check take $a=(1,2)$ and $b=(2,1)$ in the log-sum inequality. The left side is $1\log_2(1/2)+2\log_2(2)=-1+2=1$ bit, while the right side is $3\log_2(3/3)=0$ bit, so $1\ge 0$ holds with positive slack.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Jensen and log-sum inequalities in information theory drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Concavity of entropy does not make entropy a convex function on the simplex, and Jensen's inequality reverses for concave functions. A student who writes $H(\lambda p+(1-\lambda)q)\le \lambda H(p)+(1-\lambda)H(q)$ for equal mixtures can test the two-point distributions above and obtain $1\le 0.811278$, which is false.
 
 ### Common mistake
 
-A common mistake in Jensen and log-sum inequalities in information theory is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common error is to apply Jensen's inequality to $H$ with the convex-function direction or to use the log-sum inequality with negative $b_i$. The inequality requires $b_i>0$ wherever $a_i>0$ and $a_i\ge 0$, and the direction for concave entropy is mixture entropy at least the average.
 
 ## Related concepts
 
-This lesson builds on Kullback-Leibler divergence and Gibbs' inequality and Convex sets. It provides the foundation for Conditioning reduces entropy and subadditivity.
+This lesson builds on KL divergence and Gibbs' inequality and prepares conditioning inequalities, the data-processing inequality and maximum-entropy arguments.

@@ -1,45 +1,46 @@
 # Central death rate and exposure estimation
 
-The central death rate divides annual deaths by person-years lived during the age interval, linking observed census exposure to mortality probabilities. This lesson develops Central death rate and exposure estimation by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The central death rate measures mortality as deaths per unit of average exposure during an age interval. Unlike the annual death probability $q_x$, which conditions on lives alive at the start of the interval, $m_x$ divides deaths by person-years at risk. It is the natural estimator from population or insured exposure data and is connected to $q_x$ by assumptions about the timing of deaths within the year.
 
-## Central death rate and exposure estimation: definitions and notation
+## Central death rate from deaths and exposure
 
-The central death rate divides annual deaths by person-years lived during the age interval, linking observed census exposure to mortality probabilities. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For an age interval $[x,x+1)$, let $d_x$ be the number of deaths and let the central exposure $E_x$ be the total person-years lived by the cohort during the interval. The central death rate is the ratio $m_x=d_x/E_x$. When the cohort starts with $l_x$ lives and under uniform deaths the average exposure is $E_x=l_x-d_x/2$, so $m_x=d_x/(l_x-d_x/2)$. In large population studies $E_x$ is often estimated directly from census or administrative records by summing mid-period population or averaging start and end counts, without assuming a full life table radix.
 
-## Central death rate and exposure estimation: core result
+## Central death rate from q_x under UDD
 
-The central claim for Central death rate and exposure estimation is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The central death rate divides annual deaths by person-years lived during the age interval, linking observed census exposure to mortality probabilities. The derivation below records the structural reason this works.
+Under uniform distribution of deaths, substituting $d_x=l_xq_x$ yields $m_x=l_xq_x/(l_x-l_xq_x/2)=q_x/(1-q_x/2)$. Solving for $q_x$ gives $q_x=2m_x/(2+m_x)=m_x/(1+m_x/2)$. For small mortality the two rates are close, $m_x\approx q_x$, but for large mortality $m_x$ can exceed $q_x$ and can even exceed one because exposure shrinks during the year. For example $q_x=0.20$ gives $m_x=0.20/0.90=0.222222$, and conversely $m_x=0.222222$ returns $q_x=2(0.222222)/(2.222222)=0.20$. At $q_x=0.50$, $m_x=0.50/0.75=0.666667$.
 
-## Central death rate and exposure estimation: worked patterns
+## Standard error of the central death rate
 
-Practice for Central death rate and exposure estimation varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Because a death count is approximately Poisson conditional on exposure, the variance of $d_x$ is approximated by $d_x$ and the estimated central rate $\hat m_x=d_x/E_x$ has approximate variance $d_x/E_x^2$ and standard error $\sqrt{d_x}/E_x$. This standard error drives credibility and limited fluctuation calculations: doubling exposure while holding the true rate fixed multiplies the standard error by $1/\sqrt{2}$. When $d_x=120$ and $E_x=10{,}000$, the estimate is $m_x=120/10000=0.012$ and the approximate standard error is $\sqrt{120}/10000=10.95445/10000=0.001095$.
 
-## Definition
+## Definition and notation
 
-Central death rate and exposure estimation: The central death rate divides annual deaths by person-years lived during the age interval, linking observed census exposure to mortality probabilities.
+For an age interval with $d_x$ deaths and central exposure $E_x>0$ person-years, the central death rate is $m_x=d_x/E_x$. In a life table with radix $l_x$ and deaths $d_x$ under uniform distribution of deaths, $E_x=l_x-d_x/2$ and $m_x=d_x/(l_x-d_x/2)=q_x/(1-q_x/2)$. The corresponding death probability is $q_x=2m_x/(2+m_x)=m_x/(1+m_x/2)$. The estimator requires $E_x>0$ and a nonnegative death count.
 
-## Theorem
+## Assumptions and scope
 
-Under the definitions of Central death rate and exposure estimation, every finite instance satisfies the characterization summarized here: The central death rate divides annual deaths by person-years lived during the age interval, linking observed census exposure to mortality probabilities.
+- The exposure $E_x$ counts person-years at risk during the age interval and is strictly positive.
+- The relation $q_x=2m_x/(2+m_x)$ assumes uniform distribution of deaths within the interval, or equivalently average exposure $l_x-d_x/2$.
+- For the Poisson standard error, death counts are modeled as Poisson with mean proportional to exposure, giving variance approximately equal to the observed count.
+- Mortality rates are defined for a single age interval; comparing rates across intervals requires attention to interval width.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+By definition $m_x=d_x/E_x$. Under uniform deaths over the unit interval, the number alive falls linearly from $l_x$ to $l_x-d_x$, so the integral of lives over the year is $\int_0^1(l_x-s d_x)\,ds=l_x-d_x/2$. Hence $m_x=d_x/(l_x-d_x/2)$. Writing $d_x=l_xq_x$ cancels $l_x$ and gives $m_x=q_x/(1-q_x/2)$. Multiplying both sides by $(1-q_x/2)$ gives $m_x-m_xq_x/2=q_x$, so $m_x=q_x(1+m_x/2)$ and $q_x=m_x/(1+m_x/2)=2m_x/(2+m_x)$. For the variance, $\operatorname{Var}(\hat m_x)=\operatorname{Var}(d_x)/E_x^2\approx d_x/E_x^2$, so the standard error is $\sqrt{d_x}/E_x$.
 
 ## Worked example
 
-A quantitative rule for Central death rate and exposure estimation has value 7 times a parameter plus 10. What is the value when the parameter equals 13?
-
-The answer is **101**. Substitute the parameter value 13: 7 times 13 plus 10 = 101.
+A mortality study observes $d=120$ deaths over central exposure $E=10{,}000$ person-years at age $x=65$. The central death rate is $m_{65}=120/10000=0.012$. Under uniform distribution of deaths the corresponding one-year death probability is $q_{65}=2(0.012)/(2+0.012)=0.024/2.012=0.011928$. The implied annual survival probability is $p_{65}=0.988072$. Treating the death count as Poisson, the standard error of the rate estimate is $\sqrt{120}/10000=10.95445/10000=0.0010954$, so a rough 95 percent confidence interval is $0.012\pm1.96(0.001095)\approx(0.00985,0.01415)$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Central death rate and exposure estimation drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The Poisson variance formula is inappropriate when the death count is not generated by independent Poisson events, for example in a small closed cohort with fixed deaths or in the presence of strong clustering. If a single catastrophe causes many of the 120 deaths, the variance of $d$ exceeds its mean and $\sqrt{d}/E$ understates the uncertainty. Another failure is using $d/E_x$ as if it were a probability: with high mortality $m_x$ can exceed one even though $q_x<1$. For instance if $l_x=1000$ and all $1000$ die with uniform timing, $m_x=1000/500=2.0$, which is clearly a rate per person-year and not a probability; the corresponding $q_x=2(2)/(2+2)=1$.
 
-### Common mistake
+## Common mistake
 
-A common mistake in Central death rate and exposure estimation is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common error is to divide deaths by the initial count $l_x$ and call the result $m_x$; that computes $q_x$, not the central rate. Conversely, treating $m_x$ from an exposure table as if it were $q_x$ overstates mortality whenever mortality is non-negligible, because $q_x=m_x/(1+m_x/2)<m_x$. Another mistake is to forget to multiply the standard error by the right exposure factor, using $\sqrt{d/E}$ instead of $\sqrt{d}/E$; the variance of a rate scales as $1/E^2$ when the count is fixed and as $1/E$ when the true rate is fixed and the expected count grows with $E$.
 
 ## Related concepts
 
-This lesson builds on Life tables and radix survivorship counts and Calculate the mean.
+This lesson builds on Life tables and radix survivorship counts and Calculate the mean. It supports later risk aggregation and capital applications in the domain.

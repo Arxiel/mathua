@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Godel completeness theorem: definitions and notation",
+    "label": "Model Existence Theorem and maximal consistent extensions",
+    "section": "Model Existence Theorem and maximal consistent extensions",
     "subgoals": [
-      "State the definitions and domain for Godel completeness theorem",
-      "Identify every hypothesis and quantifier in Godel completeness theorem",
-      "Write a finite instance using the notation"
+      "Count maximally consistent extensions of a consistent finite theory over a given propositional or finite relational signature",
+      "Verify the equivalence between semantic completeness and the Model Existence Theorem",
+      "Trace Lindenbaum's greedy construction extending a consistent theory to a maximally consistent one"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Godel completeness theorem: core result",
+    "label": "Henkin witnesses and canonical term structures",
+    "section": "Henkin witnesses and canonical term structures",
     "subgoals": [
-      "Explain the central statement for Godel completeness theorem in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Determine the domain cardinality of a Henkin quotient term model T/~ from term counts and equality classes",
+      "Check why adjoining a Henkin witness axiom for a fresh constant preserves syntactic consistency",
+      "Compute how many witness constants are introduced across finite stages of a Henkin expansion"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Godel completeness theorem: worked patterns",
+    "label": "Truth Lemma and exact equivalence of syntax and semantics",
+    "section": "Truth Lemma and exact equivalence of syntax and semantics",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Godel completeness theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Verify the atomic, Boolean and existential inductive steps in the Henkin Truth Lemma",
+      "Distinguish semantic completeness of first-order logic from syntactic completeness of a theory",
+      "Identify why standard second-order logic admits no sound and complete effective proof system"
     ]
   }
 ]

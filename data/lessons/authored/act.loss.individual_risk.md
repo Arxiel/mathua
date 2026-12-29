@@ -1,45 +1,46 @@
 # Individual risk model for fixed portfolios
 
-The individual risk model sums independent contract claims over a fixed policy count, computing exact mean, variance and convolution distributions. This lesson develops Individual risk model for fixed portfolios by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The individual risk model treats a fixed portfolio of independent policies, each of which may generate at most one claim during the period. Policy $i$ has claim probability $q_i$ and claim amount distribution. Although the number of policies is known and finite, aggregate loss is a compound distribution because each policy's claim indicator is Bernoulli rather than Poisson. The model is widely used for small portfolios and group coverage.
 
-## Individual risk model for fixed portfolios: definitions and notation
+## Mean aggregate loss for homogeneous individual risks
 
-The individual risk model sums independent contract claims over a fixed policy count, computing exact mean, variance and convolution distributions. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+In the homogeneous individual risk model, $n$ independent policies each produce a claim of fixed amount $c$ with probability $q$ and zero with probability $1-q$. Writing $S=\sum_{i=1}^n c I_i$ with independent Bernoulli indicators $I_i$, the expected aggregate loss is $\mathrm{E}[S]=ncq$. With $n=50$, $q=0.02$ and $c=10{,}000$, the expected loss is $50(0.02)(10{,}000)=10{,}000$. The count of claims is binomial with mean $nq$ and variance $nq(1-q)$, which differs from a Poisson count whose variance equals its mean.
 
-## Individual risk model for fixed portfolios: core result
+## Variance of homogeneous individual risk aggregate
 
-The central claim for Individual risk model for fixed portfolios is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The individual risk model sums independent contract claims over a fixed policy count, computing exact mean, variance and convolution distributions. The derivation below records the structural reason this works.
+The variance of homogeneous aggregate loss follows from independence as $\operatorname{Var}(S)=n c^2\operatorname{Var}(I_i)=nq(1-q)c^2$. With the same values $n=50$, $q=0.02$ and $c=10{,}000$, the variance is $50(0.02)(0.98)(10{,}000)^2=98{,}000{,}000$ and the standard deviation is about $9{,}899.49$. The binomial factor $(1-q)$ reduces variance relative to a Poisson approximation $nqc^2$; the reduction is important when $q$ is not small.
 
-## Individual risk model for fixed portfolios: worked patterns
+## Expected loss for two heterogeneous risk classes
 
-Practice for Individual risk model for fixed portfolios varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+For heterogeneous portfolios with two classes, expected losses simply add across classes because expectation is linear even when claim amounts or probabilities differ. If class 1 has $n_1=100$ policies with claim probability $q_1=0.01$ and fixed claim $c_1=5{,}000$, its expected loss is $100(0.01)(5{,}000)=5{,}000$. If class 2 has $n_2=50$ policies with $q_2=0.04$ and $c_2=2{,}000$, its expected loss is $50(0.04)(2{,}000)=4{,}000$. The total expected aggregate loss is $9{,}000$, and the class contributions can be added without independence across classes for the mean; independence is needed for variance additivity.
 
-## Definition
+## Definition and notation
 
-Individual risk model for fixed portfolios: The individual risk model sums independent contract claims over a fixed policy count, computing exact mean, variance and convolution distributions.
+In the individual risk model, a fixed portfolio of $n$ policies has aggregate loss $S=\sum_{i=1}^n c_i I_i$, where $I_i\in\{0,1\}$ is the claim indicator for policy $i$ with $\Pr(I_i=1)=q_i$ and $c_i$ is the claim amount. If policies are independent and homogeneous with claim probability $q$ and fixed claim $c$, then $\mathrm{E}[S]=ncq$ and $\operatorname{Var}(S)=nq(1-q)c^2$. For heterogeneous policy groups, $\mathrm{E}[S]=\sum_i n_iq_ic_i$ by linearity, and variance requires the covariance structure between policies; independence makes variances add.
 
-## Theorem
+## Assumptions and scope
 
-Under the definitions of Individual risk model for fixed portfolios, every finite instance satisfies the characterization summarized here: The individual risk model sums independent contract claims over a fixed policy count, computing exact mean, variance and convolution distributions.
+- The set of policies is fixed at the start of the period, so there is no random number of policies as in the collective risk model.
+- Each policy produces at most one claim in the period, with claim indicator $I_i$ Bernoulli with probability $q_i$.
+- Claim amounts $c_i$ are fixed and deterministic unless a separate severity distribution is specified.
+- Independence across policies is required for variance additivity; expectation linearity alone does not require independence.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For a homogeneous portfolio write $S=c\sum_{i=1}^n I_i$. Since $I_i$ is Bernoulli with mean $q$ and variance $q(1-q)$, linearity of expectation gives $\mathrm{E}[S]=c(nq)=ncq$. Independence makes the indicators uncorrelated, so $\operatorname{Var}(S)=c^2\sum_{i=1}^n\operatorname{Var}(I_i)=nc^2q(1-q)$. For two classes with counts $n_1,n_2$, probabilities $q_1,q_2$ and fixed claims $c_1,c_2$, expected aggregate loss is $\mathrm{E}[S]=n_1q_1c_1+n_2q_2c_2$; if the two classes are also independent, variances add as $n_1q_1(1-q_1)c_1^2+n_2q_2(1-q_2)c_2^2$.
 
 ## Worked example
 
-A finite sum associated with Individual risk model for fixed portfolios adds the integers from 1 through 25. What is the total?
-
-The answer is **325**. The arithmetic sum formula gives 25 times 25 plus 1 divided by 2 = 325.
+Take a homogeneous portfolio with $n=50$, $q=0.02$ and $c=10{,}000$. Expected aggregate loss is $50(0.02)(10{,}000)=10{,}000$. Variance is $50(0.02)(0.98)(10{,}000)^2=98{,}000{,}000$, giving standard deviation $\sqrt{98{,}000{,}000}=9{,}899.49$. Now split the portfolio into class 1 with $n_1=100$, $q_1=0.01$, $c_1=5{,}000$ and class 2 with $n_2=50$, $q_2=0.04$, $c_2=2{,}000$. Class expected losses are $5{,}000$ and $4{,}000$, so total expected loss is $9{,}000$. As a check, if all 150 policies had the same expected loss per policy, the heterogeneous total still follows linearity of expectation.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Individual risk model for fixed portfolios drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The individual risk model breaks if policies are positively correlated, as when all policies in a region are exposed to the same earthquake. Suppose 100 policies each have claim probability $0.01$ and claim $10{,}000$, but claims occur all together with probability $0.01$ and none otherwise. Then expected loss is still $100(0.01)(10{,}000)=10{,}000$, matching the independent formula, but the variance is $(0.01)(0.99)(100\cdot10{,}000)^2=980{,}100{,}000{,}000$, vastly larger than the independent variance $100(0.01)(0.99)(10^8)=9{,}900{,}000$. Independence is essential for the variance formula, and ignoring correlation can dramatically understate capital.
 
-### Common mistake
+## Common mistake
 
-A common mistake in Individual risk model for fixed portfolios is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common error is to use Poisson variance $nc^2q$ instead of the binomial $nc^2q(1-q)$ for a fixed portfolio. The two differ by the factor $(1-q)$, which matters for large $q$; for $q=0.2$ the Poisson variance overstates by 25 percent. Another mistake is to assume claim counts are independent across years or policies without checking common exposures. Finally, when claim severities are random rather than fixed, the variance also includes severity variance: $\operatorname{Var}(S)=nq\operatorname{Var}(X)+nq(1-q)(\mathrm{E}[X])^2$, not just binomial count variance.
 
 ## Related concepts
 
-This lesson builds on Claim frequency and severity distributions and Variance.
+This lesson builds on Claim frequency and severity distributions and Variance. It supports later risk aggregation and capital applications in the domain.

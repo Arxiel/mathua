@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Conditioning reduces entropy and subadditivity: definitions and notation",
+    "label": "Conditioning cannot increase entropy",
+    "section": "Conditioning cannot increase entropy",
     "subgoals": [
-      "State the definitions and notation for Conditioning reduces entropy and subadditivity",
-      "Identify the variables, constraints and hypotheses in Conditioning reduces entropy and subadditivity",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Conditioning cannot increase entropy",
+      "Work through the derivation or bound in Conditioning cannot increase entropy",
+      "Apply Conditioning cannot increase entropy to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Conditioning reduces entropy and subadditivity: core result",
+    "label": "Subadditivity of joint entropy",
+    "section": "Subadditivity of joint entropy",
     "subgoals": [
-      "Explain the central statement for Conditioning reduces entropy and subadditivity in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Subadditivity of joint entropy",
+      "Work through the derivation or bound in Subadditivity of joint entropy",
+      "Apply Subadditivity of joint entropy to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Conditioning reduces entropy and subadditivity: worked patterns",
+    "label": "Equality conditions and redundant conditioning",
+    "section": "Equality conditions and redundant conditioning",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Conditioning reduces entropy and subadditivity",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Equality conditions and redundant conditioning",
+      "Work through the derivation or bound in Equality conditions and redundant conditioning",
+      "Apply Equality conditions and redundant conditioning to a concrete finite instance"
     ]
   }
 ]

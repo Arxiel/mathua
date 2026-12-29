@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Average-reward MDPs and relative value iteration: definitions and notation",
+    "label": "Average-reward gain and relative value definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Average-reward MDPs and relative value iteration",
-      "Identify the variables, constraints and hypotheses in Average-reward MDPs and relative value iteration",
-      "Write a finite instance using the notation"
+      "Define long-run average reward for a stationary policy and a deterministic cycle",
+      "Write stationary-distribution weighted average reward",
+      "Write the average-reward optimality equation with gain g and relative value h"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Average-reward MDPs and relative value iteration: core result",
+    "label": "Gain-bias derivation and relative iteration",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Average-reward MDPs and relative value iteration in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Explain why relative value h is defined only up to an additive constant",
+      "Derive cycle averaging and stationary probability weighting from ergodic frequency",
+      "Describe relative value iteration subtraction of reference backup and span stopping"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Average-reward MDPs and relative value iteration: worked patterns",
+    "label": "Average-reward numerical calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Average-reward MDPs and relative value iteration",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute average reward of a three-state deterministic cycle",
+      "Compute span of a relative value vector",
+      "Calculate stationary weighted average reward from state probabilities and rewards"
     ]
   }
 ]

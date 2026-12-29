@@ -42,7 +42,7 @@ the computation.
 3. `ode.numerical.rkf` KP1 stated fourth and fifth order but asked for the lower order. It now
    fixes the facts at 4 and 5 and asks for their sum, answer 9.
 4. `ode.transforms.periodic` KP1 asked for the period after stating it. It now asks for the length
-   of three periods, answer \(3T\), and the test was updated.
+   of three periods, answer \(3T\); the test was updated.
 
 ## Presentation defects
 

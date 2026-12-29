@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Symmetric extensions and von Neumann deficiency indices: definitions and notation",
+    "label": "Adjoint domains and the Cayley transform",
+    "section": "Adjoint domains and the Cayley transform",
     "subgoals": [
-      "State the definitions and notation for Symmetric extensions and von Neumann deficiency indices",
-      "Identify the variables, constraints and hypotheses in Symmetric extensions and von Neumann deficiency indices",
-      "Write a finite instance using the notation"
+      "Compute the adjoint domain D(T*) and boundary form of a symmetric differential operator",
+      "Relate closedness of Ran(T - zI) to the lower norm bound ||(T - zI)psi|| >= |Im z| ||psi||",
+      "Construct the Cayley transform isometry V = (T - iI)(T + iI)^(-1)"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Symmetric extensions and von Neumann deficiency indices: core result",
+    "label": "Deficiency indices and von Neumann's criterion",
+    "section": "Deficiency indices and von Neumann's criterion",
     "subgoals": [
-      "Explain the central statement for Symmetric extensions and von Neumann deficiency indices in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Solve T* phi = +/- i phi in L^2 to compute the deficiency indices (n_+, n_-)",
+      "Classify a symmetric operator as essentially self-adjoint, extendable or non-extendable from (n_+, n_-)",
+      "Use the first von Neumann decomposition to compute codimensions inside D(T*)"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Symmetric extensions and von Neumann deficiency indices: worked patterns",
+    "label": "Parameterizing self-adjoint extensions by U(n)",
+    "section": "Parameterizing self-adjoint extensions by U(n)",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Symmetric extensions and von Neumann deficiency indices",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the real dimension n^2 of the unitary family U(n) of self-adjoint extensions",
+      "Match unitary maps U: K_+ -> K_- to explicit boundary conditions on intervals and half-lines",
+      "Verify why unequal deficiency indices on (0, infinity) obstruct unitary momentum translations"
     ]
   }
 ]

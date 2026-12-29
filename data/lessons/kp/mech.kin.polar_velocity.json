@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Velocity in polar and cylindrical coordinates: definitions and notation",
+    "label": "Rotating polar basis vectors",
+    "section": "Rotating polar basis vectors",
     "subgoals": [
-      "State the definitions and notation for Velocity in polar and cylindrical coordinates",
-      "Identify the variables, constraints and hypotheses in Velocity in polar and cylindrical coordinates",
-      "Write a finite instance using the notation"
+      "Compute the time derivatives of polar unit vectors in terms of angular velocity",
+      "Evaluate radial and transverse unit vectors at a given azimuth angle",
+      "Project a planar velocity vector onto the local radial and transverse basis"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Velocity in polar and cylindrical coordinates: core result",
+    "label": "Radial, transverse and axial velocity components",
+    "section": "Radial, transverse and axial velocity components",
     "subgoals": [
-      "Explain the central statement for Velocity in polar and cylindrical coordinates in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute transverse velocity r theta-dot from radial distance and angular speed",
+      "Evaluate cylindrical velocity components from time-dependent functions r(t), theta(t) and z(t)",
+      "Identify pure radial, pure circular and helical velocity regimes from component values"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Velocity in polar and cylindrical coordinates: worked patterns",
+    "label": "Speed and Cartesian component conversion",
+    "section": "Speed and Cartesian component conversion",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Velocity in polar and cylindrical coordinates",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate total speed using the orthogonal sum of squared polar or cylindrical velocity components",
+      "Convert polar velocity components into Cartesian components v_x and v_y",
+      "Verify dimensional consistency of all terms in the cylindrical velocity vector"
     ]
   }
 ]

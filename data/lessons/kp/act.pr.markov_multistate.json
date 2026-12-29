@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Markov multi-state insurance models: definitions and notation",
+    "label": "Two-step transition probability in a multi-state model",
+    "section": "Two-step transition probability in a multi-state model",
     "subgoals": [
-      "State the definitions and notation for Markov multi-state insurance models",
-      "Identify the variables, constraints and hypotheses in Markov multi-state insurance models",
-      "Write a finite instance using the notation"
+      "Compute a two-step transition probability as an entry of $P^2$",
+      "Evaluate active-to-disabled over two years for given one-year transitions",
+      "Explain why $P^n$ includes intermediate states"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Markov multi-state insurance models: core result",
+    "label": "Expected duration until leaving a state",
+    "section": "Expected duration until leaving a state",
     "subgoals": [
-      "Explain the central statement for Markov multi-state insurance models in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Set up the geometric series $(I-Q)^{-1}$ for expected occupancy",
+      "Compute expected duration $1/(1-p_{dd})$ for a constant stay probability",
+      "Identify when infinite expected duration occurs"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Markov multi-state insurance models: worked patterns",
+    "label": "Multi-state disability benefit present value",
+    "section": "Multi-state disability benefit present value",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Markov multi-state insurance models",
-      "Identify a boundary case where a hypothesis fails"
+      "Value a one-year transition benefit as $Bv p_{ij}$",
+      "Compute a disability benefit present value from $B,p_{ad},i$",
+      "Explain how multi-year benefits sum state probabilities across durations"
     ]
   }
 ]

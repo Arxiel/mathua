@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Incompressible stream function in two dimensions: definitions and notation",
+    "label": "Stream function and velocity components",
+    "section": "Stream function and velocity components",
     "subgoals": [
-      "State the definitions and notation for Incompressible stream function in two dimensions",
-      "Identify the variables, constraints and hypotheses in Incompressible stream function in two dimensions",
-      "Write a finite instance using the notation"
+      "Differentiate a stream function to recover u and v",
+      "Evaluate velocity components at a point from psi",
+      "Verify that level curves of psi are streamlines"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Incompressible stream function in two dimensions: core result",
+    "label": "Flow rate between streamlines",
+    "section": "Flow rate between streamlines",
     "subgoals": [
-      "Explain the central statement for Incompressible stream function in two dimensions in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute volume flow rate per unit depth from stream-function differences",
+      "Evaluate psi at two streamlines and take the flux magnitude",
+      "Interpret the sign of a stream-function difference"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Incompressible stream function in two dimensions: worked patterns",
+    "label": "Stream function in polar coordinates",
+    "section": "Stream function in polar coordinates",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Incompressible stream function in two dimensions",
-      "Identify a boundary case where a hypothesis fails"
+      "Convert a polar stream function to radial and tangential velocities",
+      "Evaluate radial velocity for a uniform stream plus point source",
+      "Explain why a source stream function contains a multivalued angle term"
     ]
   }
 ]

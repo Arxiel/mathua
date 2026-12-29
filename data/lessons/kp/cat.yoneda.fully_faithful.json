@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Fully faithful Yoneda embedding: definitions and notation",
+    "label": "Fully faithful Yoneda embedding on hom-sets",
+    "section": "Fully faithful Yoneda embedding on hom-sets",
     "subgoals": [
-      "State the definitions and notation for Fully faithful Yoneda embedding",
-      "Identify the objects, morphisms and hypotheses in Fully faithful Yoneda embedding",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in fully faithful yoneda embedding on hom-sets",
+      "Compute the finite count or construction in fully faithful yoneda embedding on hom-sets",
+      "Test a boundary case or counterexample for fully faithful yoneda embedding on hom-sets"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Fully faithful Yoneda embedding: core result",
+    "label": "Fully faithful functors between discrete categories",
+    "section": "Fully faithful functors between discrete categories",
     "subgoals": [
-      "Explain the central statement for Fully faithful Yoneda embedding in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in fully faithful functors between discrete categories",
+      "Compute the finite count or construction in fully faithful functors between discrete categories",
+      "Test a boundary case or counterexample for fully faithful functors between discrete categories"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Fully faithful Yoneda embedding: worked patterns",
+    "label": "Fully faithful functors between groups",
+    "section": "Fully faithful functors between groups",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Fully faithful Yoneda embedding",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in fully faithful functors between groups",
+      "Compute the finite count or construction in fully faithful functors between groups",
+      "Test a boundary case or counterexample for fully faithful functors between groups"
     ]
   }
 ]

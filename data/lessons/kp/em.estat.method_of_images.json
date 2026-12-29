@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Method of images in electrostatics: definitions and notation",
+    "label": "Attraction force between a point charge and a grounded plane",
+    "section": "Attraction force between a point charge and a grounded plane",
     "subgoals": [
-      "State the definitions and notation for Method of images in electrostatics",
-      "Identify the variables, constraints and hypotheses in Method of images in electrostatics",
-      "Write a finite instance using the notation"
+      "Place an opposite image charge at -d to enforce V = 0 on a grounded plane",
+      "Compute the attractive force magnitude F = k_e q^2 / (4 d^2)",
+      "Distinguish the conductor-plane interaction energy from a two-real-charge pair"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Method of images in electrostatics: core result",
+    "label": "Induced surface charge density on a grounded conducting plane",
+    "section": "Induced surface charge density on a grounded conducting plane",
     "subgoals": [
-      "Explain the central statement for Method of images in electrostatics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate induced surface charge density sigma(r) = -q d / (2 pi (r^2 + d^2)^(3/2))",
+      "Identify peak induced density directly beneath the charge at r = 0",
+      "Verify that the integral of sigma over the infinite plane equals -q"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Method of images in electrostatics: worked patterns",
+    "label": "Image charge and position for a grounded conducting sphere",
+    "section": "Image charge and position for a grounded conducting sphere",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Method of images in electrostatics",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute image charge q' = -q R / a and radial position b = R^2 / a",
+      "Verify that the image charge lies strictly inside the non-physical region r < R",
+      "Calculate the attractive force on the external charge using separation a - b"
     ]
   }
 ]

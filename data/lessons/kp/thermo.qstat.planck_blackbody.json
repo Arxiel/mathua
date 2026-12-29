@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Photon gas and Planck blackbody radiation: definitions and notation",
+    "label": "Stefan-Boltzmann radiative power and energy density",
+    "section": "Stefan-Boltzmann radiative power and energy density",
     "subgoals": [
-      "State the definitions and notation for Photon gas and Planck blackbody radiation",
-      "Identify the variables, constraints and hypotheses in Photon gas and Planck blackbody radiation",
-      "Write a finite instance using the notation"
+      "Compute blackbody radiated power P_rad = epsilon sigma A T^4 and net exchange with ambient T_0",
+      "Relate cavity energy density u = a T^4 = (4 sigma / c) T^4 to Stefan-Boltzmann constant sigma",
+      "Scale radiative flux by (T_2 / T_1)^4 across temperature shifts"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Photon gas and Planck blackbody radiation: core result",
+    "label": "Wien displacement law for peak wavelength",
+    "section": "Wien displacement law for peak wavelength",
     "subgoals": [
-      "Explain the central statement for Photon gas and Planck blackbody radiation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply Wien's law lambda_max T = b = 2.898 x 10^-3 m K to find peak emission wavelength",
+      "Infer surface temperature of stars or furnaces from spectral peak measurements",
+      "Distinguish wavelength-peak scaling from frequency-peak scaling h nu_max = 2.821 k_B T"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Photon gas and Planck blackbody radiation: worked patterns",
+    "label": "Radiation pressure and photon gas entropy",
+    "section": "Radiation pressure and photon gas entropy",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Photon gas and Planck blackbody radiation",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute isotropic radiation pressure P = u / 3 = (4 sigma / (3 c)) T^4",
+      "Evaluate photon gas entropy S = (4/3) U / T = (16 sigma / (3 c)) V T^3",
+      "Apply the adiabatic photon scaling V T^3 = const (cosmic microwave background cooling)"
     ]
   }
 ]

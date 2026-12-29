@@ -87,7 +87,7 @@ No duplicate concept was added. Every id and normalized label was checked agains
 reviewed collisions as before the wave. The reviewed allowlist was not extended.
 
 The overlap audit rejected generic fraction word problems, ordinary multiplication drill
-variants, planar angle-bisector and Ceva material, and sum-of-arctangent material already
+variants, planar angle-bisector and Ceva material, plus sum-of-arctangent material already
 implied by complex arguments.
 
 ## Singleton discrepancy

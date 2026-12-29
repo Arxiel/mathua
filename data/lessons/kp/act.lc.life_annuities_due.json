@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Life annuities-due and annuities-immediate: definitions and notation",
+    "label": "Whole-life annuity-due present value",
+    "section": "Whole-life annuity-due present value",
     "subgoals": [
-      "State the definitions and notation for Life annuities-due and annuities-immediate",
-      "Identify the variables, constraints and hypotheses in Life annuities-due and annuities-immediate",
-      "Write a finite instance using the notation"
+      "Sum discounted survival probabilities to evaluate $\\ddot a_x$",
+      "Use the geometric closed form $1/(1-pv)$ under constant survival",
+      "Interpret why the issue payment makes the due annuity larger"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Life annuities-due and annuities-immediate: core result",
+    "label": "Annuity-immediate from annuity-due",
+    "section": "Annuity-immediate from annuity-due",
     "subgoals": [
-      "Explain the central statement for Life annuities-due and annuities-immediate in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive $a_x=\\ddot a_x-1$ from payment timing",
+      "Compute $a_x=pv/(1-pv)$ for specified $p$ and $i$",
+      "Contrast annuity-due and annuity-immediate cash-flow timing"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Life annuities-due and annuities-immediate: worked patterns",
+    "label": "Temporary life annuity-due",
+    "section": "Temporary life annuity-due",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Life annuities-due and annuities-immediate",
-      "Identify a boundary case where a hypothesis fails"
+      "Truncate the due sum at $n$ payments to get $\\ddot a_{x:\\overline{n}|}$",
+      "Evaluate a temporary annuity-due for given $n,p,i$",
+      "Check convergence of the infinite annuity at $p=1$ and $i=0$"
     ]
   }
 ]

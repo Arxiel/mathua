@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Discrete-time convolution sums: definitions and notation",
+    "label": "Finite-length convolution sums",
+    "section": "Finite-length convolution sums",
     "subgoals": [
-      "State the definitions and notation for Discrete-time convolution sums",
-      "Identify the variables, constraints and hypotheses in Discrete-time convolution sums",
-      "Write a finite instance using the notation"
+      "Compute a middle convolution sample from two short sequences",
+      "Identify which shifted pairs contribute to a given output index",
+      "Use commutativity to choose the shorter sequence for the sum"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Discrete-time convolution sums: core result",
+    "label": "Convolution with geometric sequences",
+    "section": "Convolution with geometric sequences",
     "subgoals": [
-      "Explain the central statement for Discrete-time convolution sums in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the finite sum formula for two causal geometric sequences",
+      "Evaluate the convolution at a specified index with distinct ratios",
+      "Recognize the repeated-ratio limit when a equals b"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Discrete-time convolution sums: worked patterns",
+    "label": "Overlap counting for rectangular sequences",
+    "section": "Overlap counting for rectangular sequences",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Discrete-time convolution sums",
-      "Identify a boundary case where a hypothesis fails"
+      "Find the integer overlap interval for a given output index",
+      "Multiply overlap count by both rectangular heights",
+      "Predict triangular ramp and plateau regions of the output"
     ]
   }
 ]

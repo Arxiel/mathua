@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Holling Type I, II and III functional responses: definitions and notation",
+    "label": "Holling Type I linear response",
+    "section": "Holling Type I linear response",
     "subgoals": [
-      "State the definitions and notation for Holling Type I, II and III functional responses",
-      "Identify the variables, constraints and hypotheses in Holling Type I, II and III functional responses",
-      "Write a finite instance using the notation"
+      "Evaluate Type I consumption aR from attack rate and prey density",
+      "Sketch the straight-line response through the origin",
+      "State when a linear response is a reasonable local approximation"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Holling Type I, II and III functional responses: core result",
+    "label": "Holling Type II saturating response",
+    "section": "Holling Type II saturating response",
     "subgoals": [
-      "Explain the central statement for Holling Type I, II and III functional responses in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive Type II feeding rate from search and handling times",
+      "Compute the asymptotic ceiling 1/h and half-saturation density 1/(ah)",
+      "Explain why saturation weakens predation at high prey density"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Holling Type I, II and III functional responses: worked patterns",
+    "label": "Holling Type III sigmoidal response",
+    "section": "Holling Type III sigmoidal response",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Holling Type I, II and III functional responses",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate Type III feeding rate aR^2/(1+ahR^2)",
+      "Find the half-saturation density 1/sqrt(ah)",
+      "Explain why a sigmoidal response can stabilize low prey densities"
     ]
   }
 ]

@@ -51,7 +51,7 @@ Artin and cyclotomic have few or no DAG dependents, but both are proof-band theo
 
 ### Correction
 
-The lesson now defines `Aut(E)`, `E^G`, `Gal(E/F)` and a Galois extension before the theorem. It proves the degree statement in two inequalities, with the Dedekind independence lemma for `|G| <= [E:E^G]` and the minimal-support relation for `[E:E^G] <= |G|`. It derives normality and separability from the orbit polynomial, works the involution `x -> -x` on `C(x)`, states the converse and gives two counterexamples: `Aut_Q(Q(x))` is infinite, and a non-faithful action gives `G/K`.
+The lesson now defines `Aut(E)`, `E^G`, `Gal(E/F)` and a Galois extension before the theorem. It proves the degree statement in two inequalities, with the Dedekind independence lemma for `|G| <= [E:E^G]` and the minimal-support relation for `[E:E^G] <= |G|`. It derives normality and separability from the orbit polynomial, works the involution `x -> -x` on `C(x)`, states the converse and gives two counterexamples: `Aut_Q(Q(x))` is infinite, while a non-faithful action gives `G/K`.
 
 The KP shard has three sections that match the lesson headings exactly. The generator now has four modes: fixed-field scaling examples, named groups whose orders are not printed in the stem, non-faithful quotients and the infinite counterexample. `concept_repair_test.go` recomputes each answer from the published facts and checks the quotient is a proper divisor.
 

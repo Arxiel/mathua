@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Poisson and Laplace equations in electrostatics: definitions and notation",
+    "label": "Charge density from a polynomial potential via Poisson's equation",
+    "section": "Charge density from a polynomial potential via Poisson's equation",
     "subgoals": [
-      "State the definitions and notation for Poisson and Laplace equations in electrostatics",
-      "Identify the variables, constraints and hypotheses in Poisson and Laplace equations in electrostatics",
-      "Write a finite instance using the notation"
+      "Evaluate the Cartesian Laplacian of a multivariable polynomial potential",
+      "Apply Poisson's equation rho = -epsilon_0 laplacian(V) with the correct sign",
+      "Verify SI units connecting V/m^2 and C/m^3 through epsilon_0"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Poisson and Laplace equations in electrostatics: core result",
+    "label": "One-dimensional Laplace solution between parallel plates",
+    "section": "One-dimensional Laplace solution between parallel plates",
     "subgoals": [
-      "Explain the central statement for Poisson and Laplace equations in electrostatics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Solve d^2V/dx^2 = 0 with two Dirichlet boundary voltages",
+      "Interpolate potential at an arbitrary interior plane between parallel electrodes",
+      "Relate the constant slope of V(x) to the uniform gap electric field"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Poisson and Laplace equations in electrostatics: worked patterns",
+    "label": "Harmonicity check and coefficient balancing in two dimensions",
+    "section": "Harmonicity check and coefficient balancing in two dimensions",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Poisson and Laplace equations in electrostatics",
-      "Identify a boundary case where a hypothesis fails"
+      "Impose laplacian(V) = 0 to constrain coefficients of a quadratic potential",
+      "Recognize why mixed xy terms do not contribute to the Cartesian Laplacian",
+      "Connect harmonicity to the absence of local potential extrema in charge-free space"
     ]
   }
 ]

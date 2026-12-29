@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Entropy calculation for ideal gases and mixing: definitions and notation",
+    "label": "Ideal gas entropy change with temperature and volume",
+    "section": "Ideal gas entropy change with temperature and volume",
     "subgoals": [
-      "State the definitions and notation for Entropy calculation for ideal gases and mixing",
-      "Identify the variables, constraints and hypotheses in Entropy calculation for ideal gases and mixing",
-      "Write a finite instance using the notation"
+      "Evaluate Delta S = n C_V ln(T_2/T_1) + n R ln(V_2/V_1) for ideal gases",
+      "Apply the pressure form Delta S = n C_P ln(T_2/T_1) - n R ln(P_2/P_1)",
+      "Use the state-function formula directly for irreversible transitions like free expansion"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Entropy calculation for ideal gases and mixing: core result",
+    "label": "Isobaric and isochoric entropy integrals",
+    "section": "Isobaric and isochoric entropy integrals",
     "subgoals": [
-      "Explain the central statement for Entropy calculation for ideal gases and mixing in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute Delta S = C ln(T_2/T_1) for a constant-heat-capacity solid or liquid",
+      "Evaluate total entropy generation when two finite bodies equilibrate thermally",
+      "Verify that thermal equilibration always satisfies Delta S_1 + Delta S_2 >= 0"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Entropy calculation for ideal gases and mixing: worked patterns",
+    "label": "Entropy of mixing for distinct ideal gases",
+    "section": "Entropy of mixing for distinct ideal gases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Entropy calculation for ideal gases and mixing",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute Delta S_mix = -R sum n_i ln x_i for distinct ideal gases at fixed T and P",
+      "Evaluate Delta S_mix = n R ln 2 for equal molar amounts of two distinct gases",
+      "Recognize that Delta S_mix = 0 when identical gases at equal T and P are connected"
     ]
   }
 ]

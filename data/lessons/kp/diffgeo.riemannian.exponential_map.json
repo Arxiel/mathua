@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Exponential map of a Riemannian manifold: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Exponential map of a Riemannian manifold",
-      "Identify the spaces, equations and hypotheses in Exponential map of a Riemannian manifold",
-      "Write a finite instance using the notation"
+      "State the definition of Exponential map of a Riemannian manifold using the time-one geodesic map and its local inverse",
+      "Identify the ambient space, dimension and edge conditions in the time-one geodesic map and its local inverse",
+      "Distinguish the intrinsic notion in Exponential map of a Riemannian manifold from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Exponential map of a Riemannian manifold: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Exponential map of a Riemannian manifold in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Exponential map of a Riemannian manifold with every hypothesis on the time-one geodesic map and its local inverse",
+      "Reconstruct the proof step for the time-one geodesic map and its local inverse in Exponential map of a Riemannian manifold",
+      "Locate where each hypothesis on the time-one geodesic map and its local inverse is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Exponential map of a Riemannian manifold: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Exponential map of a Riemannian manifold",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Exponential map of a Riemannian manifold step by step",
+      "Test a limiting case or counterexample for the time-one geodesic map and its local inverse",
+      "Correct the misconception about the time-one geodesic map and its local inverse with explicit conditions"
     ]
   }
 ]

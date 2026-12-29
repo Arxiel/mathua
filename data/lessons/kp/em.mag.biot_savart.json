@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Biot-Savart law for steady currents: definitions and notation",
+    "label": "Magnetic field of a long straight wire",
+    "section": "Magnetic field of a long straight wire",
     "subgoals": [
-      "State the definitions and notation for Biot-Savart law for steady currents",
-      "Identify the variables, constraints and hypotheses in Biot-Savart law for steady currents",
-      "Write a finite instance using the notation"
+      "Compute magnetic field magnitude B = mu_0 I / (2 pi r) around a long straight wire",
+      "Apply the right-hand grip rule to determine azimuthal field orientation",
+      "Superpose magnetic fields from multiple parallel straight currents"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Biot-Savart law for steady currents: core result",
+    "label": "Magnetic field at the center of a circular current loop or arc",
+    "section": "Magnetic field at the center of a circular current loop or arc",
     "subgoals": [
-      "Explain the central statement for Biot-Savart law for steady currents in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate magnetic field at the center of a circular arc using mu_0 I phi / (4 pi R)",
+      "Verify that radial straight segments pointing toward the center contribute zero field",
+      "Compute field strength at the center of an N-turn circular coil"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Biot-Savart law for steady currents: worked patterns",
+    "label": "On-axis magnetic field of a circular current loop",
+    "section": "On-axis magnetic field of a circular current loop",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Biot-Savart law for steady currents",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate B_z = mu_0 I R^2 / (2 (z^2 + R^2)^(3/2)) on the axis of a current loop",
+      "Check the center limit z = 0 and far-field dipole limit |z| >> R",
+      "Distinguish the axial projection factor R/sqrt(z^2 + R^2) from the electrostatic ring factor"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Center of mass of particle systems: definitions and notation",
+    "label": "Discrete particle assemblies in one and two dimensions",
+    "section": "Discrete particle assemblies in one and two dimensions",
     "subgoals": [
-      "State the definitions and notation for Center of mass of particle systems",
-      "Identify the variables, constraints and hypotheses in Center of mass of particle systems",
-      "Write a finite instance using the notation"
+      "Compute X_cm and Y_cm for a finite collection of point masses in 1D or 2D",
+      "Find the missing position or mass required to place the center of mass at a target coordinate",
+      "Verify that the two-body center of mass lies closer to the heavier mass in inverse mass ratio"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Center of mass of particle systems: core result",
+    "label": "Continuous rods and composite bodies with cutouts",
+    "section": "Continuous rods and composite bodies with cutouts",
     "subgoals": [
-      "Explain the central statement for Center of mass of particle systems in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Integrate linear density lambda(x) to compute mass and center of mass of a nonuniform rod",
+      "Locate the center of mass of a composite plate by combining sub-shape centers of mass",
+      "Apply negative-mass superposition to find the center of mass of a uniform plate with a cutout"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Center of mass of particle systems: worked patterns",
+    "label": "Center-of-mass velocity and internal-shift invariance",
+    "section": "Center-of-mass velocity and internal-shift invariance",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Center of mass of particle systems",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate center-of-mass velocity V_cm from individual particle masses and velocities",
+      "Use Delta R_cm = 0 to find recoil displacement when a person walks across a frictionless boat",
+      "Distinguish center of mass from center of gravity in uniform versus nonuniform fields"
     ]
   }
 ]

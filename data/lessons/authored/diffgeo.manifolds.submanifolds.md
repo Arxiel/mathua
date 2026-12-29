@@ -1,45 +1,33 @@
 # Embedded submanifolds and level sets
 
-An embedded submanifold is a subset that is locally a slice of the ambient charts, and regular level sets of smooth maps supply the basic examples. This lesson develops Embedded submanifolds and level sets by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Embedded submanifolds and level sets: definitions and notation
-
-An embedded submanifold is a subset that is locally a slice of the ambient charts, and regular level sets of smooth maps supply the basic examples. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Embedded submanifolds and level sets: core result
-
-The central claim for Embedded submanifolds and level sets is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. An embedded submanifold is a subset that is locally a slice of the ambient charts, and regular level sets of smooth maps supply the basic examples. The proof below records the structural reason this works.
-
-## Embedded submanifolds and level sets: worked patterns
-
-Practice for Embedded submanifolds and level sets varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Embedded submanifolds are subsets that are locally coordinate slices. The regular value theorem gives the standard supply of examples from level sets.
 
 ## Definition
 
-Embedded submanifolds and level sets: An embedded submanifold is a subset that is locally a slice of the ambient charts, and regular level sets of smooth maps supply the basic examples.
+A subset $S\subseteq M$ is an embedded $k$-submanifold of a smooth $m$-manifold $M$ if around each $p\in S$ there is a chart $(U,\varphi)$ of $M$ such that
+$$\varphi(U\cap S)=\{x\in\varphi(U):x^{k+1}=\cdots=x^m=0\}.$$
+Equivalently $S$ is locally the zero set of $m-k$ smooth functions with independent differentials. If $F:M^m\to N^n$ is smooth and $c\in N$ is a regular value, meaning $dF_p$ is surjective for every $p\in F^{-1}(c)$, then $F^{-1}(c)$ is an embedded submanifold of dimension $m-n$.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Embedded submanifolds and level sets, every finite instance satisfies the characterization summarized here: An embedded submanifold is a subset that is locally a slice of the ambient charts, and regular level sets of smooth maps supply the basic examples.
+**Theorem.** Under the regularity hypothesis above, every nonempty regular level set $F^{-1}(c)$ has dimension $m-n$ and satisfies
+$$T_pF^{-1}(c)=\ker dF_p$$
+at each of its points. If $m<n$ a regular value cannot lie in the image when $m-n<0$; if $m=n$ the level set is discrete.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** Translate $c$ to $0$ and choose coordinates around $p$ and $c$. Since $dF_p$ has rank $n$, an $n\times n$ minor of the Jacobian is invertible. By the implicit function theorem the corresponding $n$ coordinates solve as smooth functions of the remaining $m-n$ variables, giving a graph over an open set of $\mathbb R^{m-n}$. Differentiating $F(x)=c$ shows tangent vectors lie in $\ker dF_p$, and both spaces have dimension $m-n$.
 
 ## Worked example
 
-A manifold model in Embedded submanifolds and level sets has dimension 18 and 2 independent constraints are imposed. What is the resulting dimension?
-
-The answer is **16**. Each independent constraint lowers the dimension by one, so the result is 18 minus 2 = 16.
+Let $F:\mathbb R^4\to\mathbb R^2$ be $F(x_1,x_2,x_3,x_4)=(x_1,x_2)$. The differential is the constant $2\times4$ matrix with rows $(1,0,0,0)$ and $(0,1,0,0)$, which has rank $2$ everywhere. Every value is regular and $F^{-1}(c)$ is an embedded $2$-submanifold, the affine plane $x_1=c_1$ and $x_2=c_2$. For a curved example, $S^2$ in $\mathbb R^3$ has dimension $2$ and tangent space at $p$ orthogonal to $p$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Embedded submanifolds and level sets drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+For $F(x,y)=x^2-y^2$ the differential vanishes at $(0,0)$, so $0$ is not a regular value. The level set $F^{-1}(0)$ is the union of the lines $y=x$ and $y=-x$, which is not a $1$-submanifold near the origin.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Embedded submanifolds and level sets is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Do not state the regular value theorem for a level set without checking every point of the fiber. Also, an injective immersion is not automatically an embedded submanifold unless it is a homeomorphism onto its image with the subspace topology.
 
 ## Related concepts
 
-This lesson builds on Immersions and submersions and The implicit function theorem.
+Builds on immersions and submersions plus the implicit function theorem. It prepares the second fundamental form and surface curvature theory.

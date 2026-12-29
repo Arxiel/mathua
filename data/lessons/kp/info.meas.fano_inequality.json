@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Fano's inequality and error bounds: definitions and notation",
+    "label": "Fano's inequality and error probability",
+    "section": "Fano's inequality and error probability",
     "subgoals": [
-      "State the definitions and notation for Fano's inequality and error bounds",
-      "Identify the variables, constraints and hypotheses in Fano's inequality and error bounds",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Fano's inequality and error probability",
+      "Work through the derivation or bound in Fano's inequality and error probability",
+      "Apply Fano's inequality and error probability to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Fano's inequality and error bounds: core result",
+    "label": "Converse bound on decoding error",
+    "section": "Converse bound on decoding error",
     "subgoals": [
-      "Explain the central statement for Fano's inequality and error bounds in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Converse bound on decoding error",
+      "Work through the derivation or bound in Converse bound on decoding error",
+      "Apply Converse bound on decoding error to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Fano's inequality and error bounds: worked patterns",
+    "label": "Binary case and tightness",
+    "section": "Binary case and tightness",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Fano's inequality and error bounds",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Binary case and tightness",
+      "Work through the derivation or bound in Binary case and tightness",
+      "Apply Binary case and tightness to a concrete finite instance"
     ]
   }
 ]

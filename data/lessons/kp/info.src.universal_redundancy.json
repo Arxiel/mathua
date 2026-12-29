@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Universal source coding and minimax redundancy: definitions and notation",
+    "label": "Universal codes and minimax redundancy",
+    "section": "Universal codes and minimax redundancy",
     "subgoals": [
-      "State the definitions and notation for Universal source coding and minimax redundancy",
-      "Identify the variables, constraints and hypotheses in Universal source coding and minimax redundancy",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Universal codes and minimax redundancy",
+      "Work through the derivation or bound in Universal codes and minimax redundancy",
+      "Apply Universal codes and minimax redundancy to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Universal source coding and minimax redundancy: core result",
+    "label": "Krichevsky-Trofimov mixture for binary sources",
+    "section": "Krichevsky-Trofimov mixture for binary sources",
     "subgoals": [
-      "Explain the central statement for Universal source coding and minimax redundancy in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Krichevsky-Trofimov mixture for binary sources",
+      "Work through the derivation or bound in Krichevsky-Trofimov mixture for binary sources",
+      "Apply Krichevsky-Trofimov mixture for binary sources to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Universal source coding and minimax redundancy: worked patterns",
+    "label": "Enumerative coding and type classes",
+    "section": "Enumerative coding and type classes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Universal source coding and minimax redundancy",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Enumerative coding and type classes",
+      "Work through the derivation or bound in Enumerative coding and type classes",
+      "Apply Enumerative coding and type classes to a concrete finite instance"
     ]
   }
 ]

@@ -1,45 +1,37 @@
 # Herd immunity and critical vaccination threshold
 
-Immunizing a fraction exceeding 1 - 1/R_0 pushes effective reproduction below one and blocks sustained transmission across the population. This lesson develops Herd immunity and critical vaccination threshold by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Herd immunity occurs when enough individuals are immune that each infectious case on average infects fewer than one new person. In a homogeneously mixed population the critical immune fraction is $1-1/R_0$. Vaccination must achieve this fraction adjusted for vaccine efficacy, and partial coverage is assessed by the effective reproduction number.
 
-## Herd immunity and critical vaccination threshold: definitions and notation
+## Model assumptions
 
-Immunizing a fraction exceeding 1 - 1/R_0 pushes effective reproduction below one and blocks sustained transmission across the population. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
-
-## Herd immunity and critical vaccination threshold: core result
-
-The central claim for Herd immunity and critical vaccination threshold is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Immunizing a fraction exceeding 1 - 1/R_0 pushes effective reproduction below one and blocks sustained transmission across the population. The derivation below records the structural reason this works.
-
-## Herd immunity and critical vaccination threshold: worked patterns
-
-Practice for Herd immunity and critical vaccination threshold varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Herd immunity and critical vaccination threshold: Immunizing a fraction exceeding 1 - 1/R_0 pushes effective reproduction below one and blocks sustained transmission across the population.
-
-## Theorem
-
-Under the definitions of Herd immunity and critical vaccination threshold, every finite instance satisfies the characterization summarized here: Immunizing a fraction exceeding 1 - 1/R_0 pushes effective reproduction below one and blocks sustained transmission across the population.
+For an SIR-type pathogen with basic reproduction number $R_0>1$ in a well-mixed population, let $p\in[0,1]$ be the fraction immune or vaccinated and $e\in[0,1]$ the vaccine efficacy against infection or transmission. The effective reproduction number is $R_e=R_0(1-ep)$ under random mixing and a leaky or all-or-nothing vaccine with constant efficacy. The model ignores waning immunity, booster waning, heterogeneity and vaccine failure types.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+### Herd immunity threshold
+
+Without vaccination, an immune fraction $p$ reduces the susceptible fraction to $1-p$. The effective reproduction number is $R_e=R_0(1-p)$. Herd immunity means $R_e<1$, so $R_0(1-p)<1$ and $p>1-\frac{1}{R_0}$. The critical herd immunity threshold is $p_c=1-\frac{1}{R_0}$ for $R_0>1$. This is the same as the critical immune fraction dual to the susceptible threshold $s_c=1/R_0$. For $R_0=2$ the threshold is $0.5$; for $R_0=5$ it is $0.8$. Higher transmissibility requires a larger immune fraction to interrupt chains of transmission.
+
+## Vaccination coverage and efficacy
+
+If a vaccine has efficacy $e<1$ and coverage $p$, the protected fraction is $ep$ and the effective reproduction number is $R_e=R_0(1-ep)$. To achieve $R_e<1$ requires $1-ep<1/R_0$, so $ep>1-1/R_0$ and the critical coverage is $p_c=\frac{1-1/R_0}{e}$. If this expression exceeds one the target is unattainable with that vaccine and coverage alone; additional measures are needed. Perfect efficacy $e=1$ recovers $p_c=1-1/R_0$. Low efficacy raises required coverage nonlinearly: a vaccine half as effective must cover twice the fraction to reach the same protected share.
+
+## Effective reproduction number after vaccination
+
+For any coverage $p$ and efficacy $e$ the effective reproduction number is $R_e=R_0(1-ep)$. If $R_e>1$ the population is below herd immunity and outbreaks can still grow. If $R_e<1$ transmission is subcritical in expectation. For example with $R_0=3$, coverage $p=0.7$ and efficacy $e=0.8$, the protected fraction is $0.56$ and $R_e=3(1-0.56)=1.32>1$, so 70 percent coverage with an 80 percent effective vaccine is insufficient. The formula is linear in coverage because random mixing assumes every contact of an unvaccinated individual has the same probability of being with a protected person.
 
 ## Worked example
 
-A model for Herd immunity and critical vaccination threshold has 20 degrees of freedom and 3 independent constraints are imposed. How many remain?
+Take $R_0=4$. The critical herd immunity threshold is $p_c=1-1/4=0.75$, or 75 percent immune. With a vaccine of efficacy $e=0.9$, the required coverage is $p_c^{vac}=(1-1/4)/0.9=0.75/0.9\approx 0.8333$, or 83.33 percent. If actual coverage is $p=0.80$ and efficacy is $0.90$, then $R_e=4(1-0.90\cdot 0.80)=4(1-0.72)=4\cdot 0.28=1.12>1$, so outbreaks can still grow. Increasing coverage to 0.85 gives $R_e=4(1-0.765)=4\cdot 0.235=0.94<1$.
 
-The answer is **17**. Each independent constraint removes one degree of freedom, so 20 minus 3 = 17 remains.
+## Counterexample and limitations
 
-## Counterexample
-
-A counterexample to an overbroad version of Herd immunity and critical vaccination threshold drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The formula $p_c=1-1/R_0$ applies to a homogeneous population with perfect lifelong immunity. In real populations contact rates are heterogeneous, so the herd immunity threshold can be lower or higher depending on whether highly connected individuals are vaccinated. If immunity wanes, $R_e$ rises over time even at fixed coverage and the threshold must be recalculated with an immune duration. If the vaccine reduces severity but not susceptibility or transmission, it does not contribute to herd immunity in the same way and the formula overstates its effect on $R_e$.
 
 ### Common mistake
 
-A common mistake in Herd immunity and critical vaccination threshold is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often confuse the critical susceptible fraction $1/R_0$ with the critical immune fraction $1-1/R_0$. Another mistake is to multiply efficacy into the numerator instead of dividing coverage by efficacy; solving $R_0(1-e p)=1$ gives $p=(1-1/R_0)/e$. Finally, they may treat $R_e$ as a fixed property of the pathogen rather than a state-dependent quantity that changes with coverage and behavior.
 
 ## Related concepts
 
-This lesson builds on Basic reproduction number and epidemic threshold.
+This lesson builds on $R_0$ and the SIR threshold. It connects to vaccination policy, final-size relations and structured transmission models.

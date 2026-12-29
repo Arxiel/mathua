@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Euler equations for rigid-body dynamics: definitions and notation",
+    "label": "Torque-free precession of a symmetric top",
+    "section": "Torque-free precession of a symmetric top",
     "subgoals": [
-      "State the definitions and notation for Euler equations for rigid-body dynamics",
-      "Identify the variables, constraints and hypotheses in Euler equations for rigid-body dynamics",
-      "Write a finite instance using the notation"
+      "Compute body-frame precession frequency Omega_p = ((I_3 - I_1)/I_1) omega_3 for a symmetric top",
+      "Verify that omega_3 stays constant during torque-free motion when I_1 = I_2",
+      "Compute precession period T_p = 2 pi / |Omega_p| from principal inertia ratio and spin rate"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Euler equations for rigid-body dynamics: core result",
+    "label": "Intermediate-axis instability (tennis-racket theorem)",
+    "section": "Intermediate-axis instability (tennis-racket theorem)",
     "subgoals": [
-      "Explain the central statement for Euler equations for rigid-body dynamics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate torque-free angular acceleration components from Euler's equations at a given omega",
+      "Compute the small-perturbation frequency or exponential growth rate around a principal axis",
+      "Identify the stable smallest and largest axes versus the unstable intermediate principal axis"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Euler equations for rigid-body dynamics: worked patterns",
+    "label": "Dynamic bearing torque for forced off-axis spin",
+    "section": "Dynamic bearing torque for forced off-axis spin",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Euler equations for rigid-body dynamics",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute steady external torque components tau_k = -(I_j - I_i) omega_i omega_j at constant omega",
+      "Verify conservation of both K = 1/2 sum I_k omega_k^2 and L^2 = sum I_k^2 omega_k^2 when tau = 0",
+      "Identify why dynamic balancing eliminates off-axis bearing torques"
     ]
   }
 ]

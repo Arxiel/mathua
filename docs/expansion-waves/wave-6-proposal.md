@@ -21,7 +21,7 @@ The remaining 250 concepts split into 88 school, 46 bridge and 116 university co
 | graph_theory | 59 | 70 | +4 | university | `graph` |
 | **Total** | | | **50** | | |
 
-This split completes discrete mathematics, probability theory and statistics, and moves graph
+This split completes discrete mathematics, probability theory and statistics while moving graph
 theory to 63 of its 70-concept target. It leaves 200 concepts for Waves 7 through 10.
 
 ## Why this split
@@ -111,7 +111,7 @@ bound. A family that only asks a learner to name a theorem is not acceptable.
 ### Statistics: 1 candidate
 
 The single concept should close a real gap rather than duplicate an existing test. Candidate areas
-are multiple-comparison correction, causal inference with potential outcomes, or a regression
+are multiple-comparison correction, causal inference with potential outcomes or a regression
 diagnostic that is not already covered. The ledger must compare the candidate against every
 existing statistics label before choosing it.
 

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Position, displacement and velocity in mechanics: definitions and notation",
+    "label": "Position vectors and path displacement",
+    "section": "Position vectors and path displacement",
     "subgoals": [
-      "State the definitions and notation for Position, displacement and velocity in mechanics",
-      "Identify the variables, constraints and hypotheses in Position, displacement and velocity in mechanics",
-      "Write a finite instance using the notation"
+      "Compute net displacement from initial and final position coordinates in one or two dimensions",
+      "Distinguish scalar path distance from signed vector displacement when motion reverses direction",
+      "Verify that shifting a Cartesian origin leaves displacement vectors unchanged"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Position, displacement and velocity in mechanics: core result",
+    "label": "Average and instantaneous velocity",
+    "section": "Average and instantaneous velocity",
     "subgoals": [
-      "Explain the central statement for Position, displacement and velocity in mechanics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate average velocity from endpoint positions and elapsed time with correct sign and SI units",
+      "Differentiate a polynomial position function x(t) to find instantaneous velocity at a specified time",
+      "Compute speed as the Euclidean magnitude of a multi-component velocity vector"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Position, displacement and velocity in mechanics: worked patterns",
+    "label": "Integrating velocity to recover displacement",
+    "section": "Integrating velocity to recover displacement",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Position, displacement and velocity in mechanics",
-      "Identify a boundary case where a hypothesis fails"
+      "Integrate a given velocity function v(t) over a time interval to obtain net displacement",
+      "Interpret positive and negative signed areas under a velocity-time curve",
+      "Combine initial position with integrated displacement to predict final position"
     ]
   }
 ]

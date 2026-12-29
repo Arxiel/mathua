@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Central-force reduction and effective potential: definitions and notation",
+    "label": "Two-body reduced mass and planar confinement",
+    "section": "Two-body reduced mass and planar confinement",
     "subgoals": [
-      "State the definitions and notation for Central-force reduction and effective potential",
-      "Identify the variables, constraints and hypotheses in Central-force reduction and effective potential",
-      "Write a finite instance using the notation"
+      "Compute reduced mass mu = m_1 m_2 / (m_1 + m_2) and verify mu < min(m_1, m_2)",
+      "Evaluate conserved angular momentum L = mu r^2 theta-dot in the orbital plane",
+      "Relate total two-body kinetic energy in the CM frame to reduced mass and relative velocity"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Central-force reduction and effective potential: core result",
+    "label": "Effective potential and circular orbit radii",
+    "section": "Effective potential and circular orbit radii",
     "subgoals": [
-      "Explain the central statement for Central-force reduction and effective potential in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Construct U_eff(r) = U(r) + L^2/(2 mu r^2) and evaluate it at a given radius",
+      "Solve U_eff'(r_0) = 0 to find circular orbit radius r_0 and circular energy U_eff(r_0)",
+      "Locate radial turning points r_min and r_max from U_eff(r) = E"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Central-force reduction and effective potential: worked patterns",
+    "label": "Radial stability of circular orbits and Bertrand's test",
+    "section": "Radial stability of circular orbits and Bertrand's test",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Central-force reduction and effective potential",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate U_eff''(r_0) to test radial stability of a circular orbit",
+      "Apply the stability criterion n > -3 to power-law central forces F = -C r^n",
+      "Compute small radial oscillation frequency omega_r = sqrt(U_eff''(r_0)/mu) around a stable orbit"
     ]
   }
 ]

@@ -41,7 +41,7 @@ The tests are in `internal/generator/algebra/wave1_test.go` and `wave2_test.go`,
 
 Twelve questions rendered a defensible answer in a way a learner should not have to read: double
 signs such as `x - -1`, unit coefficients such as `+ 1y`, `1 bisection steps`, singular nouns
-after a count, a wrong question word, and explanations that stated a rule without showing the
+after a count, a wrong question word and explanations that stated a rule without showing the
 arithmetic. All were fixed before closeout.
 
 ## Singleton discrepancy

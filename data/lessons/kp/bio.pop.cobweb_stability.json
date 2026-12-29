@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Cobweb diagrams and multiplier stability for maps: definitions and notation",
+    "label": "Cobweb construction and diagonal step",
+    "section": "Cobweb construction and diagonal step",
     "subgoals": [
-      "State the definitions and notation for Cobweb diagrams and multiplier stability for maps",
-      "Identify the variables, constraints and hypotheses in Cobweb diagrams and multiplier stability for maps",
-      "Write a finite instance using the notation"
+      "Construct one cobweb step from x0 using the graph and diagonal",
+      "Interpret the sign of F(x0)-x0 as the direction of the next iterate",
+      "Identify fixed points as intersections of graph and diagonal"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Cobweb diagrams and multiplier stability for maps: core result",
+    "label": "Multiplier criterion for local stability",
+    "section": "Multiplier criterion for local stability",
     "subgoals": [
-      "Explain the central statement for Cobweb diagrams and multiplier stability for maps in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the linearized error recursion epsilon_{t+1}=mu epsilon_t",
+      "Classify stability from the absolute value of the multiplier",
+      "Apply the criterion to the logistic map fixed point"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Cobweb diagrams and multiplier stability for maps: worked patterns",
+    "label": "Convergence and nonconvergent orbits",
+    "section": "Convergence and nonconvergent orbits",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Cobweb diagrams and multiplier stability for maps",
-      "Identify a boundary case where a hypothesis fails"
+      "Distinguish monotone from oscillatory convergence using the sign of the multiplier",
+      "Compute the deviation after n iterations from the multiplier power",
+      "Recognize when linearization fails at a neutral multiplier"
     ]
   }
 ]

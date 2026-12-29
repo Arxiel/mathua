@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Policy evaluation and Howard policy iteration: definitions and notation",
+    "label": "Policy evaluation and improvement definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Policy evaluation and Howard policy iteration",
-      "Identify the variables, constraints and hypotheses in Policy evaluation and Howard policy iteration",
-      "Write a finite instance using the notation"
+      "Define stationary deterministic policy, policy evaluation linear system and action value Q",
+      "Write the matrix form V=(I-beta P)^-1 r and policy improvement rule",
+      "Count deterministic stationary policies as A^S"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Policy evaluation and Howard policy iteration: core result",
+    "label": "Policy improvement proof",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Policy evaluation and Howard policy iteration in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Show invertibility of I-beta P via spectral radius and Neumann series",
+      "Prove policy improvement increases value using monotonicity of policy backup",
+      "Explain finite termination because policies are finite and improvements strict"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Policy evaluation and Howard policy iteration: worked patterns",
+    "label": "Policy iteration calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Policy evaluation and Howard policy iteration",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve one-state policy evaluation with self-loop probability and discount",
+      "Compute action advantages and select an improving action",
+      "Count deterministic stationary policies from state and action counts"
     ]
   }
 ]

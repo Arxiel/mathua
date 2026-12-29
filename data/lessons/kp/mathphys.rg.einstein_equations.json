@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Stress-energy conservation and Einstein field equations: definitions and notation",
+    "label": "Stress-energy tensor and local conservation nabla^mu T_{mu nu} = 0",
+    "section": "Stress-energy tensor and local conservation nabla^mu T_{mu nu} = 0",
     "subgoals": [
-      "State the definitions and notation for Stress-energy conservation and Einstein field equations",
-      "Identify the variables, constraints and hypotheses in Stress-energy conservation and Einstein field equations",
-      "Write a finite instance using the notation"
+      "Compute the stress-energy trace T = -rho + 3p for dust, radiation and dark-energy perfect fluids",
+      "Evaluate T_{mu nu} components in rest and boosted frames under (-,+,+,+) signature",
+      "Verify how conservation nabla^mu T_{mu nu} = 0 yields relativistic continuity and Euler equations"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Stress-energy conservation and Einstein field equations: core result",
+    "label": "Contracted Bianchi identity and the Einstein tensor",
+    "section": "Contracted Bianchi identity and the Einstein tensor",
     "subgoals": [
-      "Explain the central statement for Stress-energy conservation and Einstein field equations in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the trace-reversed Einstein equation and scalar curvature R = (2n Lambda - 2 kappa T)/(n - 2)",
+      "Compute active gravitational source R_{00} = 4pi G (rho + 3p) for a perfect fluid in 4D",
+      "Explain why G_{mu nu} = 0 identically in 2D and why vacuum 4D spacetimes still have nonzero Weyl curvature"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Stress-energy conservation and Einstein field equations: worked patterns",
+    "label": "Einstein-Hilbert action and Lovelock uniqueness",
+    "section": "Einstein-Hilbert action and Lovelock uniqueness",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Stress-energy conservation and Einstein field equations",
-      "Identify a boundary case where a hypothesis fails"
+      "Count independent components of Riemann, Ricci and Weyl tensors in n spacetime dimensions",
+      "Derive the vacuum Einstein equation with cosmological constant from the Einstein-Hilbert action",
+      "Compute the constant scalar curvature R = 4 Lambda of vacuum de Sitter and anti-de Sitter spacetimes"
     ]
   }
 ]

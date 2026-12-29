@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Sheafification: definitions and notation",
+    "label": "Universal property and plus construction",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Sheafification",
-      "Identify the spaces, equations and hypotheses in Sheafification",
-      "Write a finite instance using the notation"
+      "State the left adjoint universal property of sheafification",
+      "Describe the plus construction using locally represented germ families",
+      "Identify when a presheaf is already a sheaf"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Sheafification: core result",
+    "label": "Stalk preservation and exactness of sheafification",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Sheafification in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove sheafification preserves stalks",
+      "Show presheaves with isomorphic stalks have isomorphic sheafifications",
+      "Check exactness on finite limits and colimits"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Sheafification: worked patterns",
+    "label": "Constant presheaf sheafification and global section change",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Sheafification",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the sheafification of a constant presheaf on two discrete points",
+      "Compare global section counts before and after sheafification",
+      "Explain why stalks remain unchanged although sections can be added"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Fluid circulation and Stokes' theorem: definitions and notation",
+    "label": "Circulation around a circular contour",
+    "section": "Circulation around a circular contour",
     "subgoals": [
-      "State the definitions and notation for Fluid circulation and Stokes' theorem",
-      "Identify the variables, constraints and hypotheses in Fluid circulation and Stokes' theorem",
-      "Write a finite instance using the notation"
+      "Integrate tangential velocity around a circle to find circulation",
+      "Separate rigid-body rotation from potential-vortex contributions",
+      "State the units of circulation as m\u00b2/s"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Fluid circulation and Stokes' theorem: core result",
+    "label": "Stokes' theorem and vorticity flux",
+    "section": "Stokes' theorem and vorticity flux",
     "subgoals": [
-      "Explain the central statement for Fluid circulation and Stokes' theorem in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply Stokes' theorem to convert circulation to a vorticity surface integral",
+      "Integrate a radial vorticity profile over a circular disk",
+      "Explain how circulation changes when the loop encloses more vorticity"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Fluid circulation and Stokes' theorem: worked patterns",
+    "label": "Circulation around a rectangular loop",
+    "section": "Circulation around a rectangular loop",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Fluid circulation and Stokes' theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute planar vorticity from a linear shear velocity field",
+      "Find circulation around a rectangle by area times uniform vorticity",
+      "Verify circulation from direct edge integrals"
     ]
   }
 ]

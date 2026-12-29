@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Transfinite induction and recursion: definitions and notation",
+    "label": "The principle of transfinite induction",
+    "section": "The principle of transfinite induction",
     "subgoals": [
-      "State the definitions and domain for Transfinite induction and recursion",
-      "Identify every hypothesis and quantifier in Transfinite induction and recursion",
-      "Write a finite instance using the notation"
+      "Prove a statement on ordinals using the base, successor and limit clauses and check each hypothesis",
+      "Derive the least-counterexample contradiction from closure under predecessors",
+      "Count the induction obligations in a proof with finitely many successor and limit steps"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Transfinite induction and recursion: core result",
+    "label": "Transfinite recursion",
+    "section": "Transfinite recursion",
     "subgoals": [
-      "Explain the central statement for Transfinite induction and recursion in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Define a function on ordinals by specifying values at zero, at successors and as a supremum at limits",
+      "Evaluate a recursively defined function such as f(alpha)=f(alpha-1)+d at finite and limit arguments",
+      "Verify uniqueness of a recursively defined function by induction on ordinal domains"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Transfinite induction and recursion: worked patterns",
+    "label": "Well-founded relations and the least-counterexample method",
+    "section": "Well-founded relations and the least-counterexample method",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Transfinite induction and recursion",
-      "Identify a boundary case where a hypothesis fails"
+      "Test whether a relation is well-founded by searching for an infinite descending chain or a nonempty subset without a minimal element",
+      "Apply well-founded induction to a non-ordinal relation such as subterm relation or length order",
+      "Explain why ordinary induction on the integers fails on the usual order and identify the missing well-foundedness"
     ]
   }
 ]

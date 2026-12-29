@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Killing form and semisimple Lie algebras: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Killing form and semisimple Lie algebras",
-      "Identify the spaces, equations and hypotheses in Killing form and semisimple Lie algebras",
-      "Write a finite instance using the notation"
+      "State the definition of Killing form and semisimple Lie algebras using the trace form of the adjoint representation and Cartan's criterion",
+      "Identify the ambient space, dimension and edge conditions in the trace form of the adjoint representation and Cartan's criterion",
+      "Distinguish the intrinsic notion in Killing form and semisimple Lie algebras from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Killing form and semisimple Lie algebras: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Killing form and semisimple Lie algebras in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Killing form and semisimple Lie algebras with every hypothesis on the trace form of the adjoint representation and Cartan's criterion",
+      "Reconstruct the proof step for the trace form of the adjoint representation and Cartan's criterion in Killing form and semisimple Lie algebras",
+      "Locate where each hypothesis on the trace form of the adjoint representation and Cartan's criterion is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Killing form and semisimple Lie algebras: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Killing form and semisimple Lie algebras",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Killing form and semisimple Lie algebras step by step",
+      "Test a limiting case or counterexample for the trace form of the adjoint representation and Cartan's criterion",
+      "Correct the misconception about the trace form of the adjoint representation and Cartan's criterion with explicit conditions"
     ]
   }
 ]

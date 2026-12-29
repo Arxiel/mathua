@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Virtual valuations and Myerson optimal auctions: definitions and notation",
+    "label": "Virtual valuations for uniform types",
+    "section": "Virtual valuations for uniform types",
     "subgoals": [
-      "State the definitions and notation for Virtual valuations and Myerson optimal auctions",
-      "Identify the variables, constraints and hypotheses in Virtual valuations and Myerson optimal auctions",
-      "Write a finite instance using the notation"
+      "Compute a virtual valuation for a uniform value distribution",
+      "Interpret the sign of a virtual valuation",
+      "Derive the virtual valuation formula from distribution and density"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Virtual valuations and Myerson optimal auctions: core result",
+    "label": "Myerson optimal reserve price",
+    "section": "Myerson optimal reserve price",
     "subgoals": [
-      "Explain the central statement for Virtual valuations and Myerson optimal auctions in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the Myerson optimal reserve for uniform values",
+      "Explain why the reserve is where virtual valuation equals zero",
+      "State the role of regularity in the optimal reserve"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Virtual valuations and Myerson optimal auctions: worked patterns",
+    "label": "Virtual valuation at values above reserve",
+    "section": "Virtual valuation at values above reserve",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Virtual valuations and Myerson optimal auctions",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate virtual valuation above the optimal reserve",
+      "Relate virtual valuation to distance above reserve",
+      "Use virtual surplus to characterize optimal allocation"
     ]
   }
 ]

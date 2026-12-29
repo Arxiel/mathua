@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Ampere's circuital law and magnetostatic curl: definitions and notation",
+    "label": "Enclosed current and Amperian line integral",
+    "section": "Enclosed current and Amperian line integral",
     "subgoals": [
-      "State the definitions and notation for Ampere's circuital law and magnetostatic curl",
-      "Identify the variables, constraints and hypotheses in Ampere's circuital law and magnetostatic curl",
-      "Write a finite instance using the notation"
+      "Sum signed currents piercing an Amperian loop using the right-hand traversal rule",
+      "Compute magnetic circulation mu_0 I_enc independent of external currents",
+      "Identify symmetries that allow pulling B out of the closed line integral"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Ampere's circuital law and magnetostatic curl: core result",
+    "label": "Magnetic field inside a uniform current-carrying wire",
+    "section": "Magnetic field inside a uniform current-carrying wire",
     "subgoals": [
-      "Explain the central statement for Ampere's circuital law and magnetostatic curl in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate enclosed current I(r^2/R^2) inside a cylindrical conductor",
+      "Evaluate linear interior field growth B(r) = mu_0 I r / (2 pi R^2)",
+      "Verify continuous matching between interior and exterior magnetic fields at r = R"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Ampere's circuital law and magnetostatic curl: worked patterns",
+    "label": "Magnetic field inside an ideal solenoid and toroid",
+    "section": "Magnetic field inside an ideal solenoid and toroid",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Ampere's circuital law and magnetostatic curl",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute uniform solenoid field B = mu_0 n I from turn density n = N/L",
+      "Evaluate radially varying toroidal field B(r) = mu_0 N I / (2 pi r)",
+      "Check field reduction to half strength at the open ends of a long solenoid"
     ]
   }
 ]

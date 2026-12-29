@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Project crashing and time-cost tradeoffs: definitions and notation",
+    "label": "Crash time and linear slope model",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Project crashing and time-cost tradeoffs",
-      "Identify the variables, constraints and hypotheses in Project crashing and time-cost tradeoffs",
-      "Write a finite instance using the notation"
+      "Define normal time, crash time, normal cost, crash cost and maximum crash amount",
+      "Write the linear crashing cost slope and activity duration after crashing",
+      "State the target-duration constraint and cost additivity assumptions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Project crashing and time-cost tradeoffs: core result",
+    "label": "Critical-path cut derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Project crashing and time-cost tradeoffs in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Explain why crashing a noncritical activity cannot reduce project duration",
+      "Prove greedy slope ordering optimality for a serial chain",
+      "Derive the minimum marginal crash cost as a cut of critical paths"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Project crashing and time-cost tradeoffs: worked patterns",
+    "label": "Crashing cost and chain optimization",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Project crashing and time-cost tradeoffs",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute total cost after crashing a single activity by a specified amount",
+      "Calculate a crash-cost slope from normal and crash endpoints",
+      "Select cheapest crash capacity along a serial chain to meet a reduction target"
     ]
   }
 ]

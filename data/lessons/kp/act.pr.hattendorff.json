@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Hattendorff's theorem and annual loss orthogonality: definitions and notation",
+    "label": "Variance of loss over two years by Hattendorff",
+    "section": "Variance of loss over two years by Hattendorff",
     "subgoals": [
-      "State the definitions and notation for Hattendorff's theorem and annual loss orthogonality",
-      "Identify the variables, constraints and hypotheses in Hattendorff's theorem and annual loss orthogonality",
-      "Write a finite instance using the notation"
+      "Write the year-$k$ conditional loss variance $v^2q(1-q)(B-V)^2$",
+      "Sum two annual variance terms with survival and discount factors",
+      "Explain why the Bernoulli variance includes $q(1-q)$"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Hattendorff's theorem and annual loss orthogonality: core result",
+    "label": "Orthogonality and total variance of annual losses",
+    "section": "Orthogonality and total variance of annual losses",
     "subgoals": [
-      "Explain the central statement for Hattendorff's theorem and annual loss orthogonality in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply Hattendorff orthogonality to add annual variances",
+      "Compute the variance of a sum from component variances",
+      "State why cross-year covariances vanish under net premium reserves"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Hattendorff's theorem and annual loss orthogonality: worked patterns",
+    "label": "Conditional one-year loss variance",
+    "section": "Conditional one-year loss variance",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Hattendorff's theorem and annual loss orthogonality",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate a one-year conditional loss variance for given $B,V,q,i$",
+      "Distinguish end-of-year reserve $V_{k+1}$ from starting reserve",
+      "Identify when nonzero conditional means break orthogonality"
     ]
   }
 ]

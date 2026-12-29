@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Policy limits, coinsurance and limited expected value: definitions and notation",
+    "label": "Limited expected value for a policy limit",
+    "section": "Limited expected value for a policy limit",
     "subgoals": [
-      "State the definitions and notation for Policy limits, coinsurance and limited expected value",
-      "Identify the variables, constraints and hypotheses in Policy limits, coinsurance and limited expected value",
-      "Write a finite instance using the notation"
+      "Derive and evaluate $\\mathrm{E}[X\\wedge u]=\\theta(1-e^{-u/\\theta})$",
+      "Interpret limited expected value at $u=0$ and as $u\\to\\infty$",
+      "Relate limited expected value to mean minus stop-loss"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Policy limits, coinsurance and limited expected value: core result",
+    "label": "Expected payment with a deductible and a policy limit",
+    "section": "Expected payment with a deductible and a policy limit",
     "subgoals": [
-      "Explain the central statement for Policy limits, coinsurance and limited expected value in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Write the deductible-limit payment as $(X-d)_+-(X-u)_+$",
+      "Compute layer expectation $\\theta(e^{-d/\\theta}-e^{-u/\\theta})$",
+      "Check the layer value as a difference of limited expected values"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Policy limits, coinsurance and limited expected value: worked patterns",
+    "label": "Coinsurance share on a deductible claim",
+    "section": "Coinsurance share on a deductible claim",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Policy limits, coinsurance and limited expected value",
-      "Identify a boundary case where a hypothesis fails"
+      "Scale expected payment by coinsurance share $c$",
+      "Compute coinsurance expected payment with a deductible",
+      "Distinguish policy limit $u$ from maximum payment $u-d$"
     ]
   }
 ]

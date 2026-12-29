@@ -1,45 +1,43 @@
 # Addition of angular momentum and Clebsch-Gordan series
 
-Tensor products of two angular momentum spaces decompose into coupled total-momentum multiplets spanning the sum down to the absolute difference of spins. This lesson develops Addition of angular momentum and Clebsch-Gordan series by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Physical quantum systems routinely combine multiple angular momenta: atomic electrons couple orbital $\mathbf{L}$ with spin $\mathbf{S}$ into $\mathbf{J} = \mathbf{L} + \mathbf{S}$; helium couples two electron spins into singlet and triplet states; nuclei couple nucleon momenta. Because $\hat{\mathbf{J}} = \hat{\mathbf{J}}_1 + \hat{\mathbf{J}}_2$ obeys the standard angular momentum algebra, the $(2j_1 + 1)(2j_2 + 1)$-dimensional product space splits cleanly into irreducible total-$j$ multiplets via the Clebsch-Gordan series with basis-change overlaps called Clebsch-Gordan coefficients.
 
-## Addition of angular momentum and Clebsch-Gordan series: definitions and notation
+## Triangle rule and multiplet state counting
 
-Tensor products of two angular momentum spaces decompose into coupled total-momentum multiplets spanning the sum down to the absolute difference of spins. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Adding $j_1$ and $j_2$ yields total quantum numbers $j = |j_1 - j_2|, |j_1 - j_2| + 1, \dots, j_1 + j_2$ in integer steps. Total state count is conserved identically: $\sum_{j=|j_1 - j_2|}^{j_1 + j_2}(2j + 1) = (2j_1 + 1)(2j_2 + 1)$.
 
-## Addition of angular momentum and Clebsch-Gordan series: core result
+## Coupled versus uncoupled bases and $\mathbf{J}_1\cdot\mathbf{J}_2$
 
-The central claim for Addition of angular momentum and Clebsch-Gordan series is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Tensor products of two angular momentum spaces decompose into coupled total-momentum multiplets spanning the sum down to the absolute difference of spins. The derivation below records the structural reason this works.
+The uncoupled basis $|j_1 m_1; j_2 m_2\rangle$ diagonalizes $\hat{J}_{1z}, \hat{J}_{2z}$ while the coupled basis $|j_1 j_2; j m\rangle$ diagonalizes $\hat{J}^2, \hat{J}_z$ ($m = m_1 + m_2$). Rewriting $\hat{\mathbf{J}}_1\cdot\hat{\mathbf{J}}_2 = \frac{1}{2}(\hat{J}^2 - \hat{J}_1^2 - \hat{J}_2^2)$ makes spin-orbit and hyperfine couplings immediately diagonal in the coupled basis.
 
-## Addition of angular momentum and Clebsch-Gordan series: worked patterns
+## Clebsch-Gordan coefficients and two-spin singlet/triplet
 
-Practice for Addition of angular momentum and Clebsch-Gordan series varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Coupled states expand as $|j, m\rangle = \sum_{m_1+m_2=m} C_{j_1 m_1; j_2 m_2}^{jm}|j_1 m_1; j_2 m_2\rangle$ with $C = 0$ unless $m = m_1 + m_2$ and $|j_1 - j_2| \le j \le j_1 + j_2$. Two spins-1/2 yield symmetric triplet ($s = 1$: $|\uparrow\uparrow\rangle$, $\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle)$, $|\downarrow\downarrow\rangle$) plus antisymmetric singlet ($s = 0$: $\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)$).
 
 ## Definition
 
-Addition of angular momentum and Clebsch-Gordan series: Tensor products of two angular momentum spaces decompose into coupled total-momentum multiplets spanning the sum down to the absolute difference of spins.
-
-## Theorem
-
-Under the definitions of Addition of angular momentum and Clebsch-Gordan series, every finite instance satisfies the characterization summarized here: Tensor products of two angular momentum spaces decompose into coupled total-momentum multiplets spanning the sum down to the absolute difference of spins.
+For commuting angular momenta $\hat{\mathbf{J}}_1, \hat{\mathbf{J}}_2$ ($\hat{\mathbf{J}} = \hat{\mathbf{J}}_1 + \hat{\mathbf{J}}_2$, unit $\mathrm{J\cdot s}$): $j \in \{|j_1 - j_2|, \dots, j_1 + j_2\}$, $\sum_j (2j + 1) = (2j_1 + 1)(2j_2 + 1)$ and
+$$\langle j, m|\hat{\mathbf{J}}_1\cdot\hat{\mathbf{J}}_2|j, m\rangle = \frac{\hbar^2}{2}\left[j(j + 1) - j_1(j_1 + 1) - j_2(j_2 + 1)\right].$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+The unique top state $|j_1, j_2\rangle$ ($m = j_1 + j_2$) starts the $j = j_1 + j_2$ multiplet generated by $\hat{J}_- = \hat{J}_{1-} + \hat{J}_{2-}$. At $m = j_1 + j_2 - 1$, the orthogonal combination starts $j = j_1 + j_2 - 1$; continuing down to $|j_1 - j_2|$ accounts for all $(2j_1 + 1)(2j_2 + 1)$ states. Squaring $\hat{\mathbf{J}} = \hat{\mathbf{J}}_1 + \hat{\mathbf{J}}_2$ yields $\hat{\mathbf{J}}_1\cdot\hat{\mathbf{J}}_2 = \frac{1}{2}(\hat{J}^2 - \hat{J}_1^2 - \hat{J}_2^2)$.
 
 ## Worked example
 
-A finite family for Addition of angular momentum and Clebsch-Gordan series has three independent label sets of sizes 5, 5 and 5. How many combined labels are possible?
+A $d$-electron ($\ell = 2, s = \frac{1}{2}$) has $\hat{H}_{\text{so}} = A\hat{\mathbf{L}}\cdot\hat{\mathbf{S}}/\hbar^2$ ($A = 0.12\,\mathrm{eV}$). Find allowed $j$, $\Delta E_j$ and splitting.
 
-The answer is **125**. Independent choices multiply: 5 times 5 times 5 = 125.
+1. $j \in \{3/2, 5/2\}$ (states $4 + 6 = 10 = 5 \times 2$).
+2. $\ell(\ell+1) + s(s+1) = 6.75 \implies \Delta E_{5/2} = \frac{0.12}{2}(8.75 - 6.75) = +0.12\,\mathrm{eV}$ and $\Delta E_{3/2} = \frac{0.12}{2}(3.75 - 6.75) = -0.18\,\mathrm{eV}$. Splitting: $0.30\,\mathrm{eV} = \frac{5}{2}A$; check $6(0.12) + 4(-0.18) = 0$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Addition of angular momentum and Clebsch-Gordan series drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+When $j_2 = 0$, only $j = j_1$ occurs with $C = 1$. As $j_1, j_2 \gg 1$, $|j_1 - j_2| \le j \le j_1 + j_2$ matches classical vector addition. In strong magnetic fields (Paschen-Back regime), Zeeman coupling dominates over $\hat{\mathbf{L}}\cdot\hat{\mathbf{S}}$ and favors the uncoupled $|m_\ell, m_s\rangle$ basis.
 
 ### Common mistake
 
-A common mistake in Addition of angular momentum and Clebsch-Gordan series is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students frequently step $j$ by $\frac{1}{2}$ instead of $1$ between $|j_1 - j_2|$ and $j_1 + j_2$ (e.g. $1 \otimes 1$ gives ONLY $j = 0, 1, 2$, never $\frac{1}{2}$ or $\frac{3}{2}$) or assume uncoupled $|m_1, m_2\rangle$ states are $\hat{J}^2$ eigenstates.
 
 ## Related concepts
 
-This lesson builds on Electron spin-half and Pauli matrices and Orbital angular momentum algebra. It provides the foundation for Identical particles, bosons, fermions and Pauli exclusion and Quantum entanglement and Bell inequalities.
+This lesson builds on Electron spin-half and Pauli matrices and Orbital angular momentum algebra. It leads directly to Identical particles, bosons, fermions and Pauli exclusion, Quantum entanglement and Bell inequalities and Spherical tensor operators and the Wigner-Eckart theorem.

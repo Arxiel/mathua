@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Harvesting, maximum sustainable yield and saddle-node tipping: definitions and notation",
+    "label": "Constant-yield harvest and equilibrium equation",
+    "section": "Constant-yield harvest and equilibrium equation",
     "subgoals": [
-      "State the definitions and notation for Harvesting, maximum sustainable yield and saddle-node tipping",
-      "Identify the variables, constraints and hypotheses in Harvesting, maximum sustainable yield and saddle-node tipping",
-      "Write a finite instance using the notation"
+      "Set dN/dt=0 and reduce the constant-harvest equilibrium to a quadratic",
+      "Find the harvest threshold where the discriminant vanishes",
+      "Identify which equilibrium is stable and which is unstable"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Harvesting, maximum sustainable yield and saddle-node tipping: core result",
+    "label": "Maximum sustainable yield",
+    "section": "Maximum sustainable yield",
     "subgoals": [
-      "Explain the central statement for Harvesting, maximum sustainable yield and saddle-node tipping in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Maximize rN(1-N/K) over N to obtain MSY",
+      "Show that MSY occurs at half carrying capacity",
+      "Explain why harvesting at MSY has zero margin against perturbations"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Harvesting, maximum sustainable yield and saddle-node tipping: worked patterns",
+    "label": "Saddle-node tipping and effort",
+    "section": "Saddle-node tipping and effort",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Harvesting, maximum sustainable yield and saddle-node tipping",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the saddle-node condition from tangency of growth and harvest",
+      "Compute the effort maximizing yield in the Schaefer model",
+      "Show that no positive equilibrium exists above the critical harvest"
     ]
   }
 ]

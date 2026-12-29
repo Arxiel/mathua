@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Multi-armed bandits and regret lower bounds: definitions and notation",
+    "label": "Bandit regret and KL definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Multi-armed bandits and regret lower bounds",
-      "Identify the variables, constraints and hypotheses in Multi-armed bandits and regret lower bounds",
-      "Write a finite instance using the notation"
+      "Define arm means, cumulative regret, suboptimality gaps and pull counts",
+      "Write the regret decomposition in terms of gaps and expected pulls",
+      "Write Bernoulli KL divergence and its role in the Lai-Robbins lower bound"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Multi-armed bandits and regret lower bounds: core result",
+    "label": "KL lower-bound and UCB reasoning",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Multi-armed bandits and regret lower bounds in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the regret identity by linearity of expectation over pulls",
+      "Explain the hypothesis-testing change-of-measure intuition for logarithmic pulls",
+      "Describe how UCB bonus balances empirical mean and exploration"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Multi-armed bandits and regret lower bounds: worked patterns",
+    "label": "Bandit numerical calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Multi-armed bandits and regret lower bounds",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute Bernoulli KL divergence in nats from two success probabilities",
+      "Compute cumulative regret from horizon, pull counts and per-pull gaps",
+      "Evaluate a UCB exploration bonus from horizon and pull count"
     ]
   }
 ]

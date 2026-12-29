@@ -1,45 +1,39 @@
 # Invertible group of a Banach algebra
 
-The invertible elements of a unital Banach algebra form an open topological group under multiplication, and inversion is continuous on it. This lesson develops Invertible group of a Banach algebra by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The set of invertible elements of a unital Banach algebra forms a topological group under multiplication. It is open and contains the unit ball around the identity, so local invertibility is controlled by the Neumann series while global structure reflects the topology of the algebra.
 
-## Invertible group of a Banach algebra: definitions and notation
+## Open unit ball around the identity
 
-The invertible elements of a unital Banach algebra form an open topological group under multiplication, and inversion is continuous on it. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $\mathbb{A}$ be a unital Banach algebra with $\|1\|=1$. The **units group** is $G(\mathbb{A})=\{u\in\mathbb{A}: u\text{ has a two-sided inverse}\}$. If $\|1-u\|<1$ then $u=1-(1-u)$ is invertible by the Neumann series, with $u^{-1}=\sum_{n=0}^{\infty}(1-u)^n$ and $\|u^{-1}\|\le1/(1-\|1-u\|)$. For $\|1-u\|=a/b=108/126=6/7$ the bound is $b/(b-a)=126/18=7$. The estimate is strict when the norm of the series is not attained; it is an upper bound, not an equality formula. More generally, if $u$ is invertible and $\|h\|<1/\|u^{-1}\|$, then $u+h=u(1+u^{-1}h)$ is invertible because $\|u^{-1}h\|<1$. Hence $G(\mathbb{A})$ is open in $\mathbb{A}$ and inversion is continuous.
 
-## Invertible group of a Banach algebra: core result
+## Group operation and triangular inverses
 
-The central claim for Invertible group of a Banach algebra is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The invertible elements of a unital Banach algebra form an open topological group under multiplication, and inversion is continuous on it. The proof below records the structural reason this works.
-
-## Invertible group of a Banach algebra: worked patterns
-
-Practice for Invertible group of a Banach algebra varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Invertible group of a Banach algebra: The invertible elements of a unital Banach algebra form an open topological group under multiplication, and inversion is continuous on it.
+$G(\mathbb{A})$ is a group with identity $1$, multiplication inherited from $\mathbb{A}$ and inverse $u\mapsto u^{-1}$.
 
 ## Theorem
 
-Under the definitions of Invertible group of a Banach algebra, every finite instance satisfies the characterization summarized here: The invertible elements of a unital Banach algebra form an open topological group under multiplication, and inversion is continuous on it.
+Inversion reverses products: $(uv)^{-1}=v^{-1}u^{-1}$ for all $u,v\in G(\mathbb{A})$, and the map $u\mapsto u^{-1}$ is continuous.
 
-## Proof
+### Proof sketch
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For small $h$ the resolvent identity $(u+h)^{-1}-u^{-1}=-(u+h)^{-1}hu^{-1}$ shows that inversion is continuous at $u$.
 
 ## Worked example
 
-A finite encoding in Invertible group of a Banach algebra uses strings of length 5 over an alphabet of 4 symbols. How many strings are there?
+In the algebra of $2\times2$ upper triangular matrices, $A=\begin{pmatrix}a&b\\0&d\end{pmatrix}$ is invertible exactly when $a\ne0$ and $d\ne0$, and then $A^{-1}=\begin{pmatrix}1/a&-b/(ad)\\0&1/d\end{pmatrix}$. With $a=7$, $b=168$ and $d=3$ the $(1,2)$ entry is $-168/(7\cdot3)=-8$. One verifies the formula by multiplying $A$ with the displayed inverse and checking that the off-diagonal entry is $a(-b/(ad))+bd^{-1}=0$.
 
-The answer is **1024**. Each of the 5 positions has 4 choices, giving 4 to the 5 = 1024 strings.
+## Components and finite-dimensional dimensions
+
+The units group is an open subset of the ambient algebra. For the full matrix algebra $M_n(\mathbb{R})$ the group $GL_n(\mathbb{R})$ has real dimension $n^2$, and a direct product of $k$ copies has dimension $kn^2$. With $k=3$ and $n=29$ this is $3\cdot29^2=2523$. Over $\mathbb{R}$ the group $GL_n(\mathbb{R})$ has two path components distinguished by the sign of the determinant; over $\mathbb{C}$ the group $GL_n(\mathbb{C})$ is connected and its real dimension is $2n^2$. The determinant sign shows that connectedness depends on the field and not only on the dimension. In general $G(\mathbb{A})$ need not be connected or closed: for $A=\begin{pmatrix}1/n&0\\0&1\end{pmatrix}$ each $A_n$ is invertible, yet $A_n$ converges in norm to a singular matrix as $n\to\infty$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Invertible group of a Banach algebra drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The group $G(\mathbb{R})=\mathbb{R}\setminus\{0\}$ in $M_1(\mathbb{R})=\mathbb{R}$ is disconnected: $1$ cannot be joined to $-1$ by a continuous path avoiding $0$. This shows $G(\mathbb{A})$ need not be connected. For non-invertibility, the sequence $A_n=\begin{pmatrix}1/n&0\\0&1\end{pmatrix}$ in $G(M_2(\mathbb{R}))$ converges to $\begin{pmatrix}0&0\\0&1\end{pmatrix}\notin G(M_2(\mathbb{R}))$, so $G(\mathbb{A})$ is open but not closed.
 
 ### Common mistake
 
-A common mistake in Invertible group of a Banach algebra is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Assuming that every nonzero element of a unital Banach algebra is invertible, or that the Neumann bound is exact. In $M_n$ singular matrices form a closed nowhere dense set, whereas in an infinite-dimensional Banach algebra the units group can still fail to be closed as the sequence above shows. Always check surjectivity of $u$ or a determinant criterion.
 
 ## Related concepts
 
-This lesson builds on Banach algebras. It provides the foundation for Spectrum of an element.
+This lesson builds on Banach algebras and is used in Spectrum of an element and Resolvent set and resolvent. It also connects to the exponential map and topological groups.

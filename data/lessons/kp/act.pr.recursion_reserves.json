@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Recursive reserve relations and net amount at risk: definitions and notation",
+    "label": "Forward reserve recursion to next year",
+    "section": "Forward reserve recursion to next year",
     "subgoals": [
-      "State the definitions and notation for Recursive reserve relations and net amount at risk",
-      "Identify the variables, constraints and hypotheses in Recursive reserve relations and net amount at risk",
-      "Write a finite instance using the notation"
+      "Set up $({}_tV+P)(1+i)=qB+p{}_{t+1}V$ with premium at the start",
+      "Solve forward for ${}_{t+1}V$ for given reserve, premium, mortality and benefit",
+      "Explain why the available fund is multiplied by $1+i$"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Recursive reserve relations and net amount at risk: core result",
+    "label": "Backward reserve recursion to prior year",
+    "section": "Backward reserve recursion to prior year",
     "subgoals": [
-      "Explain the central statement for Recursive reserve relations and net amount at risk in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Rearrange the recursion backward to solve for ${}_tV$",
+      "Compute the prior reserve from the next reserve and year-end obligations",
+      "Check that the backward and forward formulas invert each other"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Recursive reserve relations and net amount at risk: worked patterns",
+    "label": "Net amount at risk mortality charge",
+    "section": "Net amount at risk mortality charge",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Recursive reserve relations and net amount at risk",
-      "Identify a boundary case where a hypothesis fails"
+      "Define the net amount at risk $B-{}_{t+1}V$ at year end",
+      "Compute the present value of the expected mortality charge",
+      "Identify the error of using $B$ instead of $B-{}_{t+1}V$"
     ]
   }
 ]

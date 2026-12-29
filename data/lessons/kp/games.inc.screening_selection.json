@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Screening menus and adverse selection: definitions and notation",
+    "label": "Expected quality under adverse selection",
+    "section": "Expected quality under adverse selection",
     "subgoals": [
-      "State the definitions and notation for Screening menus and adverse selection",
-      "Identify the variables, constraints and hypotheses in Screening menus and adverse selection",
-      "Write a finite instance using the notation"
+      "Compute expected value of a randomly drawn unit under adverse selection",
+      "Explain how type composition affects market price",
+      "Relate average quality to the willingness to pay of buyers"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Screening menus and adverse selection: core result",
+    "label": "Screening menus and self-selection",
+    "section": "Screening menus and self-selection",
     "subgoals": [
-      "Explain the central statement for Screening menus and adverse selection in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute consumer surplus for a bundle in a screening menu",
+      "State incentive-compatibility conditions for self-selection",
+      "Explain how menu design separates types"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Screening menus and adverse selection: worked patterns",
+    "label": "Minimum high-quality fraction for a target value",
+    "section": "Minimum high-quality fraction for a target value",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Screening menus and adverse selection",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve for the minimum high type fraction meeting a value target",
+      "Apply the expected-value formula in the reverse direction",
+      "Interpret breakdown when pooled quality falls below threshold"
     ]
   }
 ]

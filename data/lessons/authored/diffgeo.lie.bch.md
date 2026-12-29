@@ -1,45 +1,36 @@
 # Baker-Campbell-Hausdorff formula
 
-The Baker-Campbell-Hausdorff formula expresses the logarithm of a product of group exponentials as a series in Lie brackets of the algebra elements. This lesson develops Baker-Campbell-Hausdorff formula by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Baker-Campbell-Hausdorff formula: definitions and notation
-
-The Baker-Campbell-Hausdorff formula expresses the logarithm of a product of group exponentials as a series in Lie brackets of the algebra elements. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Baker-Campbell-Hausdorff formula: core result
-
-The central claim for Baker-Campbell-Hausdorff formula is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Baker-Campbell-Hausdorff formula expresses the logarithm of a product of group exponentials as a series in Lie brackets of the algebra elements. The proof below records the structural reason this works.
-
-## Baker-Campbell-Hausdorff formula: worked patterns
-
-Practice for Baker-Campbell-Hausdorff formula varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+The Baker-Campbell-Hausdorff formula expresses the product of two exponentials as the exponential of a Lie series in the algebra. Its vanishing commutators cause the series to truncate in nilpotent algebras and produce the local group law.
 
 ## Definition
 
-Baker-Campbell-Hausdorff formula: The Baker-Campbell-Hausdorff formula expresses the logarithm of a product of group exponentials as a series in Lie brackets of the algebra elements.
+For elements $X,Y$ of a finite-dimensional real Lie algebra, the Baker-Campbell-Hausdorff formula gives $Z=\log(\exp X\exp Y)$ as a formal Lie series
+$$Z=X+Y+\frac12[X,Y]+\frac1{12}[X,[X,Y]]-\frac1{12}[Y,[X,Y]]-\frac1{24}[Y,[X,[X,Y]]]+\cdots.$$
+The series converges when $X$ and $Y$ are sufficiently small in norm and defines the local multiplication law of the simply connected Lie group. It is natural under Lie algebra homomorphisms. If the Lie algebra is nilpotent of nilpotency class $k$, then all brackets of length greater than $k$ vanish and the BCH series is a finite polynomial containing homogeneous Lie terms only in degrees $1,\dots,k$. If $[X,Y]$ is central, all brackets of length at least three involving $[X,Y]$ vanish and
+$$\log(\exp X\exp Y)=X+Y+\frac12[X,Y].$$
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Baker-Campbell-Hausdorff formula, every finite instance satisfies the characterization summarized here: The Baker-Campbell-Hausdorff formula expresses the logarithm of a product of group exponentials as a series in Lie brackets of the algebra elements.
+**Theorem.** For a nilpotent Lie algebra of class $k$, the BCH series terminates at degree $k$ and defines a polynomial group law on the underlying vector space. If $[X,Y]=Z$ is central, then
+$$\exp(X)\exp(Y)=\exp\left(X+Y+\frac12Z\right)$$
+and consequently $\exp(X)\exp(Y)=\exp(Y)\exp(X)$ exactly when $Z=0$. In general the expansion is not a finite polynomial; the coefficients are universal rational numbers determined by the Jacobi identity and the desired associativity of the local group law.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** The identity $e^Xe^Y=e^Z$ can be differentiated with respect to a parameter to obtain an ODE for $Z(t)=\log(e^{tX}e^Y)$; expanding the solution in powers of $t$ and using the identity $\operatorname{ad}_X\operatorname{ad}_Y-\operatorname{ad}_Y\operatorname{ad}_X=\operatorname{ad}_{[X,Y]}$ yields the degree-two and degree-three terms with their universal rational coefficients $1/2,1/12,-1/12$. Nilpotency of class $k$ kills all iterated brackets of length greater than $k$, so only finitely many degrees remain. For central $[X,Y]=Z$, every bracket involving $Z$ and any element is zero because $Z$ is central; thus the degree-three and higher terms vanish and the series truncates to $X+Y+\frac12Z$. Associativity of the local law is equivalent to the Jacobi identity, which also ensures the truncated formula defines a Lie group when applied to all $X,Y$ in a nilpotent algebra.
 
 ## Worked example
 
-A decomposition in Baker-Campbell-Hausdorff formula splits a bundle into three pieces of ranks 5, 5 and 5. What is the total rank?
-
-The answer is **15**. Ranks add across a direct sum, so the total is 5 plus 5 plus 5 = 15.
+In a Lie algebra with $[X,Y]=Z$ central, the BCH formula gives
+$$\log(\exp(sX)\exp(tY))=sX+tY+\frac{st}{2}Z.$$
+If $[X,Y]=3Z$ with $Z$ central, and $s=2$, $t=5$, then $[sX,tY]=10[X,Y]=30Z$, so the half-term contributes $15Z$ and the coefficient $c$ in $(c/2)Z$ is $c=30$. For the degree-three BCH terms, if $[X,Z]=7$ and $[Y,Z]=4$ as coefficients of a central vector $W$, then twelve times the degree-three coefficient is $7-4=3$, since the terms are $\frac1{12}[X,Z]-\frac1{12}[Y,Z]$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Baker-Campbell-Hausdorff formula drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+For noncommuting matrices $e^Xe^Y\ne e^{X+Y}$ in general; even the second-order correction does not always suffice because higher brackets such as $[Y,[X,[X,Y]]]$ may be nonzero. In $\mathfrak{sl}(2,\mathbb R)$ with $X=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $Y=\begin{pmatrix}0&0\\1&0\end{pmatrix}$, the commutator $[X,Y]=\operatorname{diag}(1,-1)$ is not central, and the third and higher BCH terms contribute. Also, the BCH series can diverge for large $X,Y$ in a nonnilpotent Lie algebra, so the formula is local there.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Baker-Campbell-Hausdorff formula is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+BCH is not always a finite polynomial; it terminates for nilpotent Lie algebras or when brackets vanish, while generally it is an infinite convergent series near zero. The order of the bracket in $\log(e^Xe^Y)$ matters: replacing $X,Y$ by $Y,X$ changes the sign of the $\frac12[X,Y]$ term, and the convention for the logarithm determines all signs.
 
 ## Related concepts
 
-This lesson builds on Exponential map of a Lie group and Lie algebras and Lie bracket.
+Builds on the Lie group exponential and Lie algebras. It is used in Lie's theorem constructions, nilpotent group geometry and quantum mechanical commutator expansions.

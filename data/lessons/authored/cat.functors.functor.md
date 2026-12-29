@@ -1,46 +1,41 @@
 # Covariant functors
 
-A functor sends objects to objects and morphisms to morphisms while preserving identities and composition in the covariant direction. This lesson develops Covariant functors by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A covariant functor transports objects and morphisms from one category to another while preserving identities and composition. It is the categorical notion of a structure-preserving map between categories and it turns diagrams in the source into diagrams in the target. This lesson defines covariant functors, counts them on discrete categories, thin categories and one-object categories and proves the basic composition law.
 
-## Covariant functors: definitions and notation
+## Definition and notation
 
-A functor sends objects to objects and morphisms to morphisms while preserving identities and composition in the covariant direction. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+A **covariant functor** $F:\mathcal{C}\to\mathcal{D}$ assigns an object $F(x)$ of $\mathcal{D}$ to every object $x$ of $\mathcal{C}$ and a morphism $F(f):F(x)\to F(y)$ to every morphism $f:x\to y$ in $\mathcal{C}$. It satisfies $F(1_x)=1_{F(x)}$ for every object and $F(g\circ f)=F(g)\circ F(f)$ for every composable pair. A functor from a category to itself is an **endofunctor**.
 
-## Covariant functors: core result
+## Functoriality and discrete categories
 
-The central claim for Covariant functors is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A functor sends objects to objects and morphisms to morphisms while preserving identities and composition in the covariant direction. The proof below records the structural reason this works.
+A functor from the discrete category on $n$ objects has no composition equations to check beyond preserving the identity of each object. It is therefore determined by an arbitrary choice of one of the $m$ objects in a target discrete category for each of the $n$ source objects, giving $m^n$ functors. More generally, functoriality means that every commuting diagram in the source maps to a commuting diagram in the target because the two composites of a diagram are sent to the two composites in the target.
 
-## Covariant functors: worked patterns
+## Functors between thin categories
 
-Practice for Covariant functors varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+When source and target are thin categories, a functor exists exactly when the buyer's map on objects is order-preserving: $x\le y$ implies $F(x)\le F(y)$. The morphism sending condition is automatic because each nonempty hom-set is a singleton and the unique arrow must map to the unique arrow. The number of order-preserving maps from a chain of $m$ elements to a chain of $n$ elements is the binomial coefficient $\binom{m+n-1}{m}$.
 
-## Definition
+## Functors between one-object categories
 
-Covariant functors: A functor sends objects to objects and morphisms to morphisms while preserving identities and composition in the covariant direction.
+A one-object category is a monoid and a covariant functor between one-object categories is a monoid homomorphism preserving the identity and multiplication. For cyclic groups $C_m$ and $C_n$ viewed as one-object categories, a homomorphism is determined by the image of the generator, which may be any element of $C_n$ whose order divides both $m$ and $n$. The number of such elements is $\gcd(m,n)$, so there are $\gcd(m,n)$ covariant functors $C_m\to C_n$.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Covariant functors, every finite instance satisfies the characterization summarized here: A functor sends objects to objects and morphisms to morphisms while preserving identities and composition in the covariant direction.
+**Theorem.** Covariant functors preserve isomorphisms and commute with composition of functors.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Let $F:\mathcal{C}\to\mathcal{D}$ be a functor and let $f:x\to y$ have inverse $g:y\to x$. Then $F(g)\circ F(f)=F(g\circ f)=F(1_x)=1_{F(x)}$ and similarly $F(f)\circ F(g)=1_{F(y)}$, so $F(f)$ is an isomorphism with inverse $F(g)$. If $F:\mathcal{C}\to\mathcal{D}$ and $G:\mathcal{D}\to\mathcal{E}$ are functors, then $(G\circ F)(1_x)=G(1_{F(x)})=1_{G(F(x))}$ and $(G\circ F)(g\circ f)=G(F(g)\circ F(f))=G(F(g))\circ G(F(f))$, so $G\circ F$ is a functor.
 
 ## Worked example
 
-How many functors are there from the discrete category on 3 objects to a discrete category with 3 objects in a check for Covariant functors?
+A covariant functor from the discrete category on $3$ objects to the discrete category on $4$ objects has $4^3=64$ choices. The number of covariant functors from a chain of $3$ elements to a chain of $4$ elements is $\binom{3+4-1}{3}=\binom{6}{3}=20$. The number of functors from the cyclic group $C_6$ to the cyclic group $C_9$ viewed as one-object categories is $\gcd(6,9)=3$.
 
-The answer is **27**. A discrete category has only identity morphisms, so a functor chooses one of the 3 target objects for each of the 3 source objects. That gives 3 to the 3 = 27 functors.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Covariant functors drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The forgetful functor from groups to sets is covariant, but the power-set construction $X\mapsto\mathcal{P}(X)$ is not covariant in the naive direct-image way for all functions: direct image preserves identity and unions, but direct image of a composition is the composite of direct images only in one order and inverse image is the contravariant construction. Mixing direct and inverse image breaks functoriality.
 
 ### Common mistake
 
-A common mistake in Covariant functors is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common error is to check only that $F$ sends morphisms to morphisms and forget the composition equation $F(g\circ f)=F(g)\circ F(f)$. For example, sending every object of a category to a fixed object and every morphism to a fixed nonidentity endomorphism of that object fails functoriality because identities must map to identities.
 
 ## Related concepts
 
-This lesson builds on Categories and composition and Exact functors. It provides the foundation for Contravariant functors, Faithful functors, Full functors, Essentially surjective functors, Natural transformations, Functor categories, Hom functors, Cones and categorical limits, Adjoint functors and Additive functors and abelian categories.
-
+This lesson builds on categories and composition. It leads to contravariant functors, natural transformations, functor categories and equivalence of categories.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Joint and conditional Shannon entropy: definitions and notation",
+    "label": "Joint entropy of a random pair",
+    "section": "Joint entropy of a random pair",
     "subgoals": [
-      "State the definitions and notation for Joint and conditional Shannon entropy",
-      "Identify the variables, constraints and hypotheses in Joint and conditional Shannon entropy",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Joint entropy of a random pair",
+      "Work through the derivation or bound in Joint entropy of a random pair",
+      "Apply Joint entropy of a random pair to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Joint and conditional Shannon entropy: core result",
+    "label": "Conditional entropy and the chain identity",
+    "section": "Conditional entropy and the chain identity",
     "subgoals": [
-      "Explain the central statement for Joint and conditional Shannon entropy in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Conditional entropy and the chain identity",
+      "Work through the derivation or bound in Conditional entropy and the chain identity",
+      "Apply Conditional entropy and the chain identity to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Joint and conditional Shannon entropy: worked patterns",
+    "label": "Joint tables and worked computations",
+    "section": "Joint tables and worked computations",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Joint and conditional Shannon entropy",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Joint tables and worked computations",
+      "Work through the derivation or bound in Joint tables and worked computations",
+      "Apply Joint tables and worked computations to a concrete finite instance"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Symplectic manifolds and nondegenerate two-forms: definitions and notation",
+    "label": "Skew-symmetric pairings and even dimension",
+    "section": "Skew-symmetric pairings and even dimension",
     "subgoals": [
-      "State the definitions and notation for Symplectic manifolds and nondegenerate two-forms",
-      "Identify the variables, constraints and hypotheses in Symplectic manifolds and nondegenerate two-forms",
-      "Write a finite instance using the notation"
+      "Evaluate the canonical symplectic two-form on pairs of phase-space tangent vectors",
+      "Verify skew-symmetry and nondegeneracy of a two-form matrix using its determinant",
+      "Determine phase-space dimension from configuration degrees of freedom"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Symplectic manifolds and nondegenerate two-forms: core result",
+    "label": "Closedness and the cotangent bundle prototype",
+    "section": "Closedness and the cotangent bundle prototype",
     "subgoals": [
-      "Explain the central statement for Symplectic manifolds and nondegenerate two-forms in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the exterior derivative of a two-form to test closedness",
+      "Derive the canonical symplectic form on a cotangent bundle from the tautological one-form",
+      "Track the symplectic sign convention between dq wedge dp and dp wedge dq"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Symplectic manifolds and nondegenerate two-forms: worked patterns",
+    "label": "Symplectic linear algebra and volume forms",
+    "section": "Symplectic linear algebra and volume forms",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Symplectic manifolds and nondegenerate two-forms",
-      "Identify a boundary case where a hypothesis fails"
+      "Construct a symplectic basis from a nondegenerate skew-symmetric form",
+      "Compute the Liouville volume form from the n-th exterior power of omega",
+      "Use de Rham cohomology obstruction to rule out symplectic structures on compact manifolds"
     ]
   }
 ]

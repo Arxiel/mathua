@@ -1,45 +1,39 @@
 # Banach-Alaoglu theorem
 
-The Banach-Alaoglu theorem states that the closed unit ball of a dual space is compact in the weak-star topology. This lesson develops Banach-Alaoglu theorem by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The Banach-Alaoglu theorem states that the closed unit ball of a dual space is compact in the weak-star topology. It converts pointwise boundedness into compactness without any separability or reflexivity assumption and is a cornerstone of variational existence arguments.
 
-## Banach-Alaoglu theorem: definitions and notation
+## Banach-Alaoglu theorem and its hypotheses
 
-The Banach-Alaoglu theorem states that the closed unit ball of a dual space is compact in the weak-star topology. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
-
-## Banach-Alaoglu theorem: core result
-
-The central claim for Banach-Alaoglu theorem is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Banach-Alaoglu theorem states that the closed unit ball of a dual space is compact in the weak-star topology. The proof below records the structural reason this works.
-
-## Banach-Alaoglu theorem: worked patterns
-
-Practice for Banach-Alaoglu theorem varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Banach-Alaoglu theorem: The Banach-Alaoglu theorem states that the closed unit ball of a dual space is compact in the weak-star topology.
+Let $X$ be a normed space over $\mathbb{R}$ or $\mathbb{C}$ and let $B_{X^*}=\{f\in X^*:\|f\|\le1\}$.
 
 ## Theorem
 
-Under the definitions of Banach-Alaoglu theorem, every finite instance satisfies the characterization summarized here: The Banach-Alaoglu theorem states that the closed unit ball of a dual space is compact in the weak-star topology.
+Then $B_{X^*}$ is compact in the weak-star topology $\sigma(X^*,X)$. More generally the ball $\{f:\|f\|\le M\}$ is weak-star compact for every $M\ge0$.
 
-## Proof
+### Proof sketch
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch:** map $f\in B_{X^*}$ to the tuple $(f(x))_{x\in X}$ in the product $P=\prod_{x\in X}\{z\in\mathbb{F}:|z|\le\|x\|\}$. Each factor is a compact closed disk or interval, so $P$ is compact by Tychonoff's theorem. The image is closed because it is defined by the linear identities $f(x+y)=f(x)+f(y)$ and $f(\lambda x)=\lambda f(x)$ and the norm bound. The map is a homeomorphism onto its image when $X^*$ carries the weak-star topology, because the weak-star topology is precisely the topology of coordinate evaluation. Hence $B_{X^*}$ is compact. Notice that no completeness of $X$ is needed and no separability is needed.
+
+## Weak-star compactness from Tychonoff
+
+The proof makes the quantifier structure of compactness explicit: for every open cover by weak-star open sets there is a finite subcover, equivalently every net in $B_{X^*}$ has a subnet converging weak-star to some $f\in B_{X^*}$. Compactness gives a **subnet**, not a subsequence; a subsequence exists only under additional metrizability or separability hypotheses such as separability of $X$. The finite-dimensional restriction is instructive: for $X=\mathbb{R}^n$ with the $\ell^1$ norm, $X^*=\ell^\infty$ is finite-dimensional and weak-star compactness of the dual ball is ordinary compactness of the cube $[-M,M]^n$.
 
 ## Worked example
 
-A finite band in Banach-Alaoglu theorem has mode indices from minus 13 through 13. How many indices are there?
+For $n=12$ the unit cube has $2^{12}=4096$ extreme points, and the radius $M=6$ cube has the same number.
 
-The answer is **27**. There are 13 negative indices, one zero index and 13 positive indices, giving 2 times 13 plus 1 = 27 indices.
+## Dual bounds and extreme points of finite-dimensional balls
+
+Before applying compactness, the elementary dual bound is useful: if $\|f\|\le M$ and $\|x\|\le R$ then $|f(x)|\le MR$. With $M=8$ and $R=25$ the guaranteed bound is $200$. For $x\in\ell^1_n$ with all $n$ coordinates equal to $a>0$, the dual norm of $\ell^1_n$ is the $\ell^\infty_n$ norm, so $\max_{|f(x)|\le M}|f(x)|=M\|x\|_1=Mna$. With $n=13$, $a=1$ and $M=12$ the maximum is $12\cdot13=156$. This calculation is the finite-dimensional shadow of the dual pairing $\langle f,x\rangle=f(x)$ and is a useful sanity check for dual norm computations.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Banach-Alaoglu theorem drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The closed unit ball of $\ell^2$ is not compact in the norm topology: the sequence $e_n$ has $\|e_n\|=1$ and $\|e_n-e_m\|_2=\sqrt2$ for $n\ne m$, so it has no norm-convergent subsequence. Banach-Alaoglu does not contradict this because it gives weak-star compactness of a dual ball, and the weak topology of a reflexive space is weaker than its norm topology. Claiming that Alaoglu gives norm compactness of the ball is false in every infinite-dimensional Banach space.
 
 ### Common mistake
 
-A common mistake in Banach-Alaoglu theorem is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Believing that compactness produces a convergent sequence rather than a convergent subnet, or applying Banach-Alaoglu to the unit ball of $X$ instead of the unit ball of $X^*$. The theorem is about the weak-star topology on a dual space and specifically about its closed balls.
 
 ## Related concepts
 
-This lesson builds on Weak-star topology and Tychonoff's theorem. It provides the foundation for Krein-Milman theorem and Reflexive Banach spaces.
+This lesson builds on Weak-star topology and Tychonoff compactness. It prepares Krein-Milman, reflexive spaces and existence results in variational analysis.

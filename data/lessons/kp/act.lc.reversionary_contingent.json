@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Reversionary annuities and contingent insurances: definitions and notation",
+    "label": "Reversionary annuity-due present value",
+    "section": "Reversionary annuity-due present value",
     "subgoals": [
-      "State the definitions and notation for Reversionary annuities and contingent insurances",
-      "Identify the variables, constraints and hypotheses in Reversionary annuities and contingent insurances",
-      "Write a finite instance using the notation"
+      "Derive $\\ddot a_{y|\\bar x}=\\ddot a_y-\\ddot a_{xy}$ from disjoint annuity cash flows",
+      "Evaluate a reversionary annuity-due for given survival probabilities and interest",
+      "Identify the beneficiary survival probability in the annuity symbols"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Reversionary annuities and contingent insurances: core result",
+    "label": "Contingent insurance while y survives",
+    "section": "Contingent insurance while y survives",
     "subgoals": [
-      "Explain the central statement for Reversionary annuities and contingent insurances in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Sum death-year paths to derive $q_xp_yv/(1-p_xp_yv)$",
+      "Compute a contingent insurance value for specified $p_x,p_y,i$",
+      "Explain why the extra $p_y$ factor enforces survival of the beneficiary"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Reversionary annuities and contingent insurances: worked patterns",
+    "label": "Contingent event probability before discounting",
+    "section": "Contingent event probability before discounting",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Reversionary annuities and contingent insurances",
-      "Identify a boundary case where a hypothesis fails"
+      "Drop discounting to get the contingent event probability $q_xp_y/(1-p_xp_y)$",
+      "Compare the discounted value with the undiscounted probability",
+      "Interpret ties and the end-of-year survival requirement"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Energy cascade and Kolmogorov scaling: definitions and notation",
+    "label": "Kolmogorov dissipation scales",
+    "section": "Kolmogorov dissipation scales",
     "subgoals": [
-      "State the definitions and notation for Energy cascade and Kolmogorov scaling",
-      "Identify the variables, constraints and hypotheses in Energy cascade and Kolmogorov scaling",
-      "Write a finite instance using the notation"
+      "Derive Kolmogorov length, time and velocity scales from dimensional analysis",
+      "Compute dissipation length from kinematic viscosity and dissipation rate",
+      "Explain why the dissipation-scale Reynolds number is order one"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Energy cascade and Kolmogorov scaling: core result",
+    "label": "Kolmogorov energy spectrum in the inertial range",
+    "section": "Kolmogorov energy spectrum in the inertial range",
     "subgoals": [
-      "Explain the central statement for Energy cascade and Kolmogorov scaling in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the five-thirds energy spectrum from inertial-range scaling",
+      "Compute E(k) from dissipation rate and wavenumber",
+      "Identify the inertial and dissipation ranges on a log-log spectrum"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Energy cascade and Kolmogorov scaling: worked patterns",
+    "label": "Kolmogorov velocity and time scales",
+    "section": "Kolmogorov velocity and time scales",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Energy cascade and Kolmogorov scaling",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute Kolmogorov velocity and time scales from viscosity and dissipation",
+      "Relate separation of large and small scales to Reynolds number",
+      "Explain why direct numerical simulation of high-Reynolds turbulence is costly"
     ]
   }
 ]

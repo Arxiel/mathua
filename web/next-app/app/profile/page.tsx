@@ -425,7 +425,7 @@ export default function ProfilePage() {
         <div id="profile-main" className="mx-auto w-full max-w-[820px] min-w-0 px-4 sm:px-6 py-8 sm:py-12 overflow-x-hidden">
           <div className="min-w-0">
         <WrappedReadyNotice year={wrappedFeaturedYear} variant="card" />
-        {/* One header: identity, XP, where you are, and the small actions folded onto it so they
+        {/* One header: identity, XP, where you are and the small actions folded onto it so they
             do not each become their own block. */}
         <ProfileHeader
           name={user.name}

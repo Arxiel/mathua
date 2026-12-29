@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Individual risk model for fixed portfolios: definitions and notation",
+    "label": "Mean aggregate loss for homogeneous individual risks",
+    "section": "Mean aggregate loss for homogeneous individual risks",
     "subgoals": [
-      "State the definitions and notation for Individual risk model for fixed portfolios",
-      "Identify the variables, constraints and hypotheses in Individual risk model for fixed portfolios",
-      "Write a finite instance using the notation"
+      "Write $S=c\\sum I_i$ and compute $\\mathrm{E}[S]=ncq$",
+      "Compute expected loss for a homogeneous fixed portfolio",
+      "Contrast the fixed portfolio size with a Poisson collective model"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Individual risk model for fixed portfolios: core result",
+    "label": "Variance of homogeneous individual risk aggregate",
+    "section": "Variance of homogeneous individual risk aggregate",
     "subgoals": [
-      "Explain the central statement for Individual risk model for fixed portfolios in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive $\\operatorname{Var}(S)=nq(1-q)c^2$ from Bernoulli indicators",
+      "Compute variance and standard deviation for a homogeneous portfolio",
+      "Explain why independence is needed for variance additivity"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Individual risk model for fixed portfolios: worked patterns",
+    "label": "Expected loss for two heterogeneous risk classes",
+    "section": "Expected loss for two heterogeneous risk classes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Individual risk model for fixed portfolios",
-      "Identify a boundary case where a hypothesis fails"
+      "Add expected losses across heterogeneous risk classes",
+      "Compute expected aggregate loss from two class descriptions",
+      "Identify the limitation of mean-only formulas when classes are correlated"
     ]
   }
 ]

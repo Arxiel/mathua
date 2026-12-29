@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Hodgkin-Huxley conductance model of action potentials: definitions and notation",
+    "label": "Hodgkin-Huxley conductance model",
+    "section": "Hodgkin-Huxley conductance model",
     "subgoals": [
-      "State the definitions and notation for Hodgkin-Huxley conductance model of action potentials",
-      "Identify the variables, constraints and hypotheses in Hodgkin-Huxley conductance model of action potentials",
-      "Write a finite instance using the notation"
+      "Write the Hodgkin-Huxley membrane current balance and conductance terms",
+      "Explain the roles of sodium activation m, inactivation h and potassium activation n",
+      "Explain why sodium current is transient while potassium current is delayed"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Hodgkin-Huxley conductance model of action potentials: core result",
+    "label": "Gating variables and steady-state activation",
+    "section": "Gating variables and steady-state activation",
     "subgoals": [
-      "Explain the central statement for Hodgkin-Huxley conductance model of action potentials in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Solve du/dt=alpha(1-u)-beta u for steady state u_inf=alpha/(alpha+beta)",
+      "Derive the time constant tau=1/(alpha+beta)",
+      "Predict how opening and closing rates shift steady activation"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Hodgkin-Huxley conductance model of action potentials: worked patterns",
+    "label": "Sodium current and gating time constant",
+    "section": "Sodium current and gating time constant",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Hodgkin-Huxley conductance model of action potentials",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate sodium current gmax m^3 (V-E_Na)",
+      "Explain why the cubic power makes activation steep",
+      "Compute steady activation and time constant from alpha and beta"
     ]
   }
 ]

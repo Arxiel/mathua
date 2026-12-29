@@ -48,7 +48,7 @@ Eighteen questions tested the wrong thing, answered from the stem or were always
 18. `precalc.conic.parametric` KP3 asked which conic the equations describe, which is
     meaning-phrasing rather than a numeric computation. It now asks for \(x\) at \(t=\pi\).
 
-All eighteen were replaced with concrete values, conditions that can fail, or uniquely determined
+All eighteen were replaced with concrete values, conditions that can fail or uniquely determined
 coefficients. Exercises that remained theorem-shaped were given a computational or counterexample
 family.
 
@@ -123,7 +123,7 @@ partition algorithm.
 
 Wave 9 finished precalculus at 81, calc1 at 114, calc2 at 97, fractions at 67 and machine learning
 at 67. It added fifty concepts: 23 precalculus, 14 calc1, 8 calc2, 3 fractions and 2 machine
-learning. Courses are `pc`, `calc1`, `calc2`, `pa` with grade 6, and `ml`.
+learning. Courses are `pc`, `calc1`, `calc2`, `pa` with grade 6 and `ml`.
 
 Precalculus, calc1, calc2 and machine learning are not learner domains, so they add no solution
 schemas. The three fractions concepts are in a learner domain, and each has an authored schema.

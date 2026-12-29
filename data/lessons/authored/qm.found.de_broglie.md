@@ -1,45 +1,46 @@
 # de Broglie matter waves and electron diffraction
 
-Every particle carries a matter wavelength inversely proportional to momentum, producing interference fringes in double-slit and crystal diffraction experiments. This lesson develops de Broglie matter waves and electron diffraction by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Because electromagnetic waves carry particle-like energy $E = hf$ and momentum $p = h/\lambda$, Louis de Broglie proposed in 1924 that material particles—electrons, neutrons and atoms—symmetrically carry wave properties with wavelength $\lambda = h/p$. Three years later Davisson and Germer observed Bragg diffraction peaks from low-energy electrons scattering off nickel while G. P. Thomson recorded electron diffraction rings through gold foil. Matter-wave diffraction now powers picometer-resolution electron microscopes and molecular interferometry.
 
-## de Broglie matter waves and electron diffraction: definitions and notation
+## de Broglie wavelength and momentum
 
-Every particle carries a matter wavelength inversely proportional to momentum, producing interference fringes in double-slit and crystal diffraction experiments. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Every particle of momentum magnitude $p$ carries wavelength $\lambda = h/p$ and wavenumber $k = p/\hbar$. Nonrelativistically ($K = p^2/(2m)$), $\lambda = h/\sqrt{2mK}$; at fixed kinetic energy, heavier particles have shorter wavelengths.
 
-## de Broglie matter waves and electron diffraction: core result
+## Accelerating voltage and electron wavelength
 
-The central claim for de Broglie matter waves and electron diffraction is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Every particle carries a matter wavelength inversely proportional to momentum, producing interference fringes in double-slit and crystal diffraction experiments. The derivation below records the structural reason this works.
+An electron accelerated from rest across voltage $V$ gains kinetic energy $K = eV$ (for $eV \ll m_e c^2 = 511\,\mathrm{keV}$), giving $\lambda = h/\sqrt{2 m_e e V} \approx 1.226\,\mathrm{nm}/\sqrt{V/\mathrm{V}}$. Even $V = 100\,\mathrm{V}$ produces $\lambda \approx 0.123\,\mathrm{nm}$, comparable to crystal spacings.
 
-## de Broglie matter waves and electron diffraction: worked patterns
+## Bragg crystal diffraction of matter waves
 
-Practice for de Broglie matter waves and electron diffraction varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Matter waves of wavelength $\lambda$ striking crystal planes spaced by $d$ at grazing angle $\theta$ (measured from the planes) interfere constructively when $2d\sin\theta = n\lambda$ ($n = 1, 2, 3, \dots$), verifying $\lambda \propto V^{-1/2}$ directly.
 
 ## Definition
 
-de Broglie matter waves and electron diffraction: Every particle carries a matter wavelength inversely proportional to momentum, producing interference fringes in double-slit and crystal diffraction experiments.
-
-## Theorem
-
-Under the definitions of de Broglie matter waves and electron diffraction, every finite instance satisfies the characterization summarized here: Every particle carries a matter wavelength inversely proportional to momentum, producing interference fringes in double-slit and crystal diffraction experiments.
+For particle mass $m > 0$ ($\mathrm{kg}$) and momentum magnitude $p > 0$ ($\mathrm{kg\cdot m/s}$, dimension $M L T^{-1}$), with $\hbar = h/(2\pi) = 1.0546 \times 10^{-34}\,\mathrm{J\cdot s}$, the de Broglie wavelength ($\mathrm{m}$, dimension $L$) and wavenumber ($\mathrm{rad/m}$) are
+$$\lambda = \frac{h}{p}, \qquad k = \frac{p}{\hbar}, \qquad \lambda_{\text{NR}} = \frac{h}{\sqrt{2 m K}}, \qquad 2 d \sin\theta = n\lambda \quad (n \in \mathbb{Z}^+).$$
+Relativistically, $p = \sqrt{K^2 + 2 K m c^2}/c$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Four-momentum $P^\mu = (E/c, \mathbf{p})$ and four-wavevector $K^\mu = (\omega/c, \mathbf{k})$ both transform as Lorentz four-vectors. Since $E = \hbar\omega$ equates their time components for quanta, Lorentz covariance across all inertial frames demands $P^\mu = \hbar K^\mu$, fixing $\mathbf{p} = \hbar\mathbf{k}$ and $\lambda = 2\pi/k = h/p$.
+
+For parallel crystal planes spaced by $d$ at grazing angle $\theta$, reflection from the deeper plane adds path length $d\sin\theta$ on entry and $d\sin\theta$ on exit. Setting total path difference $2d\sin\theta = n\lambda$ yields Bragg's law.
 
 ## Worked example
 
-A quantitative rule for de Broglie matter waves and electron diffraction has value 7 times a parameter plus 10. What is the value when the parameter equals 13?
+Electrons accelerate across $V = 144\,\mathrm{V}$ onto a crystal with plane spacing $d = 0.204\,\mathrm{nm}$. Using $h/\sqrt{2 m_e e} = 1.224\,\mathrm{nm\cdot V^{1/2}}$, find $\lambda$ and the first-order Bragg grazing angle $\theta_1$.
 
-The answer is **101**. Substitute the parameter value 13: 7 times 13 plus 10 = 101.
+1. Wavelength: $\lambda = 1.224/\sqrt{144} = 1.224/12 = 0.102\,\mathrm{nm}$. Unit check: $(\mathrm{nm\cdot V^{1/2}})/\mathrm{V^{1/2}} = \mathrm{nm}$; $144\,\mathrm{eV} \ll 511\,\mathrm{keV}$ confirms nonrelativistic validity.
+2. First-order angle ($n = 1$): $\sin\theta_1 = \lambda/(2d) = 0.102/0.408 = 0.25 \implies \theta_1 \approx 14.48^\circ$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of de Broglie matter waves and electron diffraction drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+For macroscopic bodies ($m \sim 1\,\mathrm{kg}, v \sim 1\,\mathrm{m/s}$), $\lambda = h/(mv) \sim 10^{-34}\,\mathrm{m}$ renders diffraction unobservable and restores classical trajectories. When $eV$ approaches $511\,\mathrm{keV}$ (high-voltage electron microscopes), nonrelativistic $h/\sqrt{2m_e eV}$ overestimates $\lambda$ and the relativistic momentum must be used.
 
 ### Common mistake
 
-A common mistake in de Broglie matter waves and electron diffraction is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Common errors include applying the massless photon relation $\lambda = hc/E$ to massive electrons or measuring the Bragg angle $\theta$ from the surface normal instead of the crystal planes (which replaces $\sin\theta$ with $\cos\theta$).
 
 ## Related concepts
 
-This lesson builds on Compton scattering and photon momentum and Coherence and Young's double-slit interference. It provides the foundation for Gaussian wave packets and dispersion.
+This lesson builds on Compton scattering and photon momentum and Coherence and Young's double-slit interference. It leads directly to Gaussian wave packets and dispersion.

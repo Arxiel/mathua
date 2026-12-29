@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Certainty equivalents and portfolio choice: definitions and notation",
+    "label": "Definitions of certainty equivalent and risk premium",
+    "section": "Certainty equivalents and portfolio choice: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Certainty equivalents and portfolio choice",
-      "Identify the variables, constraints and hypotheses in Certainty equivalents and portfolio choice",
-      "Write a finite instance using the notation"
+      "Define certainty equivalent as the certain wealth giving the same expected utility as a gamble",
+      "Define risk premium as expected value minus certainty equivalent and state its sign for concave utility",
+      "Write the log and mean-variance certainty-equivalent formulas with their domain conditions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Certainty equivalents and portfolio choice: core result",
+    "label": "Inversion and Jensen derivation",
+    "section": "Certainty equivalents and portfolio choice: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Certainty equivalents and portfolio choice in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Invert expected log utility to derive the geometric-mean certainty equivalent for two outcomes",
+      "Read the mean-variance certainty equivalent directly from the quadratic utility expression",
+      "Use Jensen's inequality to prove certainty equivalent lies below expected value for risk-averse utility"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Certainty equivalents and portfolio choice: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Certainty equivalents and portfolio choice: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Certainty equivalents and portfolio choice",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute log certainty equivalent and risk premium for a two-outcome gamble",
+      "Compute mean-variance certainty equivalent with volatility converted to decimal units",
+      "Compare a certain payoff with a higher-mean gamble whose certainty equivalent is lower"
     ]
   }
 ]

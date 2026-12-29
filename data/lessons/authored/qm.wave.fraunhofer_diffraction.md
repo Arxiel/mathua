@@ -1,45 +1,48 @@
 # Single-slit and grating Fraunhofer diffraction
 
-Far-field Fraunhofer diffraction patterns equal the squared Fourier transform of the aperture transmission function, sharpening maxima as slit count grows. This lesson develops Single-slit and grating Fraunhofer diffraction by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Whenever a wavefront passes through a finite aperture, Huygens-Fresnel secondary wavelets spread around the edges and interfere. In the Fraunhofer (far-field) limit $L \gg a^2/\lambda$ for aperture width $a$, the far-field screen amplitude is the spatial Fourier transform of the aperture transmission function. Single-slit diffraction explains why narrower apertures spread waves wider and modulates double-slit fringes, while multi-slit diffraction gratings disperse wavelengths with high chromatic resolving power for atomic spectroscopy.
 
-## Single-slit and grating Fraunhofer diffraction: definitions and notation
+## Single-slit diffraction minima and central width
 
-Far-field Fraunhofer diffraction patterns equal the squared Fourier transform of the aperture transmission function, sharpening maxima as slit count grows. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Pairing strips separated by $a/2$ across a slit of width $a$ shows complete cancellation whenever $a\sin\theta = m\lambda$ ($m = \pm 1, \pm 2, \dots$; $m = 0$ is the central peak). The central bright lobe has twice the width of secondary lobes, spanning $W = 2\lambda L/a$ at small angles.
 
-## Single-slit and grating Fraunhofer diffraction: core result
+## Single-slit Fraunhofer intensity profile
 
-The central claim for Single-slit and grating Fraunhofer diffraction is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Far-field Fraunhofer diffraction patterns equal the squared Fourier transform of the aperture transmission function, sharpening maxima as slit count grows. The derivation below records the structural reason this works.
+Integrating wavelets across $[-a/2, a/2]$ yields $I(\theta) = I_0(\sin\beta/\beta)^2$ with $\beta = (\pi a\sin\theta)/\lambda$. Because the first side peak near $\beta \approx 1.43\pi$ reaches only $4.7\%$ of $I_0$, most power stays inside the central peak.
 
-## Single-slit and grating Fraunhofer diffraction: worked patterns
+## Diffraction gratings and chromatic resolving power
 
-Practice for Single-slit and grating Fraunhofer diffraction varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+An $N$-slit grating of period $d$ produces sharp principal maxima at $d\sin\theta = m\lambda$ ($m \in \mathbb{Z}$) with peak intensity $N^2 I_1$. Because the adjacent zero lies at phase shift $\pi/N$, the chromatic resolving power in order $m$ is $R = \lambda/\Delta\lambda = m N$.
 
 ## Definition
 
-Single-slit and grating Fraunhofer diffraction: Far-field Fraunhofer diffraction patterns equal the squared Fourier transform of the aperture transmission function, sharpening maxima as slit count grows.
-
-## Theorem
-
-Under the definitions of Single-slit and grating Fraunhofer diffraction, every finite instance satisfies the characterization summarized here: Far-field Fraunhofer diffraction patterns equal the squared Fourier transform of the aperture transmission function, sharpening maxima as slit count grows.
+For slit width $a > 0$ ($\mathrm{m}$), grating spacing $d > 0$ ($\mathrm{m}$), illuminated slit count $N \ge 2$ and wavelength $\lambda > 0$ ($\mathrm{m}$, dimension $L$), define $\beta = (\pi a\sin\theta)/\lambda$ ($\mathrm{rad}$). In the Fraunhofer regime $L \gg a^2/\lambda$:
+$$I_{\text{slit}}(\theta) = I_0\left(\frac{\sin\beta}{\beta}\right)^2, \qquad a\sin\theta_m = m\lambda \quad (m \in \mathbb{Z}\setminus\{0\}),$$
+$$d\sin\theta_m = m\lambda \quad (\text{grating maxima}), \qquad R = \frac{\lambda}{\Delta\lambda} = m N.$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Integrating uniform amplitude $E_0/a$ over $u \in [-a/2, a/2]$ with phase $-k u\sin\theta$ yields
+$$E(\theta) = \frac{E_0}{a}\int_{-a/2}^{a/2} e^{-i k u\sin\theta}\,\mathrm{d}u = E_0\frac{\sin\beta}{\beta}, \qquad \beta = \frac{\pi a\sin\theta}{\lambda}.$$
+Thus $I(\theta) = I_0(\sin\beta/\beta)^2$ vanishes at $a\sin\theta = m\lambda$ ($m \neq 0$). For $N$ slits spaced by $d$, geometric summation multiplies $I_{\text{slit}}$ by $(\sin N\alpha/\sin\alpha)^2$ ($\alpha = \pi d\sin\theta/\lambda$); matching first zero width $\Delta\alpha = \pi/N$ to order-$m$ dispersion gives $R = mN$.
 
 ## Worked example
 
-A finite energy count for Single-slit and grating Fraunhofer diffraction adds the squares of the first 12 positive integers. What is the total?
+A grating has $500\,\text{lines/mm}$ illuminated across $4.0\,\mathrm{mm}$ by normal-incidence light ($\lambda = 600\,\mathrm{nm}$). Find $d$, $\theta_1$, $m_{\max}$ and third-order $R$.
 
-The answer is **650**. The sum of the first 12 squares is 12 times 12 plus 1 times twice 12 plus 1 divided by 6 = 650.
+1. Spacing $d = 1\,\mathrm{mm}/500 = 2000\,\mathrm{nm}$; slit count $N = 4.0 \times 500 = 2000$.
+2. First order: $\sin\theta_1 = \lambda/d = 600/2000 = 0.30 \implies \theta_1 \approx 17.46^\circ$.
+3. Max order: $m_{\max} = \lfloor 2000/600 \rfloor = 3$.
+4. Resolving power: $R = 3 \times 2000 = 6000$, resolving $\Delta\lambda = 600/6000 = 0.10\,\mathrm{nm}$. Unit check: dimensionless $R$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Single-slit and grating Fraunhofer diffraction drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+When $a \gg \lambda$, $\theta_1 \approx \lambda/a \to 0$ recovers the sharp geometric shadow. When $a \le \lambda$, no dark minima exist and light spreads over the full forward hemisphere. At near distances $L \lesssim a^2/\lambda$ (Fresnel diffraction), quadratic phase terms break the simple Fourier-transform formula.
 
 ### Common mistake
 
-A common mistake in Single-slit and grating Fraunhofer diffraction is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often mistake the single-slit minimum equation $a\sin\theta = m\lambda$ ($m \neq 0$) for bright fringes because it mirrors the grating maximum formula $d\sin\theta = m\lambda$. Single-slit integer multiples locate dark zeros whereas grating integer multiples locate bright principal peaks.
 
 ## Related concepts
 
-This lesson builds on Coherence and Young's double-slit interference and Fourier transforms and ODEs. It provides the foundation for Circular apertures and the Rayleigh resolution criterion.
+This lesson builds on Coherence and Young's double-slit interference and Fourier transforms and ODEs. It leads directly to Circular apertures and the Rayleigh resolution criterion.

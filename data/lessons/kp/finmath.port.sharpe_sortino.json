@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Sharpe ratio, Sortino ratio and information ratio: definitions and notation",
+    "label": "Definitions and ratio domains",
+    "section": "Sharpe, Sortino and information ratios: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Sharpe ratio, Sortino ratio and information ratio",
-      "Identify the variables, constraints and hypotheses in Sharpe ratio, Sortino ratio and information ratio",
-      "Write a finite instance using the notation"
+      "Define the Sharpe, Sortino and information ratios with their return, benchmark and risk denominators",
+      "State the positive-denominator requirements and the zero-tracking-error edge case",
+      "Identify the difference between total volatility, downside deviation and tracking error"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Sharpe ratio, Sortino ratio and information ratio: core result",
+    "label": "Slope and scaling derivation",
+    "section": "Sharpe, Sortino and information ratios: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Sharpe ratio, Sortino ratio and information ratio in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Interpret the Sharpe ratio as the slope of the capital allocation line from the risk-free point",
+      "Explain how downside deviation replaces total volatility while counting only below-target outcomes",
+      "Show why leverage scales numerator and denominator together and leaves the ratios unchanged"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Sharpe ratio, Sortino ratio and information ratio: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Sharpe, Sortino and information ratios: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Sharpe ratio, Sortino ratio and information ratio",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute Sharpe, Sortino and information ratios from a common set of portfolio statistics",
+      "Check zero excess return and zero tracking error boundary behavior",
+      "Compare Sharpe and Sortino rankings for two strategies with different downside profiles"
     ]
   }
 ]

@@ -8,7 +8,7 @@ Copy for the launch week. Keep the claims to what the product does today. Email 
 
 **One line:** Mathua is an open-source adaptive math learning engine with a checked prerequisite graph, generated problems and spaced review.
 
-**One paragraph:** Mathua teaches mathematics as a graph of 3,030 atomic concepts across 25 domains. New material stays locked until its prerequisites are mastered, mastery is judged on evidence from the last six attempts, and FSRS-6 brings mastered material back before it decays. It is written in Go with a Next.js frontend, runs on SQLite or Postgres and is MIT licensed.
+**One paragraph:** Mathua teaches mathematics as a graph of 3,030 atomic concepts across 25 domains. New material stays locked until its prerequisites are mastered; mastery is judged on evidence from the last six attempts; FSRS-6 brings mastered material back before it decays. It is written in Go with a Next.js frontend, runs on SQLite or Postgres and is MIT licensed.
 
 ## Show HN
 
@@ -20,7 +20,7 @@ Show HN: Mathua – open-source adaptive math learning engine
 
 Hi HN,
 
-Mathua is an open-source adaptive math learning engine. It covers 3,030 concepts from arithmetic through real analysis and optimization, and it refuses to show new material until the prerequisites are actually mastered.
+Mathua is an open-source adaptive math learning engine. It covers 3,030 concepts from arithmetic through real analysis and optimization, while it refuses to show new material until the prerequisites are actually mastered.
 
 The parts I think are interesting:
 
@@ -41,7 +41,7 @@ I built an open-source math app that will not let you move on until you have act
 
 **Body**
 
-Most math apps let you click Next. Mathua does not. It treats mathematics as a graph of 3,030 concepts, and new material stays locked until the prerequisite is mastered.
+Most math apps let you click Next. Mathua does not. It treats mathematics as a graph of 3,030 concepts. New material stays locked until the prerequisite is mastered.
 
 A few things that make it different:
 
@@ -82,7 +82,7 @@ I would appreciate a review of the storage and scheduler design and any advice o
 
 Most math apps let you click Next. Mathua does not.
 
-It is an open-source adaptive math engine with a checked prerequisite graph. It covers 3,030 concepts across 25 domains, and new material stays locked until the prerequisite is mastered.
+It is an open-source adaptive math engine with a checked prerequisite graph. It covers 3,030 concepts across 25 domains. New material stays locked until the prerequisite is mastered.
 
 mathua.com
 
@@ -94,7 +94,7 @@ The engine reads your last six attempts and scores accuracy, difficulty, variety
 
 **Post 3**
 
-Every problem is generated, not pulled from a bank. The same concept gives you a different question every time, and the tests recompute every answer.
+Every problem is generated, not pulled from a bank. The same concept gives you a different question every time; the tests recompute every answer.
 
 **Post 4**
 
@@ -129,17 +129,17 @@ Mathua Plus adds:
 - Bring your own AI key: connect a provider in Settings and switch models across Course Mapper, Reasoning Lab and the assistant.
 - MCP connections: connect https://mathua.com/api/mcp to supported AI tools over OAuth 2.1 or a read-only personal access token.
 
-Open-source contributors with merged work receive complimentary Mathua Plus access when they sign in with GitHub, along with an optional Contributor badge that can be hidden at any time in Settings. Review, study, milestone and inactivity reminders appear in-app, and email reminders are on by default for verified addresses.
+Open-source contributors with merged work receive complimentary Mathua Plus access when they sign in with GitHub, along with an optional Contributor badge that can be hidden at any time in Settings. Review, study, milestone and inactivity reminders appear in-app. Email reminders are on by default for verified addresses.
 
 The hosted site is at mathua.com. If you find a question that is wrong, use the report button. If you want to help, the repository has good first issues.
 
-The [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1) tracks 25 domain hubs and 32 views. Wave 1 covers 480 concepts as 960 paired lesson and problem-generator tasks across `probability_theory`, `linear_algebra`, `calc1` and `real_analysis` (120 concepts each). Each task links its partner and domain hub and includes the exact lesson or generator path, 3-KP sections and audit evidence. The Wave 1 board reopened on 21 December 2026. The 935 task issues and 25 domain hub issues closed as not planned are open again, while the 25 `real_analysis` problem tasks #1451 through #1475 remain closed as completed. No task is recorded as human peer reviewed. Automated review records for `calc.deriv.error_prop` and `calc.deriv.optimization` are marked `not reviewed` by a human. The peer review rubric in `docs/mathua-domains.md` remains the standard, and human mathematical review is required. Look for `good first issue` and `reward:contributor` tasks; merged reviewed work can qualify for Contributor status and complimentary Plus. If you teach or know a domain, ask to review a concept.
+The [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1) tracks 25 domain hubs and 32 views. Wave 1 covers 480 concepts as 960 paired lesson and problem-generator tasks across `probability_theory`, `linear_algebra`, `calc1` and `real_analysis` (120 concepts each). Each task links its partner and domain hub and includes the exact lesson or generator path, 3-KP sections and audit evidence. The Wave 1 board reopened on 21 December 2026. The 935 task issues and 25 domain hub issues closed as not planned are open again, while the 25 `real_analysis` problem tasks #1451 through #1475 remain closed as completed. No task is recorded as human peer reviewed. Automated review records for `calc.deriv.error_prop` and `calc.deriv.optimization` are marked `not reviewed` by a human. The peer review rubric in `docs/mathua-domains.md` remains the standard; human mathematical review is required. Look for `good first issue` and `reward:contributor` tasks; merged reviewed work can qualify for Contributor status and complimentary Plus. If you teach or know a domain, ask to review a concept.
 
 ## In-app announcement (draft, not published)
 
 **Title:** Mathua Domains Wave 1 is open for contributors
 
-**Body:** Wave 1 of Mathua Domains reopened on 21 December 2026 with 935 open task issues across 480 concepts in `probability_theory`, `linear_algebra`, `calc1` and `real_analysis` (120 concepts per domain). The 25 domain hub issues are open again, and the 25 `real_analysis` problem tasks #1451 through #1475 remain closed as completed. Each task links its domain hub and paired partner and carries the lesson or generator path, 3-KP sections and audit evidence. No task is recorded as human peer reviewed yet. Pick a `good first issue` or `reward:contributor` task from the [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1), follow the peer review rubric in `docs/mathua-domains.md` and include the Verification Note in your PR. Merged reviewed work can qualify for Contributor status and complimentary Mathua Plus. If you teach or know a domain, ask to review a task. This announcement is ready to publish from the admin announcements screen after owner approval; the seeding script does not publish it.
+**Body:** Wave 1 of Mathua Domains reopened on 21 December 2026 with 935 open task issues across 480 concepts in `probability_theory`, `linear_algebra`, `calc1` and `real_analysis` (120 concepts per domain). The 25 domain hub issues are open again. The 25 `real_analysis` problem tasks #1451 through #1475 remain closed as completed. Each task links its domain hub and paired partner and carries the lesson or generator path, 3-KP sections and audit evidence. No task is recorded as human peer reviewed yet. Pick a `good first issue` or `reward:contributor` task from the [Mathua Domains Project](https://github.com/orgs/mathua-com/projects/1), follow the peer review rubric in `docs/mathua-domains.md` and include the Verification Note in your PR. Merged reviewed work can qualify for Contributor status and complimentary Mathua Plus. If you teach or know a domain, ask to review a task. This announcement is ready to publish from the admin announcements screen after owner approval; the seeding script does not publish it.
 
 ## Replies to common questions
 

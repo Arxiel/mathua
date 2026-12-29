@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Allee effect and extinction thresholds: definitions and notation",
+    "label": "Strong Allee growth model",
+    "section": "Strong Allee growth model",
     "subgoals": [
-      "State the definitions and notation for Allee effect and extinction thresholds",
-      "Identify the variables, constraints and hypotheses in Allee effect and extinction thresholds",
-      "Write a finite instance using the notation"
+      "Write the strong Allee growth model and list its three equilibria",
+      "Determine the sign of dN/dt on each interval between equilibria",
+      "Explain why A is an unstable separatrix"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Allee effect and extinction thresholds: core result",
+    "label": "Extinction threshold and basins of attraction",
+    "section": "Extinction threshold and basins of attraction",
     "subgoals": [
-      "Explain the central statement for Allee effect and extinction thresholds in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Linearize the strong Allee equation at 0, A and K",
+      "Classify each equilibrium as stable or unstable",
+      "Use the sign chart to identify extinction and persistence basins"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Allee effect and extinction thresholds: worked patterns",
+    "label": "Maximum growth density and weak Allee effect",
+    "section": "Maximum growth density and weak Allee effect",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Allee effect and extinction thresholds",
-      "Identify a boundary case where a hypothesis fails"
+      "Differentiate total growth to find the density of maximal recruitment",
+      "Distinguish strong from weak Allee effects by the sign near zero",
+      "Compare the low-density per-capita growth with the logistic case"
     ]
   }
 ]

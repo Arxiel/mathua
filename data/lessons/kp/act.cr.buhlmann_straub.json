@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Buhlmann-Straub exposure-weighted credibility: definitions and notation",
+    "label": "Exposure-weighted credibility factor",
+    "section": "Exposure-weighted credibility factor",
     "subgoals": [
-      "State the definitions and notation for Buhlmann-Straub exposure-weighted credibility",
-      "Identify the variables, constraints and hypotheses in Buhlmann-Straub exposure-weighted credibility",
-      "Write a finite instance using the notation"
+      "Write $Z=m/(m+k)$ and compute the exposure-weighted credibility factor",
+      "Compare factors for two different exposures with the same $k$",
+      "Explain why exposure acts as precision in the weight"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Buhlmann-Straub exposure-weighted credibility: core result",
+    "label": "Buhlmann-Straub credibility estimate",
+    "section": "Buhlmann-Straub credibility estimate",
     "subgoals": [
-      "Explain the central statement for Buhlmann-Straub exposure-weighted credibility in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Form the Buhlmann-Straub estimate $Z\\bar X+(1-Z)\\mu$",
+      "Compute an estimate from exposure, structural parameter and means",
+      "Check the limiting behavior as exposure grows or shrinks"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Buhlmann-Straub exposure-weighted credibility: worked patterns",
+    "label": "Aggregated exposure credibility weight",
+    "section": "Aggregated exposure credibility weight",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Buhlmann-Straub exposure-weighted credibility",
-      "Identify a boundary case where a hypothesis fails"
+      "Combine exposures across groups sharing a risk parameter",
+      "Compute $(m_1+m_2)/(m_1+m_2+k)$",
+      "Identify when combining groups is invalid because risk parameters differ"
     ]
   }
 ]

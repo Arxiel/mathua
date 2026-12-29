@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Ordinals and well-ordering: definitions and notation",
+    "label": "Von Neumann ordinals and transitive sets",
+    "section": "Von Neumann ordinals and transitive sets",
     "subgoals": [
-      "State the definitions and domain for Ordinals and well-ordering",
-      "Identify every hypothesis and quantifier in Ordinals and well-ordering",
-      "Write a finite instance using the notation"
+      "Check transitivity and well-ordering by membership for a candidate von Neumann ordinal",
+      "Build successor ordinals n+1=n union {n} from the empty set and verify the first finite ordinals",
+      "Prove that membership linearly orders any two ordinals and that every nonempty class of ordinals has a least element"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Ordinals and well-ordering: core result",
+    "label": "Finite and transfinite ordinal arithmetic",
+    "section": "Finite and transfinite ordinal arithmetic",
     "subgoals": [
-      "Explain the central statement for Ordinals and well-ordering in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate finite ordinal addition and multiplication by the recursion on the right argument",
+      "Compare alpha plus beta with beta plus alpha at omega and identify the noncommutativity",
+      "Evaluate a limit supremum such as omega plus one and omega times two from the recursive definitions"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Ordinals and well-ordering: worked patterns",
+    "label": "Cantor normal form and limit ordinals",
+    "section": "Cantor normal form and limit ordinals",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Ordinals and well-ordering",
-      "Identify a boundary case where a hypothesis fails"
+      "Write an ordinal in Cantor normal form and order its terms by decreasing exponents",
+      "Identify successor and limit ordinals and compute the supremum of a cofinal sequence",
+      "Explain the tower definition of epsilon-zero and why limit steps cannot be reached by successor iteration"
     ]
   }
 ]

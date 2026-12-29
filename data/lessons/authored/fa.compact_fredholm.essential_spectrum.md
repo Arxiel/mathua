@@ -1,45 +1,39 @@
 # Essential spectrum
 
-The essential spectrum is the part of the spectrum that survives perturbation by compact operators, determined by Fredholm properties of shifted operators. This lesson develops Essential spectrum by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The essential spectrum records the part of the spectrum stable under compact perturbations. For bounded operators on Hilbert spaces it is the complement of the Fredholm domain, and for normal or self-adjoint operators it is detected by Weyl sequences of orthonormal vectors.
 
-## Essential spectrum: definitions and notation
+## Essential spectrum via Weyl sequences
 
-The essential spectrum is the part of the spectrum that survives perturbation by compact operators, determined by Fredholm properties of shifted operators. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
-
-## Essential spectrum: core result
-
-The central claim for Essential spectrum is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The essential spectrum is the part of the spectrum that survives perturbation by compact operators, determined by Fredholm properties of shifted operators. The proof below records the structural reason this works.
-
-## Essential spectrum: worked patterns
-
-Practice for Essential spectrum varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Essential spectrum: The essential spectrum is the part of the spectrum that survives perturbation by compact operators, determined by Fredholm properties of shifted operators.
+Let $H$ be a Hilbert space and $T\in B(H)$. For self-adjoint or normal $T$, a scalar $\lambda$ belongs to the essential spectrum $\sigma_{\mathrm{ess}}(T)$ iff there exists a Weyl sequence: a sequence $(x_n)$ in $H$ with $\|x_n\|=1$, $x_n\rightharpoonup0$ weakly and $\|(T-\lambda I)x_n\|\to0$. For a general bounded operator one defines the essential spectrum as the complement of the Fredholm domain, $\sigma_{\mathrm{ess}}(T)=\{\lambda\in\mathbb{C}:T-\lambda I\text{ is not Fredholm}\}$; for normal and self-adjoint operators the two descriptions agree.
 
 ## Theorem
 
-Under the definitions of Essential spectrum, every finite instance satisfies the characterization summarized here: The essential spectrum is the part of the spectrum that survives perturbation by compact operators, determined by Fredholm properties of shifted operators.
+The essential spectrum is invariant under compact perturbations: $\sigma_{\mathrm{ess}}(T+K)=\sigma_{\mathrm{ess}}(T)$ for every compact $K$.
 
-## Proof
+### Proof sketch
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch:** Atkinson's theorem makes Fredholmness equivalent to invertibility in the Calkin algebra $B(H)/K(H)$, so adding a compact operator does not change the coset of $T-\lambda I$ modulo compacts. The Weyl sequence description follows by taking orthonormal vectors in the infinite-dimensional or nonclosed spectral subspace detected by non-Fredholmness.
+
+## Constructing Weyl sequences for nearly constant diagonal operators
+
+On $\ell^2$ let $A$ be diagonal with entries $a+c/n$, where $c>0$. The diagonal operator with entries $c/n$ is compact and is a compact perturbation of zero, so $A$ differs from $aI$ by a compact operator. Hence $\sigma_{\mathrm{ess}}(A)=\{a\}$. An explicit Weyl sequence is $e_n$: it has norm $1$, converges weakly to $0$ and satisfies $\|(A-aI)e_n\|=c/n\to0$.
 
 ## Worked example
 
-A space in Essential spectrum has dimension 18 and 2 independent conditions are imposed. What is the resulting dimension?
+To make this error at most $1/m$ one needs $c/n\le1/m$, which is equivalent to $n\ge cm$; the smallest integer index is $cm$. With $c=9$ and $m=6$ the smallest index is $54$. This makes the compact-perturbation intuition quantitative and shows how the Weyl sequence escapes to infinity.
 
-The answer is **16**. Each independent condition lowers the dimension by one, so the result is 18 minus 2 = 16.
+## Essential spectra of shifts and infinite-multiplicity eigenvalues
+
+The unilateral shift $S$ on $\ell^2$ has essential spectrum the unit circle $\{\zeta:|\zeta|=1\}$. The scaled shift $rS$ has essential spectrum the circle of radius $r$, so for a real point $k>r$ the distance to that circle is $k-r$; with $r=8$ and $k=21$ the distance is $13$. On the other hand, if a diagonal operator has the value $a/k$ repeated infinitely many times for every $k\ge1$, then each $a/k$ is an eigenvalue of infinite multiplicity and hence belongs to the essential spectrum, together with the accumulation point $0$. The points of this essential spectrum at least $1/d$ satisfy $a/k\ge1/d$, that is $k\le ad$; with $a=7$ and $d=4$ there are $28$ such points. Infinite multiplicity promotes an eigenvalue into the essential spectrum, while isolated eigenvalues of finite multiplicity stay outside it.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Essential spectrum drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The compact diagonal operator $K=\operatorname{diag}(1/n)$ on $\ell^2$ has spectrum $\{0\}\cup\{1/n:n\ge1\}$. Each nonzero $1/n$ is an isolated eigenvalue of multiplicity one, so $K-\lambda I$ is Fredholm there and those points are not in the essential spectrum. The essential spectrum of $K$ is only $\{0\}$. This refutes the claim that the essential spectrum always equals the spectrum; compact perturbations remove isolated finite-multiplicity eigenvalues from the essential spectrum.
 
 ### Common mistake
 
-A common mistake in Essential spectrum is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Forgetting that essential spectrum concerns Fredholmness or infinite multiplicity rather than every eigenvalue, or assuming it changes under a compact perturbation. Also in the Weyl sequence criterion one needs $x_n\rightharpoonup0$ weakly, not merely $\|x_n\|=1$ and $\|(T-\lambda)x_n\|\to0$; without weak convergence ordinary eigenvectors would also be detected.
 
 ## Related concepts
 
-This lesson builds on Compact operators and Spectrum of an element. It provides the foundation for Fredholm operators.
+This lesson builds on Riesz-Schauder theory, Fredholm operators and compact perturbations. It prepares Fredholm index and the spectral theory of perturbations and Schrodinger operators.

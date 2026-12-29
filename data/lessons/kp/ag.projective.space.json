@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Projective space: definitions and notation",
+    "label": "Quotient definition and homogeneous points",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Projective space",
-      "Identify the spaces, equations and hypotheses in Projective space",
-      "Write a finite instance using the notation"
+      "Define projective n-space as nonzero vectors modulo scalar rescaling",
+      "Explain why a homogeneous polynomial has a well-defined zero set",
+      "Identify the standard affine chart U_i and its coordinates"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Projective space: core result",
+    "label": "Affine chart covering and finite-field point count",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Projective space in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove that the charts U_i cover projective space",
+      "Show each chart is isomorphic to affine n-space",
+      "Derive the point count (q^(n+1)-1)/(q-1) over F_q"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Projective space: worked patterns",
+    "label": "Explicit F_2 projective plane and vector overcount",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Projective space",
-      "Identify a boundary case where a hypothesis fails"
+      "List all seven points of P^2 over F_2",
+      "Describe the four points in the chart U_0",
+      "Correct the naive count q^(n+1) by excluding the zero vector and rescaling orbits"
     ]
   }
 ]

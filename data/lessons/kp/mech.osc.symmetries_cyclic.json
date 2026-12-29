@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Cyclic coordinates and physical conservation laws: definitions and notation",
+    "label": "Cyclic coordinates and conjugate momentum conservation",
+    "section": "Cyclic coordinates and conjugate momentum conservation",
     "subgoals": [
-      "State the definitions and notation for Cyclic coordinates and physical conservation laws",
-      "Identify the variables, constraints and hypotheses in Cyclic coordinates and physical conservation laws",
-      "Write a finite instance using the notation"
+      "Identify cyclic coordinates where partial L / partial q_k = 0 directly from a Lagrangian",
+      "Compute conserved conjugate momentum p_k = partial L / partial q_k-dot and solve for final velocity",
+      "Use conserved angular or linear momentum to eliminate a cyclic velocity from the remaining equations"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Cyclic coordinates and physical conservation laws: core result",
+    "label": "Time-translation symmetry and the Jacobi energy integral",
+    "section": "Time-translation symmetry and the Jacobi energy integral",
     "subgoals": [
-      "Explain the central statement for Cyclic coordinates and physical conservation laws in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate the Jacobi energy function h = sum q_j-dot p_j - L when partial L / partial t = 0",
+      "Distinguish conserved Jacobi energy h from non-conserved total energy E on a steadily rotating wire",
+      "Calculate final radial speed of a bead sliding along a steadily rotating rod via conserved h"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Cyclic coordinates and physical conservation laws: worked patterns",
+    "label": "Noether's theorem and continuous symmetry generators",
+    "section": "Noether's theorem and continuous symmetry generators",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Cyclic coordinates and physical conservation laws",
-      "Identify a boundary case where a hypothesis fails"
+      "Construct the conserved Noether charge sum p_j eta_j for a linear combination or helical symmetry",
+      "Solve for a final velocity component using conservation of a mixed Noether invariant",
+      "Check dimensional consistency across terms in a conserved Noether charge"
     ]
   }
 ]

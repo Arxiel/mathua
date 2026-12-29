@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Circular apertures and the Rayleigh resolution criterion: definitions and notation",
+    "label": "Airy disk and circular diffraction rings",
+    "section": "Airy disk and circular diffraction rings",
     "subgoals": [
-      "State the definitions and notation for Circular apertures and the Rayleigh resolution criterion",
-      "Identify the variables, constraints and hypotheses in Circular apertures and the Rayleigh resolution criterion",
-      "Write a finite instance using the notation"
+      "Compute Airy disk angular radius theta_1 = 1.22 lambda / D and central spot diameter 2.44 lambda f / D on a focal plane",
+      "Contrast the circular Bessel zero factor 1.22 with the rectangular single-slit factor 1.00",
+      "Determine how changing aperture diameter D or wavelength lambda scales Airy disk size"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Circular apertures and the Rayleigh resolution criterion: core result",
+    "label": "Rayleigh angular resolution limit",
+    "section": "Rayleigh angular resolution limit",
     "subgoals": [
-      "Explain the central statement for Circular apertures and the Rayleigh resolution criterion in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate minimum resolvable angular separation theta_min = 1.22 lambda / D in radians or microradians",
+      "Compute minimum resolvable linear separation s_min = 1.22 lambda L / D at target distance L",
+      "Determine minimum telescope or pupil diameter required to resolve two objects at a given range"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Circular apertures and the Rayleigh resolution criterion: worked patterns",
+    "label": "Microscope numerical aperture and Abbe limit",
+    "section": "Microscope numerical aperture and Abbe limit",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Circular apertures and the Rayleigh resolution criterion",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate numerical aperture NA = n sin(alpha) for air and oil-immersion microscope objectives",
+      "Compute minimum resolvable specimen spacing d_min = 0.61 lambda / NA",
+      "Determine the resolution gain achieved by increasing immersion index n or shortening illumination wavelength"
     ]
   }
 ]

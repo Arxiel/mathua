@@ -1,45 +1,33 @@
 # Projective subspaces and incidence
 
-Projective subspaces arise from vector subspaces and satisfy incidence relations that compute dimensions of intersections. This lesson develops Projective subspaces and incidence by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Projective subspaces are the images of linear subspaces of the ambient vector space. Their dimension is one less than the vector-space dimension, a shift that causes intersection invariants to behave differently from affine linear algebra. Incidence between projective subspaces is governed by dimension counting, and over finite fields projective subspaces provide exact point counts and concrete checks of incidence inequalities.
 
-## Projective subspaces and incidence: definitions and notation
+## Definitions and hypotheses
 
-Projective subspaces arise from vector subspaces and satisfy incidence relations that compute dimensions of intersections. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $k$ be a field and let $W\subset k^{n+1}$ be a nonzero linear subspace of dimension $r+1$. The projective subspace associated with $W$ is
+$$\mathbb{P}(W)=\{[x]:x\in W\setminus\{0\}\}\subset\mathbb{P}^n_k,$$
+and it has projective dimension $r$. Equivalently a projective subspace is the common zero locus in $\mathbb{P}^n_k$ of a finite list of homogeneous linear forms of rank $n-r$.
 
-## Projective subspaces and incidence: core result
+**Definition.** The codimension of $\mathbb{P}(W)$ in $\mathbb{P}^n_k$ is $n-r$. The hyperplane is the case $r=n-1$. Two projective subspaces are incident when their intersection is nonempty. A point $[x]$ lies in $\mathbb{P}(W)$ precisely when the homogeneous vector $x$ lies in $W$.
 
-The central claim for Projective subspaces and incidence is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Projective subspaces arise from vector subspaces and satisfy incidence relations that compute dimensions of intersections. The proof below records the structural reason this works.
+## Theorem and proof
 
-## Projective subspaces and incidence: worked patterns
+**Theorem.** Let $L_1=\mathbb{P}(W_1)$ and $L_2=\mathbb{P}(W_2)$ be projective subspaces of $\mathbb{P}^n_k$ with dimensions $r$ and $s$. If their intersection is nonempty then
+$$\dim(L_1\cap L_2)\ge r+s-n.$$
+In particular any two projective lines in $\mathbb{P}^2_k$ meet, while in $\mathbb{P}^3_k$ lines may be disjoint. Over $\mathbb{F}_q$ a projective subspace of dimension $r$ has $(q^{r+1}-1)/(q-1)=1+q+\dots+q^r$ points.
 
-Practice for Projective subspaces and incidence varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+**Proof sketch.** The intersection $\mathbb{P}(W_1)\cap\mathbb{P}(W_2)=\mathbb{P}(W_1\cap W_2)$ when $W_1\cap W_2\neq\{0\}$. By the dimension formula for vector subspaces,
+$$\dim(W_1\cap W_2)=\dim W_1+\dim W_2-\dim(W_1+W_2)\ge (r+1)+(s+1)-(n+1)=r+s+1-n.$$
+Subtracting one for projectivization gives $\dim\mathbb{P}(W_1\cap W_2)\ge r+s-n$. When $r=s=1$ and $n=2$ the lower bound is $0$, so the intersection cannot be empty. The finite-field point count repeats the vector-space count from projective space inside dimension $r$. This derivation shows the extra plus one that distinguishes projective incidence from affine incidence of vector subspaces.
 
-## Definition
+## Worked example and failure modes
 
-Projective subspaces and incidence: Projective subspaces arise from vector subspaces and satisfy incidence relations that compute dimensions of intersections.
+**Worked example.** In $\mathbb{P}^2_k$ the two lines $L_1=V(x_0)$ and $L_2=V(x_1)$ are defined by homogeneous linear equations of rank one each. Their intersection requires $x_0=x_1=0$, so it is the single point $[0:0:1]$ of dimension $0$. Over $\mathbb{F}_3$ the line $L_1=V(x_0)$ has projective dimension $1$, hence $(3^2-1)/(3-1)=4$ points, namely $[0:1:0],[0:0:1],[0:1:1],[0:1:2]$.
 
-## Theorem
+**Counterexample.** The claim that any two projective subspaces of positive dimension meet fails in $\mathbb{P}^3_k$. Let $L_1=V(x_0,x_1)$ and $L_2=V(x_2,x_3)$. A point in the intersection would have all four coordinates zero, which is not a projective point, so $L_1\cap L_2=\emptyset$. Here the dimension inequality gives $1+1-3=-1$, which permits emptiness and does not require a point.
 
-Under the definitions of Projective subspaces and incidence, every finite instance satisfies the characterization summarized here: Projective subspaces arise from vector subspaces and satisfy incidence relations that compute dimensions of intersections.
-
-## Proof
-
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A linear variety in Projective subspaces and incidence is cut out by 2 independent linear equations in affine 8-space. What is its dimension?
-
-The answer is **6**. Each independent linear equation lowers the dimension by one, so dimension is 8 minus 2 = 6.
-
-## Counterexample
-
-A counterexample to an overbroad version of Projective subspaces and incidence drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Projective subspaces and incidence is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** A student may count the equations cutting out a projective subspace without the dimension shift and conclude that $r$ independent homogeneous linear forms cut out dimension $n-r+1$. In fact $n+1$ homogeneous variables, $r$ independent linear conditions leave vector dimension $n+1-r$ and projective dimension $n-r$. For a single hyperplane in $\mathbb{P}^2$ the answer is $2-1=1$, a projective line, not dimension two.
 
 ## Related concepts
 
-This lesson builds on Projective space.
+This lesson builds on projective space and linear varieties. It leads to Bezout incidence, linear systems and the geometry of hyperplane sections of projective varieties.

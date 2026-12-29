@@ -1,46 +1,41 @@
 # Thin categories and monoids
 
-A thin category has at most one morphism between any two objects and encodes a preorder, while a one-object category encodes a monoid. This lesson develops Thin categories and monoids by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A thin category has at most one morphism between any two objects, so its objects form a preorder and its composition is forced by transitivity. A one-object category is a monoid, linking category theory to algebra. This lesson describes both special cases, counts morphisms in finite preorders and counts functors between thin categories and cyclic monoids.
 
-## Thin categories and monoids: definitions and notation
+## Definition and notation
 
-A thin category has at most one morphism between any two objects and encodes a preorder, while a one-object category encodes a monoid. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+A category is **thin** when each hom-set $\operatorname{Hom}(x,y)$ has at most one element. A thin category whose objects satisfy $x\le y$ exactly when a morphism $x\to y$ exists is a preorder; the identity gives reflexivity and composition gives transitivity. A **monoid** is a category with one object. Its morphisms form a set with an associative binary operation and an identity element and functors between one-object categories are monoid homomorphisms.
 
-## Thin categories and monoids: core result
+## Thin categories as preorders
 
-The central claim for Thin categories and monoids is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A thin category has at most one morphism between any two objects and encodes a preorder, while a one-object category encodes a monoid. The proof below records the structural reason this works.
+A finite thin category coming from a partial order has one morphism $x\to y$ for each comparable pair $x\le y$, including the identity pairs $x\le x$. For a chain of $n$ elements there are $n(n+1)/2$ morphisms. For a product of a chain with $a$ elements and a chain with $b$ elements, comparability is coordinatewise, so the number of comparable ordered pairs is $\frac{a(a+1)}{2}\cdot\frac{b(b+1)}{2}$.
 
-## Thin categories and monoids: worked patterns
+## Functors between thin categories
 
-Practice for Thin categories and monoids varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+A functor between thin categories preserves identities and composition, which is exactly the condition that it is order-preserving. An order-preserving map from a chain of $m$ elements to a chain of $n$ elements is a nondecreasing sequence of length $m$ with values in $\{1,\dots,n\}$. Stars-and-bars counting gives $\binom{m+n-1}{m}$ such maps. In particular every functor between thin categories is faithful, since each hom-set has at most one element.
 
-## Definition
+## Monoids as one-object categories
 
-Thin categories and monoids: A thin category has at most one morphism between any two objects and encodes a preorder, while a one-object category encodes a monoid.
+Viewing a monoid or group as a one-object category turns monoid homomorphisms into functors. For cyclic groups $C_m$ and $C_n$, a group homomorphism $C_m\to C_n$ sends the generator to an element whose order divides both $m$ and $n$. The number of such elements and hence the number of functors, is $\gcd(m,n)$. This example shows that functor categories and the categorical language apply to ordinary algebra.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Thin categories and monoids, every finite instance satisfies the characterization summarized here: A thin category has at most one morphism between any two objects and encodes a preorder, while a one-object category encodes a monoid.
+**Proposition.** A thin category is a preorder and a functor between thin categories is precisely a monotone map.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Define $x\le y$ to mean that $\operatorname{Hom}(x,y)$ is nonempty. The identity morphism gives $x\le x$ and composition of a morphism $x\to y$ with one $y\to z$ gives $x\le z$, so $\le$ is a preorder. Because each hom-set has at most one element, there is nothing to check for equality of composites beyond associativity, which is inherited from the category axioms and is automatic for a relation. A functor $F$ preserves identities and composites, so $x\le y$ implies $F(x)\le F(y)$; conversely any monotone map extends uniquely to a functor by sending the unique arrow to the unique arrow.
 
 ## Worked example
 
-In a thin category for Thin categories and monoids whose objects form a linear order with 8 elements, how many morphisms are there in total?
+A thin category from a chain of $4$ elements has $4\cdot5/2=10$ morphisms. The product of a chain of $3$ elements and a chain of $2$ elements has $(3\cdot4/2)(2\cdot3/2)=6\cdot3=18$ morphisms. The number of order-preserving maps from a $3$-element chain to a $4$-element chain is $\binom{3+4-1}{3}=\binom{6}{3}=20$. Regard $C_6$ and $C_9$ as one-object categories; the number of functors $C_6\to C_9$ is $\gcd(6,9)=3$.
 
-The answer is **36**. A thin category has at most one morphism between any two objects. There are 8 identity morphisms plus 8 times 8 minus 1 divided by 2 strict comparisons, giving 36 morphisms.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Thin categories and monoids drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Not every category with few morphisms is thin. The one-object category whose endomorphisms are the cyclic group of order $3$ has three morphisms from the object to itself, so it is a monoid but not a thin category. In a thin category the endomorphism monoid of each object is trivial, containing only the identity.
 
 ### Common mistake
 
-A common mistake in Thin categories and monoids is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common error is to think that a preorder and a partial order coincide. The thin category associated to a preorder can have distinct isomorphic objects when $x\le y$ and $y\le x$ without $x=y$; its skeleton is the corresponding partial order. Confusing a thin category with an antisymmetric poset causes incorrect counts of morphisms and skeletons.
 
 ## Related concepts
 
-This lesson builds on Categories and composition and Partial orders and comparability.
-
+This lesson builds on categories and composition and partial orders. It leads to groupoids, skeletons and the Yoneda embedding, which recovers a preorder as a category of presheaves on a small category.

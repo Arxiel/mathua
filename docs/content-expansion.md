@@ -1,12 +1,12 @@
 # Content expansion
 
-This document records what the corpus is, how a new piece of content is added, and where the
+This document records what the corpus is, how a new piece of content is added and where the
 corpus is thin enough that adding content would change what a learner actually meets. It is an
 **analytical-tier** doc (AGENTS.md section 6): it carries measurements and the method behind
 them, so `scripts/check_ste.py` does not cover it and would report violations if run against it.
 That is the expected result, not a defect.
 
-Every figure below is read from `data/`, from `internal/`, or from a script in `scripts/`. None
+Every figure below is read from `data/`, from `internal/` or from a script in `scripts/`. None
 is hand-written. Section 7 gives the command that reproduces each one, because a number in a doc
 and the artifact it describes are one fact (AGENTS.md section 7).
 
@@ -36,7 +36,7 @@ Each stage has one owner file, and one guard that fails when the stage is wrong.
 |---|---|---|---|
 | 1 | Concept node | `data/concepts/<domain>.json` | `scripts/validate_graph.go`: no cycles over `prerequisites` and `encompasses` (Kahn's), no orphans, no duplicate ids, valid grading enum, `streak` positive, `avg_time_seconds` in range, no singleton interference group |
 | 2 | Enrichment | `data/concepts/enrichment.json` | the same loader: a `key_prerequisite` must already be a prerequisite, variant difficulty in range |
-| 3 | Generator | `internal/generator/<domain>/`, registered in `internal/generator/all/all.go` | `Registry.Register` self-check (a graded generator must accept its own answer and reject an empty one), `TestFuzz`, and the pool ratchet in `internal/generator/pools_test.go` |
+| 3 | Generator | `internal/generator/<domain>/`, registered in `internal/generator/all/all.go` | `Registry.Register` self-check (a graded generator must accept its own answer and reject an empty one), `TestFuzz` and the pool ratchet in `internal/generator/pools_test.go` |
 | 4 | Lesson | lesson markdown plus `data/lessons/lessons.json` | `scripts/audit_lessons.py`: every concept has a lesson, every id is live, every file is on disk, no orphan source |
 | 5 | KP shard | `data/lessons/kp/`, generated from the `SPEC` in `scripts/gen_kp_shards.py` | `section` must name a real heading in the lesson; the three-KP rule is read from the shards by `scripts/check_docs.py` |
 | 6 | Solution schema | `data/lessons/solutions/` | `TestLearnerDomainsHaveSchemas` over the six learner domains, plus `solutions_contract_test` |
@@ -154,7 +154,7 @@ now read zero:
 | numerical_analysis | 49 | 0 |
 | number_theory | 51 | 0 |
 
-Against that, the three calculus domains carry 72 `symbolic` and 15 `expression` concepts, and `algebra` carries 29 `symbolic` and 13 `expression`. The pool
+Against that, the three calculus domains carry 72 `symbolic` and 15 `expression` concepts; `algebra` carries 29 `symbolic` and 13 `expression`. The pool
 ratchet in `internal/generator/pools_test.go` exists for exactly this surface, and it runs at two
 depths. An easy pool that yields a single distinct answer, or that is yes/no only, is a
 violation, and that check is baseline-backed: `scripts/audit_baseline.json` is empty on both keys
@@ -180,7 +180,7 @@ corpus: 43 of its 45 concepts asked a learner to choose a statement. Ten of them
 that is a number, so each keeps its content and loses only the option list: the order of an
 element in a cyclic group (`n/gcd(a,n)`), the index of a subgroup, the number of generators of
 `Z_n`, the order of `S_n` and of a dihedral group, the order of a finite field, an orbit size, a
-kernel size, the number of automorphisms of `Z_n`, and a greatest common divisor. Every one
+kernel size, the number of automorphisms of `Z_n` and a greatest common divisor. Every one
 publishes the numbers its answer follows from, and
 `internal/generator/abstract/conversions_test.go` recomputes the answer from those facts rather
 than comparing it with itself. The domain now carries 33 `multiple_choice` concepts rather than
@@ -223,12 +223,12 @@ to 363.
 ### 4.3 Lesson depth is no longer thin at the bottom
 
 Lessons come from three places. The `teaching/` tree holds 329 mappings, the Algebrica import
-holds 328 and 231 are authored. The median lesson is 5,128 bytes, and no lesson is under 1 KB: the
+holds 328 and 231 are authored. The median lesson is 5,128 bytes; no lesson is under 1 KB: the
 last six were filled on 2026-10-17.
 
 Those six were `calc.series.ratio_test` (671 bytes), `abstract.group.order` (960), `linalg.decomp.lu`
 (1018), `discrete.combinatorics.surjections` (987), `precalc.func.inverse_value` (1,006) and
-`calc.vec.divergence` (1,011), and they are between 3.4 and 5.5 KB now. The first four of the
+`calc.vec.divergence` (1,011); they are between 3.4 and 5.5 KB now. The first four of the
 `number_theory` batch, `nt.basics.crt`, `nt.adv.wilson`, `nt.basics.bezout` and
 `nt.basics.prime_inf`, went from 853-920 bytes to 3.7-4.7 KB the same day, inside the three
 headings their knowledge-point shards already named, so no shard needed regenerating and
@@ -242,7 +242,7 @@ which is the placeholder shape section 5.3 warns about, so it was restructured i
 and its shard rewritten with them.
 
 `scripts/check_docs.py` reads this paragraph from the corpus rather than a copy: it counts the
-lessons actually under 1 KB, compares that with the sentence here, and fails on any row that names a
+lessons actually under 1 KB, compares that with the sentence here and fails on any row that names a
 lesson which has outgrown the threshold, the drift this document has now recorded three times.
 
 ### 4.4 Ingestion dropped figures and kept their captions
@@ -306,7 +306,7 @@ The gap in section 4.1 has three plausible policies.
   `cmd/masteryunits` already uses for its draft partition. It needs the band boundary to be a
   decision first.
 - **Add one course per uncovered domain.** The only domain with no course at all is
-  `complex_numbers`. This is a small, additive change, but it changes the course count, and the
+  `complex_numbers`. This is a small, additive change, but it changes the course count; the
   course count is read from `data/courses.json` by `scripts/counts.py` and quoted in the README.
 
 None of the three is safe to apply silently. All three change the size of a course, and course
@@ -375,7 +375,7 @@ also the gate on a new domain (section 5.4), because a domain with no course tar
 **The wiring batch of 2026-10-19 chose the targets.** The 149 concepts that section 4.1 measured as
 unreachable were added, subject by subject, to the courses that teach them, so the catalog then
 reached all 1250 and the table in section 4.1 reads zero on every row. That is the curriculum work
-the paragraph above says the fix has to be, done deliberately rather than by a closure rule, and it
+the paragraph above says the fix has to be, done deliberately rather than by a closure rule; it
 does not make the courses domain covers: `calc1` reaches all 84 concepts in its own domain and
 shares the rest of the calculus corpus with `calc2` and `calc3`, and the `trig` course added on
 2026-12-21 now covers all 120 trigonometry concepts.
@@ -419,7 +419,7 @@ the domain count unchanged and only the concept count moves. A genuinely new dom
 domain count, while a course for an existing domain leaves it alone.
 
 **Nothing checked that a domain was labeled until now.** `DOMAIN_LABELS` holds 23 entries and the
-data holds 23 domains, but the two were kept in step by hand, and the failure was silent: the
+data holds 23 domains, but the two were kept in step by hand; the failure was silent: the
 README's domain table iterates the label list, so an unlabeled domain is absent from the table while
 `counts.py` still counts it. `counts.py --check` fails on that mismatch now, in both directions,
 because the change this section prepares for is the one that would have tripped it.
@@ -508,12 +508,12 @@ was 8, and calculus as 24 where it is 10. Two domains, geometry and fractions, h
 their targets and read as though they had not. The remainder is 181 rather than 297, which is the same
 seventeen targets measured from a larger starting corpus, and the rows are re-sorted so that "largest
 deficit first" still names the largest deficit. `check_docs.py` now reads each `Now` from
-`data/concepts/`, each `Add` from `Target - Now`, and the sentence above the table from the two, so the
+`data/concepts/`, each `Add` from `Target - Now` and the sentence above the table from the two, so the
 next drift fails instead of being published.
 
 **Trigonometry reached its target on 2026-10-17.** Eight computed concepts, the sum and difference
 formulas, the half-angle formulas, a quadratic in a ratio, the ambiguous case of the law of sines, an
-area from two sides and an included angle, a vector's length and its dot product, and a sinusoid's
+area from two sides and an included angle, a vector's length and its dot product as well as a sinusoid's
 phase shift, took the domain from 40 to 48, so its row reads +0 and now sits at the foot of the table
 with geometry and fractions. The remainder is 173, and the largest deficit left is discrete_math's
 sixteen.
@@ -531,7 +531,7 @@ roots it chose. The remainder was 157 at that point.
 **Complex numbers reached their target on 2026-10-17.** Sixteen concepts, parts and equality,
 powers, reciprocals, plane distance, loci, argument arithmetic, complex linear equations, conjugate
 root pairs, trigonometric and hyperbolic identities from exponentials, complex geometric series,
-Möbius fixed points, residues at simple poles, the cross-ratio, open and closed sets, and domains, 
+Möbius fixed points, residues at simple poles, the cross-ratio, open and closed sets and domains,
 took the domain from 26 to 42, so its row reads +0. A new college course, `cx` "Complex Numbers and
 Analysis", targets all 42: the domain had been reachable only through `pc`'s single polar-form
 target, which left twenty of the twenty-six behind it outside every course. The batch also brought
@@ -553,13 +553,13 @@ well. The remainder was 126, and the largest deficit left was arithmetic's fourt
 **Arithmetic reached its target on 2026-10-18.** Fourteen concepts ordering whole numbers,
 expanded form, multiplying and dividing by powers of ten, estimating sums and products, a multi-step
 word problem, interpreting a remainder, division by zero, integer word problems, powers with
-negative bases, the power of a product and of a quotient, cube roots, and estimating square roots, 
+negative bases, the power of a product and of a quotient, cube roots and estimating square roots,
 took the domain from 46 to 60, so its row reads +0. Two subdomains are new,
 `arithmetic.estimation` and `arithmetic.word_problems`, because the estimation and multi-step
 concepts had no existing home. The five grade courses 4 through 8 take the batch: the fourth-grade
 set gains ordering, expanded form, powers of ten and estimation of sums; the fifth-grade set gains
 estimation of products, interpreting remainders, multi-step problems and division by zero; the sixth
-grade gains integer word problems, the seventh negative bases, and the eighth the product and
+grade gains integer word problems, the seventh negative bases and the eighth the product and
 quotient rules, cube roots and square-root bounds. All fourteen new concepts are reachable, and
 their prerequisites pull ten older arithmetic concepts into a course path for the first time. Three
 older concepts still sit outside every course: `arith.round.thousands`, `arith.factor.composite`
@@ -569,7 +569,7 @@ fourteen.
 **Prealgebra reached its target on 2026-10-18.** Fourteen concepts, percent change, percent error,
 commission, markup, simple interest, the percent proportion, unit-price comparison, translating words
 into expressions, evaluating formulas, inequality word problems, number-line inequality graphs,
-customary units, metric units, and Celsius-Fahrenheit conversion, took the domain from 46 to 60, so
+customary units, metric units and Celsius-Fahrenheit conversion, took the domain from 46 to 60, so
 its row reads +0. One subdomain is new, `prealgebra.measurement`, because the three measurement
 concepts had no existing home. Each new concept has an authored lesson, three knowledge-point
 sections, and a solution schema. The grade courses 5 through 8 take the batch: the fifth-grade set
@@ -622,7 +622,7 @@ new ones. The remainder is 73, and the largest deficit left is topology's twelve
 
 **Topology reached its target on 2026-10-18.** Twelve concepts, open balls, interior, closure and
 boundary, limit points, convergence, completeness, bases and subbases, the subspace topology, dense
-sets and separability, homeomorphisms, the Euler characteristic, genus, and Betti numbers, took the
+sets and separability, homeomorphisms, the Euler characteristic, genus and Betti numbers, took the
 domain from 30 to 42, so its row reads +0. One subdomain is new, `topology.invariants`, for the four
 invariant concepts. The survey found that the domain jumped from three basics straight to named
 theorems (Urysohn, Tietze, Stone-Čech, Van Kampen, de Rham) with almost no computational middle, so
@@ -639,11 +639,11 @@ with statistics' eleven.
 **Linear algebra reached its target on 2026-10-18.** Eleven concepts, vector-space axioms, kernel
 and image, injective, surjective and invertible maps, coordinates and change of basis, orthogonal
 complements, projection onto a subspace, the spectral theorem, quadratic forms and definiteness, the
-cross product, the condition number, and Cayley-Hamilton, took the domain from 34 to 45, so its row
+cross product, the condition number and Cayley-Hamilton, took the domain from 34 to 45, so its row
 reads +0. The survey found the domain well supplied with computations but thin on the structural
 ideas that connect them, and it rejected the obvious additions that existing lessons already teach:
 determinant properties, transpose, linear combinations and coordinate representation, the
-characteristic polynomial, algebraic and geometric multiplicity, and Gram-Schmidt behind the QR
+characteristic polynomial, algebraic and geometric multiplicity and Gram-Schmidt behind the QR
 lesson. Five of the eleven are numeric and one is a tuple (the cross product), so the batch keeps the
 domain's produced-answer emphasis; each numeric generator publishes the facts its answers follow
 from (matrix rows, basis vectors, dimensions, singular values) and the tests recompute the rank,
@@ -656,7 +656,7 @@ left was statistics' eleven.
 **Statistics reached its target on 2026-10-18.** Eleven concepts, null and alternative hypotheses,
 the one-sample z statistic, the one-sample t statistic, p-values, Type I and II errors and power, the
 standard error of a proportion, the chi-square goodness-of-fit test, one-way ANOVA, the coefficient
-of determination, histograms, and nonparametric tests, took the domain from 44 to 55, so its row
+of determination, histograms and nonparametric tests, took the domain from 44 to 55, so its row
 reads +0. The survey found the domain already strong on computation but with no testing framework:
 sampling, confidence intervals, standard error and margin of error existed, but nothing connected
 them to a hypothesis test. It rejected the obvious additions that existing lessons already teach:
@@ -677,7 +677,7 @@ the Frenet frame, the second-order Taylor approximation, hydrostatic force, Papp
 and moment of inertia, took the domain from 165 to 175, so its row reads +0. The survey found the
 domain already dense and rejected the additions existing lessons already cover: Taylor's theorem with
 remainder and the Weierstrass M-test in the series lessons, numerical-integration error bounds, the
-Hessian in the partial-derivatives lesson, hyperbolic integrals in the integration tables, and surface
+Hessian in the partial-derivatives lesson, hyperbolic integrals in the integration tables and surface
 area of graphs and revolutions. Seven of the ten are numeric, one is an expression, one is symbolic
 and one is a tuple. The wiring is deliberately scoped: section 5.1 measured sink targeting and
 rejected it, because the calculus sinks are most of the domain and would make `calc1` and `calc2`
@@ -688,13 +688,13 @@ differential_equations' ten.
 
 **Number theory reached its target on 2026-10-18.** Ten concepts, the Jacobi symbol, discrete
 logarithms, square roots modulo a prime, sums of two squares, Pell's equation, Pisano periods, the
-Carmichael function, the Miller-Rabin test, prime gaps, and Bertrand's postulate, took the domain
+Carmichael function, the Miller-Rabin test, prime gaps and Bertrand's postulate, took the domain
 from 32 to 42, so its row reads +0. The survey rejected the additions existing lessons already teach:
 modular inverses in the Bézout lesson, Euler's criterion in the Legendre lesson, perfect numbers and
 Mersenne primes in the divisor-sum lesson, twin primes and Brun's sieve in the sieve lesson, and
 Gaussian integers in the class-number lesson. Eight of the ten are numeric, and each numeric
 generator publishes the facts its answers follow from (the Jacobi arguments, the prime and primitive
-root, the residue and modulus, n, d, the Fibonacci modulus, the Carmichael input, or the prime before
+root, the residue and modulus, n, d, the Fibonacci modulus, the Carmichael input or the prime before
 the gap) and the tests recompute the answer from them. The wiring is scoped plus applied: the `nt`
 course gains the ten new concepts together with `crypto` and `diophantine`, the two topics its
 description already advertises. Number theory reads 33 of 42 reachable, with the nine analytic and
@@ -704,7 +704,7 @@ is 19, and the largest deficit left was differential_equations' ten.
 
 **Differential equations reached its target on 2026-10-18.** Ten concepts, Bernoulli equations,
 Cauchy-Euler equations, reduction of order, power-series solutions, the matrix exponential, Heaviside
-steps and impulses, the spring-mass system, mixing problems, predator-prey systems, and Heun's method
+steps and impulses, the spring-mass system, mixing problems, predator-prey systems and Heun's method
 ,  took the domain from 32 to 42, so its row reads +0. The survey rejected the additions existing
 lessons already teach: integrating factors in the linear and exact lessons, the y = vx substitution in
 the homogeneous lesson, undetermined coefficients and the modification rule in the nonhomogeneous
@@ -712,7 +712,7 @@ lesson, separation of variables and d'Alembert in the heat and wave lessons, lin
 stability lesson, and Picard and Fredholm in the boundary and Volterra lessons. Five of the ten are
 numeric, and each numeric generator publishes the facts its answers follow from (the Cauchy-Euler
 coefficients, the series kind and rate, the spring constants and initial data, the tank volume and
-concentration, the Lotka-Volterra coefficients, and the Heun step) and the tests recompute the answer
+concentration, the Lotka-Volterra coefficients and the Heun step) and the tests recompute the answer
 from them. The wiring is core: the `diffeq` course gains the ten new concepts together with
 `first_order.exact`, `second_order.variation_params` and `numerical.rk4`, so exact equations,
 variation of parameters and RK4 finally have a course path. Differential equations reads 33 of 42
@@ -728,8 +728,8 @@ sequences and series, vectors, the binomial theorem, induction, parametric and p
 course was wired to cover them rather than leave the subject half-taught. It rejected the additions
 existing lessons already teach: half-life in the growth lesson, logarithm properties in the logarithm
 lessons, eccentricity in the conic lessons, unit vectors in the vectors lesson, the midpoint in the
-distance lesson, even and odd functions in the functions lessons, and one-to-one functions in the
-inverse lesson. Six of the nine are numeric, one is an expression, and two are multiple choice; each
+distance lesson, even and odd functions in the functions lessons and one-to-one functions in the
+inverse lesson. Six of the nine are numeric, one is an expression and two are multiple choice; each
 numeric generator publishes the facts its answers follow from, and the tests recompute the answer from
 them. All 50 precalculus concepts are reachable, so the corpus reaches 794 of 1000, with 206 left
 outside the named course paths, the enrichment section 4.1 measures, not a gap in a target. Every
@@ -740,7 +740,7 @@ no longer the whole story: the corpus by then exceeded a thousand, and the next 
 real analysis, graph theory, numerical analysis and probability theory and raises the targets of
 calculus, trigonometry and algebra by 70. Graph theory went first and is complete: its 40 concepts
 arrived in two batches. The first covered isomorphism, complements and subgraphs, homomorphisms and
-products, distance and cuts, Menger's theorem, matchings and covers, Tutte's theorem, and chromatic,
+products, distance and cuts, Menger's theorem, matchings and covers, Tutte's theorem and chromatic,
 edge and list coloring. The second covered planarity and minors, spectral graph theory, extremal and
 random graphs, and flows and digraphs. The `graph` course targets all 40, so the domain reads 40/40
 reachable and the corpus reaches 834 of 1,040 with 206 enrichment concepts outside the named paths.
@@ -750,7 +750,7 @@ raises are recorded in the table above, and each new domain takes its row as it 
 **Calculus reached its target on 2026-10-19.** Thirty concepts took the domain from 175 to 205, so
 its row reads +0. The survey found the domain already dense in one-variable technique, so the batch
 deepens the edges of each subdomain instead of restating what the lessons already teach: limits gain
-the intermediate value theorem as a computation, limit superior and inferior, and oscillation;
+the intermediate value theorem as a computation, limit superior and inferior and oscillation;
 derivatives gain the inverse hyperbolic rules, the mean value theorem as a physical statement,
 Newton's method as a convergence question, convexity and Jensen's inequality, marginal analysis, and
 the epsilon-delta definition of the derivative; series gain operations, the binomial series, the

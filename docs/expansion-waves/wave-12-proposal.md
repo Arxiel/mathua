@@ -18,11 +18,11 @@ Logic and foundations connect the existing discrete-mathematics material, the pr
 analysis and algebra domains, and the set-theoretic language used throughout the curriculum.
 The existing corpus teaches propositional connectives, quantifiers, induction and basic
 automata. It does not yet teach first-order semantics and completeness, model-theoretic
-constructions, proof-theoretic incompleteness, ZFC and forcing, or the type-theoretic
+constructions, proof-theoretic incompleteness, ZFC and forcing as well as the type-theoretic
 correspondence between programs and proofs.
 
 The domain is not a rename of `discrete_math.logic`. Its prerequisites are the existing
-`discrete_math.{logic,sets,proof,automata}` concepts and `ra.order`, and every new concept
+`discrete_math.{logic,sets,proof,automata}` concepts and `ra.order`; every new concept
 moves to a distinct formal question: models and satisfaction, elementary equivalence and
 saturation, natural deduction and sequent calculus, incompleteness and undefinability,
 ordinals and forcing, and computability with types.

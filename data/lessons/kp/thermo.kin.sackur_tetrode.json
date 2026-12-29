@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Classical ideal gas partition function and Gibbs paradox: definitions and notation",
+    "label": "Thermal de Broglie wavelength and quantum concentration",
+    "section": "Thermal de Broglie wavelength and quantum concentration",
     "subgoals": [
-      "State the definitions and notation for Classical ideal gas partition function and Gibbs paradox",
-      "Identify the variables, constraints and hypotheses in Classical ideal gas partition function and Gibbs paradox",
-      "Write a finite instance using the notation"
+      "Compute thermal de Broglie wavelength lambda_T = h / sqrt(2 pi m k_B T)",
+      "Evaluate quantum concentration n_Q = 1 / lambda_T^3 and single-particle Z_1 = V / lambda_T^3",
+      "Check the classical diluteness criterion n_num lambda_T^3 << 1"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Classical ideal gas partition function and Gibbs paradox: core result",
+    "label": "Indistinguishable 1/N! factor and Gibbs paradox resolution",
+    "section": "Indistinguishable 1/N! factor and Gibbs paradox resolution",
     "subgoals": [
-      "Explain the central statement for Classical ideal gas partition function and Gibbs paradox in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Write Z_N = Z_1^N / N! = (V / lambda_T^3)^N / N! for N indistinguishable ideal gas atoms",
+      "Show why omitting 1/N! produces non-extensive entropy S(2V, 2N) != 2 S(V, N)",
+      "Verify that including 1/N! yields zero entropy of mixing for identical gases"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Classical ideal gas partition function and Gibbs paradox: worked patterns",
+    "label": "Sackur-Tetrode entropy and scaling with T, V and m",
+    "section": "Sackur-Tetrode entropy and scaling with T, V and m",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Classical ideal gas partition function and Gibbs paradox",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate the Sackur-Tetrode equation S = N k_B [ln((V/N) / lambda_T^3) + 5/2]",
+      "Compute chemical potential mu = k_B T ln(n_num lambda_T^3) for a classical ideal gas",
+      "Calculate entropy changes from mass, temperature or volume ratios using Sackur-Tetrode"
     ]
   }
 ]

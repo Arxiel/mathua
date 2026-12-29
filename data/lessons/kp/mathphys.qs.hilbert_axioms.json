@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Dirac-von Neumann Hilbert-space axioms of quantum mechanics: definitions and notation",
+    "label": "Pure rays, density operators and convex state space",
+    "section": "Pure rays, density operators and convex state space",
     "subgoals": [
-      "State the definitions and notation for Dirac-von Neumann Hilbert-space axioms of quantum mechanics",
-      "Identify the variables, constraints and hypotheses in Dirac-von Neumann Hilbert-space axioms of quantum mechanics",
-      "Write a finite instance using the notation"
+      "Compute the purity Tr(rho^2) and von Neumann eigenvalues of a finite-dimensional density matrix",
+      "Verify positivity, Hermiticity and unit trace for candidate mixed-state operators",
+      "Distinguish pure rank-one projections from convex mixtures on the Bloch ball"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Dirac-von Neumann Hilbert-space axioms of quantum mechanics: core result",
+    "label": "Self-adjoint observables and spectral measures",
+    "section": "Self-adjoint observables and spectral measures",
     "subgoals": [
-      "Explain the central statement for Dirac-von Neumann Hilbert-space axioms of quantum mechanics in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate spectral projections and Born probabilities Tr(rho E_A(Delta)) for discrete observables",
+      "Contrast bounded self-adjoint operators with unbounded operators requiring explicit dense domains",
+      "Identify why symmetric non-self-adjoint operators lack real projection-valued measures"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Dirac-von Neumann Hilbert-space axioms of quantum mechanics: worked patterns",
+    "label": "Born rule, expectation values and uncertainty bounds",
+    "section": "Born rule, expectation values and uncertainty bounds",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Dirac-von Neumann Hilbert-space axioms of quantum mechanics",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute expectation values <A> and variances (Delta A)^2 for pure and mixed quantum states",
+      "Evaluate the Robertson uncertainty lower bound 1/2 |<[A, B]>| on a common domain",
+      "Verify normalization of outcome probabilities across complete orthogonal spectral projections"
     ]
   }
 ]

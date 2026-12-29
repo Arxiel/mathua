@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Commutators and generalized uncertainty: definitions and notation",
+    "label": "Commutator algebra and canonical identities",
+    "section": "Commutator algebra and canonical identities",
     "subgoals": [
-      "State the definitions and notation for Commutators and generalized uncertainty",
-      "Identify the variables, constraints and hypotheses in Commutators and generalized uncertainty",
-      "Write a finite instance using the notation"
+      "Expand commutators [A, BC] and [AB, C] using antisymmetry and the Leibniz product rule",
+      "Evaluate canonical commutators [x^n, p] = i hbar n x^(n-1) and [x, p^n] = i hbar n p^(n-1)",
+      "Compute matrix commutators [A, B] = AB - BA for 2x2 and 3x3 Hermitian observables"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Commutators and generalized uncertainty: core result",
+    "label": "Compatible observables and complete sets (CSCO)",
+    "section": "Compatible observables and complete sets (CSCO)",
     "subgoals": [
-      "Explain the central statement for Commutators and generalized uncertainty in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Test whether two operators share a complete simultaneous eigenbasis by evaluating [A, B]",
+      "Check whether an observable is conserved in time by evaluating its commutator [A, H] with the Hamiltonian",
+      "Identify independent mutually commuting observables forming a CSCO for a given quantum system"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Commutators and generalized uncertainty: worked patterns",
+    "label": "Robertson generalized uncertainty inequality",
+    "section": "Robertson generalized uncertainty inequality",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Commutators and generalized uncertainty",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate the state-dependent Robertson lower bound (1/2)|<[A, B]>| for arbitrary Hermitian pairs",
+      "Compare the Robertson bound against actual sigma_A * sigma_B computed on a concrete state",
+      "Include the covariance term (1/2)|<{delta A, delta B}>| in the tighter Schrodinger uncertainty relation"
     ]
   }
 ]

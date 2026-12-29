@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Jointly typical sequences and packing lemma: definitions and notation",
+    "label": "Jointly typical pairs",
+    "section": "Jointly typical pairs",
     "subgoals": [
-      "State the definitions and notation for Jointly typical sequences and packing lemma",
-      "Identify the variables, constraints and hypotheses in Jointly typical sequences and packing lemma",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Jointly typical pairs",
+      "Work through the derivation or bound in Jointly typical pairs",
+      "Apply Jointly typical pairs to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Jointly typical sequences and packing lemma: core result",
+    "label": "Size of the jointly typical set",
+    "section": "Size of the jointly typical set",
     "subgoals": [
-      "Explain the central statement for Jointly typical sequences and packing lemma in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Size of the jointly typical set",
+      "Work through the derivation or bound in Size of the jointly typical set",
+      "Apply Size of the jointly typical set to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Jointly typical sequences and packing lemma: worked patterns",
+    "label": "The packing lemma and its consequences",
+    "section": "The packing lemma and its consequences",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Jointly typical sequences and packing lemma",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for The packing lemma and its consequences",
+      "Work through the derivation or bound in The packing lemma and its consequences",
+      "Apply The packing lemma and its consequences to a concrete finite instance"
     ]
   }
 ]

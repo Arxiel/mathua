@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Soundness of proof systems: definitions and notation",
+    "label": "Syntactic derivations, axioms and inference rules",
+    "section": "Syntactic derivations, axioms and inference rules",
     "subgoals": [
-      "State the definitions and domain for Soundness of proof systems",
-      "Identify every hypothesis and quantifier in Soundness of proof systems",
-      "Write a finite instance using the notation"
+      "Compute leaf counts and total node counts in a derivation tree from modus ponens and unary rule counts",
+      "Identify logical axioms, premises and inference rules applied at each step of a formal derivation",
+      "Check syntactic side conditions such as free-for substitution and non-free eigenvariables"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Soundness of proof systems: core result",
+    "label": "Soundness by induction on derivation length",
+    "section": "Soundness by induction on derivation length",
     "subgoals": [
-      "Explain the central statement for Soundness of proof systems in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Verify that a candidate inference rule preserves semantic consequence across all structures and assignments",
+      "Trace the base and inductive cases in the proof of soundness for Hilbert or natural-deduction systems",
+      "Explain why omitting the eigenvariable or free-for side condition breaks the inductive step"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Soundness of proof systems: worked patterns",
+    "label": "Independence proofs and consistency via models",
+    "section": "Independence proofs and consistency via models",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Soundness of proof systems",
-      "Identify a boundary case where a hypothesis fails"
+      "Deduce syntactic consistency of a theory from the existence of a single satisfying model",
+      "Prove independence of a sentence from axioms by constructing countermodels of both the sentence and its negation",
+      "Count finite truth-table or relational models that witness soundness failure of an invalid rule"
     ]
   }
 ]

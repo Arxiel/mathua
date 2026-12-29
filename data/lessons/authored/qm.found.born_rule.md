@@ -1,45 +1,48 @@
 # Wavefunctions and the Born probability interpretation
 
-Born's rule interprets the squared modulus of a normalized wavefunction as a probability density for position measurements. This lesson develops Wavefunctions and the Born probability interpretation by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+What physical quantity oscillates in a quantum matter wave? Max Born resolved this question in 1926 by interpreting the complex wavefunction $\psi(x,t)$ as a probability amplitude rather than a smeared mass or charge density: its squared modulus $|\psi(x,t)|^2 = \psi^*(x,t)\psi(x,t)$ equals the probability density for detecting the particle at position $x$ and time $t$. Single-electron double-slit experiments confirm this directly as individual point impacts gradually assemble the continuous interference fringe distribution predicted by $|\psi|^2$.
 
-## Wavefunctions and the Born probability interpretation: definitions and notation
+## Normalization of continuous wavefunctions
 
-Born's rule interprets the squared modulus of a normalized wavefunction as a probability density for position measurements. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Because a bound particle exists somewhere upon detection, every physical state in $L^2(\mathbb{R})$ must satisfy $\int_{-\infty}^\infty |\psi(x,t)|^2\,\mathrm{d}x = 1$. Multiplying $\psi$ by a global constant phase $e^{i\gamma}$ ($\gamma \in \mathbb{R}$) leaves $|\psi|^2$ and all observable probabilities invariant.
 
-## Wavefunctions and the Born probability interpretation: core result
+## Interval detection probabilities
 
-The central claim for Wavefunctions and the Born probability interpretation is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Born's rule interprets the squared modulus of a normalized wavefunction as a probability density for position measurements. The derivation below records the structural reason this works.
+Detection probability inside an interval $[a, b]$ is $P(a \le x \le b) = \int_a^b |\psi(x,t)|^2\,\mathrm{d}x$. For a tiny detector width $\Delta x$ centered at $x_0$, $P \approx |\psi(x_0, t)|^2\Delta x$, while probability at an exact point is zero.
 
-## Wavefunctions and the Born probability interpretation: worked patterns
+## Discrete basis expansion and Born rule
 
-Practice for Wavefunctions and the Born probability interpretation varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Expanding a normalized state $|\psi\rangle = \sum_n c_n |\phi_n\rangle$ in an orthonormal eigenbasis $\{|\phi_n\rangle\}$ yields outcome probability $P_n = |c_n|^2$ with $\sum_n |c_n|^2 = 1$. Relative phases between distinct $c_n$ produce interference when measuring incompatible observables.
 
 ## Definition
 
-Wavefunctions and the Born probability interpretation: Born's rule interprets the squared modulus of a normalized wavefunction as a probability density for position measurements.
-
-## Theorem
-
-Under the definitions of Wavefunctions and the Born probability interpretation, every finite instance satisfies the characterization summarized here: Born's rule interprets the squared modulus of a normalized wavefunction as a probability density for position measurements.
+In 1D, $\psi(x,t) \in L^2(\mathbb{R})$ carries SI unit $\mathrm{m^{-1/2}}$ (dimension $L^{-1/2}$) so probability density $\rho(x,t) = |\psi(x,t)|^2$ carries $\mathrm{m^{-1}}$ (in 3D, $\psi$ carries $\mathrm{m^{-3/2}}$ and $|\psi|^2$ carries $\mathrm{m^{-3}}$). The Born rule states
+$$\int_{-\infty}^\infty |\psi(x,t)|^2\,\mathrm{d}x = 1, \qquad P(a \le x \le b) = \int_a^b |\psi(x,t)|^2\,\mathrm{d}x \in [0, 1], \qquad P_n = |c_n|^2.$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Given unnormalized $\tilde{\psi}(x) = A f(x)$ with finite integral $I = \int_{-\infty}^\infty |f(x)|^2\,\mathrm{d}x > 0$, enforcing $\int |A f(x)|^2\,\mathrm{d}x = |A|^2 I = 1$ fixes $|A| = I^{-1/2}$ (conventionally real positive $A = I^{-1/2}$). For a superposition $\psi = \sum_n c_n \phi_n$ of orthonormal states ($\int \phi_m^*\phi_n\,\mathrm{d}x = \delta_{mn}$):
+$$1 = \int |\psi|^2\,\mathrm{d}x = \sum_{m,n} c_m^* c_n \int \phi_m^*\phi_n\,\mathrm{d}x = \sum_{m,n} c_m^* c_n \delta_{mn} = \sum_n |c_n|^2,$$
+confirming that $\{|c_n|^2\}$ forms a valid normalized discrete probability distribution.
 
 ## Worked example
 
-A finite energy count for Wavefunctions and the Born probability interpretation adds the squares of the first 12 positive integers. What is the total?
+Consider $\psi(x) = A(1 - |x|/L)$ on $[-L, L]$ ($0$ outside) with $L = 6\,\mathrm{nm}$. Find $A$ and $P(|x| \le L/2)$.
 
-The answer is **650**. The sum of the first 12 squares is 12 times 12 plus 1 times twice 12 plus 1 divided by 6 = 650.
+1. Normalization by even symmetry:
+$$1 = 2 A^2\int_0^L\left(1 - \frac{x}{L}\right)^2\mathrm{d}x = \frac{2}{3}A^2 L \implies A = \sqrt{\frac{3}{2L}} = \sqrt{\frac{3}{12\,\mathrm{nm}}} = 0.50\,\mathrm{nm^{-1/2}}.$$
+Unit check: $A^2 L$ is dimensionless.
+2. Middle-half probability:
+$$P\left(|x| \le \frac{L}{2}\right) = 2 A^2\int_0^{L/2}\left(1 - \frac{x}{L}\right)^2\mathrm{d}x = 1 - \left(\frac{1}{2}\right)^3 = \frac{7}{8} = 0.875.$$
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Wavefunctions and the Born probability interpretation drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+As $[a, b] \to (-\infty, \infty)$, $P \to 1$; as $b \to a$, $P \to 0$. Infinite plane waves $e^{ikx}$ are not square-integrable and must be normalized by probability flux or box periodicity. In relativistic regimes where particle number changes, multi-particle quantum fields replace single-particle wavefunctions.
 
 ### Common mistake
 
-A common mistake in Wavefunctions and the Born probability interpretation is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A frequent error is omitting complex conjugation by computing $\psi^2$ instead of $\psi^*\psi$ when $\psi$ is complex, or integrating $\psi(x)$ rather than $|\psi(x)|^2$ during normalization. Probability densities must always be real and nonnegative.
 
 ## Related concepts
 
-This lesson builds on Gaussian wave packets and dispersion and Modulus of a complex number. It provides the foundation for Time-dependent Schrodinger equation.
+This lesson builds on Gaussian wave packets and dispersion and Modulus of a complex number. It leads directly to Time-dependent Schrodinger equation.

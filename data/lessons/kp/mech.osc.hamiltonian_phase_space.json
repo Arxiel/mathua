@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Hamiltonian dynamics and phase space: definitions and notation",
+    "label": "Legendre transform from Lagrangian to Hamiltonian",
+    "section": "Legendre transform from Lagrangian to Hamiltonian",
     "subgoals": [
-      "State the definitions and notation for Hamiltonian dynamics and phase space",
-      "Identify the variables, constraints and hypotheses in Hamiltonian dynamics and phase space",
-      "Write a finite instance using the notation"
+      "Invert p_j = partial L / partial q_j-dot to eliminate all velocities from H = sum p_j q_j-dot - L",
+      "Evaluate H(q, p) numerically in Cartesian, polar or coupled coordinates",
+      "Distinguish Hamiltonian H(q, p) from total energy E when constraints are time-dependent"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Hamiltonian dynamics and phase space: core result",
+    "label": "Hamilton's equations and phase-space portraits",
+    "section": "Hamilton's equations and phase-space portraits",
     "subgoals": [
-      "Explain the central statement for Hamiltonian dynamics and phase space in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute phase-space flow rates q-dot = partial H/partial p and p-dot = -partial H/partial q",
+      "Calculate the enclosed phase-space ellipse area A = 2 pi E / omega for a harmonic oscillator",
+      "Locate fixed points of Hamiltonian flow where both partial H/partial p and partial H/partial q vanish"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Hamiltonian dynamics and phase space: worked patterns",
+    "label": "Poisson brackets and Liouville's volume theorem",
+    "section": "Poisson brackets and Liouville's volume theorem",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Hamiltonian dynamics and phase space",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate the canonical Poisson bracket {f, g} for polynomial or angular-momentum observables",
+      "Test whether an observable is conserved by checking {f, H} = 0",
+      "Verify zero phase-space divergence for conservative Hamiltonian flow versus contraction under damping"
     ]
   }
 ]

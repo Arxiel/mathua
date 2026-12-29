@@ -1,44 +1,57 @@
 # Ampere's circuital law and magnetostatic curl
 
-Ampere's law equates the line integral of magnetic field around a closed loop to permeability times enclosed steady current. This lesson develops Ampere's circuital law and magnetostatic curl by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Evaluating Biot-Savart integrals directly becomes cumbersome for thick wires, solenoids and toroids, just as integrating Coulomb's law over volumes is tedious without Gauss's law. Ampere's circuital law provides the magnetostatic counterpart: the circulation of the magnetic field around any closed Amperian loop depends exclusively on the net steady electric current piercing the surface bounded by that loop. While Ampere's law holds universally for all steady currents ($\nabla\cdot\mathbf{J} = 0$), it unlocks instant algebraic solutions for $\mathbf{B}$ whenever cylindrical, planar or toroidal symmetry aligns $\mathbf{B}$ along the loop with constant magnitude.
 
-## Ampere's circuital law and magnetostatic curl: definitions and notation
+## Enclosed current and Amperian line integral
 
-Ampere's law equates the line integral of magnetic field around a closed loop to permeability times enclosed steady current. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For any closed oriented loop $C$ bounding an open surface $S$, Ampere's circuital law in magnetostatics states
+$$\oint_C \mathbf{B} \cdot d\mathbf{l} = \mu_0 I_{\text{enc}},$$
+where $I_{\text{enc}} = \int_S \mathbf{J}\cdot d\mathbf{A}$ is the algebraic sum of currents piercing $S$. By the right-hand rule, curl your right-hand fingers in the traversal direction of $C$: currents crossing $S$ in the thumb direction are positive; currents crossing oppositely are negative.
 
-## Ampere's circuital law and magnetostatic curl: core result
+## Magnetic field inside a uniform current-carrying wire
 
-The central claim for Ampere's circuital law and magnetostatic curl is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Ampere's law equates the line integral of magnetic field around a closed loop to permeability times enclosed steady current. The derivation below records the structural reason this works.
+Consider an infinitely long cylindrical conductor of radius $R$ carrying steady current $I$ uniformly across its cross section ($J = I/(\pi R^2)$). Choosing a concentric circular Amperian loop of radius $r < R$ encloses current $I_{\text{enc}} = I(r^2/R^2)$, giving
+$$B(r)(2\pi r) = \mu_0 I \frac{r^2}{R^2} \implies B(r) = \frac{\mu_0 I r}{2\pi R^2} \qquad (r \le R).$$
+Inside the wire, $B$ rises linearly from $0$ at the axis to its peak $\mu_0 I/(2\pi R)$ at the surface $r = R$, then falls as $1/r$ outside.
 
-## Ampere's circuital law and magnetostatic curl: worked patterns
+## Magnetic field inside an ideal solenoid and toroid
 
-Practice for Ampere's circuital law and magnetostatic curl varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+- **Long ideal solenoid** with $n = N/L$ turns per unit length carrying current $I$: applying a rectangular Amperian loop straddling one wall with negligible exterior field gives a uniform interior axial field
+$$B_{\text{sol}} = \mu_0 n I.$$
+- **Toroidal coil** with $N$ total turns carrying current $I$: a concentric circular Amperian loop of radius $r$ inside the core encloses $N I$ and yields
+$$B_{\text{tor}}(r) = \frac{\mu_0 N I}{2\pi r},$$
+while $B = 0$ both inside the inner hole and outside the outer wall.
 
 ## Definition
 
-Ampere's circuital law and magnetostatic curl: Ampere's law equates the line integral of magnetic field around a closed loop to permeability times enclosed steady current.
-
-## Theorem
-
-Under the definitions of Ampere's circuital law and magnetostatic curl, every finite instance satisfies the characterization summarized here: Ampere's law equates the line integral of magnetic field around a closed loop to permeability times enclosed steady current.
+Ampere's law in integral form is $\oint_C \mathbf{B}\cdot d\mathbf{l} = \mu_0 I_{\text{enc}}$ and in differential form is $\nabla \times \mathbf{B} = \mu_0 \mathbf{J}$ (magnetostatics). Magnetic circulation $\oint \mathbf{B}\cdot d\mathbf{l}$ has SI unit $\text{T}\cdot\text{m}$ (dimension $\text{M}\cdot\text{L}\cdot\text{T}^{-2}\cdot\text{I}^{-1}$), matching $\mu_0 I$. Turn density $n = N/L$ has SI unit $\text{m}^{-1}$. Orientation pairs loop traversal $d\mathbf{l}$ with surface normal $d\mathbf{A}$ through the right-hand rule.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Taking the curl of the Biot-Savart law for a localized steady volume current $\mathbf{J}(\mathbf{r}')$ satisfying $\nabla'\cdot\mathbf{J} = 0$ and applying the identity $\nabla^2(1/\mathcal{R}) = -4\pi\delta^{(3)}(\boldsymbol{\mathcal{R}})$ yields the differential magnetostatic law
+$$\nabla \times \mathbf{B}(\mathbf{r}) = \mu_0 \mathbf{J}(\mathbf{r}).$$
+Integrating both sides over any smooth open surface $S$ bounded by closed loop $C = \partial S$ and applying Stokes' theorem $\int_S (\nabla\times\mathbf{B})\cdot d\mathbf{A} = \oint_C \mathbf{B}\cdot d\mathbf{l}$ directly gives
+$$\oint_C \mathbf{B} \cdot d\mathbf{l} = \mu_0 \int_S \mathbf{J} \cdot d\mathbf{A} = \mu_0 I_{\text{enc}}.$$
+Notice that $\nabla\cdot(\nabla\times\mathbf{B}) \equiv 0$ demands $\nabla\cdot\mathbf{J} = 0$, proving why steady currents are required for the magnetostatic form.
 
 ## Worked example
 
-Two disjoint parts of a model for Ampere's circuital law and magnetostatic curl have sizes 13 and 13. What is the size of their union?
+A long cylindrical copper busbar of radius $R = 2.0\text{ cm} = 0.020\text{ m}$ carries uniform steady current $I = 80\text{ A}$. Find the magnetic field magnitude at interior radius $r = 1.5\text{ cm} = 0.015\text{ m}$ and verify continuity at $r = R$.
 
-The answer is **26**. Disjointness makes the union size 13 plus 13 = 26.
+1. Fraction of cross-sectional area enclosed inside $r = 0.015\text{ m}$: $(r/R)^2 = (0.015/0.020)^2 = (3/4)^2 = 9/16$, so $I_{\text{enc}} = 80(9/16) = 45\text{ A}$.
+2. Apply Ampere's law on the concentric circle of circumference $2\pi r$:
+$$B(0.015) = \frac{\mu_0 I_{\text{enc}}}{2\pi r} = \frac{(4\pi \times 10^{-7}\text{ T}\cdot\text{m/A})(45\text{ A})}{2\pi(0.015\text{ m})} = \frac{2 \times 10^{-7} \times 45}{0.015} = 6.0 \times 10^{-4}\text{ T} = 0.60\text{ mT}.$$
+3. Surface check at $r = 0.020\text{ m}$: both interior and exterior formulas give $(2 \times 10^{-7})(80)/0.020 = 0.80\text{ mT}$.
+Unit check: $(\text{T}\cdot\text{m/A})\cdot\text{A}/\text{m} = \text{T}$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Ampere's circuital law and magnetostatic curl drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+- **Infinite-solenoid limit ($L \gg R_{\text{sol}}$):** Only when solenoid length greatly exceeds its radius is the exterior field negligible; at the open ends of a long solenoid, symmetry cuts the axial field exactly in half to $\frac{1}{2}\mu_0 n I$.
+- **Non-steady charging currents ($\partial\mathbf{E}/\partial t \neq \mathbf{0}$):** Between charging capacitor plates, $\nabla\cdot\mathbf{J} \neq 0$ breaks $\nabla\times\mathbf{B} = \mu_0\mathbf{J}$ until Maxwell's displacement current $\mu_0\varepsilon_0\,\partial\mathbf{E}/\partial t$ is added.
 
 ### Common mistake
 
-A common mistake in Ampere's circuital law and magnetostatic curl is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Using the full current $I$ instead of the enclosed fraction $I(r^2/R^2)$ inside a thick wire, or confusing total turn count $N$ with turn density $n = N/L$ in the solenoid formula $B = \mu_0 n I$.
 
 ## Related concepts
 

@@ -157,7 +157,7 @@ function ExtractionNotes({ map }: { map: CourseMap }) {
       <h3 className="font-mono text-xs uppercase tracking-wide text-mathua-muted">What the extraction could not do</h3>
       {map.needs_ocr ? (
         <p className="mt-2 text-sm text-mathua-red">
-          This document has no readable text. It may be a scan or a photograph. Upload a text PDF, DOCX, Markdown or plain text file, or add topics yourself.
+          This document has no readable text. It may be a scan or a photograph. Upload a text PDF, DOCX, Markdown or plain text file. You can also add topics yourself.
         </p>
       ) : null}
       {warnings.length > 0 ? (

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Slice and coslice categories: definitions and notation",
+    "label": "Objects of a slice category",
+    "section": "Objects of a slice category",
     "subgoals": [
-      "State the definitions and notation for Slice and coslice categories",
-      "Identify the objects, morphisms and hypotheses in Slice and coslice categories",
-      "Write a finite instance using the notation"
+      "Define the objects and morphisms involved in objects of a slice category",
+      "Apply the stated property in objects of a slice category to a finite configuration",
+      "Check a boundary case or counterexample for objects of a slice category"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Slice and coslice categories: core result",
+    "label": "Coslice categories and reversed arrows",
+    "section": "Coslice categories and reversed arrows",
     "subgoals": [
-      "Explain the central statement for Slice and coslice categories in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Define the objects and morphisms involved in coslice categories and reversed arrows",
+      "Apply the stated property in coslice categories and reversed arrows to a finite configuration",
+      "Check a boundary case or counterexample for coslice categories and reversed arrows"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Slice and coslice categories: worked patterns",
+    "label": "Slice morphisms in a finite category",
+    "section": "Slice morphisms in a finite category",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Slice and coslice categories",
-      "Identify a boundary case where a hypothesis fails"
+      "Define the objects and morphisms involved in slice morphisms in a finite category",
+      "Apply the stated property in slice morphisms in a finite category to a finite configuration",
+      "Check a boundary case or counterexample for slice morphisms in a finite category"
     ]
   }
 ]

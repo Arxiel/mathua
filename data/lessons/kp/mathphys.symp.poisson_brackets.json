@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Poisson brackets and Poisson manifolds: definitions and notation",
+    "label": "Algebraic axioms and the Leibniz rule",
+    "section": "Algebraic axioms and the Leibniz rule",
     "subgoals": [
-      "State the definitions and notation for Poisson brackets and Poisson manifolds",
-      "Identify the variables, constraints and hypotheses in Poisson brackets and Poisson manifolds",
-      "Write a finite instance using the notation"
+      "Evaluate canonical Poisson brackets of polynomial observables in phase space",
+      "Apply skew-symmetry and the Leibniz rule to expand composite brackets",
+      "Represent a Poisson bracket by its antisymmetric bivector matrix"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Poisson brackets and Poisson manifolds: core result",
+    "label": "Symplectic Poisson bracket and Lie algebra homomorphism",
+    "section": "Symplectic Poisson bracket and Lie algebra homomorphism",
     "subgoals": [
-      "Explain the central statement for Poisson brackets and Poisson manifolds in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the Lie bracket of two Hamiltonian vector fields from their Poisson bracket",
+      "Derive the time evolution rate of an observable using df/dt = {f, H}",
+      "Check the Jacobi identity from closedness of the symplectic two-form"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Poisson brackets and Poisson manifolds: worked patterns",
+    "label": "Degenerate Poisson manifolds and Casimir functions",
+    "section": "Degenerate Poisson manifolds and Casimir functions",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Poisson brackets and Poisson manifolds",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute Lie-Poisson brackets on the dual of a three-dimensional Lie algebra",
+      "Verify that a Casimir function Poisson-commutes with every linear coordinate",
+      "Determine the rank of a Poisson bivector and the dimension of its symplectic leaves"
     ]
   }
 ]

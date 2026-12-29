@@ -1,45 +1,31 @@
 # Linear varieties and affine subspaces
 
-A linear variety is the solution set of linear equations, giving the basic affine subspaces and their dimensions. This lesson develops Linear varieties and affine subspaces by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Linear varieties are the affine algebraic sets cut out by linear polynomials. They are the simplest varieties and the ones whose solutions are governed entirely by linear algebra: the solution set of a linear system is either empty or an affine subspace whose dimension is the number of variables minus the rank of the coefficient matrix. Over finite fields this description turns dimension into an exact point count.
 
-## Linear varieties and affine subspaces: definitions and notation
+## Definitions and hypotheses
 
-A linear variety is the solution set of linear equations, giving the basic affine subspaces and their dimensions. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $k$ be a field and let $A\in M_{m\times n}(k)$ and $b\in k^m$. The solution set of the linear system $Ax=b$ is
+$$X=\{x\in k^n:Ax=b\}.$$
+Each row of $A$ is a linear polynomial $\sum_{j=1}^n a_{ij}x_j-b_i=0$, so $X$ is an affine algebraic set. A nonempty set of this form is an affine subspace of $\mathbb{A}^n_k$ of dimension $n-\operatorname{rank}(A)$.
 
-## Linear varieties and affine subspaces: core result
+**Definition.** An affine linear variety in $\mathbb{A}^n_k$ is a set of the form $V(L)$ where $L$ is a collection of affine linear polynomials. Its direction space is the kernel $\ker(A)$ of the homogeneous linear part. The codimension is the dimension of the row space of $A$, which equals $\operatorname{rank}(A)$ when the system is consistent.
 
-The central claim for Linear varieties and affine subspaces is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A linear variety is the solution set of linear equations, giving the basic affine subspaces and their dimensions. The proof below records the structural reason this works.
+## Theorem and proof
 
-## Linear varieties and affine subspaces: worked patterns
+**Theorem.** Let $A\in M_{m\times n}(k)$ with $r=\operatorname{rank}(A)$. If $b\notin\operatorname{im}(A)$ then the system $Ax=b$ has no solutions and $X=\emptyset$. If $b\in\operatorname{im}(A)$ then $X=x_0+\ker(A)$ for any particular solution $x_0$, so $X$ is an affine subspace of dimension $n-r$. Over the finite field $\mathbb{F}_q$ such a nonempty subspace has exactly $q^{n-r}$ points.
 
-Practice for Linear varieties and affine subspaces varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+**Proof sketch.** Row reduction of the augmented matrix $[A\mid b]$ produces $r$ pivot rows and $m-r$ zero rows; a zero row with nonzero right side is inconsistent, while otherwise a particular solution exists by back substitution. The homogeneous system $Ay=0$ has $n-r$ free variables, so $\ker(A)$ has dimension $n-r$ by the rank-nullity theorem. Every solution of $Ax=b$ differs from $x_0$ by an element of $\ker(A)$, which gives $X=x_0+\ker(A)$. Over $\mathbb{F}_q$ an $(n-r)$-dimensional vector space has $q^{n-r}$ elements. This derivation shows that the geometric dimension is exactly the linear-algebraic nullity.
 
-## Definition
+Consequently two affine subspaces obtained by different equation lists coincide precisely when their solution sets and ideals agree, so redundant equations do not change the variety but do change the presentation.
 
-Linear varieties and affine subspaces: A linear variety is the solution set of linear equations, giving the basic affine subspaces and their dimensions.
+## Worked example and failure modes
 
-## Theorem
+**Worked example.** In $\mathbb{A}^3_{\mathbb{F}_3}$ impose the equations $x+y+z=1$ and $x-y=0$. The coefficient matrix has rows $(1,1,1)$ and $(1,-1,0)$ over $\mathbb{F}_3$. The determinant of the first two columns is $-1-1=-2\equiv1\not\equiv0$, so the rank is $2$. The solution set therefore has dimension $3-2=1$ and contains $3^1=3$ points. Solving gives $y=x$ and $z=1-2x=1+x$ in $\mathbb{F}_3$, so the points are $(0,0,1),(1,1,2),(2,2,0)$.
 
-Under the definitions of Linear varieties and affine subspaces, every finite instance satisfies the characterization summarized here: A linear variety is the solution set of linear equations, giving the basic affine subspaces and their dimensions.
+**Counterexample.** The equations $x=0$ and $x=1$ in $\mathbb{A}^1_k$ are inconsistent, so their common zero set is empty. The empty set is an affine algebraic set but is not an affine subspace, and its dimension is conventionally minus infinity. One must check consistency before applying the formula $n-\operatorname{rank}(A)$.
 
-## Proof
-
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A linear variety in Linear varieties and affine subspaces is cut out by 2 independent linear equations in affine 8-space. What is its dimension?
-
-The answer is **6**. Each independent linear equation lowers the dimension by one, so dimension is 8 minus 2 = 6.
-
-## Counterexample
-
-A counterexample to an overbroad version of Linear varieties and affine subspaces drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Linear varieties and affine subspaces is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** A frequent error is to subtract the number of equations from the ambient dimension even when the equations are dependent. For example the system $x=0$ and $2x=0$ in $\mathbb{A}^2$ has two equations but rank one, so its solution dimension is $2-1=1$ (the $y$-axis) and not $2-2=0$. Always compute the rank of the coefficient matrix rather than counting rows.
 
 ## Related concepts
 
-This lesson builds on Affine algebraic sets.
+This lesson builds on affine algebraic sets and linear systems. It underlies projective subspaces, tangent spaces as linear varieties and tangent approximations to smooth points.

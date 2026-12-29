@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Fixed ordering costs and (s, S) inventory policies: definitions and notation",
+    "label": "Reorder point and order-up-to definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Fixed ordering costs and (s, S) inventory policies",
-      "Identify the variables, constraints and hypotheses in Fixed ordering costs and (s, S) inventory policies",
-      "Write a finite instance using the notation"
+      "Define inventory position, reorder point s, order-up-to level S and order quantity rule",
+      "Write the reorder point as lead-time demand plus safety stock",
+      "State the fixed-order-cost assumption that distinguishes s,S from base-stock"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Fixed ordering costs and (s, S) inventory policies: core result",
+    "label": "Fixed-charge tradeoff derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Fixed ordering costs and (s, S) inventory policies in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Explain why fixed ordering cost widens the gap S-s",
+      "Write annual ordering cost as KD/Q and relate order frequency to lot size",
+      "Derive the lead-time demand component of the reorder point"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Fixed ordering costs and (s, S) inventory policies: worked patterns",
+    "label": "s,S policy numerical decisions",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Fixed ordering costs and (s, S) inventory policies",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate order quantity when inventory position is below s",
+      "Compute reorder point from demand rate, lead time and safety stock",
+      "Calculate annual ordering cost from fixed order cost, demand and order size"
     ]
   }
 ]

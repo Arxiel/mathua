@@ -39,7 +39,7 @@ One file per decision. The domain language stays in [`CONTEXT.md`](../../CONTEXT
 | [ADR-033](ADR-033-a-confirmation-phrase-is-compared-case-insensitively.md) | A confirmation phrase is compared case-insensitively, because phones capitalise it | 2026-10-03 |
 | [ADR-034](ADR-034-mathlive-is-universal-and-the-keypad-answers.md) | MathLive is universal, and the keypad answers for the corpus rather than for arithmetic | 2026-10-03 |
 | [ADR-035](ADR-035-the-spacebar-was-never-broken-it-was.md) | The spacebar was never broken, it was empty | 2026-10-04 |
-| [ADR-036](ADR-036-one-box-square-corners-and-no-border.md) | One box, square corners, and no border outside the palette (2026-10-04), three independent commits, because the report bundled three unrelated defects |  |
+| [ADR-036](ADR-036-one-box-square-corners-and-no-border.md) | One box, square corners and no border outside the palette (2026-10-04), three independent commits, because the report bundled three unrelated defects |  |
 | [ADR-037](ADR-037-mastery-is-an-exit-and-decay-is.md) | Mastery is an exit, and decay is not a return to class | 2026-10-04 |
 | [ADR-038](ADR-038-mastery-is-decided-by-evidence-and-the.md) | Mastery is decided by evidence, and the ladder is three different questions | 2026-10-04 |
 | [ADR-039](ADR-039-difficulty-belongs-to-the-question-not-to.md) | Difficulty belongs to the question, not to the host that graded it | 2026-10-05 |

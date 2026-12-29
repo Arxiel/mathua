@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Continuum internal energy and viscous dissipation: definitions and notation",
+    "label": "Internal energy balance with heat and work",
+    "section": "Internal energy balance with heat and work",
     "subgoals": [
-      "State the definitions and notation for Continuum internal energy and viscous dissipation",
-      "Identify the variables, constraints and hypotheses in Continuum internal energy and viscous dissipation",
-      "Write a finite instance using the notation"
+      "Write the local energy balance including stress work, heat flux and body heating",
+      "Compute viscous dissipation in simple shear as mu gamma-dot squared",
+      "Explain that dissipation converts mechanical energy irreversibly to internal energy"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Continuum internal energy and viscous dissipation: core result",
+    "label": "Hydraulic power and pump efficiency",
+    "section": "Hydraulic power and pump efficiency",
     "subgoals": [
-      "Explain the central statement for Continuum internal energy and viscous dissipation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute hydraulic power from density, flow rate and head",
+      "Divide by pump efficiency to obtain shaft power input",
+      "Relate efficiency loss to irreversible dissipation in the pump"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Continuum internal energy and viscous dissipation: worked patterns",
+    "label": "Viscous dissipation in pipe flow",
+    "section": "Viscous dissipation in pipe flow",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Continuum internal energy and viscous dissipation",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive pipe dissipation per unit length as flow rate times pressure gradient",
+      "Combine Hagen-Poiseuille flow rate with pressure gradient squared",
+      "Explain why dissipation scales as R^4 G^2 / mu in laminar pipe flow"
     ]
   }
 ]

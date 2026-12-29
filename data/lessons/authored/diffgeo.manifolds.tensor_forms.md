@@ -1,45 +1,35 @@
 # Tensor bundles and differential forms
 
-Tensor bundles collect multilinear forms over each point, and alternating tensor fields are differential forms with an exterior derivative and pullback. This lesson develops Tensor bundles and differential forms by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Tensor bundles and differential forms: definitions and notation
-
-Tensor bundles collect multilinear forms over each point, and alternating tensor fields are differential forms with an exterior derivative and pullback. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Tensor bundles and differential forms: core result
-
-The central claim for Tensor bundles and differential forms is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Tensor bundles collect multilinear forms over each point, and alternating tensor fields are differential forms with an exterior derivative and pullback. The proof below records the structural reason this works.
-
-## Tensor bundles and differential forms: worked patterns
-
-Practice for Tensor bundles and differential forms varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Tensor bundles collect multilinear objects over a manifold, and differential forms are their alternating part. Alternation reduces components and makes wedge products and pullbacks computable.
 
 ## Definition
 
-Tensor bundles and differential forms: Tensor bundles collect multilinear forms over each point, and alternating tensor fields are differential forms with an exterior derivative and pullback.
+For a smooth $n$-manifold $M$, a tensor field of type $(r,s)$ is a smooth section of $(TM)^{\otimes r}\otimes(T^*M)^{\otimes s}$, whose fiber at $p$ has dimension $n^{r+s}$. A differential $k$-form is a smooth section of $\Lambda^kT^*M$, where the fiber consists of alternating $k$-linear maps on $T_pM$. In coordinates
+$$\omega=\sum_{i_1<\cdots<i_k}\omega_{i_1\cdots i_k}\,dx^{i_1}\wedge\cdots\wedge dx^{i_k},$$
+with skew-symmetric components. The exterior derivative $d:\Omega^k(M)\to\Omega^{k+1}(M)$ is defined by the standard alternating formula involving derivatives and Lie brackets.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Tensor bundles and differential forms, every finite instance satisfies the characterization summarized here: Tensor bundles collect multilinear forms over each point, and alternating tensor fields are differential forms with an exterior derivative and pullback.
+**Theorem.** The fiber $\Lambda^k(T_p^*M)$ has dimension $\binom nk$, which is zero for $k>n$. For forms of degrees $p$ and $q$,
+$$\alpha\wedge\beta=(-1)^{pq}\beta\wedge\alpha.$$
+The exterior derivative satisfies $d^2=0$ and $d(\alpha\wedge\beta)=d\alpha\wedge\beta+(-1)^p\alpha\wedge d\beta$, and smooth maps satisfy $F^*(d\alpha)=d(F^*\alpha)$.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** Choose a covector basis $e^1,\dots,e^n$. A basis of $\Lambda^k$ consists of increasing wedges $e^{i_1}\wedge\cdots\wedge e^{i_k}$ because repeats vanish and reordering changes only sign. Counting increasing $k$-tuples gives $\binom nk$. Swapping two adjacent one-forms gives a minus sign, so moving a $p$-form past a $q$-form gives $(-1)^{pq}$. In coordinates $d^2=0$ because partial derivatives commute, and naturality follows from the chain rule.
 
 ## Worked example
 
-A finite family in Tensor bundles and differential forms has three independent label sets of sizes 5, 5 and 5. How many combined labels are possible?
-
-The answer is **125**. Independent choices multiply: 5 times 5 times 5 = 125.
+On $\mathbb R^4$ the space of $2$-forms has basis size $\binom42=6$. On $\mathbb R^3$ take $\alpha=2\,dx+3\,dy$ and $\beta=4\,dx+5\,dy$. Then
+$$\alpha\wedge\beta=(2\cdot5-3\cdot4)\,dx\wedge dy=(10-12)\,dx\wedge dy=-2\,dx\wedge dy.$$
+The coefficient is the determinant of the $2\times2$ coefficient matrix.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Tensor bundles and differential forms drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The tensor $dx\otimes dx$ is a nonzero symmetric $2$-tensor, whereas $dx\wedge dx=0$ because forms are alternating. Also $dx^1\wedge dx^2=-dx^2\wedge dx^1$, so treating the wedge product as commutative is wrong. A $k$-form with $k>n$ is identically zero.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Tensor bundles and differential forms is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Students often treat the components of a $k$-form as unrelated functions of all indices. Only increasing index tuples are independent. Another error is to omit the sign $(-1)^p$ in the graded Leibniz rule or the factor $(-1)^{pq}$ in graded commutativity.
 
 ## Related concepts
 
-This lesson builds on Cotangent bundle, Tensor products of vector spaces and Pullback of a differential form.
+Builds on the cotangent bundle, multilinear tensor spaces and pullbacks. It leads to Lie derivatives, the Frobenius theorem and curvature forms on bundles.

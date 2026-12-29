@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Phase diagrams, critical points and Maxwell construction: definitions and notation",
+    "label": "Van der Waals critical constants T_c, P_c and v_c",
+    "section": "Van der Waals critical constants T_c, P_c and v_c",
     "subgoals": [
-      "State the definitions and notation for Phase diagrams, critical points and Maxwell construction",
-      "Identify the variables, constraints and hypotheses in Phase diagrams, critical points and Maxwell construction",
-      "Write a finite instance using the notation"
+      "Find the critical inflection point from (dP/dv)_T = 0 and (d^2 P/dv^2)_T = 0",
+      "Compute v_c = 3b, T_c = 8a/(27Rb) and P_c = a/(27b^2) from van der Waals parameters",
+      "Invert measured critical constants to estimate molecular parameters a and b"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Phase diagrams, critical points and Maxwell construction: core result",
+    "label": "Critical compressibility factor and law of corresponding states",
+    "section": "Critical compressibility factor and law of corresponding states",
     "subgoals": [
-      "Explain the central statement for Phase diagrams, critical points and Maxwell construction in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate the universal van der Waals critical ratio Z_c = P_c v_c / (R T_c) = 3/8",
+      "Cast the equation of state into reduced variables P_r = P/P_c, v_r = v/v_c, T_r = T/T_c",
+      "Compare thermodynamic states of different real gases at matching reduced coordinates"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Phase diagrams, critical points and Maxwell construction: worked patterns",
+    "label": "Spinodal instability and Maxwell equal-area construction",
+    "section": "Spinodal instability and Maxwell equal-area construction",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Phase diagrams, critical points and Maxwell construction",
-      "Identify a boundary case where a hypothesis fails"
+      "Identify the mechanically unstable spinodal region where (dP/dv)_T > 0",
+      "Apply the Maxwell equal-area rule int_{v_L}^{v_V} (P(v) - P_coex) dv = 0 to locate coexistence",
+      "Distinguish metastable superheated liquid and supercooled vapor from unstable spinodal states"
     ]
   }
 ]

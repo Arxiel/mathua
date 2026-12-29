@@ -1,44 +1,53 @@
 # Dirac-von Neumann Hilbert-space axioms of quantum mechanics
 
-Rigorous quantum mechanics models pure states as rays in a separable Hilbert space, mixed states as density operators and observables as self-adjoint operators. This lesson develops Dirac-von Neumann Hilbert-space axioms of quantum mechanics by fixing the definitions, proving the central structural statement and checking the result on a worked example before testing a counterexample.
+Classical mechanics represents states as points in a symplectic manifold and observables as smooth functions, leaving probability purely epistemic. Quantum mechanics replaces phase space with a separable complex Hilbert space $\mathcal{H}$ where pure states are unit rays, general mixed states are positive trace-class density operators and physical observables are self-adjoint (not merely symmetric) linear operators. This axiomatic framework, established by Dirac and made rigorous by von Neumann, guarantees real measurement outcomes, normalized Born probabilities and well-posed unitary dynamics via the spectral theorem.
 
-## Dirac-von Neumann Hilbert-space axioms of quantum mechanics: definitions and notation
+## Pure rays, density operators and convex state space
 
-Rigorous quantum mechanics models pure states as rays in a separable Hilbert space, mixed states as density operators and observables as self-adjoint operators. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+A pure quantum state is a one-dimensional subspace (ray) $[\psi] = \{c\psi : c \in \mathbb{C}\setminus\{0\}\}$ represented by any unit vector $\psi \in \mathcal{H}$ with $\|\psi\| = 1$ (inner product $\langle \phi, \psi \rangle$ linear in the second slot, physics convention). Equivalently, $[\psi]$ corresponds uniquely to the rank-one orthogonal projection $P_\psi = |\psi\rangle\langle\psi|$. More generally, a statistical mixture of quantum states is described by a **density operator** $\rho \in \mathcal{B}(\mathcal{H})$ satisfying $\rho = \rho^{*}$, $\rho \ge 0$ and $\operatorname{Tr}(\rho) = 1$. The purity $\operatorname{Tr}(\rho^2) \in (0, 1]$ distinguishes pure states ($\operatorname{Tr}(\rho^2) = 1$) from mixed states ($\operatorname{Tr}(\rho^2) < 1$).
 
-## Dirac-von Neumann Hilbert-space axioms of quantum mechanics: core result
+## Self-adjoint observables and spectral measures
 
-The central claim for Dirac-von Neumann Hilbert-space axioms of quantum mechanics is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Rigorous quantum mechanics models pure states as rays in a separable Hilbert space, mixed states as density operators and observables as self-adjoint operators. The proof below records the structural reason this works.
+Every physical observable corresponds to a densely defined self-adjoint operator $A \colon \mathcal{D}(A) \subset \mathcal{H} \to \mathcal{H}$ with $A = A^{*}$. By the spectral theorem, $A$ admits a unique projection-valued measure (PVM) $E_A$ on the Borel subsets $\mathcal{B}(\mathbb{R})$ such that $A = \int_{\mathbb{R}} \lambda\,dE_A(\lambda)$. Unbounded observables such as position $Q$ and momentum $P = -i\hbar\frac{d}{dx}$ cannot be defined on all of $L^2(\mathbb{R})$ by the Hellinger-Toeplitz theorem, so specifying the domain $\mathcal{D}(A)$ is part of the observable itself.
 
-## Dirac-von Neumann Hilbert-space axioms of quantum mechanics: worked patterns
+## Born rule, expectation values and uncertainty bounds
 
-Practice for Dirac-von Neumann Hilbert-space axioms of quantum mechanics varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+When a system in state $\rho$ undergoes a measurement of observable $A$, the probability of finding an outcome in a Borel set $\Delta \subset \mathbb{R}$ is $\mathbb{P}_\rho(A \in \Delta) = \operatorname{Tr}(\rho E_A(\Delta))$. For a pure state $\psi \in \mathcal{D}(A)$, the expectation value is $\langle A \rangle_\psi = \langle \psi, A\psi \rangle$ and the variance is $(\Delta_\psi A)^2 = \|(A - \langle A \rangle_\psi)\psi\|^2$. Noncommuting self-adjoint operators obey the Robertson uncertainty relation $\Delta_\psi A\,\Delta_\psi B \ge \frac{1}{2}|\langle \psi, [A, B]\psi \rangle|$ on their common invariant domain.
 
 ## Definition
 
-Dirac-von Neumann Hilbert-space axioms of quantum mechanics: Rigorous quantum mechanics models pure states as rays in a separable Hilbert space, mixed states as density operators and observables as self-adjoint operators.
+In the **Dirac-von Neumann formulation**, a quantum system is specified by a separable complex Hilbert space $\mathcal{H}$ together with:
+1. **States**: positive trace-class operators $\rho \in \mathcal{S}_1(\mathcal{H})$ with $\rho \ge 0$ and $\operatorname{Tr}(\rho) = 1$ (pure states satisfy $\rho^2 = \rho$).
+2. **Observables**: densely defined self-adjoint operators $A = A^{*}$ on $\mathcal{D}(A) \subset \mathcal{H}$ with spectral measure $E_A$.
+3. **Born probability law**: $\mathbb{P}_\rho(A \in \Delta) = \operatorname{Tr}(\rho E_A(\Delta))$ for every Borel set $\Delta \subset \mathbb{R}$.
 
 ## Theorem
 
-Under the definitions of Dirac-von Neumann Hilbert-space axioms of quantum mechanics, every finite instance satisfies the characterization summarized here: Rigorous quantum mechanics models pure states as rays in a separable Hilbert space, mixed states as density operators and observables as self-adjoint operators.
+**Robertson Uncertainty Relation.** Let $A$ and $B$ be self-adjoint operators on $\mathcal{H}$ and let $\psi \in \mathcal{D}(AB) \cap \mathcal{D}(BA)$ be a unit vector ($\|\psi\| = 1$). Then
+$$\Delta_\psi A \cdot \Delta_\psi B \ge \frac{1}{2}\bigl|\langle \psi, [A, B]\psi \rangle\bigr|.$$
 
 ## Proof
 
-Unpack the definition. The spaces, operators and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Define the shifted self-adjoint operators $\tilde{A} = A - \langle A \rangle_\psi I$ and $\tilde{B} = B - \langle B \rangle_\psi I$. Note that $[\tilde{A}, \tilde{B}] = [A, B]$, $\|\tilde{A}\psi\| = \Delta_\psi A$ and $\|\tilde{B}\psi\| = \Delta_\psi B$. By the Cauchy-Schwarz inequality in $\mathcal{H}$,
+$$\Delta_\psi A \cdot \Delta_\psi B = \|\tilde{A}\psi\|\,\|\tilde{B}\psi\| \ge \bigl|\langle \tilde{A}\psi, \tilde{B}\psi \rangle\bigr|.$$
+Decompose the complex scalar $z = \langle \tilde{A}\psi, \tilde{B}\psi \rangle = \langle \psi, \tilde{A}\tilde{B}\psi \rangle$ into its real and imaginary parts using $\tilde{A}\tilde{B} = \frac{1}{2}\{\tilde{A}, \tilde{B}\} + \frac{1}{2}[\tilde{A}, \tilde{B}]$:
+$$\operatorname{Re}(z) = \frac{1}{2}\langle \psi, \{\tilde{A}, \tilde{B}\}\psi \rangle, \qquad \operatorname{Im}(z) = \frac{1}{2i}\langle \psi, [\tilde{A}, \tilde{B}]\psi \rangle.$$
+Since $|z|^2 = (\operatorname{Re} z)^2 + (\operatorname{Im} z)^2 \ge (\operatorname{Im} z)^2$, taking square roots gives
+$$\Delta_\psi A \cdot \Delta_\psi B \ge |z| \ge |\operatorname{Im} z| = \frac{1}{2}\bigl|\langle \psi, [A, B]\psi \rangle\bigr|.$$
 
 ## Worked example
 
-A symmetric table in a finite model for Dirac-von Neumann Hilbert-space axioms of quantum mechanics has 12 rows and 12 columns. How many independent entries does it have?
-
-The answer is **78**. A symmetric table is fixed by its diagonal and upper triangle, giving 12 times 12 plus 1 divided by 2 = 78 entries.
+Consider a two-level system on $\mathcal{H} = \mathbb{C}^2$ with density matrix $\rho = \begin{pmatrix} 0.7 & 0.2 \\ 0.2 & 0.3 \end{pmatrix}$ and observable $A = \sigma_z = \operatorname{diag}(1, -1)$. First verify $\rho$ is a valid state: $\rho = \rho^{*}$, $\operatorname{Tr}(\rho) = 0.7 + 0.3 = 1$ and $\det(\rho) = 0.21 - 0.04 = 0.17 > 0$, so both eigenvalues are positive. Its purity is
+$$\operatorname{Tr}(\rho^2) = 0.7^2 + 0.3^2 + 2(0.2)^2 = 0.49 + 0.09 + 0.08 = 0.66 < 1,$$
+confirming a mixed state. By the Born rule, $\mathbb{P}_\rho(\sigma_z = +1) = \rho_{11} = 0.7$ and $\langle \sigma_z \rangle_\rho = \operatorname{Tr}(\rho\sigma_z) = 0.7 - 0.3 = 0.4$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Dirac-von Neumann Hilbert-space axioms of quantum mechanics drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+If the self-adjointness axiom $A = A^{*}$ is weakened to mere symmetry ($\langle \phi, A\psi \rangle = \langle A\phi, \psi \rangle$), the spectral theorem and Born probability measure fail. On $\mathcal{H} = L^2(0, \infty)$, let $P = -i\frac{d}{dx}$ on $\mathcal{D}(P) = \{\psi \in H^1(0, \infty) : \psi(0) = 0\}$. Integration by parts shows $P$ is closed and symmetric, yet $P^{*} = -i\frac{d}{dx}$ on all of $H^1(0, \infty)$ has eigenvalue $-i$ with eigenfunction $\psi(x) = e^{-x} \in L^2(0, \infty)$. Consequently $P$ admits no projection-valued spectral measure on $\mathbb{R}$ and cannot generate a unitary translation group on the half-line.
 
 ### Common mistake
 
-A common mistake in Dirac-von Neumann Hilbert-space axioms of quantum mechanics is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often equate "Hermitian" (symmetric on a dense domain) with "self-adjoint" and ignore operator domains. For bounded operators on $\mathcal{H}$ the two coincide, whereas for unbounded differential operators like momentum or kinetic energy on bounded intervals or half-lines, boundary conditions determine the domain and control whether the operator has real spectral projections at all.
 
 ## Related concepts
 

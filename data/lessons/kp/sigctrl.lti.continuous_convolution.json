@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Continuous-time convolution integrals: definitions and notation",
+    "label": "Convolution of rectangular pulses",
+    "section": "Convolution of rectangular pulses",
     "subgoals": [
-      "State the definitions and notation for Continuous-time convolution integrals",
-      "Identify the variables, constraints and hypotheses in Continuous-time convolution integrals",
-      "Write a finite instance using the notation"
+      "Find the moving overlap interval for two causal rectangular pulses",
+      "Evaluate a convolution sample from overlap length and pulse heights",
+      "Identify the linear ramp and plateau regions of rectangular convolution"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Continuous-time convolution integrals: core result",
+    "label": "Convolution with an exponential and a step",
+    "section": "Convolution with an exponential and a step",
     "subgoals": [
-      "Explain the central statement for Continuous-time convolution integrals in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Set causal integration limits from zero to the output time",
+      "Derive the exponential-step response AB(1-exp(-at))/a",
+      "Compare the finite large-time limit with the transient response"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Continuous-time convolution integrals: worked patterns",
+    "label": "Two exponential kernels and distinct rates",
+    "section": "Two exponential kernels and distinct rates",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Continuous-time convolution integrals",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate the convolution of two exponentials with distinct decay rates",
+      "Check the sign and denominator of the response formula",
+      "Take the repeated-rate limit to obtain t times the exponential"
     ]
   }
 ]

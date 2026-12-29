@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Correlated equilibrium and linear constraints: definitions and notation",
+    "label": "Correlated distributions over outcomes",
+    "section": "Correlated distributions over outcomes",
     "subgoals": [
-      "State the definitions and notation for Correlated equilibrium and linear constraints",
-      "Identify the variables, constraints and hypotheses in Correlated equilibrium and linear constraints",
-      "Write a finite instance using the notation"
+      "Complete a correlated distribution from its marginal probability condition",
+      "Interpret a mediator's joint distribution over strategy profiles",
+      "Check that probabilities are nonnegative and sum to one"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Correlated equilibrium and linear constraints: core result",
+    "label": "Obedience constraints",
+    "section": "Obedience constraints",
     "subgoals": [
-      "Explain the central statement for Correlated equilibrium and linear constraints in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Write obedience inequalities for a small correlated equilibrium",
+      "Count the incentive constraints of a correlated equilibrium",
+      "Check that a recommended action is a best response given the recommendation"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Correlated equilibrium and linear constraints: worked patterns",
+    "label": "Equilibrium payoff under a mediator",
+    "section": "Equilibrium payoff under a mediator",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Correlated equilibrium and linear constraints",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute expected payoff under a correlated distribution",
+      "Compare correlated equilibrium payoffs with Nash payoffs",
+      "Use probabilities in percent carefully when averaging payoffs"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Separating, pooling and hybrid signaling equilibria: definitions and notation",
+    "label": "Separating equilibrium payoffs and incentives",
+    "section": "Separating equilibrium payoffs and incentives",
     "subgoals": [
-      "State the definitions and notation for Separating, pooling and hybrid signaling equilibria",
-      "Identify the variables, constraints and hypotheses in Separating, pooling and hybrid signaling equilibria",
-      "Write a finite instance using the notation"
+      "Compute the high type's net separating advantage",
+      "Check both types' incentive constraints in a separating equilibrium",
+      "Explain why separation requires different education costs across types"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Separating, pooling and hybrid signaling equilibria: core result",
+    "label": "Pooling equilibrium and the pooling wage",
+    "section": "Pooling equilibrium and the pooling wage",
     "subgoals": [
-      "Explain the central statement for Separating, pooling and hybrid signaling equilibria in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute a pooling wage from prior and type productivities",
+      "State conditions for a pooling equilibrium",
+      "Explain the role of off-path beliefs in supporting pooling"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Separating, pooling and hybrid signaling equilibria: worked patterns",
+    "label": "Incentive-compatible education threshold",
+    "section": "Incentive-compatible education threshold",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Separating, pooling and hybrid signaling equilibria",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the minimum education level preventing low-type mimicry",
+      "Evaluate the pooling wage at equal priors",
+      "Check the indifference boundary in a separating equilibrium"
     ]
   }
 ]

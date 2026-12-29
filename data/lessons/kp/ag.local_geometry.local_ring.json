@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Local rings of varieties: definitions and notation",
+    "label": "Localization at a point and maximal ideal",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Local rings of varieties",
-      "Identify the spaces, equations and hypotheses in Local rings of varieties",
-      "Write a finite instance using the notation"
+      "Define the local ring as a localization at the maximal ideal of P",
+      "Identify the maximal ideal and residue field",
+      "Decide whether a rational function belongs to the local ring"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Local rings of varieties: core result",
+    "label": "Krull dimension, regularity and uniformizers",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Local rings of varieties in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove local dimension equals variety dimension",
+      "Relate embedding dimension to the tangent space",
+      "Characterize smooth curves by discrete valuation rings"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Local rings of varieties: worked patterns",
+    "label": "Line local ring units and singular cusp independence",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Local rings of varieties",
-      "Identify a boundary case where a hypothesis fails"
+      "Simplify fractions in k[x] localized at x",
+      "Compute the vanishing order of x^2(x-1) at zero",
+      "Show the cusp local ring has embedding dimension two"
     ]
   }
 ]

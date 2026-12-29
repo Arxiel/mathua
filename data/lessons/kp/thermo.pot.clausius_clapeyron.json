@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Clausius-Clapeyron coexistence slope: definitions and notation",
+    "label": "Coexistence slope dP/dT from latent heat and volume jump",
+    "section": "Coexistence slope dP/dT from latent heat and volume jump",
     "subgoals": [
-      "State the definitions and notation for Clausius-Clapeyron coexistence slope",
-      "Identify the variables, constraints and hypotheses in Clausius-Clapeyron coexistence slope",
-      "Write a finite instance using the notation"
+      "Evaluate the exact Clapeyron slope dP/dT = L / (T Delta v) = Delta s / Delta v",
+      "Predict the sign of dP/dT for normal melting (Delta v > 0) versus anomalous ice melting (Delta v < 0)",
+      "Verify coherent SI units Pa/K from latent heat and molar or specific volume change"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Clausius-Clapeyron coexistence slope: core result",
+    "label": "Integrated vapor pressure curve for ideal vapor",
+    "section": "Integrated vapor pressure curve for ideal vapor",
     "subgoals": [
-      "Explain the central statement for Clausius-Clapeyron coexistence slope in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply the Clausius-Clapeyron equation ln(P_2/P_1) = -(L_m/R)(1/T_2 - 1/T_1)",
+      "Calculate vapor pressure at a new temperature given one boiling point and latent heat",
+      "Determine molar enthalpy of vaporization from two measured (T, P) boiling points"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Clausius-Clapeyron coexistence slope: worked patterns",
+    "label": "Pressure shift of melting and boiling points",
+    "section": "Pressure shift of melting and boiling points",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Clausius-Clapeyron coexistence slope",
-      "Identify a boundary case where a hypothesis fails"
+      "Estimate small melting-point shifts Delta T approx (T Delta v / L) Delta P under high pressure",
+      "Calculate boiling-point shifts with altitude or pressure cookers",
+      "Check validity of the constant-L and negligible-liquid-volume approximations"
     ]
   }
 ]

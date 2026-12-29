@@ -1,46 +1,41 @@
 # Categories and composition
 
-A category consists of objects, morphisms between them, associative composition and an identity morphism at every object. This lesson develops Categories and composition by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A category packages mathematical objects together with structure-preserving morphisms, a rule for composing compatible morphisms and an identity morphism at every object. The axioms are deliberately minimal: composition is associative and identities act trivially. This lesson unpacks the axioms, counts morphisms in finite categories and explains why the category of sets is the basic model for concrete examples.
 
-## Categories and composition: definitions and notation
+## Definition and notation
 
-A category consists of objects, morphisms between them, associative composition and an identity morphism at every object. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+A **category** $\mathcal{C}$ consists of a class of objects, a collection $\operatorname{Hom}_{\mathcal{C}}(x,y)$ of morphisms for each ordered pair of objects, a composition map $\operatorname{Hom}(y,z)\times\operatorname{Hom}(x,y)\to\operatorname{Hom}(x,z)$, written $(g,f)\mapsto g\circ f$ and an identity $1_x\in\operatorname{Hom}(x,x)$ for every object $x$. Composition is associative: $(h\circ g)\circ f=h\circ(g\circ f)$ whenever the composites are defined. Identities satisfy $f\circ 1_x=f$ and $1_y\circ f=f$ for every $f\in\operatorname{Hom}(x,y)$. The hom-sets are pairwise disjoint, so every morphism has a unique domain and codomain.
 
-## Categories and composition: core result
+## Objects, hom-sets and total morphism counts
 
-The central claim for Categories and composition is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A category consists of objects, morphisms between them, associative composition and an identity morphism at every object. The proof below records the structural reason this works.
+Because hom-sets partition the morphisms, the total number of morphisms in a finite category is the sum of the cardinalities of all its hom-sets. If a finite category has $n$ objects, $k$ endomorphisms at each object including the identity and $m$ morphisms from $x$ to $y$ for each ordered pair of distinct objects, then the total is $nk+n(n-1)m$. The factor $n(n-1)$ counts ordered pairs of distinct objects because a morphism from $x$ to $y$ is different from a morphism from $y$ to $x$.
 
-## Categories and composition: worked patterns
+## Composition and associativity
 
-Practice for Categories and composition varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+Composition is defined only for composable pairs: $f\in\operatorname{Hom}(a,b)$ followed by $g\in\operatorname{Hom}(b,c)$ produces $g\circ f\in\operatorname{Hom}(a,c)$. Associativity lets us write $h\circ g\circ f$ without parentheses. In a finite category where each hom-set between distinct objects has $k$ morphisms, a composable pair with three distinct objects is chosen by selecting the ordered triple $(a,b,c)$ in $n(n-1)(n-2)$ ways and then selecting $f$ and $g$ in $k$ ways each, giving $n(n-1)(n-2)k^2$ pairs.
 
-## Definition
+## Finite models in the category of sets
 
-Categories and composition: A category consists of objects, morphisms between them, associative composition and an identity morphism at every object.
+The category $\mathbf{Set}$ has sets as objects and functions as morphisms, with ordinary composition and identity functions. For finite sets, a morphism from an $n$-element set to an $m$-element set is a function, so there are $m^n$ morphisms: each of the $n$ inputs chooses one of the $m$ outputs independently. This finite count is the model against which structural definitions in the domain are tested.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Categories and composition, every finite instance satisfies the characterization summarized here: A category consists of objects, morphisms between them, associative composition and an identity morphism at every object.
+**Theorem.** In any category, identities are unique and an isomorphism has a unique inverse.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Suppose $e$ and $e'$ are both identities at an object $x$. Then $e=e\circ e'=e'$ by the left identity law for $e'$ and the right identity law for $e$. If $f:x\to y$ has inverses $g$ and $g'$, then $g=g\circ 1_y=g\circ(f\circ g')=(g\circ f)\circ g'=1_x\circ g'=g'$ by associativity and the two-sided inverse equations. Hence inverses are unique when they exist.
 
 ## Worked example
 
-A finite category for Categories and composition has 5 objects and exactly 2 morphisms in each hom-set between distinct objects. How many morphisms does the category have in total?
+A finite category has $4$ objects. Each object has $2$ endomorphisms including its identity and each ordered pair of distinct objects has $3$ morphisms. The endomorphisms number $4\cdot 2=8$. The distinct ordered pairs number $4\cdot 3=12$ and they contribute $12\cdot 3=36$ morphisms. The category therefore has $8+36=44$ morphisms in total.
 
-The answer is **45**. There are 5 identity morphisms and 5 times 5 minus 1 ordered pairs of distinct objects, each with 2 morphisms. That gives 5 plus 5 times 5 minus 1 times 2 = 45 morphisms.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Categories and composition drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+A directed graph with objects $1,2$ and one arrow $f:1\to 2$ is not a category. There is no identity $1_1$ at object $1$, so the identity axiom fails. Adding $1_1,1_2$ but still omitting a composite for any composable pair also fails the closure requirement, because a category requires every composite to exist.
 
 ### Common mistake
 
-A common mistake in Categories and composition is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to count only nonidentity morphisms or to forget that the $n$ identities belong to the $n$ endomorphism sets. In the counted formula above, $k$ already includes the identity at each object. Double-counting identities or omitting them changes the total by $n$.
 
 ## Related concepts
 
-This lesson builds on Module homomorphisms and Chain complexes. It provides the foundation for Monomorphisms and epimorphisms, Opposite categories, Subcategories and full subcategories, Slice and coslice categories, Thin categories and monoids, Covariant functors and Initial and terminal objects.
-
+This lesson builds on module homomorphisms and chain complexes. It provides the foundation for monomorphisms and epimorphisms, opposite categories, functors and universal properties.

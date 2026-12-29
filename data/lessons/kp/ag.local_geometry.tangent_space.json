@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Zariski tangent space: definitions and notation",
+    "label": "Cotangent space and Jacobian tangent formula",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Zariski tangent space",
-      "Identify the spaces, equations and hypotheses in Zariski tangent space",
-      "Write a finite instance using the notation"
+      "Define T_P X as the dual of m over m^2",
+      "Compute the Jacobian matrix of defining equations at a point",
+      "Relate tangent dimension to n minus Jacobian rank"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Zariski tangent space: core result",
+    "label": "Smoothness criterion by tangent dimension",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Zariski tangent space in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove tangent dimension is at least the local dimension",
+      "Show equality characterizes regular local rings",
+      "State the Jacobian criterion for smoothness"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Zariski tangent space: worked patterns",
+    "label": "Cusp tangent space jump at the origin",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Zariski tangent space",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the tangent dimension at the cusp origin as two",
+      "Compare with the dimension one to identify a singularity",
+      "Check smoothness at a nonzero cusp point by rank one Jacobian"
     ]
   }
 ]

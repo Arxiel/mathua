@@ -120,7 +120,7 @@ Three hard rules apply: never surface new material whose prerequisites are not m
 
 ### Spaced repetition
 
-When a concept reaches MASTERED, Mathua schedules its next review with **FSRS-6**, the 21-parameter long-term memory model, pinned to the reference implementation's defaults (`fsrs==6.3.2`) and a 0.90 retention target. Each review updates the concept's stability and difficulty rather than a single ease factor, and a lapse brings the concept straight back. SM-2 survives only as the migration seed for concepts whose history predates FSRS.
+When a concept reaches MASTERED, Mathua schedules its next review with **FSRS-6**, the 21-parameter long-term memory model, pinned to the reference implementation's defaults (`fsrs==6.3.2`) and a 0.90 retention target. Each review updates the concept's stability and difficulty rather than a single ease factor. A lapse brings the concept straight back. SM-2 survives only as the migration seed for concepts whose history predates FSRS.
 
 **FIRe** supplies the repetition side: work on an encompassing concept can bank implicit repetition credit for a dependent concept, and that credit can advance its review schedule without a dedicated card. The ledger is reconstructable exactly and is separate from mastery evidence, XP and diagnostics.
 
@@ -199,7 +199,7 @@ The five-layer architecture, UI, API, Core Engine, Grading, Storage, is fully do
 
 The most impactful contributions are new concepts and improved generators. Adding a concept requires exactly three things: a JSON entry in the concept graph, a Go generator function and a fuzz test. Adding a lesson shard requires exactly 3 KPs per concept (`data/lessons/kp/<id>.json`) with verified section refs. See **[`CONTRIBUTING.md`](CONTRIBUTING.md)** for the quick-start guide and the full **[contributing docs](/docs/contributing)** for the detailed walkthrough with code examples and field schemas.
 
-For Mathua Domains, use the **[Mathua Domains project](https://github.com/orgs/mathua-com/projects/1)** and the **[domain overhaul rubric and peer review workflow](docs/mathua-domains.md)**. Wave 1 covers the four domains `probability_theory`, `linear_algebra`, `calc1` and `real_analysis` (120 entries per domain, 480 entries total) as 960 paired lesson and problem tasks, grouped by subdomain under each domain hub. The Wave 1 board reopened on 21 December 2026: 935 task issues and all 25 hub issues are open for contributors, while the 25 `real_analysis` problem tasks #1451 through #1475 remain closed as completed. No task is recorded as human peer reviewed, and the automated review records for `calc.deriv.error_prop` and `calc.deriv.optimization` are marked `not reviewed`. The `reward:contributor` label marks eligible work; a maintainer awards Contributor status after substantive reviewed contributions merge.
+For Mathua Domains, use the **[Mathua Domains project](https://github.com/orgs/mathua-com/projects/1)** and the **[domain overhaul rubric and peer review workflow](docs/mathua-domains.md)**. Wave 1 covers the four domains `probability_theory`, `linear_algebra`, `calc1` and `real_analysis` (120 entries per domain, 480 entries total) as 960 paired lesson and problem tasks, grouped by subdomain under each domain hub. The Wave 1 board reopened on 21 December 2026: 935 task issues and all 25 hub issues are open for contributors, while the 25 `real_analysis` problem tasks #1451 through #1475 remain closed as completed. No task is recorded as human peer reviewed. The automated review records for `calc.deriv.error_prop` and `calc.deriv.optimization` are marked `not reviewed`. The `reward:contributor` label marks eligible work; a maintainer awards Contributor status after substantive reviewed contributions merge.
 
 If Mathua is useful to you, a star on GitHub helps other learners find it: **[github.com/mathua-com/mathua](https://github.com/mathua-com/mathua)**.
 
@@ -250,7 +250,7 @@ If a grader fault or parser gap recorded correct answers as misses, re-grade the
 ./mathua -repair-grading           # flip false negatives + rebuild progress
 ```
 
-It re-grades every incorrect attempt with the canonical grader (`Engine.GradeAnswer`), flips those that now grade correct, and replays each affected concept's history into `concept_progress`. Attempts the grader cannot decide are left untouched, and XP is not rewritten. Requires Python + SymPy (see above) for the symbolic/expression types.
+It re-grades every incorrect attempt with the canonical grader (`Engine.GradeAnswer`), flips those that now grade correct and replays each affected concept's history into `concept_progress`. Attempts the grader cannot decide are left untouched. XP is not rewritten. Requires Python + SymPy (see above) for the symbolic/expression types.
 
 ---
 
@@ -258,7 +258,7 @@ It re-grades every incorrect attempt with the canonical grader (`Engine.GradeAns
 
 Mathua's sequencing philosophy is directly inspired by [Math Academy](https://mathacademy.com), a commercial product that demonstrated what mastery-gated, dependency-aware math learning can achieve. Mathua uses none of their content or code, it is an independent open implementation of similar ideas, built openly.
 
-Lesson content and diagrams are adapted from [OpenStax](https://openstax.org) textbooks (Prealgebra, Precalculus 2e and Calculus Volume 1), used under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and from [Algebrica](https://algebrica.org) by Antonio Lupetti, used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Algebrica provides a free, ad-free university-level mathematics knowledge base. Both licenses carry the NonCommercial term, so Mathua's MIT license does not extend to the adapted lesson content.
+Lesson content and diagrams are adapted from [OpenStax](https://openstax.org) textbooks (Prealgebra, Precalculus 2e and Calculus Volume 1), used under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). They are also adapted from [Algebrica](https://algebrica.org) by Antonio Lupetti, used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Algebrica provides a free, ad-free university-level mathematics knowledge base. Both licenses carry the NonCommercial term, so Mathua's MIT license does not extend to the adapted lesson content.
 
 [MIT OpenCourseWare](https://ocw.mit.edu) (curriculum structure) and [Art of Problem Solving](https://artofproblemsolving.com) (problem quality) were consulted as references; no content is taken from either.
 

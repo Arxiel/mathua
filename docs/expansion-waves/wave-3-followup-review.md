@@ -44,7 +44,7 @@ in a later variety audit.
 ## Householder isolation
 
 Before this review, `linalg.transform.householder` had one prerequisite,
-`linalg.orth.projection_matrix`, and no dependents. Its concept depth was 15, and no other linear
+`linalg.orth.projection_matrix` and no dependents. Its concept depth was 15, and no other linear
 algebra concept had depth 15, so it formed the singleton unit `linear_algebra.b5`.
 
 That isolation was real, but the concept is not redundant. The existing QR lesson already says
@@ -69,7 +69,7 @@ All 50 new concepts have at least one existing prerequisite. No prerequisite tar
 The new edges point to established foundations in the same domain: modular arithmetic, divisor
 functions, matrix multiplication, projections and matchings.
 
-Only the existing concept `linalg.vector.dot` changed depth range, from depth 8 to depth 6, and it
+Only the existing concept `linalg.vector.dot` changed depth range, from depth 8 to depth 6; it
 stayed in band 2. Ten later linear algebra concepts changed their depth maximum from 28 to 29 and
 stayed in band 9. No existing concept crossed a band because of Wave 3. The QR edge above changes
 only QR, and it was added by this review rather than by the original wave.

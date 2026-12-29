@@ -1,44 +1,52 @@
 # Law of mass action in chemical thermodynamics
 
-Minimizing Gibbs free energy with respect to reaction extent balances stoichiometric chemical potentials and determines equilibrium constants. This lesson develops Law of mass action in chemical thermodynamics by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+When reacting gases or solutes reach chemical equilibrium at constant temperature and pressure, reactants do not vanish completely: instead, forward and reverse conversions balance at a composition that minimizes total Gibbs free energy. Minimizing $G$ with respect to the extent of reaction produces the **law of mass action**, fixing a single temperature-dependent equilibrium constant $K(T)$ that controls product yields across chemistry, combustion and astrophysics.
 
-## Law of mass action in chemical thermodynamics: definitions and notation
+## Reaction Gibbs energy and equilibrium constant K
 
-Minimizing Gibbs free energy with respect to reaction extent balances stoichiometric chemical potentials and determines equilibrium constants. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For a chemical reaction $\sum_i \nu_i A_i = 0$ (with $\nu_i > 0$ for products and $\nu_i < 0$ for reactants), the reaction Gibbs energy is $\Delta_r G = \sum_i \nu_i \mu_i = \Delta_r G^0 + RT \ln Q$, where $Q = \prod_i (P_i / P^0)^{\nu_i}$ is the reaction quotient. At equilibrium ($\Delta_r G = 0$, $Q = K$),
+$$\Delta_r G^0 = -RT \ln K, \qquad K = \exp\!\left(-\frac{\Delta_r G^0}{RT}\right).$$
+When $Q < K$, $\Delta_r G < 0$ and the reaction proceeds forward; when $Q > K$, it proceeds in reverse.
 
-## Law of mass action in chemical thermodynamics: core result
+## Law of mass action for gas-phase partial pressures
 
-The central claim for Law of mass action in chemical thermodynamics is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Minimizing Gibbs free energy with respect to reaction extent balances stoichiometric chemical potentials and determines equilibrium constants. The derivation below records the structural reason this works.
+For an ideal gas mixture at equilibrium, the pressure equilibrium constant $K_p$ satisfies the **law of mass action**:
+$$K_p(T) = \prod_i \left(\frac{P_i}{P^0}\right)^{\nu_i}.$$
+If total pressure changes at fixed $T$, partial pressures $P_i = x_i P$ shift according to Le Chatelier's principle whenever $\Delta \nu = \sum_i \nu_i \neq 0$.
 
-## Law of mass action in chemical thermodynamics: worked patterns
+## Van 't Hoff temperature dependence of K
 
-Practice for Law of mass action in chemical thermodynamics varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Differentiating $\ln K = -\Delta_r G^0/(RT) = -\Delta_r H^0/(RT) + \Delta_r S^0/R$ with respect to $T$ yields the **van 't Hoff equation**:
+$$\frac{d(\ln K)}{dT} = \frac{\Delta_r H^0}{R T^2} \implies \ln\!\left(\frac{K_2}{K_1}\right) = -\frac{\Delta_r H^0}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right).$$
+Raising $T$ increases $K$ for endothermic reactions ($\Delta_r H^0 > 0$) and decreases $K$ for exothermic reactions ($\Delta_r H^0 < 0$).
 
 ## Definition
 
-Law of mass action in chemical thermodynamics: Minimizing Gibbs free energy with respect to reaction extent balances stoichiometric chemical potentials and determines equilibrium constants.
-
-## Theorem
-
-Under the definitions of Law of mass action in chemical thermodynamics, every finite instance satisfies the characterization summarized here: Minimizing Gibbs free energy with respect to reaction extent balances stoichiometric chemical potentials and determines equilibrium constants.
+The **extent of reaction** $\xi$ ($\text{mol}$) tracks composition changes via $dn_i = \nu_i\,d\xi$. **Standard reaction Gibbs energy** $\Delta_r G^0 = \sum_i \nu_i \mu_i^0(T)$ and **standard reaction enthalpy** $\Delta_r H^0$ have SI units $\text{J/mol}$, while the **thermodynamic equilibrium constant** $K$ and reaction quotient $Q$ are strictly dimensionless (referenced to standard pressure $P^0 = 10^5\text{ Pa}$).
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+At fixed $T$ and $P$, the total Gibbs differential for a reacting mixture is $dG = \sum_i \mu_i\,dn_i = \left(\sum_i \nu_i \mu_i\right) d\xi$. Equilibrium requires $(\partial G/\partial \xi)_{T,P} = \sum_i \nu_i \mu_i = 0$. Substituting the ideal-gas chemical potential $\mu_i = \mu_i^0(T) + RT \ln(P_i / P^0)$ yields
+$$\sum_i \nu_i \mu_i^0(T) + RT \sum_i \nu_i \ln\!\left(\frac{P_i}{P^0}\right) = 0 \implies \Delta_r G^0 + RT \ln\prod_i \left(\frac{P_i}{P^0}\right)^{\nu_i} = 0.$$
+Exponentiating gives $\prod_i (P_i/P^0)^{\nu_i} = \exp(-\Delta_r G^0/(RT)) \equiv K(T)$. Applying the Gibbs-Helmholtz identity $\partial(\Delta_r G^0/T)/\partial T = -\Delta_r H^0/T^2$ immediately produces $d(\ln K)/dT = \Delta_r H^0/(RT^2)$.
 
 ## Worked example
 
-A finite family for Law of mass action in chemical thermodynamics has three independent label sets of sizes 5, 5 and 5. How many combined labels are possible?
+Consider the gas dissociation $A_2(g) \rightleftharpoons 2A(g)$ with $K_p = 4.0$ at $T = 500\text{ K}$ (referenced to $P^0 = 1.0\text{ bar}$). Find $\Delta_r G^0$, and find the equilibrium partial pressure $P_A$ if $P_{A_2} = 0.25\text{ bar}$.
 
-The answer is **125**. Independent choices multiply: 5 times 5 times 5 = 125.
+Using $R = 8.314\text{ J/(mol}\cdot\text{K)}$ and $\ln 4 \approx 1.3863$:
+$$\Delta_r G^0 = -RT\ln K_p = -(8.314)(500)(1.3863) = -5763\text{ J/mol} = -5.76\text{ kJ/mol}.$$
+By the law of mass action, $K_p = (P_A/P^0)^2 / (P_{A_2}/P^0)$:
+$$\left(\frac{P_A}{P^0}\right)^2 = K_p \left(\frac{P_{A_2}}{P^0}\right) = 4.0 \times 0.25 = 1.00 \implies P_A = 1.00\text{ bar}.$$
+Dimensional check: $P_i/P^0$ is dimensionless, matching dimensionless $K_p$ and $RT$ yields $\text{J/mol}$ for $\Delta_r G^0$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Law of mass action in chemical thermodynamics drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+When $\Delta_r G^0 \ll -RT$, $K \gg 1$ and equilibrium lies overwhelmingly toward products; when $\Delta_r G^0 \gg +RT$, $K \ll 1$ and almost no product forms. When $\Delta \nu = 0$ (equal moles of gas on both sides, as in $\text{H}_2 + \text{I}_2 \rightleftharpoons 2\text{HI}$), changing total pressure leaves equilibrium mole fractions invariant. For high-pressure real gases or concentrated ionic solutions, partial pressures must be replaced by fugacities or activities to account for intermolecular interactions.
 
 ### Common mistake
 
-A common mistake in Law of mass action in chemical thermodynamics is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Thinking that $\Delta_r G^0 = 0$ at chemical equilibrium confuses the *standard* reaction Gibbs energy $\Delta_r G^0$ with the *actual* reaction Gibbs energy $\Delta_r G$. At equilibrium $\Delta_r G = 0$, whereas $\Delta_r G^0 = -RT \ln K$ is nonzero whenever $K \neq 1$.
 
 ## Related concepts
 

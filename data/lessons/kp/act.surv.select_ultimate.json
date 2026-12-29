@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Select-and-ultimate mortality tables: definitions and notation",
+    "label": "Select mortality by policy duration",
+    "section": "Select mortality by policy duration",
     "subgoals": [
-      "State the definitions and notation for Select-and-ultimate mortality tables",
-      "Identify the variables, constraints and hypotheses in Select-and-ultimate mortality tables",
-      "Write a finite instance using the notation"
+      "Read $q_{[x]+s}$ for a specified issue age and duration within the select period",
+      "Distinguish $q_{[x]+s}$ from the ultimate rate $q_{x+s}$",
+      "Compute a single-year select probability scaled by $r^s$ when a ratio pattern is given"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Select-and-ultimate mortality tables: core result",
+    "label": "Select period survival probability",
+    "section": "Select period survival probability",
     "subgoals": [
-      "Explain the central statement for Select-and-ultimate mortality tables in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Multiply select survival factors to obtain two-year survival",
+      "Check that survival decreases as the horizon extends",
+      "Compare select survival with a constant-rate approximation"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Select-and-ultimate mortality tables: worked patterns",
+    "label": "Transition from select to ultimate mortality",
+    "section": "Transition from select to ultimate mortality",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Select-and-ultimate mortality tables",
-      "Identify a boundary case where a hypothesis fails"
+      "Append ultimate rates after the select period to compute longer survival",
+      "Evaluate three-year survival across the select-to-ultimate boundary",
+      "Identify the error of using select rates permanently"
     ]
   }
 ]

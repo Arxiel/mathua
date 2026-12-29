@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Electrostatic equilibrium in conductors and shielding: definitions and notation",
+    "label": "Surface electric field just outside a conductor",
+    "section": "Surface electric field just outside a conductor",
     "subgoals": [
-      "State the definitions and notation for Electrostatic equilibrium in conductors and shielding",
-      "Identify the variables, constraints and hypotheses in Electrostatic equilibrium in conductors and shielding",
-      "Write a finite instance using the notation"
+      "Compute the normal electric field just outside a conductor from E = sigma / epsilon_0",
+      "Explain why a conductor surface field is twice that of an isolated insulating sheet",
+      "Verify that tangential field components vanish on a static conductor boundary"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Electrostatic equilibrium in conductors and shielding: core result",
+    "label": "Induced charges on cavity and outer surfaces of a conducting shell",
+    "section": "Induced charges on cavity and outer surfaces of a conducting shell",
     "subgoals": [
-      "Explain the central statement for Electrostatic equilibrium in conductors and shielding in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply Gauss's law inside a conducting wall to find induced cavity charge q_inner = -q_cav",
+      "Use charge conservation to determine the outer surface charge q_outer = Q_shell + q_cav",
+      "Explain why an empty conducting cavity shields its interior from external static fields"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Electrostatic equilibrium in conductors and shielding: worked patterns",
+    "label": "Charge sharing between connected conducting spheres",
+    "section": "Charge sharing between connected conducting spheres",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Electrostatic equilibrium in conductors and shielding",
-      "Identify a boundary case where a hypothesis fails"
+      "Equate potentials of two widely separated connected conducting spheres",
+      "Partition total charge proportionally to sphere radii",
+      "Compare surface charge density and field strength between spheres of different radii"
     ]
   }
 ]

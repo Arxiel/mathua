@@ -1,46 +1,41 @@
 # Cayley embedding via Yoneda
 
-Cayley's theorem is the Yoneda embedding applied to a one-object groupoid, representing each group element by a permutation of the underlying set. This lesson develops Cayley embedding via Yoneda by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The classical Cayley theorem embeds every group into a symmetric group via left translation. Yoneda reveals this as a special case of the Yoneda embedding: a group viewed as a one-object category embeds into presheaves, which are group actions and the regular action gives the Cayley representation. This lesson states the Cayley embedding, counts its image and nonidentity elements and computes the index in a symmetric group.
 
-## Cayley embedding via Yoneda: definitions and notation
+## Definition and notation
 
-Cayley's theorem is the Yoneda embedding applied to a one-object groupoid, representing each group element by a permutation of the underlying set. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+**Cayley's theorem.** Every group $G$ embeds into the symmetric group $\operatorname{Sym}(G)$ of all permutations of its underlying set by sending $g$ to the left translation $L_g(h)=gh$.
 
-## Cayley embedding via Yoneda: core result
+## Cayley embedding by Yoneda
 
-The central claim for Cayley embedding via Yoneda is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Cayley's theorem is the Yoneda embedding applied to a one-object groupoid, representing each group element by a permutation of the underlying set. The proof below records the structural reason this works.
+View a group $G$ as a one-object category. Its Yoneda embedding sends the unique object to the representable presheaf, which is the regular left $G$-action on the underlying set of $G$. For a finite group $G$ obtained as the direct product of cyclic groups of orders $a$ and $b$, the group has $ab$ elements, so the image subgroup of $\operatorname{Sym}(G)$ consists of $ab$ permutations.
 
-## Cayley embedding via Yoneda: worked patterns
+## Image and nonidentity elements
 
-Practice for Cayley embedding via Yoneda varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+The map $g\mapsto L_g$ is injective because $L_g(1)=g$, so the image subgroup has exactly as many elements as $G$. In the direct product of cyclic groups of orders $a$ and $b$ this gives $ab$ image elements, of which $ab-1$ are nonidentity permutations. The identity corresponds to the identity element of $G$, which acts trivially on the underlying set.
 
-## Definition
+## Cosets of the Cayley image
 
-Cayley embedding via Yoneda: Cayley's theorem is the Yoneda embedding applied to a one-object groupoid, representing each group element by a permutation of the underlying set.
+Since the Cayley image is a subgroup of $\operatorname{Sym}(G)$ of order $|G|$ and $|\operatorname{Sym}(G)|=|G|!$, Lagrange's theorem gives the index as $|G|!/|G|=(|G|-1)!$. For a group of order $g$, the number of left cosets of the Cayley image subgroup in $\operatorname{Sym}(G)$ is therefore $(g-1)!$.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Cayley embedding via Yoneda, every finite instance satisfies the characterization summarized here: Cayley's theorem is the Yoneda embedding applied to a one-object groupoid, representing each group element by a permutation of the underlying set.
+**Theorem (Cayley).** The map $g\mapsto L_g$ is an injective group homomorphism from $G$ into $\operatorname{Sym}(G)$.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. For $g,h,k\in G$, $L_g(L_h(k))=g(hk)=(gh)k=L_{gh}(k)$ by associativity, so $L_g\circ L_h=L_{gh}$. The identity element acts as the identity permutation because $1\cdot k=k$. The inverse of $L_g$ is $L_{g^{-1}}$, so each $L_g$ is a permutation. If $L_g=L_h$, then evaluating at $1$ gives $g=h$, so the homomorphism is injective and its image has $|G|$ elements.
 
 ## Worked example
 
-In the category of finite sets, how many isomorphisms go from an 5-element set to itself in a check for Cayley embedding via Yoneda?
+Let $G$ be the direct product of cyclic groups of orders $2$ and $3$, so $|G|=6$. The Cayley image in $\operatorname{Sym}(G)$ has $6$ permutations, of which $5$ are nonidentity. The symmetric group has order $6!=720$, so the subgroup has index $720/6=120=(6-1)!$.
 
-The answer is **120**. Isomorphisms in the category of sets are bijections, and an 5-element set has 5 factorial = 120 bijections to itself.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Cayley embedding via Yoneda drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The Cayley embedding uses left translations, not arbitrary permutations. Not every permutation of the underlying set of $G$ is a left translation: for the cyclic group $C_3=\{0,1,2\}$, the transposition swapping $1$ and $2$ while fixing $0$ is not any translation $x\mapsto x+g$. So the image is a proper subgroup of the symmetric group when $|G|\ge3$.
 
 ### Common mistake
 
-A common mistake in Cayley embedding via Yoneda is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to count the image of the Cayley embedding as the order of the symmetric group rather than the order of $G$. The embedding is injective, so the image has exactly $|G|$ elements, while $|\operatorname{Sym}(G)|=|G|!$. Confusing these leads to incorrect counts of cosets and nonidentity elements.
 
 ## Related concepts
 
-This lesson builds on Yoneda embedding and Cayley's theorem.
-
+This lesson builds on the Yoneda embedding and group actions. It leads to group actions as presheaves on one-object categories, the Yoneda lemma for groups and representations of groups on sets.

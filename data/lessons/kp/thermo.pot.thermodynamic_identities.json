@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Response functions and thermodynamic identities: definitions and notation",
+    "label": "General heat capacity difference C_P - C_V",
+    "section": "General heat capacity difference C_P - C_V",
     "subgoals": [
-      "State the definitions and notation for Response functions and thermodynamic identities",
-      "Identify the variables, constraints and hypotheses in Response functions and thermodynamic identities",
-      "Write a finite instance using the notation"
+      "Evaluate C_P - C_V = T V alpha^2 / kappa_T for any solid, liquid or real gas",
+      "Verify that C_P - C_V >= 0 follows directly from kappa_T > 0",
+      "Recover Mayer's ideal gas relation C_P - C_V = n R from alpha = 1/T and kappa_T = 1/P"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Response functions and thermodynamic identities: core result",
+    "label": "Ratio of isothermal to adiabatic compressibility",
+    "section": "Ratio of isothermal to adiabatic compressibility",
     "subgoals": [
-      "Explain the central statement for Response functions and thermodynamic identities in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply kappa_T / kappa_S = C_P / C_V = gamma to relate compressibilities and heat capacities",
+      "Compute adiabatic compressibility kappa_S and bulk modulus B_S = gamma B_T",
+      "Explain physically why adiabatic compression is always stiffer than isothermal compression"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Response functions and thermodynamic identities: worked patterns",
+    "label": "Thermal expansion and isothermal work identities",
+    "section": "Thermal expansion and isothermal work identities",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Response functions and thermodynamic identities",
-      "Identify a boundary case where a hypothesis fails"
+      "Use the cyclic identity (dP/dT)_V = alpha / kappa_T to find pressure rise in heated rigid vessels",
+      "Compute thermal stress Delta P = (alpha / kappa_T) Delta T for confined liquids and solids",
+      "Connect response functions alpha, kappa_T and C_P without knowing the full equation of state"
     ]
   }
 ]

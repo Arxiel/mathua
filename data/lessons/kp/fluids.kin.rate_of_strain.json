@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Velocity gradient, rate of strain and spin tensor: definitions and notation",
+    "label": "Rate-of-strain tensor from the velocity gradient",
+    "section": "Rate-of-strain tensor from the velocity gradient",
     "subgoals": [
-      "State the definitions and notation for Velocity gradient, rate of strain and spin tensor",
-      "Identify the variables, constraints and hypotheses in Velocity gradient, rate of strain and spin tensor",
-      "Write a finite instance using the notation"
+      "Extract the rate-of-strain tensor from a velocity gradient matrix",
+      "Compute shear rate components from symmetric velocity gradients",
+      "Relate the trace of D to volumetric expansion rate"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Velocity gradient, rate of strain and spin tensor: core result",
+    "label": "Spin tensor and local rotation rate",
+    "section": "Spin tensor and local rotation rate",
     "subgoals": [
-      "Explain the central statement for Velocity gradient, rate of strain and spin tensor in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the antisymmetric spin tensor from a velocity gradient",
+      "Connect the spin tensor to half the vorticity vector",
+      "Separate rigid-body rotation from deformational motion"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Velocity gradient, rate of strain and spin tensor: worked patterns",
+    "label": "Rate-of-strain magnitude and principal rates",
+    "section": "Rate-of-strain magnitude and principal rates",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Velocity gradient, rate of strain and spin tensor",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the Frobenius norm of a rate-of-strain tensor",
+      "Use the incompressibility condition tr D = 0 to constrain principal rates",
+      "Identify physically meaningful invariants of the velocity gradient"
     ]
   }
 ]

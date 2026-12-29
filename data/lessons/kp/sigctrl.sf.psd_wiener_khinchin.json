@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Autocorrelation and Wiener-Khinchin power spectral density: definitions and notation",
+    "label": "Exponential autocorrelation and PSD",
+    "section": "Exponential autocorrelation and PSD",
     "subgoals": [
-      "State the definitions and notation for Autocorrelation and Wiener-Khinchin power spectral density",
-      "Identify the variables, constraints and hypotheses in Autocorrelation and Wiener-Khinchin power spectral density",
-      "Write a finite instance using the notation"
+      "Transform Ae^{-a|tau|} to its Lorentzian PSD",
+      "Evaluate the PSD at zero frequency from amplitude and decay rate",
+      "Check that integrated PSD equals R(0)"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Autocorrelation and Wiener-Khinchin power spectral density: core result",
+    "label": "Flat PSD and band-limited power",
+    "section": "Flat PSD and band-limited power",
     "subgoals": [
-      "Explain the central statement for Autocorrelation and Wiener-Khinchin power spectral density in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Integrate a constant two-sided PSD over a symmetric band",
+      "Compute N0 times bandwidth for a two-sided white noise model",
+      "Explain why ideal white noise requires finite bandwidth for finite power"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Autocorrelation and Wiener-Khinchin power spectral density: worked patterns",
+    "label": "Random-phase sinusoid autocorrelation",
+    "section": "Random-phase sinusoid autocorrelation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Autocorrelation and Wiener-Khinchin power spectral density",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate the autocorrelation of a uniform-phase sinusoid",
+      "Compute mean-square power as amplitude squared over two",
+      "Add independent sinusoid powers at distinct frequencies"
     ]
   }
 ]

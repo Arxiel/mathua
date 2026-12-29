@@ -1,46 +1,41 @@
 # Equalizers
 
-The equalizer of two parallel morphisms is the universal object on which they agree, representing equalising morphisms. This lesson develops Equalizers by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+An equalizer is the universal object on which two parallel morphisms become equal. In sets it is the subset where the two functions agree and in categories of algebraic structures it is often an equation-solving subobject. This lesson defines equalizers, gives finite modular examples, relates equalizers to monomorphisms and proves the universal property.
 
-## Equalizers: definitions and notation
+## Definition and notation
 
-The equalizer of two parallel morphisms is the universal object on which they agree, representing equalising morphisms. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+Let $f,g:X\to Y$ be parallel morphisms in a category $\mathcal{C}$. An **equalizer** of $f$ and $g$ is an object $E$ together with a morphism $e:E\to X$ such that $f\circ e=g\circ e$ and for every morphism $h:Z\to X$ with $f\circ h=g\circ h$ there is a unique morphism $u:Z\to E$ with $e\circ u=h$.
 
-## Equalizers: core result
+## Equalizers as solutions of equations
 
-The central claim for Equalizers is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The equalizer of two parallel morphisms is the universal object on which they agree, representing equalising morphisms. The proof below records the structural reason this works.
+In the category of sets, the equalizer of $f,g:X\to Y$ is the subset $E=\{x\in X:f(x)=g(x)\}$ with the inclusion map. On the residues modulo $n$, define $f(x)=x$ and $g(x)=a x$. The equalizer consists of solutions to $(a-1)x\equiv0\pmod n$, whose number is $\gcd(a-1,n)$. For example with $n=12$ and $a=4$, the equalizer has $\gcd(3,12)=3$ elements, namely $x=0,4,8$.
 
-## Equalizers: worked patterns
+## Equalizers are monomorphisms
 
-Practice for Equalizers varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+The equalizer morphism $e:E\to X$ is always a monomorphism. If $e\circ u=e\circ v$, then $u$ and $v$ are both factorizations of the same cone through $E$ and uniqueness in the universal property gives $u=v$. In the category of finite sets, equalizer inclusions are monomorphisms and the number of monomorphisms from an $a$-element set to a $b$-element set is the falling factorial $b(b-1)\cdots(b-a+1)$.
 
-## Definition
+## Equalizers modulo integers
 
-Equalizers: The equalizer of two parallel morphisms is the universal object on which they agree, representing equalising morphisms.
+A second modular family takes $f(x)=d x$ and $g(x)=0$ on $\mathbb{Z}/n\mathbb{Z}$. The equalizer is the set of solutions to $d x\equiv0\pmod n$, which again has $\gcd(d,n)$ elements. For $n=18$ and $d=4$, the count is $\gcd(4,18)=2$, the residues $0$ and $9$. The equalizer is the kernel of multiplication by $d$ when the category is abelian groups or modules.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Equalizers, every finite instance satisfies the characterization summarized here: The equalizer of two parallel morphisms is the universal object on which they agree, representing equalising morphisms.
+**Theorem.** The equalizer $e:E\to X$ of $f,g:X\to Y$ is unique up to unique isomorphism and is a monomorphism. In a category with finite products, products and equalizers together suffice to construct all finite limits.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Uniqueness: if $(E,e)$ and $(E',e')$ are equalizers, the universal property of $E$ applied to $e':E'\to X$ gives a unique $u:E'\to E$ with $e\circ u=e'$ and the property of $E'$ gives a unique $v:E\to E'$ with $e'\circ v=e$. Then $e\circ(u\circ v)=e$ and $e'\circ(v\circ u)=e'$ and uniqueness of factorizations through the equalizers gives $u\circ v=1_E$ and $v\circ u=1_{E'}$. For monicity, if $e\circ u=e\circ v:Z\to X$, then both $u$ and $v$ are morphisms into $E$ whose composite with $e$ equals the same $h$, so by uniqueness $u=v$.
 
 ## Worked example
 
-In the category of sets, two functions from an 5-element set to a target agree on exactly 2 elements in a check for Equalizers. What is the cardinality of their equalizer?
+On $\mathbb{Z}/12\mathbb{Z}$, let $f(x)=x$ and $g(x)=4x$. The equalizer consists of $x$ with $3x\equiv0\pmod{12}$, which are $0,4,8$, so it has $3$ elements. For $f(x)=6x$ and $g(x)=0$ on $\mathbb{Z}/15\mathbb{Z}$, the equalizer has $\gcd(6,15)=3$ elements. The equalizer inclusion is a monomorphism and the number of monomorphisms from a $2$-element set to a $5$-element set is $5\cdot4=20$.
 
-The answer is **2**. The equalizer is the subset where the two functions agree. It contains exactly 2 elements, so its cardinality is 2.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Equalizers drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Equalizers need not be epimorphisms. On the category of abelian groups, the equalizer of the identity map and the negation map on $\mathbb{Z}$ is the inclusion $\{0\}\to\mathbb{Z}$, which is not an epimorphism because the quotient map $\mathbb{Z}\to\mathbb{Z}/2\mathbb{Z}$ and the zero map $\mathbb{Z}\to\mathbb{Z}/2\mathbb{Z}$ agree on $\{0\}$ but differ on $1$. Thus an equalizer can be a proper monomorphism with nontrivial cokernel.
 
 ### Common mistake
 
-A common mistake in Equalizers is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to confuse the equalizer of $f$ and $g$ with their intersection when $f$ and $g$ have different domains. Equalizers require a parallel pair with the same domain and codomain. When the maps are into different targets the analogous notion is a pullback after forming a common target.
 
 ## Related concepts
 
-This lesson builds on Categorical products and Monomorphisms and epimorphisms. It provides the foundation for Coequalizers, Pullbacks and Cones and categorical limits.
-
+This lesson builds on universal properties and monomorphisms. It leads to coequalizers by duality, pullbacks, kernels in abelian categories and limits of general diagrams.

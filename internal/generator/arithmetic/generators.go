@@ -538,6 +538,27 @@ func (g *primeFactGen) AnswerFormat() generator.AnswerFormat {
 	}
 }
 
+func parseFactorInt(s string) (int, bool) {
+	if n, err := strconv.Atoi(s); err == nil {
+		return n, true
+	}
+	dot := strings.IndexByte(s, '.')
+	if dot <= 0 || dot == len(s)-1 {
+		return 0, false
+	}
+	intPart, fracPart := s[:dot], s[dot+1:]
+	for i := 0; i < len(fracPart); i++ {
+		if fracPart[i] != '0' {
+			return 0, false
+		}
+	}
+	n, err := strconv.Atoi(intPart)
+	if err != nil {
+		return 0, false
+	}
+	return n, true
+}
+
 func parseFactorList(s string) ([]int, bool) {
 	parts := strings.Split(s, ",")
 	var out []int
@@ -546,8 +567,8 @@ func parseFactorList(s string) ([]int, bool) {
 		if p == "" {
 			return nil, false
 		}
-		n, err := strconv.Atoi(p)
-		if err != nil {
+		n, ok := parseFactorInt(p)
+		if !ok {
 			return nil, false
 		}
 		out = append(out, n)

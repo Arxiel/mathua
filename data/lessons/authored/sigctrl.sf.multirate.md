@@ -1,45 +1,39 @@
 # Decimation, interpolation and polyphase resampling
 
-Downsampling compresses spectra and requires pre-filtering while upsampling inserts zeros requiring image-rejection filtering, unified efficiently by polyphase banks. This lesson develops Decimation, interpolation and polyphase resampling by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
-
-## Decimation, interpolation and polyphase resampling: definitions and notation
-
-Downsampling compresses spectra and requires pre-filtering while upsampling inserts zeros requiring image-rejection filtering, unified efficiently by polyphase banks. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
-
-## Decimation, interpolation and polyphase resampling: core result
-
-The central claim for Decimation, interpolation and polyphase resampling is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Downsampling compresses spectra and requires pre-filtering while upsampling inserts zeros requiring image-rejection filtering, unified efficiently by polyphase banks. The derivation below records the structural reason this works.
-
-## Decimation, interpolation and polyphase resampling: worked patterns
-
-Practice for Decimation, interpolation and polyphase resampling varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Multirate signal processing changes the sampling rate by integer or rational factors. Decimation lowers the rate by keeping every $M$-th sample after low-pass filtering, while interpolation raises the rate by zero insertion followed by low-pass filtering. Polyphase decomposition reorganizes filter operations so that each output sample requires only one branch of work.
 
 ## Definition
 
-Decimation, interpolation and polyphase resampling: Downsampling compresses spectra and requires pre-filtering while upsampling inserts zeros requiring image-rejection filtering, unified efficiently by polyphase banks.
+Downsampling by integer $M$ maps $x[n]$ to $y[n]=x[Mn]$ and lowers the sampling rate from $f_s$ to $f_s/M$. Decimation is downsampling preceded by a low-pass anti-aliasing filter with cutoff below $f_s/(2M)$. Upsampling by integer $L$ inserts $L-1$ zeros between samples and raises the rate to $Lf_s$; interpolation adds a low-pass imaging filter with cutoff below $f_s/2$ to fill the inserted zeros smoothly. Rational resampling by $L/M$ cascades upsampling and downsampling with appropriate filters. For an FIR filter of length $N$ divisible by $M$, polyphase decimation uses $N/M$ multiplications per output sample.
 
-## Theorem
+## Decimation and downsampling rate
 
-Under the definitions of Decimation, interpolation and polyphase resampling, every finite instance satisfies the characterization summarized here: Downsampling compresses spectra and requires pre-filtering while upsampling inserts zeros requiring image-rejection filtering, unified efficiently by polyphase banks.
+Downsampling by $M$ keeps samples at indices $0,M,2M,\dots$ and produces a new sampling rate $f_s/M$. The new Nyquist frequency is $f_s/(2M)$, so any input content above that limit would alias during downsampling. An anti-aliasing filter placed before the downsampler must suppress frequencies above $f_s/(2M)$; the ideal decimator includes that filter by definition.
+
+## Interpolation and upsampling rate
+
+Upsampling by $L$ inserts zeros between original samples and raises the sample rate to $Lf_s$. In the frequency domain the original spectrum repeats $L$ times, creating images above the original Nyquist frequency. A low-pass interpolation filter removes those images and smooths the sequence. The final output rate is $L$ times the input rate, independent of the filter length.
+
+## Polyphase implementation cost
+
+In polyphase decimation the $N$ filter taps are partitioned by index modulo $M$ into $M$ shorter branch filters of length $N/M$. Because only one input sample per output is shifted into each branch in turn, each output requires only $N/M$ multiplications instead of $N$. For example a length-$48$ filter with decimation factor $6$ uses eight multiplications per output sample. Polyphase decomposition does not change the input-output transfer function; it changes the order of filtering and downsampling using noble identities.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Downsampling keeps the subsequence at multiples of $M$, which stretches its DTFT in frequency by a factor $M$ and compresses the baseband; without prefiltering, frequencies separated by multiples of the new rate fold onto each other. Upsampling inserts zeros and compresses the original DTFT by factor $M=L$, repeating it at multiples of the original Nyquist frequency. Polyphase identity follows by writing $H(z)=\sum_{k=0}^{M-1}z^{-k}E_k(z^M)$ and moving the subsampling factor inside each branch, so branch $k$ processes one phase of the input and only $N/M$ multiplies are needed per output.
 
 ## Worked example
 
-In a finite index set of size 66 used for Decimation, interpolation and polyphase resampling, how many positive indices up to 66 are divisible by 5?
-
-The answer is **13**. The divisible indices are the multiples of 5 up to 66, and there are 13 such multiples.
+A signal sampled at $2400$ Hz decimated by $M=6$ has output rate $2400/6=400$ Hz. A $400$ Hz signal upsampled by $L=5$ has output rate $400\times5=2000$ Hz. A length-$48$ FIR filter implemented as a polyphase decimator with $M=6$ uses $48/6=8$ multiplications per output sample.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Decimation, interpolation and polyphase resampling drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Suppose a $600$ Hz tone is sampled at $1000$ Hz and then downsampled by keeping every second sample without an anti-aliasing filter. The new rate is $500$ Hz with Nyquist frequency $250$ Hz, and the kept samples obey $\cos(2\pi\cdot600\cdot2n/1000)=\cos(2\pi\cdot1.2n)=\cos(2\pi\cdot0.2n)$, which looks like a $100$ Hz tone. The original $600$ Hz content aliases to a fictitious low frequency because the anti-aliasing filter was omitted.
 
 ### Common mistake
 
-A common mistake in Decimation, interpolation and polyphase resampling is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+The most common mistakes are decimating before anti-alias filtering, interpolating without an imaging filter and multiplying rather than dividing the sampling rate when decimating. Another error is to think polyphase filtering changes the frequency response; it produces the same output as direct filtering followed by downsampling, only with fewer operations per output because most branch products are discarded.
 
 ## Related concepts
 
-This lesson builds on Spectral aliasing and anti-aliasing filters and Linear-phase FIR digital filters.
+This lesson builds on Spectral aliasing and anti-aliasing filters and Linear-phase FIR digital filters. It prepares Haar and multiresolution wavelet filter banks and Optimal Wiener filtering for noisy signals.

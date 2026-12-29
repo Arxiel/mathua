@@ -1,45 +1,31 @@
 # Conics and quadrics
 
-Projective quadrics are zero loci of homogeneous quadratic forms, with conics as the one-dimensional plane examples. This lesson develops Conics and quadrics by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Quadrics are projective varieties defined by homogeneous polynomials of degree two. Over an algebraically closed field of characteristic not two, every quadratic form can be diagonalized and its zero locus depends only on the rank and the number of variables. Smooth conics in the projective plane are all isomorphic to the projective line, while higher-dimensional smooth quadrics carry rich geometry accessed through their rank and tangent hyperplanes.
 
-## Conics and quadrics: definitions and notation
+## Definitions and hypotheses
 
-Projective quadrics are zero loci of homogeneous quadratic forms, with conics as the one-dimensional plane examples. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $k$ be an algebraically closed field with $\operatorname{char} k\neq2$. A homogeneous quadratic polynomial in $n+1$ variables is
+$$Q(x)=\sum_{i,j=0}^{n} a_{ij}x_ix_j,$$
+which determines a symmetric matrix $A=(a_{ij})$ after collecting cross terms, with $Q(x)=x^T A x$. The projective quadric is $Q_{\mathrm{pr}}=V_h(Q)\subset\mathbb{P}^n_k$.
 
-## Conics and quadrics: core result
+**Definition.** The rank of the quadric is the rank of the symmetric matrix $A$. The quadric is smooth when $A$ is nonsingular, equivalently when the partial derivatives $\partial Q/\partial x_i$ have no common nonzero zero. A conic is the case $n=2$, where a nonzero quadratic form has six monomial coefficients before projectivization.
 
-The central claim for Conics and quadrics is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Projective quadrics are zero loci of homogeneous quadratic forms, with conics as the one-dimensional plane examples. The proof below records the structural reason this works.
+## Theorem and proof
 
-## Conics and quadrics: worked patterns
+**Theorem.** Over an algebraically closed field of characteristic not two, every quadratic form $Q$ in $n+1$ variables is equivalent under a linear change of coordinates to a sum of $r$ squares
+$$Q\sim x_0^2+\dots+x_{r-1}^2,$$
+where $r=\operatorname{rank}(A)$. The quadric $Q=0$ is smooth if and only if $r=n+1$. If $r=n+1$ the projective quadric is irreducible of dimension $n-1$ and is smooth at every point. Over the finite field $\mathbb{F}_q$ with $q$ odd every smooth conic in $\mathbb{P}^2_{\mathbb{F}_q}$ has $q+1$ rational points.
 
-Practice for Conics and quadrics varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+**Proof sketch.** Symmetric bilinear forms over a field of characteristic not two are diagonalizable by congruent operations, and over an algebraically closed field every nonzero diagonal entry can be scaled to $1$. Thus only the number of nonzero diagonal entries, the rank $r$, matters. The partial derivatives of the diagonal form are $2x_i$ for $i<r$ and zero otherwise, so they vanish simultaneously only when $x_0=\dots=x_{r-1}=0$; a nonzero common zero exists precisely when $r<n+1$ because the remaining variables are free. When $r=n+1$ the quadric is a smooth hypersurface of degree two in $\mathbb{P}^n$ and has dimension $n-1$ by the principal ideal theorem. A smooth conic has genus zero and is isomorphic to $\mathbb{P}^1$, which gives $q+1$ points over $\mathbb{F}_q$. This derivation reduces all quadrics to diagonal forms.
 
-## Definition
+## Worked example and failure modes
 
-Conics and quadrics: Projective quadrics are zero loci of homogeneous quadratic forms, with conics as the one-dimensional plane examples.
+**Worked example.** In $\mathbb{P}^2_{\mathbb{C}}$ take $Q=x^2+y^2-z^2$. Its matrix is diagonal with entries $1,1,-1$ and rank $3$, so the conic $C=V_h(Q)$ is smooth. The line $z=x$ meets $C$ where $x^2+y^2-x^2=y^2=0$, giving the single point $[1:0:1]$ with multiplicity $2$. The line $z=0$ meets $C$ at the two points $[1:i:0]$ and $[1:-i:0]$, each with multiplicity one. Over $\mathbb{F}_5$ the smooth conic has $5+1=6$ rational points.
 
-## Theorem
+**Counterexample.** The degenerate quadratic form $Q=xy$ has matrix rank $2<3$, so the conic $V_h(xy)$ is singular. It factors as $V_h(x)\cup V_h(y)$, the union of two projective lines meeting at the singular point $[0:0:1]$. Over $\mathbb{R}$ the form $x^2+y^2+z^2$ is nonsingular as a complex conic but has no real points; smoothness over the algebraic closure does not guarantee real points on the projective quadric.
 
-Under the definitions of Conics and quadrics, every finite instance satisfies the characterization summarized here: Projective quadrics are zero loci of homogeneous quadratic forms, with conics as the one-dimensional plane examples.
-
-## Proof
-
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A quadratic form in Conics and quadrics lives in 5 affine variables. How many quadratic monomials can appear in such a form?
-
-The answer is **15**. Quadratic monomials are indexed by unordered pairs with repetition from 5 variables, giving 5 times 5 plus 1 divided by 2 = 15 monomials.
-
-## Counterexample
-
-A counterexample to an overbroad version of Conics and quadrics drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Conics and quadrics is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** A student may identify two quadratic forms over a field of characteristic not two by comparing the number of variables or the nondegeneracy alone without checking rank and the base field. Over an algebraically closed field of characteristic not two rank is the complete invariant for projective zero sets up to linear change. Over $\mathbb{R}$ signature also matters: $x^2+y^2-z^2=0$ and $x^2+y^2+z^2=0$ both have rank three yet one is empty over $\mathbb{R}$ and the other is a real conic.
 
 ## Related concepts
 
-This lesson builds on Projective varieties and Polynomial rings and field extensions.
+This lesson builds on projective varieties, homogeneous quadratic polynomials and smoothness. It leads to higher-dimensional quadrics, genus zero conics and bilinear forms in projective geometry.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Isothermal processes and reversible work: definitions and notation",
+    "label": "Boyle relation along an isotherm",
+    "section": "Boyle relation along an isotherm",
     "subgoals": [
-      "State the definitions and notation for Isothermal processes and reversible work",
-      "Identify the variables, constraints and hypotheses in Isothermal processes and reversible work",
-      "Write a finite instance using the notation"
+      "Apply P_1 V_1 = P_2 V_2 to relate initial and final pressures and volumes at fixed T",
+      "Recognize hyperbolas in the P-V plane as ideal-gas isotherms",
+      "Identify that Delta U = 0 for an ideal gas undergoing any isothermal transition"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Isothermal processes and reversible work: core result",
+    "label": "Reversible isothermal work and heat",
+    "section": "Reversible isothermal work and heat",
     "subgoals": [
-      "Explain the central statement for Isothermal processes and reversible work in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate W = n R T ln(V_2 / V_1) and equivalent pressure-ratio form n R T ln(P_1 / P_2)",
+      "Equate heat absorbed Q to reversible work W for an isothermal ideal gas",
+      "Determine the sign of W and Q for expansion versus compression"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Isothermal processes and reversible work: worked patterns",
+    "label": "Isothermal bulk modulus and compressibility",
+    "section": "Isothermal bulk modulus and compressibility",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Isothermal processes and reversible work",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the isothermal bulk modulus B_T = -V (dP/dV)_T = P for an ideal gas",
+      "Compute isothermal compressibility kappa_T = 1/B_T = 1/P",
+      "Predict small pressure changes from fractional volume shifts along an isotherm"
     ]
   }
 ]

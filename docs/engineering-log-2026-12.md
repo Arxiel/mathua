@@ -40,7 +40,7 @@ text for the dimensions that band needs.
 
 A theorem alone does not lift a procedural lesson: the worked example is mandatory, because a
 statement without a computation does not teach the procedure. Concepts that share a lesson
-file are lifted once, in the shared file, and a dedicated lesson is created only where sharing
+file are lifted once, in the shared file; a dedicated lesson is created only where sharing
 is unsuitable.
 
 The rule that a file changing is not evidence came from two silent failures earlier in the
@@ -344,7 +344,7 @@ Four changes, in order of the learner's path:
 
 Compound nodes would keep the All view as a graph, but a 25-cluster graph on a 12,270px canvas
 still needs a fit-to-view decision, and the clusters would overlap edges that cross domains.
-The card grid gives every domain a readable name, a count and a target size, and it costs one
+The card grid gives every domain a readable name, a count and a target size; it costs one
 click to open the map. The flow remains the right view for a domain, a goal path or a focus,
 where the node count is bounded by the mounted set.
 
@@ -456,7 +456,7 @@ High, authentication and authorization:
 High, billing:
 
 - Guest accounts can complete checkout and then fail every Plus request.
-- The billing webhook reads, decides and writes outside one locked transaction, and the
+- The billing webhook reads, decides and writes outside one locked transaction; the
   subscription table has no unique `(provider, provider_customer_id)`.
 - Six Paddle event-mapping bugs: an adjustment's status is ignored, `chargeback_reverse` is
   read as a chargeback, a scheduled cancellation is recorded as a renewal, grace is reset

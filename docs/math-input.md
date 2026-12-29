@@ -86,7 +86,7 @@ The fifth row is the one that already bit: the `SymbolPalette` inserted the
 `×` glyph, which `grading/sympy_service.py` rejects outright. Not a new class of bug, 
 an existing one.
 
-`toPlainAnswer()` removes four artifacts, in this order, and nothing else:
+`toPlainAnswer()` removes four artifacts in this order and nothing else:
 
 1. `-:` → `/` (division)
 2. `4(1)/(10)` → `4 1/10` (mixed number, **must** precede rule 3)
@@ -398,7 +398,7 @@ while being invisible in Chromium.
 MathLive already hides the keypad itself, from a `focusout` listener, when focus
 genuinely leaves the field. That is the behavior worth having, so the outside-tap
 listener was redundant *and* harmful. Mathua now hides the keypad in two places: when a
-focused field unmounts, since the Learn feed swaps cards under you, and when a field
+focused field unmounts because the Learn feed swaps cards under you and when a field
 becomes read-only because its answer is being checked. The second is not an outside tap:
 focus has already gone to the Check button, and leaving the panel up put it over the
 feedback and the Next button on a phone, so the page looked frozen after an answer.
@@ -420,7 +420,7 @@ about every 300ms for as long as the learner typed. On a Pixel 7 profile it was
 continuous; a learner reported the diagnostic going unresponsive after a few questions.
 
 Focus now only installs the layout. On a touch device MathLive's own `focusin` listener
-still raises the panel, once, and `pointerdown` remains the explicit tap. A field whose
+still raises the panel, once; `pointerdown` remains the explicit tap. A field whose
 focus arrives before it mounts, the plain input standing in while the chunk loads had it
 ,  takes focus on mount, so the caret is not lost to `<body>` when the editor arrives.
 
@@ -441,7 +441,7 @@ typing mathematics into a plain `<input>`, because the answer hosts render a tex
 even when the question also offers tappable options.
 
 Making it universal was **measured, not assumed**. The multiple-choice grader is
-`strings.EqualFold(expected, answer)`, and MathLive reads bare adjacent letters as
+`strings.EqualFold(expected, answer)`; MathLive reads bare adjacent letters as
 implicit multiplication:
 
 | expected | MathLive emitted | grades? |

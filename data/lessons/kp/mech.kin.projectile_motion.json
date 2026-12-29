@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Projectile motion in uniform gravity: definitions and notation",
+    "label": "Independent horizontal and vertical components",
+    "section": "Independent horizontal and vertical components",
     "subgoals": [
-      "State the definitions and notation for Projectile motion in uniform gravity",
-      "Identify the variables, constraints and hypotheses in Projectile motion in uniform gravity",
-      "Write a finite instance using the notation"
+      "Decompose initial launch velocity into horizontal and vertical components",
+      "Compute projectile coordinates x(t) and y(t) at a specified flight time",
+      "Evaluate velocity components and speed at any instant including the apex"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Projectile motion in uniform gravity: core result",
+    "label": "Flight time, apex height and horizontal range",
+    "section": "Flight time, apex height and horizontal range",
     "subgoals": [
-      "Explain the central statement for Projectile motion in uniform gravity in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate time to apex and maximum height from vertical launch velocity and g",
+      "Compute total flight time and level-ground range from launch parameters",
+      "Solve for landing distance from an elevated horizontal or angled launch"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Projectile motion in uniform gravity: worked patterns",
+    "label": "Parabolic trajectory equation",
+    "section": "Parabolic trajectory equation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Projectile motion in uniform gravity",
-      "Identify a boundary case where a hypothesis fails"
+      "Eliminate time to determine vertical height y at a given horizontal distance x",
+      "Verify whether a projectile clears an obstacle at a specified horizontal position",
+      "Relate complementary launch angles to identical level-ground ranges"
     ]
   }
 ]

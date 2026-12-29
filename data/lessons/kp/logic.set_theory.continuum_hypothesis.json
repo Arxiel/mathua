@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Continuum hypothesis: definitions and notation",
+    "label": "Cardinal arithmetic around the continuum",
+    "section": "Cardinal arithmetic around the continuum",
     "subgoals": [
-      "State the definitions and domain for Continuum hypothesis",
-      "Identify every hypothesis and quantifier in Continuum hypothesis",
-      "Write a finite instance using the notation"
+      "State CH as 2 to the aleph-zero equals aleph-one and state GCH for all alephs",
+      "Compute cardinal exponentiation under GCH for infinite cardinals kappa at most lambda",
+      "Derive CH at the bottom of the GCH formula and contrast it with finite power sets"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Continuum hypothesis: core result",
+    "label": "Finite analogues and the count of uncountable sizes",
+    "section": "Finite analogues and the count of uncountable sizes",
     "subgoals": [
-      "Explain the central statement for Continuum hypothesis in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Count subsets and tuples of a finite set to model continuum-sized operations",
+      "Evaluate cardinal expressions such as aleph-zero to a finite power in ZFC",
+      "Explain why the existence of an uncountable cardinal below the continuum cannot be decided by finite counting"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Continuum hypothesis: worked patterns",
+    "label": "The aleph hierarchy and beth numbers",
+    "section": "The aleph hierarchy and beth numbers",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Continuum hypothesis",
-      "Identify a boundary case where a hypothesis fails"
+      "Define aleph-alpha and beth-alpha by transfinite recursion and evaluate their first few values",
+      "State the relation between CH, GCH and the equality beth-one = aleph-one",
+      "Prove that iterated power sets form a strict increasing sequence of cardinals"
     ]
   }
 ]

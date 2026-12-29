@@ -1,45 +1,37 @@
 # Vanishing ideals and ideal-variety correspondence
 
-The ideal-variety correspondence relates algebraic sets to radical ideals and turns sums and intersections of ideals into unions and intersections of varieties. This lesson develops Vanishing ideals and ideal-variety correspondence by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The operators V and I form a Galois connection between subsets of affine space and ideals of the polynomial ring. Over an algebraically closed field the connection restricts to an order-reversing bijection between affine algebraic sets and radical ideals. This dictionary is the central structural result of classical affine geometry and it turns questions about subvarieties and unions into questions about prime and radical ideals.
 
-## Vanishing ideals and ideal-variety correspondence: definitions and notation
+## Definitions and hypotheses
 
-The ideal-variety correspondence relates algebraic sets to radical ideals and turns sums and intersections of ideals into unions and intersections of varieties. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $R=k[x_1,\dots,x_n]$ over a field $k$. For a subset $A\subset k^n$ define its vanishing ideal
+$$I(A)=\{f\in R:f(P)=0\text{ for every }P\in A\},$$
+and for $J\subset R$ define $V(J)=\{P\in k^n:f(P)=0\text{ for all }f\in J\}$.
 
-## Vanishing ideals and ideal-variety correspondence: core result
+**Definition.** The operators $V$ and $I$ are inclusion-reversing: $A\subset B$ implies $I(B)\subset I(A)$ and $J\subset K$ implies $V(K)\subset V(J)$. Moreover for every $A$ and every ideal $J$ one has
+$$A\subset V(I(A)),\qquad J\subset I(V(J)),$$
+with equality $V(I(A))=V(A)$ when $A$ is affine algebraic and $I(V(J))=\sqrt{J}$ when $k$ is algebraically closed.
 
-The central claim for Vanishing ideals and ideal-variety correspondence is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The ideal-variety correspondence relates algebraic sets to radical ideals and turns sums and intersections of ideals into unions and intersections of varieties. The proof below records the structural reason this works.
+## Theorem and proof
 
-## Vanishing ideals and ideal-variety correspondence: worked patterns
+**Theorem (Ideal-variety correspondence).** Let $k$ be algebraically closed. The maps $V$ and $I$ give mutually inverse, order-reversing bijections
+$$\{\text{affine algebraic sets }X\subset k^n\}\longleftrightarrow\{\text{radical ideals }J\subset k[x_1,\dots,x_n]\}.$$
+Under this bijection irreducible algebraic sets correspond to prime ideals, points correspond to maximal ideals and finite unions correspond to intersections of ideals.
 
-Practice for Vanishing ideals and ideal-variety correspondence varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+**Proof sketch.** Start with a radical ideal $J=\sqrt{J}$. The strong Nullstellensatz gives $I(V(J))=\sqrt{J}=J$, so $I\circ V$ is the identity on radical ideals. For an affine algebraic set $X=V(J)$ one has $V(I(X))=V(I(V(J)))=V(J)=X$, so $V\circ I$ is the identity on algebraic sets. Order reversal is immediate from the definitions. A prime ideal $\mathfrak{p}$ gives an irreducible set because $V(\mathfrak{p})=V(\mathfrak{a})\cup V(\mathfrak{b})=V(\mathfrak{a}\cap\mathfrak{b})$ forces $\mathfrak{p}\supset\mathfrak{a}\cap\mathfrak{b}$ and hence $\mathfrak{p}$ contains either $\mathfrak{a}$ or $\mathfrak{b}$. This derivation explains why the correspondence is exact only after taking radicals.
 
-## Definition
+Intersections of ideals correspond to finite unions because $V(J\cap K)=V(JK)=V(J)\cup V(K)$ over any field.
 
-Vanishing ideals and ideal-variety correspondence: The ideal-variety correspondence relates algebraic sets to radical ideals and turns sums and intersections of ideals into unions and intersections of varieties.
+## Worked example and failure modes
 
-## Theorem
+**Worked example.** Take two points $X=\{1,2\}\subset\mathbb{A}^1_{\mathbb{C}}$. A polynomial vanishes at both points exactly when it is divisible by $(x-1)(x-2)=x^2-3x+2$, so
+$$I(X)=(x^2-3x+2).$$
+This ideal is radical and its zero set is indeed $\{1,2\}$. In $\mathbb{C}[x,y]$ the parabola $V(y-x^2)$ has vanishing ideal $(y-x^2)$ because $y-x^2$ is irreducible and hence prime. The correspondence sends the point $(0,0)$ to the maximal ideal $(x,y)$.
 
-Under the definitions of Vanishing ideals and ideal-variety correspondence, every finite instance satisfies the characterization summarized here: The ideal-variety correspondence relates algebraic sets to radical ideals and turns sums and intersections of ideals into unions and intersections of varieties.
+**Counterexample.** Over an algebraically closed field the ideals $(x)$ and $(x^2)$ in $k[x]$ have the same zero set $\{0\}$, yet they are distinct and only $(x)$ is radical. Thus the correspondence genuinely needs radical ideals and is not a bijection on all ideals. Over $\mathbb{R}$ the ideal $(x^2+1)$ is radical with empty zero set, showing that algebraic closure is essential even for radical ideals.
 
-## Proof
-
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-In Vanishing ideals and ideal-variety correspondence, consider polynomials of degree at most 8 vanishing at 2 distinct points of the affine line over an infinite field. What is the dimension of this vector space?
-
-The answer is **7**. Polynomials of degree at most 8 have dimension 8 plus 1, and each independent vanishing condition removes one dimension, giving 7.
-
-## Counterexample
-
-A counterexample to an overbroad version of Vanishing ideals and ideal-variety correspondence drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Vanishing ideals and ideal-variety correspondence is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** Students often reverse the operations of ideals and varieties. The correct identities are $V(I+J)=V(I)\cap V(J)$ and $V(I\cap J)=V(I)\cup V(J)$, the latter because $IJ\subset I\cap J\subset I,J$ and $V(IJ)=V(I)\cup V(J)$. Replacing $I\cap J$ by $I+J$ when translating ideal sums into geometric intersections produces inclusion errors that can hide extra components.
 
 ## Related concepts
 
-This lesson builds on Hilbert Nullstellensatz.
+This lesson builds on coordinate rings of affine varieties and affine algebraic sets. It feeds the Nullstellensatz, irreducible components and coordinate ring computations.

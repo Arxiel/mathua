@@ -57,7 +57,7 @@ domains before authoring.
    +12 (52 to 64). Total 50. This is easier to generate and strengthens the school tier, which has
    88 concepts left. It leaves the two largest advanced deficits open and uses three domains.
 2. **Mixed completion:** calc3 +26, real_analysis +12, graph_theory +11 and statistics +1. Total
-   50. This completes calc3, graph theory and statistics, and moves real analysis halfway. It
+   50. This completes calc3, graph theory and statistics while moving real analysis halfway. It
    spreads the wave over four domains and leaves real analysis at 77 of 89.
 3. **Discrete and probability:** discrete_math +23, probability_theory +22 and statistics +5.
    Total 50. This is the most computational alternative and avoids real analysis, but it leaves

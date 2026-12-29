@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Euler-Bernoulli beam bending: definitions and notation",
+    "label": "Cantilever deflection under a tip load",
+    "section": "Cantilever deflection under a tip load",
     "subgoals": [
-      "State the definitions and notation for Euler-Bernoulli beam bending",
-      "Identify the variables, constraints and hypotheses in Euler-Bernoulli beam bending",
-      "Write a finite instance using the notation"
+      "Compute cantilever tip deflection from load, length and flexural rigidity",
+      "Convert second moment of area from cm^4 to m^4",
+      "Explain the L^3 scaling of beam deflection with length"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Euler-Bernoulli beam bending: core result",
+    "label": "Bending stress in a simply supported beam",
+    "section": "Bending stress in a simply supported beam",
     "subgoals": [
-      "Explain the central statement for Euler-Bernoulli beam bending in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute maximum bending moment for a uniformly loaded simply supported beam",
+      "Calculate extreme-fiber bending stress for a rectangular cross-section",
+      "Explain why bending stress scales as square of depth for fixed moment"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Euler-Bernoulli beam bending: worked patterns",
+    "label": "Cantilever deflection under uniform load",
+    "section": "Cantilever deflection under uniform load",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Euler-Bernoulli beam bending",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute cantilever free-end deflection under a uniformly distributed load",
+      "Integrate the beam equation with clamped and free boundary conditions",
+      "Compare fixed-end moment with the simply supported maximum moment"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Elastic torsion of shafts and Prandtl stress function: definitions and notation",
+    "label": "Torsional shear stress in a circular shaft",
+    "section": "Torsional shear stress in a circular shaft",
     "subgoals": [
-      "State the definitions and notation for Elastic torsion of shafts and Prandtl stress function",
-      "Identify the variables, constraints and hypotheses in Elastic torsion of shafts and Prandtl stress function",
-      "Write a finite instance using the notation"
+      "Compute maximum torsional shear stress in a solid circular shaft",
+      "Distinguish polar second moment J from bending moment of inertia I",
+      "Explain linear shear stress variation with radius in a circular shaft"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Elastic torsion of shafts and Prandtl stress function: core result",
+    "label": "Angle of twist of an elastic shaft",
+    "section": "Angle of twist of an elastic shaft",
     "subgoals": [
-      "Explain the central statement for Elastic torsion of shafts and Prandtl stress function in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute angle of twist from torque, length, shear modulus and radius",
+      "Convert twist angle from radians to degrees",
+      "Explain the R^4 dependence of torsional stiffness"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Elastic torsion of shafts and Prandtl stress function: worked patterns",
+    "label": "Torsional rigidity and the Prandtl stress function",
+    "section": "Torsional rigidity and the Prandtl stress function",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Elastic torsion of shafts and Prandtl stress function",
-      "Identify a boundary case where a hypothesis fails"
+      "State the Prandtl stress function boundary-value problem for torsion",
+      "Compute torsional rigidity GJ for a circular shaft",
+      "Use the membrane analogy to compare cross-sectional efficiency"
     ]
   }
 ]

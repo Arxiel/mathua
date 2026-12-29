@@ -1,45 +1,33 @@
 # Cartier divisors and line bundles
 
-On a smooth curve Cartier divisors correspond to line bundles, with the divisor of a rational function recording zeros and poles. This lesson develops Cartier divisors and line bundles by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Cartier divisors describe divisors locally by single rational functions, making them compatible with line bundles and local trivializations. On a smooth curve they agree with Weil divisors, but on singular varieties Weil divisors can fail to be Cartier because a local ring may not be factorial. The line bundle associated with a divisor turns linear equivalence into isomorphism of invertible sheaves.
 
-## Cartier divisors and line bundles: definitions and notation
+## Definitions and hypotheses
 
-On a smooth curve Cartier divisors correspond to line bundles, with the divisor of a rational function recording zeros and poles. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $X$ be a smooth projective curve over an algebraically closed field $k$. A Cartier divisor on $X$ is given by a cover $\{U_i\}$ of $X$ and rational functions $f_i\in k(X)^\times$ such that $f_i/f_j$ is a regular nowhere-zero function on $U_i\cap U_j$. Two such data define the same Cartier divisor when they differ by a global unit on every overlap.
 
-## Cartier divisors and line bundles: core result
+**Definition.** The Cartier divisor represented by $\{(U_i,f_i)\}$ is locally the divisor of $f_i$; on a smooth curve this agrees with the Weil divisor $\sum_P v_P(f_i)P$ on each $U_i$. The associated line bundle $\mathcal{O}_X(D)$ has transition functions $g_{ij}=f_j/f_i$ and local sections multiplying by $f_i$. A Cartier divisor is principal if it is globally represented by a single rational function, and effective if its local defining functions satisfy $f_i\in\mathcal{O}_{U_i}$.
 
-The central claim for Cartier divisors and line bundles is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. On a smooth curve Cartier divisors correspond to line bundles, with the divisor of a rational function recording zeros and poles. The proof below records the structural reason this works.
+## Theorem and proof
 
-## Cartier divisors and line bundles: worked patterns
+**Theorem.** Let $C$ be a smooth projective curve over an algebraically closed field. Then:
+1. Cartier divisors on $C$ coincide with Weil divisors, and the degree homomorphism extends to this group.
+2. There is a bijection between linear equivalence classes of Cartier divisors and isomorphism classes of invertible sheaves (line bundles) on $C$.
+3. The degree of $\mathcal{O}_C(D)$ equals $\deg D$, and $H^0(C,\mathcal{O}_C(D))\cong L(D)=\{f\in k(C)^\times:\operatorname{div}(f)+D\ge0\}\cup\{0\}$.
+4. For the projective line, every line bundle is isomorphic to $\mathcal{O}_{\mathbb{P}^1}(n)$ for a unique integer $n$, and $h^0(\mathbb{P}^1,\mathcal{O}(n))=n+1$ for $n\ge0$ and $0$ for $n<0$.
 
-Practice for Cartier divisors and line bundles varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+**Proof sketch.** On a smooth curve every local ring is a discrete valuation ring, hence a principal ideal domain. A Weil divisor supported at a finite set of points gives local equations $t_P^{n_P}$ on small neighborhoods, and these define a Cartier divisor by choosing a finite open cover separating the points. The transition functions of a Cartier divisor satisfy the cocycle relation, so they glue a line bundle; conversely a line bundle with chosen local trivializations yields transition functions and hence local rational equations defining a Cartier divisor. Linear equivalence corresponds to multiplying by a global rational function, which is an isomorphism of the associated line bundles. Sections of $\mathcal{O}(D)$ are rational functions whose poles are bounded by $D$, which gives $L(D)$. On $\mathbb{P}^1$ the divisor $n\cdot[\infty]$ gives $\mathcal{O}(n)$ with sections homogeneous polynomials of degree $n$, dimension $n+1$. This derivation shows how divisor arithmetic becomes sheaf cohomology.
 
-## Definition
+## Worked example and failure modes
 
-Cartier divisors and line bundles: On a smooth curve Cartier divisors correspond to line bundles, with the divisor of a rational function recording zeros and poles.
+**Worked example.** On $\mathbb{P}^1_k$ take the Cartier divisor $D=3[\infty]$, defined on the chart $x_0\neq0$ by the function $1$ and on the chart $x_1\neq0$ by the function $t^3$ where $t=x_1/x_0$. The transition ratio $t^3$ is regular and nonzero away from $x_1=0$, matching the local description. The line bundle is $\mathcal{O}_{\mathbb{P}^1}(3)$, and
+$$H^0(\mathbb{P}^1,\mathcal{O}(3))\cong\langle 1,t,t^2,t^3\rangle$$
+has dimension $4=3+1$. A Cartier divisor $D=[P]+[Q]$ of degree two has section space of dimension three, spanned by rational functions with poles at most simple at $P,Q$ and bounded at infinity.
 
-## Theorem
+**Counterexample.** On a singular curve a Weil divisor need not be Cartier. For the nodal cubic $C=V(y^2-x^2(x+1))$ at the origin, the local ring $\mathcal{O}_{C,0}$ is not a unique factorization domain and its maximal ideal $(x,y)$ has height one but is not principal. Because the local class group is nontrivial, a Weil divisor supported at the node cannot be prescribed by a single local equation: the ideal $(x,y)$ defines a coherent rank-one sheaf that is not invertible locally, so the corresponding Weil divisor is not Cartier. Smoothness is the hypothesis that makes Weil and Cartier agree.
 
-Under the definitions of Cartier divisors and line bundles, every finite instance satisfies the characterization summarized here: On a smooth curve Cartier divisors correspond to line bundles, with the divisor of a rational function recording zeros and poles.
-
-## Proof
-
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A divisor in Cartier divisors and line bundles is a formal sum of three points with coefficients 3, 3 and 3. What is its degree?
-
-The answer is **9**. The degree of a divisor is the sum of its coefficients, which is 3 + 3 + 3 = 9.
-
-## Counterexample
-
-A counterexample to an overbroad version of Cartier divisors and line bundles drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Cartier divisors and line bundles is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** Students often assume every Weil divisor is Cartier on every variety and therefore every rank-one reflexive sheaf is a line bundle. On smooth curves the equality holds, but on singular curves or higher-dimensional singular varieties the local class group can be nonzero. Also one must remember $\mathcal{O}(D)$ has global sections only when $D$ is effective or has sufficiently large degree; a negative-degree divisor has no nonzero sections on a projective curve.
 
 ## Related concepts
 
-This lesson builds on Weil divisors and Localization of rings. It provides the foundation for Riemann-Roch theorem and Sheaf cohomology.
+This lesson builds on Weil divisors and local rings. It leads to linear systems, Riemann-Roch, Serre duality and sheaf cohomology of line bundles on curves.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Pure-strategy Nash equilibrium: definitions and notation",
+    "label": "Nash equilibrium as mutual best response",
+    "section": "Nash equilibrium as mutual best response",
     "subgoals": [
-      "State the definitions and notation for Pure-strategy Nash equilibrium",
-      "Identify the variables, constraints and hypotheses in Pure-strategy Nash equilibrium",
-      "Write a finite instance using the notation"
+      "Identify profitable unilateral deviations at a given profile",
+      "Test the mutual-best-response condition cell by cell",
+      "Distinguish zero deviations from weak ties at a profile"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Pure-strategy Nash equilibrium: core result",
+    "label": "Counting pure Nash equilibria",
+    "section": "Counting pure Nash equilibria",
     "subgoals": [
-      "Explain the central statement for Pure-strategy Nash equilibrium in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Test each matrix cell against both players' best-response conditions",
+      "Count all pure Nash equilibria in a two-by-two game",
+      "Explain how ties can create multiple pure equilibria"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Pure-strategy Nash equilibrium: worked patterns",
+    "label": "Dominant-strategy equilibrium payoff",
+    "section": "Dominant-strategy equilibrium payoff",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Pure-strategy Nash equilibrium",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve dominance-solvable games by iterated elimination",
+      "Read equilibrium payoffs after dominance elimination",
+      "Verify uniqueness of the pure equilibrium"
     ]
   }
 ]

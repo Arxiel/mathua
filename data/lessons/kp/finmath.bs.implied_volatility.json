@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Implied volatility and the volatility smile: definitions and notation",
+    "label": "Definitions of implied volatility and smile",
+    "section": "Implied volatility and the volatility smile: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Implied volatility and the volatility smile",
-      "Identify the variables, constraints and hypotheses in Implied volatility and the volatility smile",
-      "Write a finite instance using the notation"
+      "Define implied volatility as the Black-Scholes volatility matching an observed option price",
+      "State the no-arbitrage price bounds that guarantee existence and uniqueness of implied volatility",
+      "Define volatility skew and butterfly in terms of wing and at-the-money implied volatilities"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Implied volatility and the volatility smile: core result",
+    "label": "Monotonicity and Newton derivation",
+    "section": "Implied volatility and the volatility smile: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Implied volatility and the volatility smile in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Show that Black-Scholes call price is strictly increasing in volatility with vega positive",
+      "Derive the zero-volatility and infinite-volatility price limits and the intermediate-value argument",
+      "Derive the Newton update for implied volatility from a first-order Taylor expansion"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Implied volatility and the volatility smile: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Implied volatility and the volatility smile: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Implied volatility and the volatility smile",
-      "Identify a boundary case where a hypothesis fails"
+      "Perform one Newton step on implied volatility and convert the decimal update to percentage points",
+      "Compute volatility skew and butterfly from put, at-the-money and call implied volatilities",
+      "Construct a price below the no-arbitrage lower bound and show no implied volatility exists"
     ]
   }
 ]

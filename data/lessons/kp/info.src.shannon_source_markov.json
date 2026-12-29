@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Block source coding for Markov sources: definitions and notation",
+    "label": "Block entropy and rate of Markov sources",
+    "section": "Block entropy and rate of Markov sources",
     "subgoals": [
-      "State the definitions and notation for Block source coding for Markov sources",
-      "Identify the variables, constraints and hypotheses in Block source coding for Markov sources",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Block entropy and rate of Markov sources",
+      "Work through the derivation or bound in Block entropy and rate of Markov sources",
+      "Apply Block entropy and rate of Markov sources to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Block source coding for Markov sources: core result",
+    "label": "Typical blocks and achievability",
+    "section": "Typical blocks and achievability",
     "subgoals": [
-      "Explain the central statement for Block source coding for Markov sources in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Typical blocks and achievability",
+      "Work through the derivation or bound in Typical blocks and achievability",
+      "Apply Typical blocks and achievability to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Block source coding for Markov sources: worked patterns",
+    "label": "Conditional entropy from transition tables",
+    "section": "Conditional entropy from transition tables",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Block source coding for Markov sources",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Conditional entropy from transition tables",
+      "Work through the derivation or bound in Conditional entropy from transition tables",
+      "Apply Conditional entropy from transition tables to a concrete finite instance"
     ]
   }
 ]

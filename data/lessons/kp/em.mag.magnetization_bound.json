@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Magnetization and bound currents: definitions and notation",
+    "label": "Bound surface current density from magnetization",
+    "section": "Bound surface current density from magnetization",
     "subgoals": [
-      "State the definitions and notation for Magnetization and bound currents",
-      "Identify the variables, constraints and hypotheses in Magnetization and bound currents",
-      "Write a finite instance using the notation"
+      "Compute bound surface current density K_b = M x n-hat with correct right-hand orientation",
+      "Model a uniformly magnetized long cylinder as an equivalent surface-current solenoid",
+      "Verify that K_b and M share SI units of A/m"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Magnetization and bound currents: core result",
+    "label": "Bound volume current density from the curl of magnetization",
+    "section": "Bound volume current density from the curl of magnetization",
     "subgoals": [
-      "Explain the central statement for Magnetization and bound currents in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute bound volume current density J_b = curl M in Cartesian or cylindrical coordinates",
+      "Verify that uniform magnetization produces zero volume bound current",
+      "Confirm net zero bound current by checking cancellation of bulk and surface currents"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Magnetization and bound currents: worked patterns",
+    "label": "Total magnetic dipole moment of a uniformly magnetized cylinder",
+    "section": "Total magnetic dipole moment of a uniformly magnetized cylinder",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Magnetization and bound currents",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate total magnetic moment m = M times volume for a uniformly magnetized body",
+      "Relate interior magnetic field B = mu_0 M of a long magnetized rod to its surface current",
+      "Identify when finite-length demagnetizing effects invalidate the infinite-rod limit"
     ]
   }
 ]

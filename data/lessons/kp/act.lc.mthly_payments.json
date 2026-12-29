@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Monthly and m-thly payable annuities and Woolhouse: definitions and notation",
+    "label": "m-thly discount factor d^(m)",
+    "section": "m-thly discount factor d^(m)",
     "subgoals": [
-      "State the definitions and notation for Monthly and m-thly payable annuities and Woolhouse",
-      "Identify the variables, constraints and hypotheses in Monthly and m-thly payable annuities and Woolhouse",
-      "Write a finite instance using the notation"
+      "Convert effective $i$ to nominal $i^{(m)}$ and $d^{(m)}$",
+      "Evaluate $d^{(12)}$ for a stated annual effective rate",
+      "Order $d^{(m)},d,i,i^{(m)}$ and explain the inequalities"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Monthly and m-thly payable annuities and Woolhouse: core result",
+    "label": "m-thly whole-life annuity under UDD",
+    "section": "m-thly whole-life annuity under UDD",
     "subgoals": [
-      "Explain the central statement for Monthly and m-thly payable annuities and Woolhouse in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Multiply $A_x$ by $i/i^{(m)}$ to get $A_x^{(m)}$ under UDD",
+      "Use $1-d^{(m)}\\ddot a_x^{(m)}=A_x^{(m)}$ to solve for the annuity-due",
+      "Check the fractional identity by reconstructing the insurance value"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Monthly and m-thly payable annuities and Woolhouse: worked patterns",
+    "label": "Woolhouse approximation for m-thly annuity",
+    "section": "Woolhouse approximation for m-thly annuity",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Monthly and m-thly payable annuities and Woolhouse",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply Woolhouse's two-term correction to an annual annuity-due",
+      "Compute the $\\mu_x+\\delta$ curvature term separately",
+      "State when Woolhouse is preferable to exact UDD conversion"
     ]
   }
 ]

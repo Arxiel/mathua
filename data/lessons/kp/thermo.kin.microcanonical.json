@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Microcanonical ensemble and phase-space volume: definitions and notation",
+    "label": "Phase-space volume of an ideal gas and harmonic oscillator",
+    "section": "Phase-space volume of an ideal gas and harmonic oscillator",
     "subgoals": [
-      "State the definitions and notation for Microcanonical ensemble and phase-space volume",
-      "Identify the variables, constraints and hypotheses in Microcanonical ensemble and phase-space volume",
-      "Write a finite instance using the notation"
+      "Count semiclassical microstates by dividing phase-space volume by h^f",
+      "Compute the 1D harmonic oscillator phase-space ellipse area pi a b = 2 pi E / omega",
+      "Determine the scaling Omega(E, V, N) proportional to V^N E^(3N/2) for a classical ideal gas"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Microcanonical ensemble and phase-space volume: core result",
+    "label": "Microcanonical temperature from d(ln Omega)/dE",
+    "section": "Microcanonical temperature from d(ln Omega)/dE",
     "subgoals": [
-      "Explain the central statement for Microcanonical ensemble and phase-space volume in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute inverse temperature 1/(k_B T) = d(ln Omega)/dE for an isolated system",
+      "Derive E = (3/2) N k_B T from Omega proportional to E^(3N/2)",
+      "Analyze systems with bounded energy spectra that permit negative spin temperatures"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Microcanonical ensemble and phase-space volume: worked patterns",
+    "label": "Thermal equilibrium from maximizing joint multiplicity",
+    "section": "Thermal equilibrium from maximizing joint multiplicity",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Microcanonical ensemble and phase-space volume",
-      "Identify a boundary case where a hypothesis fails"
+      "Maximize Omega_1(E_1) Omega_2(E_tot - E_1) over energy partition E_1",
+      "Show that equal microcanonical temperatures d(ln Omega_1)/dE_1 = d(ln Omega_2)/dE_2 maximize Omega_tot",
+      "Compute microcanonical pressure P/T = k_B (d ln Omega / dV)_E"
     ]
   }
 ]

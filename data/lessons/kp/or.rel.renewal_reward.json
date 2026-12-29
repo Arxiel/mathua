@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Renewal-reward theorem and age replacement: definitions and notation",
+    "label": "Renewal-reward and age-replacement definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Renewal-reward theorem and age replacement",
-      "Identify the variables, constraints and hypotheses in Renewal-reward theorem and age replacement",
-      "Write a finite instance using the notation"
+      "Define iid cycle lengths and rewards and the long-run reward rate formula",
+      "Write deterministic renewal count floor(t/L) and cumulative reward",
+      "Define age replacement, survival probability q^T and expected cycle cost and length"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Renewal-reward theorem and age replacement: core result",
+    "label": "Law-of-large-numbers derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Renewal-reward theorem and age replacement in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove the renewal-reward ratio using the strong law of large numbers",
+      "Derive age-replacement expected cycle length as a truncated geometric sum",
+      "Explain why long-run rate is ratio of expectations rather than expectation of ratios"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Renewal-reward theorem and age replacement: worked patterns",
+    "label": "Renewal and replacement calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Renewal-reward theorem and age replacement",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute long-run average reward from reward per cycle and mean length",
+      "Calculate age-replacement expected cost, cycle length and cost rate",
+      "Compute cumulative renewal reward by a deterministic time horizon"
     ]
   }
 ]

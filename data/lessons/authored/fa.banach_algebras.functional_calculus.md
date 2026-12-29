@@ -1,45 +1,39 @@
 # Holomorphic functional calculus
 
-Holomorphic functional calculus evaluates a holomorphic function on an element of a Banach algebra through a contour integral of its resolvent. This lesson develops Holomorphic functional calculus by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Holomorphic functional calculus extends polynomials and power series to holomorphic functions of a Banach-algebra element. It builds $f(a)$ from the resolvent by a Cauchy integral and respects the spectrum, products and sums.
 
-## Holomorphic functional calculus: definitions and notation
+## Holomorphic functional calculus via the resolvent
 
-Holomorphic functional calculus evaluates a holomorphic function on an element of a Banach algebra through a contour integral of its resolvent. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
-
-## Holomorphic functional calculus: core result
-
-The central claim for Holomorphic functional calculus is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Holomorphic functional calculus evaluates a holomorphic function on an element of a Banach algebra through a contour integral of its resolvent. The proof below records the structural reason this works.
-
-## Holomorphic functional calculus: worked patterns
-
-Practice for Holomorphic functional calculus varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Holomorphic functional calculus: Holomorphic functional calculus evaluates a holomorphic function on an element of a Banach algebra through a contour integral of its resolvent.
+Let $\mathbb{A}$ be a unital complex Banach algebra and let $a\in\mathbb{A}$ with nonempty compact spectrum $\sigma(a)$. Let $U\subseteq\mathbb{C}$ be an open set containing $\sigma(a)$ and let $f:U\to\mathbb{C}$ be holomorphic. Choose finitely many bounded regions with positively oriented smooth boundaries $\Gamma_1,\dots,\Gamma_m$ contained in $U\setminus\sigma(a)$ such that their interiors cover $\sigma(a)$.
 
 ## Theorem
 
-Under the definitions of Holomorphic functional calculus, every finite instance satisfies the characterization summarized here: Holomorphic functional calculus evaluates a holomorphic function on an element of a Banach algebra through a contour integral of its resolvent.
+Define $f(a)=\frac{1}{2\pi i}\sum_j\int_{\Gamma_j}f(z)(z1-a)^{-1}\,dz$. The integral is a Riemann integral of a continuous Banach-algebra-valued function on a compact contour and converges in norm.
 
-## Proof
+### Proof sketch
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof of well-definedness:** the resolvent identity and Cauchy's theorem show that deforming the contours inside $U\setminus\sigma(a)$ does not change the integral. The map $f\mapsto f(a)$ is an algebra homomorphism, agrees with polynomial calculus on polynomials and sends the constant $1$ to $1$. The spectral mapping theorem follows: $\sigma(f(a))=f(\sigma(a))$.
 
 ## Worked example
 
-A polynomial space in Holomorphic functional calculus consists of polynomials of degree at most 13. What is its dimension?
+For example on a diagonal operator with eigenvalues $a$ and $b$ the function $f(z)=z^2$ gives $f(A)$ with eigenvalues $a^2$ and $b^2$, so $\operatorname{tr}(A^2)=a^2+b^2$. With $a=-2$ and $b=-4$ the trace is $4+16=20$.
 
-The answer is **14**. Coefficients run from degree 0 through degree 13, which gives 13 plus 1 = 14 basis monomials.
+## Jordan blocks and derivatives
+
+If $J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}=\lambda I+N$ with $N^2=0$ and $f$ is holomorphic on a neighborhood of $\lambda$, then $f(J)=f(\lambda)I+f'(\lambda)N$, so the $(1,2)$ entry of $f(J)$ is $f'(\lambda)$. **Proof sketch:** the Taylor series of $f$ at $\lambda$ converges uniformly on a small circle around $\lambda$ and $N$ is nilpotent. Therefore $f(\lambda I+N)=\sum_{n\ge0}\frac{f^{(n)}(\lambda)}{n!}N^n=f(\lambda)I+f'(\lambda)N$ because $N^2=0$. For $f(z)=z^k$ with $k\ge2$ this gives the $(1,2)$ entry $k\lambda^{k-1}$. With $\lambda=-3$ and $k=3$ the entry is $3(-3)^2=27$; with $\lambda=-2$ and $k=5$ it is $5(-2)^4=80$. For a Jordan block of size $m$ one keeps derivatives up to order $m-1$; truncating at the first derivative would be wrong for a larger block. Holomorphy near $\lambda$ is required so that the derivatives exist and the Taylor series converges on a neighborhood of $\lambda$.
+
+## Rational functions and resolvent evaluation
+
+A rational function with denominator nonzero on the spectrum is the basic holomorphic functional calculus example. If $f(z)=1/(z-c)$ with $c\notin\sigma(a)$, then $f(a)=(a-c1)^{-1}$, which is the negative of the resolvent at $c$. For a scalar or diagonal eigenvalue $\lambda=a$ with $c=a-d$ and $d\ne0$, the value is $f(a)=1/d$. With $\lambda=-12$ and $d=100$ the value is $1/100=0.01$; more generally the value depends only on the gap $d=a-c$. This matches the Cauchy integral formula: a contour enclosing $\lambda$ but not $c$ gives residue $1$ and value $1/(\lambda-c)$. The same principle computes inverse powers: if $a$ is invertible, $f(z)=1/z$ is holomorphic on a neighborhood of $\sigma(a)$ and $f(a)=a^{-1}$. The formula is valid for every holomorphic $f$ on a neighborhood of the spectrum, not only for polynomials.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Holomorphic functional calculus drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Let $f(z)=1/z$. On the spectrum $\sigma(a)=\{0\}$ the function $f$ has a pole at $0$ and is not holomorphic on any open neighborhood of the spectrum. Taking $a=0$ or the nilpotent $J=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, there is no element $f(a)$ obtained from the Cauchy integral because the resolvent $(z1-a)^{-1}$ has a pole inside every contour enclosing $0$. This shows why the hypothesis that $f$ is holomorphic on an open neighborhood of $\sigma(a)$ cannot be weakened to defining $f$ on the spectrum alone.
 
 ### Common mistake
 
-A common mistake in Holomorphic functional calculus is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Applying a function entrywise to a non-diagonal Jordan block and forgetting the derivative term, or defining $f(a)$ for a function that is continuous but not holomorphic near the spectrum. On a Jordan block the off-diagonal entry is $f'(\lambda)$, not $f(\lambda)$ or zero; continuity alone does not give a holomorphic functional calculus.
 
 ## Related concepts
 
-This lesson builds on Gelfand transform and Analytic functions.
+This lesson builds on Spectrum of an element, Resolvent set and resolvent and complex analytic function theory. It prepares the spectral theorem for normal operators and Stone's theorem.

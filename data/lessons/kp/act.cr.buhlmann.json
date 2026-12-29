@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Buhlmann linear empirical Bayes credibility: definitions and notation",
+    "label": "Buhlmann credibility factor",
+    "section": "Buhlmann credibility factor",
     "subgoals": [
-      "State the definitions and notation for Buhlmann linear empirical Bayes credibility",
-      "Identify the variables, constraints and hypotheses in Buhlmann linear empirical Bayes credibility",
-      "Write a finite instance using the notation"
+      "Compute $Z=n/(n+k)$ and interpret the weight on observed experience",
+      "Compare credibility factors for different $n$ and $k$",
+      "Check that $Z$ lies between zero and one for positive parameters"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Buhlmann linear empirical Bayes credibility: core result",
+    "label": "Buhlmann credibility premium",
+    "section": "Buhlmann credibility premium",
     "subgoals": [
-      "Explain the central statement for Buhlmann linear empirical Bayes credibility in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Form the credibility premium $Z\\bar X+(1-Z)\\mu$",
+      "Compute a premium from $n,k,$ observed mean and collective mean",
+      "Explain how the estimate moves between collective and observed means"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Buhlmann linear empirical Bayes credibility: worked patterns",
+    "label": "Structural parameters EPV and VHM",
+    "section": "Structural parameters EPV and VHM",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Buhlmann linear empirical Bayes credibility",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute $k=\\mathrm{EPV}/\\mathrm{VHM}$ from structural variance components",
+      "Relate large EPV or small VHM to slow credibility emergence",
+      "Identify the boundary case $\\mathrm{VHM}=0$"
     ]
   }
 ]

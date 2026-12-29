@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Spacetime geodesics, proper time and geodesic deviation: definitions and notation",
+    "label": "Variational proper time and the geodesic equation",
+    "section": "Variational proper time and the geodesic equation",
     "subgoals": [
-      "State the definitions and notation for Spacetime geodesics, proper time and geodesic deviation",
-      "Identify the variables, constraints and hypotheses in Spacetime geodesics, proper time and geodesic deviation",
-      "Write a finite instance using the notation"
+      "Compute elapsed proper time tau = int sqrt(-g_{mu nu} dx^mu dx^nu) along timelike worldlines",
+      "Compute Christoffel symbols and verify the affinely parameterized geodesic equation",
+      "Verify constancy of g(u, u) along affinely parameterized geodesics"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Spacetime geodesics, proper time and geodesic deviation: core result",
+    "label": "Killing vector fields and conserved geodesic momenta",
+    "section": "Killing vector fields and conserved geodesic momenta",
     "subgoals": [
-      "Explain the central statement for Spacetime geodesics, proper time and geodesic deviation in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Identify Killing vector fields from cyclic coordinates and verify Killing's equation",
+      "Compute conserved geodesic energy E = -K_t dot u and angular momentum L = K_phi dot u",
+      "Solve for radial turning points using conserved Killing quantities and g(u, u) = -1"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Spacetime geodesics, proper time and geodesic deviation: worked patterns",
+    "label": "Geodesic deviation and physical tidal acceleration",
+    "section": "Geodesic deviation and physical tidal acceleration",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Spacetime geodesics, proper time and geodesic deviation",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute radial and transverse tidal accelerations from the geodesic deviation equation D^2 xi / d tau^2 = -R(u, xi)u",
+      "Distinguish removable Christoffel symbols from invariant Riemann tidal curvature",
+      "Contrast local proper-time maximization with conjugate-point failure along global geodesics"
     ]
   }
 ]

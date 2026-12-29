@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Best-response correspondences: definitions and notation",
+    "label": "Best responses to a pure opponent action",
+    "section": "Best responses to a pure opponent action",
     "subgoals": [
-      "State the definitions and notation for Best-response correspondences",
-      "Identify the variables, constraints and hypotheses in Best-response correspondences",
-      "Write a finite instance using the notation"
+      "Find a best response to a pure opponent action",
+      "Identify payoff value and response set when there are ties",
+      "Locate best responses by scanning a column or row of a matrix"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Best-response correspondences: core result",
+    "label": "Best responses to a mixed opponent strategy",
+    "section": "Best responses to a mixed opponent strategy",
     "subgoals": [
-      "Explain the central statement for Best-response correspondences in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute expected payoff of an action against a mixed opponent",
+      "Compare two actions by their expected payoffs",
+      "Recognize that payoffs against unused columns do not affect the comparison"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Best-response correspondences: worked patterns",
+    "label": "Indifference thresholds between responses",
+    "section": "Indifference thresholds between responses",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Best-response correspondences",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve linear expected-payoff equations for a mixing threshold",
+      "Interpret the threshold as a boundary between best responses",
+      "Check the direction of the inequality once the threshold is found"
     ]
   }
 ]

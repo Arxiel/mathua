@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Center-of-mass frame collision analysis: definitions and notation",
+    "label": "Transforming velocities between lab and CM frames",
+    "section": "Transforming velocities between lab and CM frames",
     "subgoals": [
-      "State the definitions and notation for Center-of-mass frame collision analysis",
-      "Identify the variables, constraints and hypotheses in Center-of-mass frame collision analysis",
-      "Write a finite instance using the notation"
+      "Calculate center-of-mass velocity V_cm and transform lab velocities into CM velocities",
+      "Verify zero total momentum m_1 v_1' + m_2 v_2' = 0 inside the CM frame",
+      "Transform post-collision CM velocities back to the laboratory frame by adding V_cm"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Center-of-mass frame collision analysis: core result",
+    "label": "Velocity reflection and scaling in the CM frame",
+    "section": "Velocity reflection and scaling in the CM frame",
     "subgoals": [
-      "Explain the central statement for Center-of-mass frame collision analysis in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply v_{1f}' = -v_{1i}' and v_{2f}' = -v_{2i}' to solve 1D elastic collisions via 2 V_cm - v_i",
+      "Apply v_{1f}' = -e v_{1i}' to solve partially inelastic impacts in the CM frame",
+      "Verify that perfectly inelastic sticking corresponds to zero final velocity in the CM frame"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Center-of-mass frame collision analysis: worked patterns",
+    "label": "Available kinetic energy and 2D CM scattering angles",
+    "section": "Available kinetic energy and 2D CM scattering angles",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Center-of-mass frame collision analysis",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute available CM kinetic energy K' = 1/2 mu v_rel^2 versus locked bulk energy K_cm",
+      "Determine maximum dissipable kinetic energy in an isolated two-body collision",
+      "Calculate lab outgoing speed from a given CM scattering angle theta* in 2D elastic scattering"
     ]
   }
 ]

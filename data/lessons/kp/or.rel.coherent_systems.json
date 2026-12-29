@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Coherent reliability systems and structure functions: definitions and notation",
+    "label": "Coherent system structure functions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Coherent reliability systems and structure functions",
-      "Identify the variables, constraints and hypotheses in Coherent reliability systems and structure functions",
-      "Write a finite instance using the notation"
+      "Define component states and monotone structure function with boundary conditions",
+      "Write series and parallel structure functions and minimal path and cut set definitions",
+      "Write series, parallel and series-parallel reliability formulas under independence"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Coherent reliability systems and structure functions: core result",
+    "label": "Independence derivation for combined systems",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Coherent reliability systems and structure functions in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive series reliability as the product of component reliabilities",
+      "Derive parallel reliability as one minus the product of failure probabilities",
+      "Derive series-parallel reliability block by block and check minimal cut sets"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Coherent reliability systems and structure functions: worked patterns",
+    "label": "System reliability calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Coherent reliability systems and structure functions",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute series reliability for three independent components in percent",
+      "Compute parallel reliability for three independent components in percent",
+      "Evaluate a two-branch series-parallel system from branch reliabilities"
     ]
   }
 ]

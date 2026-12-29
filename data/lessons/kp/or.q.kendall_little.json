@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Kendall notation and Little's law: definitions and notation",
+    "label": "Kendall notation and Little's law variables",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Kendall notation and Little's law",
-      "Identify the variables, constraints and hypotheses in Kendall notation and Little's law",
-      "Write a finite instance using the notation"
+      "Decode the six fields of Kendall notation and identify default values",
+      "Define arrival rate, system and queue lengths and sojourn and waiting times",
+      "Write both Little's law identities with consistent time units"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Kendall notation and Little's law: core result",
+    "label": "Area argument derivation of Little's law",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Kendall notation and Little's law in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive L=lambda W by equating time integral of system size with total sojourn time",
+      "State the stationarity and boundary-term conditions required for the limit",
+      "Extend the argument to the queue-only relation Lq=lambda Wq"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Kendall notation and Little's law: worked patterns",
+    "label": "Little's law numerical conversions",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Kendall notation and Little's law",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute average number in system from hourly arrival rate and minutes sojourn time",
+      "Compute average sojourn time in minutes from system length and arrival rate",
+      "Compute average queue length from arrival rate and minutes queue wait"
     ]
   }
 ]

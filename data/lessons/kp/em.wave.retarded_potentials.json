@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Retarded potentials and causal propagation: definitions and notation",
+    "label": "Retarded time and light-cone causal delay",
+    "section": "Retarded time and light-cone causal delay",
     "subgoals": [
-      "State the definitions and notation for Retarded potentials and causal propagation",
-      "Identify the variables, constraints and hypotheses in Retarded potentials and causal propagation",
-      "Write a finite instance using the notation"
+      "Compute causal signal delay R/c and retarded time t_r = t - R/c",
+      "Determine whether an observation event lies inside, on or outside a source's future light cone",
+      "Explain why physical causality selects retarded over advanced wave solutions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Retarded potentials and causal propagation: core result",
+    "label": "Retarded scalar potential of a time-varying source",
+    "section": "Retarded scalar potential of a time-varying source",
     "subgoals": [
-      "Explain the central statement for Retarded potentials and causal propagation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate retarded scalar potential V(r, t) from source charge at retarded time t_r",
+      "Verify that retarded potentials reduce to static Coulomb potential when r/c << T",
+      "Check SI units connecting retarded charge density and separation to volts"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Retarded potentials and causal propagation: worked patterns",
+    "label": "Retarded vector potential and radiation-zone delay phase",
+    "section": "Retarded vector potential and radiation-zone delay phase",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Retarded potentials and causal propagation",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute propagation phase lag delta-phi = omega r / c = 2 pi r / lambda",
+      "Assess when retardation effects can be neglected via d << lambda",
+      "Recognize how differentiating t_r = t - R/c generates 1/r radiation terms"
     ]
   }
 ]

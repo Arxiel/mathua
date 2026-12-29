@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Distributed source coding and Slepian-Wolf theorem: definitions and notation",
+    "label": "Distributed source coding setup",
+    "section": "Distributed source coding setup",
     "subgoals": [
-      "State the definitions and notation for Distributed source coding and Slepian-Wolf theorem",
-      "Identify the variables, constraints and hypotheses in Distributed source coding and Slepian-Wolf theorem",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Distributed source coding setup",
+      "Work through the derivation or bound in Distributed source coding setup",
+      "Apply Distributed source coding setup to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Distributed source coding and Slepian-Wolf theorem: core result",
+    "label": "Slepian-Wolf rate region",
+    "section": "Slepian-Wolf rate region",
     "subgoals": [
-      "Explain the central statement for Distributed source coding and Slepian-Wolf theorem in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Slepian-Wolf rate region",
+      "Work through the derivation or bound in Slepian-Wolf rate region",
+      "Apply Slepian-Wolf rate region to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Distributed source coding and Slepian-Wolf theorem: worked patterns",
+    "label": "Achievability by random binning and corner points",
+    "section": "Achievability by random binning and corner points",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Distributed source coding and Slepian-Wolf theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Achievability by random binning and corner points",
+      "Work through the derivation or bound in Achievability by random binning and corner points",
+      "Apply Achievability by random binning and corner points to a concrete finite instance"
     ]
   }
 ]

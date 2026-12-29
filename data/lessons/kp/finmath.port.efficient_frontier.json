@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Efficient frontier and two-fund separation: definitions and notation",
+    "label": "Definitions of frontier and separation",
+    "section": "Efficient frontier and two-fund separation: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Efficient frontier and two-fund separation",
-      "Identify the variables, constraints and hypotheses in Efficient frontier and two-fund separation",
-      "Write a finite instance using the notation"
+      "Define efficiency as no other feasible portfolio offering higher return at the same or lower volatility",
+      "Write the capital allocation line return and volatility equations in terms of the tangency weight y",
+      "State the frictionless borrowing and lending assumptions behind two-fund separation"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Efficient frontier and two-fund separation: core result",
+    "label": "Tangency and weight derivation",
+    "section": "Efficient frontier and two-fund separation: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Efficient frontier and two-fund separation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Eliminate the allocation weight y to show that the capital allocation line is straight in mean-volatility space",
+      "Solve for the allocation y that achieves a target expected return",
+      "Explain why tangency maximizes the Sharpe ratio and does not depend on risk aversion"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Efficient frontier and two-fund separation: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Efficient frontier and two-fund separation: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Efficient frontier and two-fund separation",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the tangency weight and portfolio volatility for a target expected return",
+      "Check the boundaries at the risk-free rate and at the tangency portfolio",
+      "Show why a borrowing cap breaks separation above the tangency return"
     ]
   }
 ]

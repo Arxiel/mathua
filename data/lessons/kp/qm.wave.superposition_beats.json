@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Wave superposition and beat frequencies: definitions and notation",
+    "label": "Phasor addition of equal-frequency waves",
+    "section": "Phasor addition of equal-frequency waves",
     "subgoals": [
-      "State the definitions and notation for Wave superposition and beat frequencies",
-      "Identify the variables, constraints and hypotheses in Wave superposition and beat frequencies",
-      "Write a finite instance using the notation"
+      "Compute resultant amplitude A_res = sqrt(A_1^2 + A_2^2 + 2 A_1 A_2 cos(delta phi)) from phasor geometry",
+      "Identify constructive, destructive and quadrature phase differences from given amplitudes",
+      "Calculate intensity ratio from the squared resultant amplitude of two overlapping coherent waves"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Wave superposition and beat frequencies: core result",
+    "label": "Beat frequency and carrier modulation",
+    "section": "Beat frequency and carrier modulation",
     "subgoals": [
-      "Explain the central statement for Wave superposition and beat frequencies in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute beat frequency f_beat = |f_1 - f_2| and carrier frequency (f_1 + f_2)/2 from two source frequencies",
+      "Determine an unknown source frequency from a reference frequency, beat rate and tuning direction",
+      "Calculate the beat period and number of intensity maxima in a given time interval"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Wave superposition and beat frequencies: worked patterns",
+    "label": "Path-length phase differences",
+    "section": "Path-length phase differences",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Wave superposition and beat frequencies",
-      "Identify a boundary case where a hypothesis fails"
+      "Convert a geometric path-length difference delta r into phase difference delta phi = 2*pi*delta r / lambda",
+      "Classify constructive or destructive interference at a detector from path difference and wavelength",
+      "Compute minimum nonzero path difference needed to switch between constructive and destructive interference"
     ]
   }
 ]

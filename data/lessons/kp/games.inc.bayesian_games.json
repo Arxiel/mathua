@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Bayesian games and private types: definitions and notation",
+    "label": "Types, priors and expected payoffs",
+    "section": "Types, priors and expected payoffs",
     "subgoals": [
-      "State the definitions and notation for Bayesian games and private types",
-      "Identify the variables, constraints and hypotheses in Bayesian games and private types",
-      "Write a finite instance using the notation"
+      "Compute expected payoff of an action under a type prior",
+      "Distinguish prior, type and action in a Bayesian game",
+      "Evaluate conditional expectations from a binary type distribution"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Bayesian games and private types: core result",
+    "label": "Pure strategies of type-contingent plans",
+    "section": "Pure strategies of type-contingent plans",
     "subgoals": [
-      "Explain the central statement for Bayesian games and private types in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Count pure strategies of a type-contingent plan",
+      "Compute pure profile counts in a Bayesian game",
+      "Explain why strategies are functions from types to actions"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Bayesian games and private types: worked patterns",
+    "label": "Ex ante and interim expected payoffs",
+    "section": "Ex ante and interim expected payoffs",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Bayesian games and private types",
-      "Identify a boundary case where a hypothesis fails"
+      "Distinguish interim payoffs from ex ante expected payoff",
+      "Average type-contingent payoffs over a prior",
+      "Use the arithmetic progression formula for equally spaced type payoffs"
     ]
   }
 ]

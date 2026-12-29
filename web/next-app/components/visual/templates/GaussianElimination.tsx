@@ -52,7 +52,7 @@ export default function GaussianElimination({ params, title, caption }: Template
       hint="Step forward and read the sentence: each operation rewrites an equation without changing the solution."
       caption={
         caption ??
-        'A row operation replaces one equation by a combination of the two, so any pair (x, y) that satisfied the old system still satisfies the new one. Elimination stops at a form the answer can be read from, and the last column is that answer.'
+        'A row operation replaces one equation by a combination of the two, so any pair (x, y) that satisfied the old system still satisfies the new one. Elimination stops at a form the answer can be read from. The last column is that answer.'
       }
       onReset={reset}
       readout={[

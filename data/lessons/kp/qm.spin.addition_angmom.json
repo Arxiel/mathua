@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Addition of angular momentum and Clebsch-Gordan series: definitions and notation",
+    "label": "Triangle rule and multiplet state counting",
+    "section": "Triangle rule and multiplet state counting",
     "subgoals": [
-      "State the definitions and notation for Addition of angular momentum and Clebsch-Gordan series",
-      "Identify the variables, constraints and hypotheses in Addition of angular momentum and Clebsch-Gordan series",
-      "Write a finite instance using the notation"
+      "List all allowed total j values from |j_1 - j_2| to j_1 + j_2 in integer steps",
+      "Verify dimension conservation sum(2j + 1) = (2j_1 + 1)(2j_2 + 1) across coupled multiplets",
+      "Count the number of distinct total j multiplets min(2j_1, 2j_2) + 1"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Addition of angular momentum and Clebsch-Gordan series: core result",
+    "label": "Coupled versus uncoupled bases and J_1 . J_2",
+    "section": "Coupled versus uncoupled bases and $\\mathbf{J}_1\\cdot\\mathbf{J}_2$",
     "subgoals": [
-      "Explain the central statement for Addition of angular momentum and Clebsch-Gordan series in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute eigenvalues (hbar^2/2)[j(j+1) - j_1(j_1+1) - j_2(j_2+1)] of J_1 . J_2 in the coupled basis",
+      "Calculate spin-orbit and hyperfine energy splittings and verify the center-of-gravity sum rule",
+      "Apply the Lande interval rule E(j) - E(j - 1) = A * j for adjacent coupled multiplets"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Addition of angular momentum and Clebsch-Gordan series: worked patterns",
+    "label": "Clebsch-Gordan coefficients and two-spin singlet/triplet",
+    "section": "Clebsch-Gordan coefficients and two-spin singlet/triplet",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Addition of angular momentum and Clebsch-Gordan series",
-      "Identify a boundary case where a hypothesis fails"
+      "Construct two-spin-1/2 triplet (s = 1) and singlet (s = 0) eigenstates using J_- = J_{1-} + J_{2-}",
+      "Compute measurement probabilities |C|^2 for finding total j from an uncoupled product state |m_1, m_2>",
+      "Apply selection rules m = m_1 + m_2 and triangle inequalities to identify zero Clebsch-Gordan coefficients"
     ]
   }
 ]

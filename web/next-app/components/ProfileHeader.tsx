@@ -61,7 +61,7 @@ export default function ProfileHeader({
       className="border-[0.5px] border-mathua-border p-4 sm:px-5 w-full max-w-full min-w-0 overflow-hidden"
     >
       <div className="flex items-start gap-4 min-w-0">
-        {/* The profile picture, its earned league frame, and the account badge beside it. */}
+        {/* The profile picture, its earned league frame and the account badge beside it. */}
         <div className="flex shrink-0 items-center gap-1.5">
           <LeagueAvatar
             tier={leagueTier}

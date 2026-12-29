@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Trotter product formula and Feynman path integrals: definitions and notation",
+    "label": "Operator splitting and the Lie-Trotter theorem",
+    "section": "Operator splitting and the Lie-Trotter theorem",
     "subgoals": [
-      "State the definitions and notation for Trotter product formula and Feynman path integrals",
-      "Identify the variables, constraints and hypotheses in Trotter product formula and Feynman path integrals",
-      "Write a finite instance using the notation"
+      "Compute the first-order Trotter splitting commutator bound t^2 ||[A, B]|| / (2n)",
+      "Compare Lie-Trotter O(t^2/n) error scaling against symmetric Strang O(t^3/n^2) scaling",
+      "Verify essential self-adjointness of A + B on D(A) intersect D(B) as the Trotter hypothesis"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Trotter product formula and Feynman path integrals: core result",
+    "label": "From time slicing to the Feynman action functional",
+    "section": "From time slicing to the Feynman action functional",
     "subgoals": [
-      "Explain the central statement for Trotter product formula and Feynman path integrals in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate the time-sliced classical action S_n along piecewise-linear discrete paths",
+      "Compute the exact free-particle propagator phase m(x_f - x_i)^2 / (2 hbar t)",
+      "Compare action values of perturbed discrete paths against the stationary classical trajectory"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Trotter product formula and Feynman path integrals: worked patterns",
+    "label": "Stationary phase and the classical limit hbar -> 0",
+    "section": "Stationary phase and the classical limit hbar -> 0",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Trotter product formula and Feynman path integrals",
-      "Identify a boundary case where a hypothesis fails"
+      "Explain why Cameron's theorem forbids a countably additive real-time Feynman path measure",
+      "Apply stationary phase delta S = 0 to recover classical Euler-Lagrange trajectories",
+      "Compute the quadratic action excess delta S = m (delta x)^2 / Delta t for a midpoint path perturbation"
     ]
   }
 ]

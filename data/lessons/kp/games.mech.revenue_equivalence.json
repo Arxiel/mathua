@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Revenue equivalence theorem: definitions and notation",
+    "label": "Expected revenue with uniform values",
+    "section": "Expected revenue with uniform values",
     "subgoals": [
-      "State the definitions and notation for Revenue equivalence theorem",
-      "Identify the variables, constraints and hypotheses in Revenue equivalence theorem",
-      "Write a finite instance using the notation"
+      "Compute expected revenue under uniform independent values",
+      "Compare first-price and second-price expected revenue",
+      "Analyze how bidder count affects seller revenue"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Revenue equivalence theorem: core result",
+    "label": "Bidder expected utility and payments",
+    "section": "Bidder expected utility and payments",
     "subgoals": [
-      "Explain the central statement for Revenue equivalence theorem in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute expected bidder utility from win probability and payment",
+      "Use the envelope condition linking utility and allocation",
+      "Explain why payment rules differ while expected revenue agrees"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Revenue equivalence theorem: worked patterns",
+    "label": "Reserve prices and seller revenue",
+    "section": "Reserve prices and seller revenue",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Revenue equivalence theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the price paid under a reserve in a second-price auction",
+      "Determine whether a sale occurs given reserve and bids",
+      "Evaluate how reserve prices change seller revenue"
     ]
   }
 ]

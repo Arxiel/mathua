@@ -1,45 +1,39 @@
 # Sobolev embedding theorem
 
-Sobolev embedding theorems turn regularity measured by weak derivatives into Holder or Lebesgue control under a threshold comparing order to dimension. This lesson develops Sobolev embedding theorem by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Sobolev embedding theorems compare Sobolev regularity with integrability and continuity. For $p<n$ a Sobolev space embeds into a Lebesgue space with Sobolev conjugate exponent, while for $p>n$ it embeds into Holder continuous functions.
 
-## Sobolev embedding theorem: definitions and notation
+## Lebesgue-Sobolev embedding and the conjugate exponent
 
-Sobolev embedding theorems turn regularity measured by weak derivatives into Holder or Lebesgue control under a threshold comparing order to dimension. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
-
-## Sobolev embedding theorem: core result
-
-The central claim for Sobolev embedding theorem is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Sobolev embedding theorems turn regularity measured by weak derivatives into Holder or Lebesgue control under a threshold comparing order to dimension. The proof below records the structural reason this works.
-
-## Sobolev embedding theorem: worked patterns
-
-Practice for Sobolev embedding theorem varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Sobolev embedding theorem: Sobolev embedding theorems turn regularity measured by weak derivatives into Holder or Lebesgue control under a threshold comparing order to dimension.
+Let $1\le p<n$ and let $k$ be a positive integer with $kp<n$.
 
 ## Theorem
 
-Under the definitions of Sobolev embedding theorem, every finite instance satisfies the characterization summarized here: Sobolev embedding theorems turn regularity measured by weak derivatives into Holder or Lebesgue control under a threshold comparing order to dimension.
+The Sobolev embedding theorem states that $W^{k,p}(\mathbb{R}^n)$ embeds continuously into $L^{p^*}(\mathbb{R}^n)$, where $1/p^*=1/p-k/n$, that is $p^*=np/(n-kp)$. There is a constant $C=C(n,k,p)$ such that $\|u\|_{p^*}\le C\|u\|_{W^{k,p}}$ for every $u\in W^{k,p}$. The same statement holds on a bounded domain with the extension property, such as a bounded Lipschitz domain.
 
-## Proof
+### Proof sketch
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch:** for $k=1$ the Gagliardo-Nirenberg-Sobolev inequality bounds $\|u\|_{p^*}$ by $\|\nabla u\|_p$ for compactly supported smooth $u$; the estimate follows by representing $u$ as an integral of its derivatives along coordinate directions and applying Holder and Minkowski repeatedly. Iterating the $k=1$ estimate gives the order-$k$ version.
 
 ## Worked example
 
-A derivative estimate in Sobolev embedding theorem trades 3 derivative orders for 4 orders of integrability gain. What is the resulting regularity order?
+For $n=9$, $k=1$ and $p=3$ the exponent is $p^*=9\cdot3/(9-1\cdot3)=27/6=4.50$.
 
-The answer is **7**. Add the two regularity contributions: 4 plus 3 = 7.
+## Morrey embedding for supercritical p
+
+When $p>n$ and $k=1$ the Sobolev space $W^{1,p}(\mathbb{R}^n)$ embeds into the space of Holder continuous functions $C^{0,\alpha}$ with exponent $\alpha=1-n/p$, in the sense that every $u\in W^{1,p}$ has a continuous representative satisfying $|u(x)-u(y)|\le C|x-y|^{\alpha}\|\nabla u\|_p$ for all $x,y$. More generally $W^{k,p}$ embeds into $C^{m,\alpha}$ when $m<k-n/p$ and $\alpha\le k-n/p-m$ with the endpoint convention. **Proof sketch:** the Morrey inequality bounds the oscillation of $u$ on balls by $\|\nabla u\|_p$ times a power of the radius; averaging over balls centered at $x$ and $y$ gives the Holder estimate. With $n=9$ and $p=13$ we get $\alpha=1-9/13=4/13=0.3076\ldots$, which rounds to $0.31$. The condition $p>n$ is sharp: for $p\le n$ a Sobolev function need not be continuous or bounded.
+
+## Critical exponent and borderline integrability
+
+The value $p^*=np/(n-p)$ (or $np/(n-kp)$ for order $k$) is called the Sobolev conjugate. It is the exponent forced by scaling invariance: the rescaling $u_\varepsilon(x)=\varepsilon^{-(n-p)/p}\varphi(x/\varepsilon)$ keeps the $L^{p^*}$ norm and the $L^p$ norm of the gradient invariant. For $q<p^*$ bounded domains embed by Holder from $L^{p^*}$; for $q>p^*$ singularities such as $|x|^{-\alpha}$ in a ball belong to $W^{1,p}$ but not to $L^q$ when $q>p^*$. The critical threshold for the order-$k$ formula is $p=n/k$, where $kp=n$ and the conjugate formula has denominator zero; this endpoint requires Orlicz or BMO refinements rather than a single Lebesgue exponent. For $n=15$ and $k=3$ the critical threshold is $p=n/k=15/3=5$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Sobolev embedding theorem drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Let $B$ be the unit ball in $\mathbb{R}^3$ and consider $u(x)=|x|^{-1/4}$ on $B$. Since $|\nabla u(x)|=(1/4)|x|^{-5/4}$, near $0$ we have $|u|^2=|x|^{-1/2}$ and $|\nabla u|^2=(1/16)|x|^{-5/2}$. In polar coordinates the volume element is $r^2\,dr\,d\sigma$, so $\int_0^1 r^{2-1/2}\,dr$ converges while $\int_0^1 r^{2-5/2}\,dr=\int_0^1r^{-1/2}\,dr$ also converges. Hence $u\in H^1(B)=W^{1,2}(B)$ but $u$ is unbounded near $0$ and has no continuous representative. This shows that Sobolev regularity does not imply continuity when $p\le n$.
 
 ### Common mistake
 
-A common mistake in Sobolev embedding theorem is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Applying the Morrey continuity embedding when $p\le n$, or claiming that $W^{1,p}$ functions are always continuous or bounded. Continuity requires the supercritical condition $p>n$ (with a corresponding condition $k-n/p>0$ for higher order), and even then one gets a Holder continuous representative rather than classical differentiability beyond the Sobolev order.
 
 ## Related concepts
 
-This lesson builds on Sobolev spaces on domains. It provides the foundation for Rellich-Kondrachov theorem.
+This lesson builds on Sobolev spaces on domains and Holder inequalities. It prepares Rellich-Kondrachov theorem, elliptic regularity and the calculus of variations.

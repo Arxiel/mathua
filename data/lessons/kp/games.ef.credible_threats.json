@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Commitment, credible threats and Stackelberg leadership: definitions and notation",
+    "label": "Stackelberg leadership with quantity competition",
+    "section": "Stackelberg leadership with quantity competition",
     "subgoals": [
-      "State the definitions and notation for Commitment, credible threats and Stackelberg leadership",
-      "Identify the variables, constraints and hypotheses in Commitment, credible threats and Stackelberg leadership",
-      "Write a finite instance using the notation"
+      "Derive the follower's quantity best response",
+      "Solve the leader's commitment problem",
+      "Compare Stackelberg quantities with simultaneous Cournot play"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Commitment, credible threats and Stackelberg leadership: core result",
+    "label": "Credible threats and payoff comparisons",
+    "section": "Credible threats and payoff comparisons",
     "subgoals": [
-      "Explain the central statement for Commitment, credible threats and Stackelberg leadership in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Test credibility by comparing continuation payoffs",
+      "Compute the payoff advantage of fighting over accommodating",
+      "Explain why announced threats do not bind without commitment"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Commitment, credible threats and Stackelberg leadership: worked patterns",
+    "label": "Entry deterrence and commitment cost",
+    "section": "Entry deterrence and commitment cost",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Commitment, credible threats and Stackelberg leadership",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the net gain from a deterrence commitment",
+      "Decide whether entry deterrence is profitable",
+      "Identify when a commitment cost outweighs monopoly profit"
     ]
   }
 ]

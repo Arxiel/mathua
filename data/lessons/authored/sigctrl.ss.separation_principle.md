@@ -1,45 +1,39 @@
 # Output feedback and the separation principle
 
-Connecting state feedback to a Luenberger estimate yields closed-loop eigenvalues equal to the disjoint union of controller and observer eigenvalues. This lesson develops Output feedback and the separation principle by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
-
-## Output feedback and the separation principle: definitions and notation
-
-Connecting state feedback to a Luenberger estimate yields closed-loop eigenvalues equal to the disjoint union of controller and observer eigenvalues. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
-
-## Output feedback and the separation principle: core result
-
-The central claim for Output feedback and the separation principle is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Connecting state feedback to a Luenberger estimate yields closed-loop eigenvalues equal to the disjoint union of controller and observer eigenvalues. The derivation below records the structural reason this works.
-
-## Output feedback and the separation principle: worked patterns
-
-Practice for Output feedback and the separation principle varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+The separation principle states that for a linear controllable and observable plant, a state-feedback controller and a state observer can be designed independently and then combined without changing either set of eigenvalues. Output feedback using the estimated state therefore has closed-loop spectrum equal to the union of controller and observer eigenvalues. This result underpins LQG control and justifies modular control design.
 
 ## Definition
 
-Output feedback and the separation principle: Connecting state feedback to a Luenberger estimate yields closed-loop eigenvalues equal to the disjoint union of controller and observer eigenvalues.
+Consider a plant $\dot{x}=Ax+Bu$, $y=Cx$ with state-feedback law $u=-K\hat{x}+r$ and full-order observer $\dot{\hat{x}}=A\hat{x}+Bu+L(y-C\hat{x})$. Let $e=x-\hat{x}$ be the estimation error. In coordinates $(x,e)$ the combined closed-loop dynamics are block diagonal with blocks $A-BK$ and $A-LC$: $\dot{x}=(A-BK)x+BKe+Br$ and $\dot{e}=(A-LC)e$. Hence the combined characteristic polynomial is $\det(sI-(A-BK))\det(sI-(A-LC))$ and the combined eigenvalues are the union of the controller eigenvalues and the observer eigenvalues. The separation principle requires the plant to be controllable for arbitrary state-feedback placement and observable for arbitrary observer placement.
 
-## Theorem
+## Combined spectrum is a union
 
-Under the definitions of Output feedback and the separation principle, every finite instance satisfies the characterization summarized here: Connecting state feedback to a Luenberger estimate yields closed-loop eigenvalues equal to the disjoint union of controller and observer eigenvalues.
+Because the $(x,e)$ system matrix is block upper triangular with diagonal blocks $A-BK$ and $A-LC$, its determinant factors as the product of the two block determinants. Therefore controller poles and observer poles add without interaction: placing controller eigenvalues at $-2$ and $-5$ and observer eigenvalues at $-8$ and $-10$ yields four closed-loop eigenvalues at those four locations. The sum of all eigenvalues equals the sum of controller poles plus observer poles.
+
+## Minimum decay margin
+
+The asymptotic settling rate of the combined output-feedback system is limited by the slowest eigenvalue among the union of controller and observer spectra. Its distance from the imaginary axis is the minimum of the decay rates of all poles. To make the observer dynamics negligible relative to the state-feedback response, designers usually place observer poles several times faster than the dominant controller poles, which increases the minimum decay rate but raises noise sensitivity.
+
+## Characteristic polynomial constant term
+
+For a fourth-order combined system with controller poles at $-p_1,-p_2$ and observer poles at $-q_1,-q_2$, the combined characteristic polynomial is $(s+p_1)(s+p_2)(s+q_1)(s+q_2)$. Its constant term is $p_1p_2q_1q_2$, the product of the pole magnitudes, and its coefficients follow from expanding the product. If any pole is zero the constant term vanishes, signalling a closed-loop mode at the origin.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Write the observer in error form: $\dot{\hat{x}}=A\hat{x}-BK\hat{x}+L(Cx-C\hat{x})+Br$. Substituting $x=\hat{x}+e$ and $\dot{x}=Ax-BK\hat{x}+Br$ yields $\dot{x}=(A-BK)x+BKe+Br$, while subtracting gives $\dot{e}=(A-BK-BKe? )$ carefully: $\dot{e}=\dot{x}-\dot{\hat{x}}=Ax-BKx+L C e? $ Using $\dot{\hat{x}}=A\hat{x}+Bu+L(y-C\hat{x})=A\hat{x}-BK\hat{x}+L C e+Br$ and $\dot{x}=Ax-BK\hat{x}+Br$ gives $\dot{e}=A(x-\hat{x})-L C e=(A-LC)e$. In block matrix form the system matrix is $\begin{pmatrix}A-BK&BK\\0&A-LC\end{pmatrix}$, which is block upper triangular, so its characteristic polynomial is the product of the diagonal block characteristic polynomials.
 
 ## Worked example
 
-Two disjoint parts of a model for Output feedback and the separation principle have sizes 13 and 13. What is the size of their union?
-
-The answer is **26**. Disjointness makes the union size 13 plus 13 = 26.
+If state feedback places poles at $-2$ and $-5$ and an observer places estimation-error poles at $-8$ and $-10$, the combined closed-loop spectrum is $\{-2,-5,-8,-10\}$. The sum of all four eigenvalues is $-2-5-8-10=-25$. The minimum decay rate is $2$ per second, and the constant term of the combined characteristic polynomial is $2\times5\times8\times10=800$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Output feedback and the separation principle drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The separation principle is often taken to guarantee performance even with nonlinear actuator saturation. If the error starts large, the observer estimate can demand a control action beyond actuator limits; while the estimator dynamics are separated in the linear unsaturated model, saturation couples the controller and observer states and can cause large peaking and windup. The block diagonal derivation relies on the linear equation $u=-K\hat{x}$ being applied without clipping, so the clean separation can fail in the physical saturated system.
 
 ### Common mistake
 
-A common mistake in Output feedback and the separation principle is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A frequent mistake is to think that observer poles change the state-feedback gain $K$ or that controller design changes observer dynamics $A-LC$; in the linear separation design both are independent. Another error is to forget the controllability and observability prerequisites: if an uncontrollable unstable mode exists, neither $K$ nor $L$ can stabilize it through output feedback. Finally do not confuse the separation of spectra with robustness to model error and unmodeled dynamics.
 
 ## Related concepts
 
-This lesson builds on State feedback and Ackermann pole placement and Luenberger state observers and estimation error. It provides the foundation for Kalman-Bucy filtering, LQG and H-infinity robustness.
+This lesson builds on State feedback and Ackermann pole placement and Luenberger state observers and estimation error. It prepares Kalman-Bucy filtering, LQG and H-infinity robustness.

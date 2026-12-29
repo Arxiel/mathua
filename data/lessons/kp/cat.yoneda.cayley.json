@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Cayley embedding via Yoneda: definitions and notation",
+    "label": "Cayley embedding by Yoneda",
+    "section": "Cayley embedding by Yoneda",
     "subgoals": [
-      "State the definitions and notation for Cayley embedding via Yoneda",
-      "Identify the objects, morphisms and hypotheses in Cayley embedding via Yoneda",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in cayley embedding by yoneda",
+      "Compute the finite count or construction in cayley embedding by yoneda",
+      "Test a boundary case or counterexample for cayley embedding by yoneda"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Cayley embedding via Yoneda: core result",
+    "label": "Image and nonidentity elements",
+    "section": "Image and nonidentity elements",
     "subgoals": [
-      "Explain the central statement for Cayley embedding via Yoneda in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in image and nonidentity elements",
+      "Compute the finite count or construction in image and nonidentity elements",
+      "Test a boundary case or counterexample for image and nonidentity elements"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Cayley embedding via Yoneda: worked patterns",
+    "label": "Cosets of the Cayley image",
+    "section": "Cosets of the Cayley image",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Cayley embedding via Yoneda",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in cosets of the cayley image",
+      "Compute the finite count or construction in cosets of the cayley image",
+      "Test a boundary case or counterexample for cosets of the cayley image"
     ]
   }
 ]

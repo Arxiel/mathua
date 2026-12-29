@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Equilibria and potential-energy stability: definitions and notation",
+    "label": "Locating equilibria from force zeros",
+    "section": "Locating equilibria from force zeros",
     "subgoals": [
-      "State the definitions and notation for Equilibria and potential-energy stability",
-      "Identify the variables, constraints and hypotheses in Equilibria and potential-energy stability",
-      "Write a finite instance using the notation"
+      "Solve U'(x) = 0 to identify all equilibrium coordinates of a 1D potential",
+      "Compute the potential barrier height Delta U between a stable minimum and adjacent maximum",
+      "Determine the minimum launch speed from a well bottom required to clear a potential barrier"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Equilibria and potential-energy stability: core result",
+    "label": "Second-derivative stability test and escape barriers",
+    "section": "Second-derivative stability test and escape barriers",
     "subgoals": [
-      "Explain the central statement for Equilibria and potential-energy stability in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate U''(x_0) to classify an equilibrium as stable, unstable or degenerate",
+      "Compute the effective stiffness k_eff = U''(x_0) in N/m at a local potential minimum",
+      "Analyze higher-order stability when U''(x_0) = 0 such as cubic inflection versus quartic well"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Equilibria and potential-energy stability: worked patterns",
+    "label": "Small-oscillation angular frequency near a minimum",
+    "section": "Small-oscillation angular frequency near a minimum",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Equilibria and potential-energy stability",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate small-oscillation angular frequency omega = sqrt(U''(x_0)/m) around a stable equilibrium",
+      "Determine small-oscillation period T = 2 pi / omega from potential curvature and mass",
+      "State the small-amplitude validity condition for neglecting cubic and higher potential terms"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Dimension of varieties: definitions and notation",
+    "label": "Krull dimension, local dimension and codimension",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Dimension of varieties",
-      "Identify the spaces, equations and hypotheses in Dimension of varieties",
-      "Write a finite instance using the notation"
+      "Define Krull dimension as the supremum of prime chains",
+      "Relate dimension of X to transcendence degree of its function field",
+      "Define codimension and local dimension at a point"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Dimension of varieties: core result",
+    "label": "Maximum over components and complete intersections",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Dimension of varieties in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove dimension of a union is the maximum over components",
+      "Show a regular sequence of r equations cuts dimension by r",
+      "Use Noether normalization to compare with affine space"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Dimension of varieties: worked patterns",
+    "label": "Plane plus line example and nonregular sequence",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Dimension of varieties",
-      "Identify a boundary case where a hypothesis fails"
+      "Decompose V(xy,xz) into a plane and a line",
+      "Compute its dimension as the maximum of component dimensions",
+      "Explain why the two equations do not act as a regular sequence"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Locally convex spaces: definitions and notation",
+    "label": "Seminorm-generated topologies and convex neighborhoods",
+    "section": "Seminorm-generated topologies and convex neighborhoods",
     "subgoals": [
-      "State the definitions and notation for Locally convex spaces",
-      "Identify the spaces, equations and hypotheses in Locally convex spaces",
-      "Write a finite instance using the notation"
+      "State the local convexity condition using convex neighborhoods of zero",
+      "Verify separation of points for a given seminorm family",
+      "Explain why only finite intersections enter a basic weak neighborhood"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Locally convex spaces: core result",
+    "label": "Minkowski functionals of absorbing balanced sets",
+    "section": "Minkowski functionals of absorbing balanced sets",
     "subgoals": [
-      "Explain the central statement for Locally convex spaces in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Define the Minkowski functional of an absorbing balanced convex set",
+      "Prove subadditivity from convexity and homogeneity from balancedness",
+      "Distinguish the open and closed unit sets of a gauge"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Locally convex spaces: worked patterns",
+    "label": "Gauge formulas on boxes, ellipses and diamonds",
+    "section": "Gauge formulas on boxes, ellipses and diamonds",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Locally convex spaces",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute box, ellipse and diamond gauges at scaled points",
+      "Check whether a gauge is a norm from its kernel",
+      "Compare the three unit balls and their extreme directions"
     ]
   }
 ]

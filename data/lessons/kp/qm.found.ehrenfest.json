@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Expectation values and Ehrenfest's theorem: definitions and notation",
+    "label": "Position and momentum expectation values",
+    "section": "Position and momentum expectation values",
     "subgoals": [
-      "State the definitions and notation for Expectation values and Ehrenfest's theorem",
-      "Identify the variables, constraints and hypotheses in Expectation values and Ehrenfest's theorem",
-      "Write a finite instance using the notation"
+      "Compute <x>, <x^2> and variance sigma_x^2 from a normalized wavefunction probability density",
+      "Evaluate <p> and <p^2> using the differential operator -i hbar d/dx and integration by parts",
+      "Identify symmetry conditions under which <x> = 0 or <p> = 0 immediately"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Expectation values and Ehrenfest's theorem: core result",
+    "label": "Ehrenfest's equations of motion",
+    "section": "Ehrenfest's equations of motion",
     "subgoals": [
-      "Explain the central statement for Expectation values and Ehrenfest's theorem in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply d<x>/dt = <p>/m and d<p>/dt = -<dV/dx> to track wave-packet centroids in uniform or harmonic fields",
+      "Compute the anharmonic correction (1/2) sigma_x^2 V'''(<x>) showing when <F(x)> differs from F(<x>)",
+      "Calculate instantaneous acceleration of <x> for a given potential and position distribution"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Expectation values and Ehrenfest's theorem: worked patterns",
+    "label": "Virial theorem and stationary averages",
+    "section": "Virial theorem and stationary averages",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Expectation values and Ehrenfest's theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply the quantum virial theorem 2<T> = <x dV/dx> to power-law potentials V(x) = c x^k",
+      "Split total stationary energy E into <T> and <V> for harmonic, quartic and Coulomb potentials",
+      "Verify that d<A>/dt = 0 for any time-independent observable in a stationary eigenstate"
     ]
   }
 ]

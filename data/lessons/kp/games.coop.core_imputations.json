@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Imputations and the core of a coalitional game: definitions and notation",
+    "label": "Efficiency and individual rationality",
+    "section": "Efficiency and individual rationality",
     "subgoals": [
-      "State the definitions and notation for Imputations and the core of a coalitional game",
-      "Identify the variables, constraints and hypotheses in Imputations and the core of a coalitional game",
-      "Write a finite instance using the notation"
+      "State the efficiency and individual rationality conditions for imputations",
+      "Compute the maximum payoff to one player given others' lower bounds",
+      "Check whether a payoff vector is an imputation"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Imputations and the core of a coalitional game: core result",
+    "label": "Coalition core constraints",
+    "section": "Coalition core constraints",
     "subgoals": [
-      "Explain the central statement for Imputations and the core of a coalitional game in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Write core constraints for two-player coalitions",
+      "Compute the minimum payoff satisfying individual rationality and core constraints",
+      "Determine whether a proposed allocation is blocked by a coalition"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Imputations and the core of a coalitional game: worked patterns",
+    "label": "Core nonemptiness in a symmetric game",
+    "section": "Core nonemptiness in a symmetric game",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Imputations and the core of a coalitional game",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the minimum grand value supporting an equal split in the core",
+      "Check blockability of an imputation by pair coalitions",
+      "Solve symmetric core existence conditions"
     ]
   }
 ]

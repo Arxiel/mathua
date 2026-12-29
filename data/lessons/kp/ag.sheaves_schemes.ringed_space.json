@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Ringed spaces: definitions and notation",
+    "label": "Ringed spaces and morphisms with sheaf pullback",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Ringed spaces",
-      "Identify the spaces, equations and hypotheses in Ringed spaces",
-      "Write a finite instance using the notation"
+      "Define a ringed space as a pair of space and structure sheaf",
+      "Specify a morphism by a continuous map and a sheaf ring map",
+      "Compare inverse image and pushforward formulations"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Ringed spaces: core result",
+    "label": "Local ringed spaces and affine scheme equivalence",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Ringed spaces in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Define local ringed spaces via local stalks and local homomorphisms",
+      "Relate affine schemes to commutative rings contravariantly",
+      "Compute global sections of a spectrum as the original ring"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Ringed spaces: worked patterns",
+    "label": "Two-point discrete spectrum and nonlocal product ring",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Ringed spaces",
-      "Identify a boundary case where a hypothesis fails"
+      "Give the sheaf on a two-point discrete space with stalks fields",
+      "Identify it with Spec(k times k)",
+      "Show why one point with ring k times k is not locally ringed"
     ]
   }
 ]

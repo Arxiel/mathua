@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Self-inductance and magnetic field energy: definitions and notation",
+    "label": "Self-inductance of a solenoid and back EMF",
+    "section": "Self-inductance of a solenoid and back EMF",
     "subgoals": [
-      "State the definitions and notation for Self-inductance and magnetic field energy",
-      "Identify the variables, constraints and hypotheses in Self-inductance and magnetic field energy",
-      "Write a finite instance using the notation"
+      "Compute solenoid self-inductance L = mu_0 mu_r N^2 A / l",
+      "Evaluate self-induced back EMF E_L = -L dI/dt for a ramping current",
+      "Explain the quadratic N^2 dependence of inductance on turn count"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Self-inductance and magnetic field energy: core result",
+    "label": "Stored magnetic energy in an inductor and RL time constant",
+    "section": "Stored magnetic energy in an inductor and RL time constant",
     "subgoals": [
-      "Explain the central statement for Self-inductance and magnetic field energy in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate magnetic energy U_B = (1/2) L I^2 stored in an energized inductor",
+      "Compute inductive RL time constant tau = L / R and exponential current growth",
+      "Verify SI unit equivalence between H/ohm and seconds"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Self-inductance and magnetic field energy: worked patterns",
+    "label": "Magnetic field energy density in vacuum and linear cores",
+    "section": "Magnetic field energy density in vacuum and linear cores",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Self-inductance and magnetic field energy",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute magnetic energy density u_B = B^2 / (2 mu_0) in vacuum or B^2 / (2 mu) in media",
+      "Integrate uniform energy density over solenoid volume to recover (1/2) L I^2",
+      "Check SI units verifying that T^2 / (H/m) equals J/m^3"
     ]
   }
 ]

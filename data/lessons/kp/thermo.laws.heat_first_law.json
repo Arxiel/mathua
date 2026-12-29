@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Heat, internal energy and the first law: definitions and notation",
+    "label": "Energy balance in thermodynamic processes",
+    "section": "Energy balance in thermodynamic processes",
     "subgoals": [
-      "State the definitions and notation for Heat, internal energy and the first law",
-      "Identify the variables, constraints and hypotheses in Heat, internal energy and the first law",
-      "Write a finite instance using the notation"
+      "Apply Delta U = Q - W consistently with heat-in and work-by-system sign conventions",
+      "Solve for internal energy change, heat absorbed or work performed from two known transfers",
+      "Identify adiabatic (Q = 0), isochoric (W = 0) and isothermal ideal-gas (Delta U = 0) balances"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Heat, internal energy and the first law: core result",
+    "label": "Path independence of internal energy",
+    "section": "Path independence of internal energy",
     "subgoals": [
-      "Explain the central statement for Heat, internal energy and the first law in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Use the state-function property of U to equate Q - W across distinct paths sharing endpoints",
+      "Compute heat transfer along an alternate path given work along both paths and heat along one",
+      "Distinguish exact differentials (dU) from inexact process transfers (delta Q, delta W)"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Heat, internal energy and the first law: worked patterns",
+    "label": "Closed-cycle energy conservation",
+    "section": "Closed-cycle energy conservation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Heat, internal energy and the first law",
-      "Identify a boundary case where a hypothesis fails"
+      "Set total Delta U = 0 around any closed thermodynamic cycle",
+      "Compute net heat absorbed over a multi-step cycle from individual work legs",
+      "Determine missing heat or internal energy leg values in cyclic processes"
     ]
   }
 ]

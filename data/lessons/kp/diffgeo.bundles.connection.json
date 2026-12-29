@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Ehresmann connections on principal bundles: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Ehresmann connections on principal bundles",
-      "Identify the spaces, equations and hypotheses in Ehresmann connections on principal bundles",
-      "Write a finite instance using the notation"
+      "State the definition of Ehresmann connections on principal bundles using horizontal distributions, connection one-forms and gauge potentials",
+      "Identify the ambient space, dimension and edge conditions in horizontal distributions, connection one-forms and gauge potentials",
+      "Distinguish the intrinsic notion in Ehresmann connections on principal bundles from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Ehresmann connections on principal bundles: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Ehresmann connections on principal bundles in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Ehresmann connections on principal bundles with every hypothesis on horizontal distributions, connection one-forms and gauge potentials",
+      "Reconstruct the proof step for horizontal distributions, connection one-forms and gauge potentials in Ehresmann connections on principal bundles",
+      "Locate where each hypothesis on horizontal distributions, connection one-forms and gauge potentials is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Ehresmann connections on principal bundles: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Ehresmann connections on principal bundles",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Ehresmann connections on principal bundles step by step",
+      "Test a limiting case or counterexample for horizontal distributions, connection one-forms and gauge potentials",
+      "Correct the misconception about horizontal distributions, connection one-forms and gauge potentials with explicit conditions"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Transfer-matrix solution of the one-dimensional Ising model: definitions and notation",
+    "label": "Construction of the 2x2 transfer matrix",
+    "section": "Construction of the 2x2 transfer matrix",
     "subgoals": [
-      "State the definitions and notation for Transfer-matrix solution of the one-dimensional Ising model",
-      "Identify the variables, constraints and hypotheses in Transfer-matrix solution of the one-dimensional Ising model",
-      "Write a finite instance using the notation"
+      "Construct the 2x2 transfer matrix T from coupling J, magnetic field h and inverse temperature beta",
+      "Compute finite-ring partition functions Z_N^per = lambda_+^N + lambda_-^N from trace powers",
+      "Contrast periodic ring partition functions with open-chain free-boundary partition functions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Transfer-matrix solution of the one-dimensional Ising model: core result",
+    "label": "Exact eigenvalues and analyticity of the free energy",
+    "section": "Exact eigenvalues and analyticity of the free energy",
     "subgoals": [
-      "Explain the central statement for Transfer-matrix solution of the one-dimensional Ising model in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute exact transfer-matrix eigenvalues lambda_+/- at zero and nonzero magnetic field",
+      "Apply Perron-Frobenius positivity to prove strict gap lambda_+ > |lambda_-| and analyticity of psi(beta, h)",
+      "Compute exact zero-field free energy and internal energy per spin in the thermodynamic limit"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Transfer-matrix solution of the one-dimensional Ising model: worked patterns",
+    "label": "Spin correlations and exponential correlation length",
+    "section": "Spin correlations and exponential correlation length",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Transfer-matrix solution of the one-dimensional Ising model",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute infinite-chain two-point correlations <sigma_0 sigma_r> = (lambda_- / lambda_+)^r = tanh(beta J)^r",
+      "Compute the correlation length xi = 1 / ln(lambda_+ / |lambda_-|) and its low-temperature divergence",
+      "Explain why finite-range 1D models have no T > 0 phase transition whereas long-range 1/r^alpha models do"
     ]
   }
 ]

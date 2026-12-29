@@ -1,45 +1,34 @@
 # Sheafification
 
-Sheafification is the universal sheaf associated to a presheaf, with the same stalks and the sheaf gluing condition enforced. This lesson develops Sheafification by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Sheafification turns any presheaf into a sheaf without changing its stalks. It is the left adjoint of the inclusion of sheaves into presheaves, so it is the universal way to impose the gluing axiom. The construction via compatible germs is explicit and preserves finite limits, which makes sheafification compatible with kernels and makes constant presheaves into constant sheaves carrying locally constant sections.
 
-## Sheafification: definitions and notation
+## Definitions and hypotheses
 
-Sheafification is the universal sheaf associated to a presheaf, with the same stalks and the sheaf gluing condition enforced. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $\mathcal{F}$ be a presheaf on a topological space $X$. Its sheafification is a sheaf $\mathcal{F}^\#$ together with a morphism of presheaves $\eta:\mathcal{F}\to\mathcal{F}^\#$ satisfying the universal property: for every sheaf $\mathcal{G}$, precomposition with $\eta$ gives a bijection
+$$\operatorname{Hom}_{\mathrm{Sh}}(\mathcal{F}^\#,\mathcal{G})\cong\operatorname{Hom}_{\mathrm{PSh}}(\mathcal{F},\mathcal{G}).$$
 
-## Sheafification: core result
+**Definition.** The plus construction sets
+$$\mathcal{F}^+(U)=\left\{\text{compatible families }(s_x)_{x\in U},\, s_x\in\mathcal{F}_x\text{ locally represented}\right\}/\sim,$$
+where a family is locally represented when every point $x\in U$ has a neighborhood $V\subset U$ and a section $s\in\mathcal{F}(V)$ with $s_y=s_y$ at all $y\in V$. One defines $\mathcal{F}^\#=(\mathcal{F}^+)^+$, and for many presheaves one plus step already suffices. The map $\eta$ sends a section over $U$ to the family of its germs.
 
-The central claim for Sheafification is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Sheafification is the universal sheaf associated to a presheaf, with the same stalks and the sheaf gluing condition enforced. The proof below records the structural reason this works.
+## Theorem and proof
 
-## Sheafification: worked patterns
+**Theorem.** Let $\mathcal{F}$ be a presheaf on $X$. Then:
+1. $\mathcal{F}^\#$ is a sheaf and the unit map $\eta:\mathcal{F}\to\mathcal{F}^\#$ induces a bijection on every stalk: $(\mathcal{F}^\#)_x\cong\mathcal{F}_x$.
+2. Two presheaves with the same stalks have isomorphic sheafifications.
+3. Sheafification is exact: it preserves finite limits and all colimits of presheaves of abelian groups, and the sheafification of a constant presheaf with value a set or group $A$ is the constant sheaf of locally constant functions with values in $A$.
+4. $\mathcal{F}$ is already a sheaf if and only if $\eta:\mathcal{F}\to\mathcal{F}^\#$ is an isomorphism.
 
-Practice for Sheafification varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+**Proof sketch.** Locality and gluing of $\mathcal{F}^\#$ follow by checking compatible local germ families on covers: a germ family determines its representative sections locally and covers glue because sections agreeing on overlaps glue in the plus construction. For the stalk, a germ of $\mathcal{F}^\#$ is represented by a section over a neighborhood, which is locally a compatible family of germs of $\mathcal{F}$; shrinking around the point extracts a single germ of $\mathcal{F}$, and the two directions are inverse. Exactness follows because filtered colimits computing stalks are exact and kernels of sheaves are computed sectionwise; colimits at the sheaf level are sheafified presheaf colimits. For the universal property, a presheaf map $\mathcal{F}\to\mathcal{G}$ with $\mathcal{G}$ a sheaf sends compatible germ families to compatible families of germs in $\mathcal{G}$ which glue uniquely. This derivation explains why sheafification is the identity on sheaves and invisible on stalks.
 
-## Definition
+## Worked example and failure modes
 
-Sheafification: Sheafification is the universal sheaf associated to a presheaf, with the same stalks and the sheaf gluing condition enforced.
+**Worked example.** On the two-point discrete space $X=\{p,q\}$, take the constant presheaf $\mathcal{F}(U)=A$ for every nonempty open $U$ with identity restrictions. Its stalks are $\mathcal{F}_p=A$ and $\mathcal{F}_q=A$. The sheafification $\mathcal{F}^\#$ is the constant sheaf of locally constant functions on $X$ with values in $A$, which is the product sheaf $A\times A$. If $A$ is a set with $k$ elements, then $|\mathcal{F}^\#(X)|=k^2$. For instance with $k=3$ the sheafified global sections number $9$, whereas the original presheaf had only $3$ global sections.
 
-## Theorem
+**Counterexample.** Sheafification does not generally preserve the number of global sections; it only preserves stalks. The constant presheaf $A$ on the discrete two-point space has $k$ global sections, while its sheafification has $k^2$ global sections. Thus a presheaf and its sheafification can differ on opens even though their stalks and local data agree. Similarly the map $\mathcal{F}(U)\to\mathcal{F}^\#(U)$ need not be onto every sheafified section; a sheafified section may only be locally represented.
 
-Under the definitions of Sheafification, every finite instance satisfies the characterization summarized here: Sheafification is the universal sheaf associated to a presheaf, with the same stalks and the sheaf gluing condition enforced.
-
-## Proof
-
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A sheaf for Sheafification on a cover of a space by 3 disjoint open sets assigns one of 3 sections to each open set. How many compatible families are there?
-
-The answer is **27**. Disjoint open sets have no compatibility conditions between them, so each of the 3 opens chooses one of 3 sections independently, giving 3 to the 3 = 27 families.
-
-## Counterexample
-
-A counterexample to an overbroad version of Sheafification drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Sheafification is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** Students sometimes think sheafification deletes sections or changes stalks to enforce gluing. It never changes any stalk, and it injects presheaf sections in a way compatible with locality; it adds the glued families that were missing. Also sheafification is not the same as taking global sections: the sheafification of a constant presheaf on a connected space has global sections equal to the constant value, not all functions to it.
 
 ## Related concepts
 
-This lesson builds on Stalks and germs.
+This lesson builds on presheaves, sheaves and stalks. It prepares ringed spaces, coherent sheaves, kernels and cokernels of sheaves and sheaf cohomology.

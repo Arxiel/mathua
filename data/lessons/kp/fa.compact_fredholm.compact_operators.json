@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Compact operators: definitions and notation",
+    "label": "Compact operators and precompact images",
+    "section": "Compact operators and precompact images",
     "subgoals": [
-      "State the definitions and notation for Compact operators",
-      "Identify the spaces, equations and hypotheses in Compact operators",
-      "Write a finite instance using the notation"
+      "State compactness using relatively compact images of bounded sets",
+      "Test compactness of a diagonal operator on l2",
+      "Show sums and bounded compositions of compact operators stay compact"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Compact operators: core result",
+    "label": "Singular values and best rank-k approximations",
+    "section": "Singular values and best rank-k approximations",
     "subgoals": [
-      "Explain the central statement for Compact operators in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the best rank-k approximation error from singular values",
+      "Prove the lower bound from a kernel vector in a k+1 dimensional span",
+      "Evaluate a singular value a/n^2 at an explicit index"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Compact operators: worked patterns",
+    "label": "Spectral decay of compact diagonal operators",
+    "section": "Spectral decay of compact diagonal operators",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Compact operators",
-      "Identify a boundary case where a hypothesis fails"
+      "Explain why singular values of a compact operator tend to zero",
+      "Count singular values strictly above a threshold",
+      "Check norm convergence of finite-rank truncations"
     ]
   }
 ]

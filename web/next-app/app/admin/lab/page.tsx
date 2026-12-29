@@ -92,7 +92,7 @@ export default function AdminLabPage() {
         <SectionHeader label="Administration" title="Lab" />
   
         <p className="mb-4 max-w-3xl font-mono text-[11px] leading-relaxed text-mathua-secondary">
-          Generate any concept&rsquo;s questions, answer them with the field a learner gets, and grade them with the
+          Generate any concept&rsquo;s questions, answer them with the field a learner gets and grade them with the
           same engine. Nothing here writes an attempt, XP, streak or mastery.
         </p>
 

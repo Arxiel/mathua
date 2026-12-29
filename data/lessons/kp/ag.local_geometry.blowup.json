@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Blowing up and exceptional divisors: definitions and notation",
+    "label": "Blowup construction and plane charts",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Blowing up and exceptional divisors",
-      "Identify the spaces, equations and hypotheses in Blowing up and exceptional divisors",
-      "Write a finite instance using the notation"
+      "Write the graph equations x_i y_j minus x_j y_i equals zero",
+      "Describe the standard affine chart U_i with coordinates x_i and u_j",
+      "Identify the exceptional divisor E as projective n minus one space"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Blowing up and exceptional divisors: core result",
+    "label": "Exceptional divisor and strict transform theorem",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Blowing up and exceptional divisors in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove the blowup is smooth and isomorphic away from the origin",
+      "Show the fiber over the origin is E",
+      "Compute the strict transform intersection with E from multiplicity"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Blowing up and exceptional divisors: worked patterns",
+    "label": "Cusp resolution calculation and non-isomorphism",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Blowing up and exceptional divisors",
-      "Identify a boundary case where a hypothesis fails"
+      "Substitute y equals x v into the cusp equation and factor",
+      "Identify the smooth strict transform v^2 equals x",
+      "Explain why the blowup is not isomorphic to affine space"
     ]
   }
 ]

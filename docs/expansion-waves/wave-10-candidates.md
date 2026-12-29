@@ -103,6 +103,6 @@ The first ten are authored and inspected before the remaining forty. If they exp
 
 Every concept needs a numeric node in its domain file, a generator in the domain package registered from `Register`, an independent fact-based test, a lesson over 1 KB with one H1 and exactly three H2 sections, a three-entry KP shard, a lessons.json row and a course target. Prealgebra and geometry also need authored solution schemas. Graph theory and machine learning do not.
 
-Each concept must produce three section-aligned question families, at least five distinct questions per ordinal in twelve draws, and at least ten per ordinal in sixty draws or a written reason. The design target is twenty per ordinal in 200 draws. Every answer is recomputed independently from Facts.
+Each concept must produce three section-aligned question families, at least five distinct questions per ordinal in twelve draws and at least ten per ordinal in sixty draws or a written reason. The design target is twenty per ordinal in 200 draws. Every answer is recomputed independently from Facts.
 
 No prerequisite is removed. Baseline exemptions are not allowed. The additive baseline stays frozen at 1,500 concepts. Band width stays 3. Commits are local. Nothing is pushed or deployed.

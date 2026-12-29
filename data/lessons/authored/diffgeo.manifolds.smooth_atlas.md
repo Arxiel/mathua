@@ -1,45 +1,31 @@
 # Smooth atlases and transition maps
 
-A smooth atlas covers a manifold by coordinate charts whose transition maps are smooth, making differentiability an intrinsic property of the manifold. This lesson develops Smooth atlases and transition maps by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Smooth atlases and transition maps: definitions and notation
-
-A smooth atlas covers a manifold by coordinate charts whose transition maps are smooth, making differentiability an intrinsic property of the manifold. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Smooth atlases and transition maps: core result
-
-The central claim for Smooth atlases and transition maps is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A smooth atlas covers a manifold by coordinate charts whose transition maps are smooth, making differentiability an intrinsic property of the manifold. The proof below records the structural reason this works.
-
-## Smooth atlases and transition maps: worked patterns
-
-Practice for Smooth atlases and transition maps varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+A smooth atlas specifies how local Euclidean coordinates patch together on a manifold. Differentiability is intrinsic because smooth transition maps translate derivatives between charts.
 
 ## Definition
 
-Smooth atlases and transition maps: A smooth atlas covers a manifold by coordinate charts whose transition maps are smooth, making differentiability an intrinsic property of the manifold.
+Let $M$ be a Hausdorff second-countable space. A chart is a pair $(U,\varphi)$ where $U\subseteq M$ is open and $\varphi:U\to V\subseteq\mathbb R^n$ is a homeomorphism onto an open set, with fixed $n\ge1$. A smooth atlas is a covering family of charts $\{(U_\alpha,\varphi_\alpha)\}$ such that every transition map $\varphi_\beta\circ\varphi_\alpha^{-1}$ is smooth on the open overlap $\varphi_\alpha(U_\alpha\cap U_\beta)$. A maximal atlas is a smooth structure. Empty overlaps are allowed, and the dimension $n$ is locally constant.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Smooth atlases and transition maps, every finite instance satisfies the characterization summarized here: A smooth atlas covers a manifold by coordinate charts whose transition maps are smooth, making differentiability an intrinsic property of the manifold.
+**Theorem.** Transition maps satisfy the cocycle identity on triple overlaps,
+$$(\varphi_\gamma\circ\varphi_\alpha^{-1})=(\varphi_\gamma\circ\varphi_\beta^{-1})\circ(\varphi_\beta\circ\varphi_\alpha^{-1}).$$
+If a function $f:M\to\mathbb R$ is smooth in one chart near each point, then it is smooth in every compatible chart.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** The cocycle identity is associativity of composition. For smoothness, write $f\circ\varphi_\alpha^{-1}=(f\circ\varphi_\beta^{-1})\circ(\varphi_\beta\circ\varphi_\alpha^{-1})$ on an overlap. The composition of smooth maps between open subsets of Euclidean space is smooth by the chain rule. This uses that the transition map is smooth on the whole overlap, not only at one point.
 
 ## Worked example
 
-A finite coordinate array associated with Smooth atlases and transition maps has 7 rows and 7 columns. How many entries does it have?
-
-The answer is **49**. The entries fill 7 rows of 7 columns, giving 7 times 7 = 49 entries.
+On $S^1$ use stereographic projection from the north pole $N=(0,1)$ with coordinate $u=x/(1-y)$ and from the south pole $S=(0,-1)$ with coordinate $v=x/(1+y)$. On $S^1\setminus\{N,S\}$ one computes $v=1/u$. The transition map on $\mathbb R\setminus\{0\}$ has derivative $-1/u^2$. At $u=2$ this derivative equals $-1/4$, which is finite and nonzero, so the two charts form a smooth atlas.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Smooth atlases and transition maps drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Give $\mathbb R$ the charts $\varphi_1(x)=x$ and $\varphi_2(x)=x^{1/3}$. Both are homeomorphisms onto $\mathbb R$, but the transition $\varphi_2\circ\varphi_1^{-1}(x)=x^{1/3}$ is not differentiable at $0$. The pair is a topological atlas but not a smooth atlas.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Smooth atlases and transition maps is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+A common error is to think that any topological charts make a space smooth. Smoothness is a property of the transition maps. Another error is to insist on working in a maximal atlas; one chart suffices locally because smooth transitions make the result chart-independent.
 
 ## Related concepts
 
-This lesson builds on Tangent bundles and Manifolds with boundary. It provides the foundation for Smooth maps and diffeomorphisms, Smooth partitions of unity and Matrix Lie groups.
+Builds on tangent bundles and manifolds with boundary. It leads to smooth maps and diffeomorphisms, smooth partitions of unity and matrix Lie groups.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Logistic growth and carrying capacity: definitions and notation",
+    "label": "Logistic equation and carrying capacity",
+    "section": "Logistic equation and carrying capacity",
     "subgoals": [
-      "State the definitions and notation for Logistic growth and carrying capacity",
-      "Identify the variables, constraints and hypotheses in Logistic growth and carrying capacity",
-      "Write a finite instance using the notation"
+      "Identify the equilibria N=0 and N=K of the logistic equation",
+      "Linearize at each equilibrium to decide stability",
+      "Explain why K is called the carrying capacity"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Logistic growth and carrying capacity: core result",
+    "label": "Closed-form logistic solution",
+    "section": "Closed-form logistic solution",
     "subgoals": [
-      "Explain the central statement for Logistic growth and carrying capacity in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the logistic solution by separation and partial fractions",
+      "Evaluate the constant A from the initial condition N0",
+      "Locate the inflection point and show the maximum growth rate is rK/4"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Logistic growth and carrying capacity: worked patterns",
+    "label": "Time to a target fraction and density dependence",
+    "section": "Time to a target fraction and density dependence",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Logistic growth and carrying capacity",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve the logistic formula for the time to reach a target fraction of K",
+      "Check existence of a positive solution when N0 exceeds the target",
+      "Evaluate instantaneous growth rate at an arbitrary density"
     ]
   }
 ]

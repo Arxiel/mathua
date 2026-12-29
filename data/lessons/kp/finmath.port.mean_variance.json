@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Markowitz mean-variance optimization: definitions and notation",
+    "label": "Definitions and optimization constraints",
+    "section": "Markowitz mean-variance optimization: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Markowitz mean-variance optimization",
-      "Identify the variables, constraints and hypotheses in Markowitz mean-variance optimization",
-      "Write a finite instance using the notation"
+      "Define the mean-variance objective and state the weight-sum, return-target and risk-aversion constraints",
+      "State the positive-definite covariance and positive risk-aversion hypotheses",
+      "Write the closed-form two-asset minimum-variance weight and the single-risky-asset weight"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Markowitz mean-variance optimization: core result",
+    "label": "First-order condition derivation",
+    "section": "Markowitz mean-variance optimization: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Markowitz mean-variance optimization in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Differentiate the mean-variance objective with respect to weight and solve the first-order condition",
+      "Verify concavity of the objective using the negative variance term",
+      "Derive the two-asset minimum-variance weight by differentiating portfolio variance in w1"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Markowitz mean-variance optimization: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Markowitz mean-variance optimization: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Markowitz mean-variance optimization",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the minimum-variance weight and volatility for two uncorrelated assets",
+      "Compare minimum-variance volatility with equal-weight volatility",
+      "Check the equal-volatility and perfect-correlation boundary cases"
     ]
   }
 ]

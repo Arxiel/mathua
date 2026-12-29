@@ -1,45 +1,43 @@
 # Orbital angular momentum algebra
 
-Angular momentum components satisfy cyclic commutation relations that quantize total angular momentum squared and one axial projection simultaneously. This lesson develops Orbital angular momentum algebra by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Rotational invariance in three dimensions conserves angular momentum in atoms, nuclei and rotating molecules. Promoting $\mathbf{L} = \mathbf{r}\times\mathbf{p}$ to $\hat{\mathbf{L}} = \hat{\mathbf{r}}\times(-i\hbar\nabla)$ generates the non-Abelian algebra $[\hat{L}_x, \hat{L}_y] = i\hbar\hat{L}_z$ (cyclic). Because distinct components fail to commute, only $\hat{L}^2$ and ONE component (conventionally $\hat{L}_z$) share simultaneous eigenstates $|\ell, m\rangle$, whose discrete eigenvalues $\ell(\ell + 1)\hbar^2$ and $m\hbar$ emerge purely from ladder-operator algebra.
 
-## Orbital angular momentum algebra: definitions and notation
+## Fundamental commutation relations and compatibility
 
-Angular momentum components satisfy cyclic commutation relations that quantize total angular momentum squared and one axial projection simultaneously. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+From $[\hat{r}_j, \hat{p}_k] = i\hbar\delta_{jk}$ follow $[\hat{L}_i, \hat{L}_j] = i\hbar\epsilon_{ijk}\hat{L}_k$ and $[\hat{L}^2, \hat{L}_i] = 0$ for $\hat{L}^2 = \hat{L}_x^2 + \hat{L}_y^2 + \hat{L}_z^2$. Therefore $\hat{L}^2$ and $\hat{L}_z$ are compatible observables sharing eigenbasis $|\ell, m\rangle$.
 
-## Orbital angular momentum algebra: core result
+## Ladder operators and quantized spectrum
 
-The central claim for Orbital angular momentum algebra is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Angular momentum components satisfy cyclic commutation relations that quantize total angular momentum squared and one axial projection simultaneously. The derivation below records the structural reason this works.
+Defining $\hat{L}_\pm = \hat{L}_x \pm i\hat{L}_y$ gives $[\hat{L}_z, \hat{L}_\pm] = \pm\hbar\hat{L}_\pm$ and $\hat{L}^2 = \hat{L}_\mp\hat{L}_\pm + \hat{L}_z^2 \pm \hbar\hat{L}_z$. Ladder termination fixes $\hat{L}^2|\ell, m\rangle = \ell(\ell + 1)\hbar^2|\ell, m\rangle$ and $\hat{L}_z|\ell, m\rangle = m\hbar|\ell, m\rangle$ for integer $\ell = 0, 1, 2, \dots$ and $2\ell + 1$ values $m = -\ell, \dots, +\ell$.
 
-## Orbital angular momentum algebra: worked patterns
+## Vector-cone geometry and transverse fluctuations
 
-Practice for Orbital angular momentum algebra varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Magnitude $|\mathbf{L}| = \hbar\sqrt{\ell(\ell + 1)} > \ell\hbar$ ($\ell \ge 1$) prevents exact $z$-alignment, setting minimum cone angle $\cos\theta_{\min} = \ell/\sqrt{\ell(\ell + 1)}$. By axial symmetry, $\langle L_x\rangle = \langle L_y\rangle = 0$ and $\langle L_x^2\rangle = \langle L_y^2\rangle = \frac{1}{2}[\ell(\ell + 1) - m^2]\hbar^2$.
 
 ## Definition
 
-Orbital angular momentum algebra: Angular momentum components satisfy cyclic commutation relations that quantize total angular momentum squared and one axial projection simultaneously.
-
-## Theorem
-
-Under the definitions of Orbital angular momentum algebra, every finite instance satisfies the characterization summarized here: Angular momentum components satisfy cyclic commutation relations that quantize total angular momentum squared and one axial projection simultaneously.
+With $\hat{\mathbf{L}} = \hat{\mathbf{r}}\times\hat{\mathbf{p}}$ ($\mathrm{J\cdot s}$, dimension $M L^2 T^{-1}$) and $\hat{L}_\pm = \hat{L}_x \pm i\hat{L}_y$: $[\hat{L}_x, \hat{L}_y] = i\hbar\hat{L}_z$ (cyclic), $[\hat{L}^2, \hat{L}_i] = 0$ and $[\hat{L}_z, \hat{L}_\pm] = \pm\hbar\hat{L}_\pm$. On orthonormal $|\ell, m\rangle$ ($\ell \in \mathbb{Z}_{\ge 0}$, $m \in \{-\ell, \dots, +\ell\}$):
+$$\hat{L}^2|\ell, m\rangle = \ell(\ell + 1)\hbar^2|\ell, m\rangle, \qquad \hat{L}_z|\ell, m\rangle = m\hbar|\ell, m\rangle, \qquad \hat{L}_\pm|\ell, m\rangle = \hbar\sqrt{\ell(\ell + 1) - m(m \pm 1)}\,|\ell, m \pm 1\rangle.$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Positivity of $\hat{L}^2 - \hat{L}_z^2$ bounds $m^2 \le \lambda$, forcing top rung $\hat{L}_+|\lambda, \ell\rangle = 0$ and bottom rung $\hat{L}_-|\lambda, \ell'\rangle = 0$. Acting with $\hat{L}^2 = \hat{L}_\mp\hat{L}_\pm + \hat{L}_z^2 \pm \hbar\hat{L}_z$ at both ends yields $\lambda = \ell(\ell + 1) = \ell'(\ell' - 1) \implies \ell' = -\ell$. Reaching $+\ell$ from $-\ell$ in $N$ integer steps fixes $2\ell = N$ (spatial single-valuedness restricts orbital $\ell$ to integers), and $\|\hat{L}_\pm|\ell, m\rangle\|^2 = [\ell(\ell + 1) - m(m \pm 1)]\hbar^2$.
 
 ## Worked example
 
-A finite index band for Orbital angular momentum algebra runs from minus 13 through 13. How many indices does it contain?
+For $|\ell = 3, m = 1\rangle$, find $\langle L^2\rangle/\hbar^2$, degeneracy, $\langle 3, 2|\hat{L}_+|3, 1\rangle/\hbar$ and $\langle L_x^2\rangle/\hbar^2$.
 
-The answer is **27**. There are 13 negative indices, one zero index and 13 positive indices, giving 2 times 13 plus 1 = 27 indices.
+1. $\ell(\ell + 1) = 12$ ($12\hbar^2$); degeneracy $2\ell + 1 = 7$.
+2. Raising factor $\sqrt{12 - 2} = \sqrt{10} \approx 3.162$; transverse variance $\langle L_x^2\rangle/\hbar^2 = \frac{1}{2}(12 - 1) = 5.5$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Orbital angular momentum algebra drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+For $\ell = 0$, $\hat{L}^2 = \hat{L}_i = 0$ (isotropic $s$-state). As $\ell \to \infty$, $\sqrt{\ell(\ell + 1)}/\ell \to 1$ and $\theta_{\min} \approx 1/\sqrt{\ell} \to 0$ recover classical vector alignment. Abstract angular momentum algebra allows half-integer $j$ (intrinsic spin), whereas orbital $\hat{\mathbf{r}}\times\hat{\mathbf{p}}$ permits only integer $\ell$.
 
 ### Common mistake
 
-A common mistake in Orbital angular momentum algebra is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often write $\hat{L}^2 = \ell^2\hbar^2$ instead of $\ell(\ell + 1)\hbar^2$ or drop the square-root ladder factor $\sqrt{\ell(\ell + 1) - m(m \pm 1)}$. Writing $\ell^2\hbar^2$ violates uncertainty by forcing $L_x = L_y = 0$ at $m = \ell \neq 0$.
 
 ## Related concepts
 
-This lesson builds on Commutators and generalized uncertainty and Torque and angular momentum of a particle. It provides the foundation for Spherical harmonics and angular wavefunctions, Electron spin-half and Pauli matrices and Addition of angular momentum and Clebsch-Gordan series.
+This lesson builds on Commutators and generalized uncertainty and Torque and angular momentum of a particle. It leads directly to Spherical harmonics and angular wavefunctions, Electron spin-half and Pauli matrices and Addition of angular momentum and Clebsch-Gordan series.

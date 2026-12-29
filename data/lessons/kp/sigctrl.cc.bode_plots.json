@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Bode magnitude and phase asymptotes: definitions and notation",
+    "label": "First-order exact magnitude in decibels",
+    "section": "First-order exact magnitude in decibels",
     "subgoals": [
-      "State the definitions and notation for Bode magnitude and phase asymptotes",
-      "Identify the variables, constraints and hypotheses in Bode magnitude and phase asymptotes",
-      "Write a finite instance using the notation"
+      "Substitute omega equals r times corner into K/sqrt(1+r^2)",
+      "Convert exact linear magnitude to decibels with 20 log10",
+      "Recall the 3.01 dB drop at the corner frequency"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Bode magnitude and phase asymptotes: core result",
+    "label": "Straight-line high-frequency asymptote",
+    "section": "Straight-line high-frequency asymptote",
     "subgoals": [
-      "Explain the central statement for Bode magnitude and phase asymptotes in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate K/r in decibels above the corner",
+      "Compare asymptotic with exact magnitude at a specified ratio",
+      "State the slope in dB per decade of a real pole"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Bode magnitude and phase asymptotes: worked patterns",
+    "label": "Phase transition at the corner",
+    "section": "Phase transition at the corner",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Bode magnitude and phase asymptotes",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute phase as minus arctangent of f over fc",
+      "Evaluate the minus 45 degree point at the corner frequency",
+      "Relate decade offsets to approximately minus six and minus eighty-four degrees"
     ]
   }
 ]

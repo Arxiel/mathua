@@ -1,45 +1,48 @@
 # Fixed-charge network design and cut inequalities
 
-Fixed-charge network design selects which links to build before routing flows, strengthened by cut-set and metric valid inequalities. This lesson develops Fixed-charge network design and cut inequalities by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Fixed-charge network design pays a binary opening cost for each arc that carries positive flow, in addition to a per-unit flow cost. This models infrastructure decisions such as building links, laying cable or expanding capacity, where cost is dominated by a setup charge rather than usage. Cut inequalities express the requirement that enough capacity crosses every partition separating demand from supply and they form the basis of cutting-plane algorithms for network design.
 
-## Fixed-charge network design and cut inequalities: definitions and notation
+## Definition and notation
 
-Fixed-charge network design selects which links to build before routing flows, strengthened by cut-set and metric valid inequalities. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Let $G = (V, A)$ be a directed network with binary design variables $y_a \in \{0,1\}$ for arcs $a \in A$, fixed opening cost $f_a \ge 0$, capacity $U_a \ge 0$ and variable flow cost $c_a \ge 0$. Flow variables $f_a$ (or $x_a$) satisfy $0 \le x_a \le U_a y_a$, so flow on arc $a$ is allowed only if the arc is opened. A single-commodity fixed-charge network design model minimizes
+$$\sum_{a \in A} f_a y_a + \sum_{a \in A} c_a x_a$$
+subject to flow conservation with source supply $D$ and sink demand $D$, linking constraints $x_a \le U_a y_a$ and integrality $y_a \in \{0,1\}$. In the undirected Steiner tree problem, terminals must be connected by a minimum-edge-cost subgraph and every cut separating terminals must contain at least one selected edge.
 
-## Fixed-charge network design and cut inequalities: core result
+For a cut $(S, V \setminus S)$, let $\delta(S)$ denote the set of arcs with one endpoint in $S$ and one outside. In an undirected complete graph with $|S| = a$ and $|V \setminus S| = b$, the number of crossing edges is $ab$.
 
-The central claim for Fixed-charge network design and cut inequalities is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Fixed-charge network design selects which links to build before routing flows, strengthened by cut-set and metric valid inequalities. The derivation below records the structural reason this works.
+## Assumptions and derivation
 
-## Fixed-charge network design and cut inequalities: worked patterns
+The fixed-charge model assumes costs and capacities are known constants, opening an arc incurs its full fixed cost whether flow is tiny or large and arc flow is continuous. The LP relaxation replaces $y_a \in \{0,1\}$ with $0 \le y_a \le 1$ and often sets $y_a = x_a/U_a$ at optimum, which underprices fractional capacity.
 
-Practice for Fixed-charge network design and cut inequalities varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+A cut inequality for a single commodity with demand $D$ follows from summing flow conservation over all nodes in $S$ when $S$ contains the source and not the sink. Internal arcs cancel because each contributes once positively and once negatively, leaving
+$$\sum_{a \in \delta^+(S)} x_a - \sum_{a \in \delta^-(S)} x_a = D.$$
+Since reverse flow is nonnegative, $\sum_{a \in \delta^+(S)} x_a \ge D$. Combined with $x_a \le U_a y_a$, this yields the capacity cut inequality $\sum_{a \in \delta^+(S)} U_a y_a \ge D$. Every feasible integer design must satisfy it for every $s$-$t$ cut.
 
-## Definition
+When capacity must be met by opening parallel identical arcs of capacity $u$, demand $d$ requires at least $\lceil d/u \rceil$ open arcs. That ceiling is itself a cut inequality summed over the parallel arc set. In general, cut inequalities are necessary conditions and the LP relaxation strengthened by them gives lower bounds used inside branch-and-cut.
 
-Fixed-charge network design and cut inequalities: Fixed-charge network design selects which links to build before routing flows, strengthened by cut-set and metric valid inequalities.
+## Algorithm and worked example
 
-## Theorem
+A basic branch-and-cut scheme solves the LP relaxation with linking constraints, separates violated cut inequalities by finding minimum cuts with capacities $U_a y_a$, adds the violated cuts and branches on fractional $y_a$ variables. For the pure fixed-charge transshipment with a small network, the same method is known as the fixed-charge network flow problem. The Steiner tree variant can be solved by dynamic programming over terminal subsets for small terminal counts or by integer programming with cut constraints.
 
-Under the definitions of Fixed-charge network design and cut inequalities, every finite instance satisfies the characterization summarized here: Fixed-charge network design selects which links to build before routing flows, strengthened by cut-set and metric valid inequalities.
+Worked example. A design opens two arcs with fixed charges $f_1 = 150$ and $f_2 = 80$. It sends $d = 12$ units of flow on the first arc at unit cost $c_1 = 3$ and no flow on the second. Total cost is
+$$150 + 80 + 12 \times 3 = 230 + 36 = 266.$$
 
-## Derivation
+In a complete graph cut separating $a = 4$ nodes from $b = 6$ nodes, the number of crossing edges is $4 \times 6 = 24$. Every Steiner tree connecting terminals on both sides must include at least one of those $24$ edges.
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A finite model for Fixed-charge network design and cut inequalities has 12 independent binary choices. How many total configurations are possible?
-
-The answer is **4096**. Each of the 12 choices is selected or not, so there are 2 to the 12 = 4096 configurations.
+For capacity expansion, suppose demand is $d = 50$, each parallel candidate arc has capacity $u = 20$ and fixed opening cost $f = 100$. The minimum number of arcs by cut capacity is $\lceil 50/20 \rceil = 3$, so the minimum opening cost is $3 \times 100 = 300$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Fixed-charge network design and cut inequalities drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The LP relaxation of the linking constraints can be strictly fractional and far below the integer optimum. Suppose demand is $10$, a single arc has capacity $10$ and fixed cost $100$ and unit flow cost is zero. Setting $y = 0.5$ and $x = 5$ is feasible in the relaxation and costs $50$, but no integer design can carry $10$ units unless $y = 1$, costing $100$. The relaxation underprices the fixed charge because it scales the opening decision linearly with flow.
 
-### Common mistake
+Another failure is checking cut capacity only for the minimum cardinality cut. Different cuts have different opened capacities. A design can satisfy the cut with fewest edges and still violate a cut whose opened arcs are saturated. Every separating cut must be checked or separated algorithmically.
 
-A common mistake in Fixed-charge network design and cut inequalities is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+## Common mistakes
+
+Students often write $x_a \le U_a$ without the $y_a$ multiplier, allowing flow on unopened arcs. Another mistake treats fixed cost as a per-unit charge, which removes the binary decision and gives an invalid lower bound that may understate total cost.
+
+In cut inequalities, forgetting the direction of $\delta^+(S)$ and $\delta^-(S)$ can produce a bound with the wrong sign. Students also assume satisfying the three obvious cuts of a small graph guarantees connectedness; cut conditions must hold for all subsets or the formulation is incomplete.
 
 ## Related concepts
 
-This lesson builds on Multi-commodity flow and LP relaxations and Cutting planes.
+Fixed-charge network design extends minimum-cost flow and multi-commodity flow by adding binary arc decisions. It uses cut inequalities and cutting planes much as the TSP uses subtour cuts and its capacitated variants connect to facility location when arcs stand for open links with throughput limits.

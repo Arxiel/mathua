@@ -1,45 +1,39 @@
 # BIBO stability and absolute summability
 
-An LTI system maps every bounded input to a bounded output if and only if its impulse response is absolutely integrable or absolutely summable. This lesson develops BIBO stability and absolute summability by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
-
-## BIBO stability and absolute summability: definitions and notation
-
-An LTI system maps every bounded input to a bounded output if and only if its impulse response is absolutely integrable or absolutely summable. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
-
-## BIBO stability and absolute summability: core result
-
-The central claim for BIBO stability and absolute summability is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. An LTI system maps every bounded input to a bounded output if and only if its impulse response is absolutely integrable or absolutely summable. The derivation below records the structural reason this works.
-
-## BIBO stability and absolute summability: worked patterns
-
-Practice for BIBO stability and absolute summability varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Bounded-input bounded-output stability asks whether every bounded input yields a bounded output. For LTI systems the answer is completely characterized by integrability or summability of the impulse response. The resulting finite gain bound is the $L^1$ or absolute-sum norm of the impulse response.
 
 ## Definition
 
-BIBO stability and absolute summability: An LTI system maps every bounded input to a bounded output if and only if its impulse response is absolutely integrable or absolutely summable.
+An LTI system is BIBO stable when there exists $M<\infty$ such that $|x(t)|\le M$ for all $t$ implies $|y(t)|\le M_y<\infty$ for all $t$. For a continuous-time LTI system with impulse response $h$, BIBO stability is equivalent to $\int_{-\infty}^{\infty}|h(t)|\,dt<\infty$. For a discrete-time LTI system it is equivalent to $\sum_{n=-\infty}^{\infty}|h[n]|<\infty$. The output bound is $|y(t)|\le M\int|h|$ or $|y[n]|\le M\sum|h|$, and the integral or sum is called the BIBO gain bound.
 
-## Theorem
+## Absolute integrability for continuous systems
 
-Under the definitions of BIBO stability and absolute summability, every finite instance satisfies the characterization summarized here: An LTI system maps every bounded input to a bounded output if and only if its impulse response is absolutely integrable or absolutely summable.
+For a causal exponential $h(t)=Ae^{-at}u(t)$ with $a>0$, the absolute integral is $\int_0^{\infty}Ae^{-at}\,dt=A/a$. This finite value bounds the amplitude of the response to any bounded input. If $a=0$ the integral diverges and the causal system accumulates a constant input into an unbounded ramp.
+
+## Absolute summability for geometric responses
+
+For $h[n]=Ar^nu[n]$ with $0<r<1$, the absolute sum is $A/(1-r)$. For a two-sided geometric sequence $h[n]=Ar^{|n|}$, the absolute sum includes both tails and equals $A(1+r)/(1-r)$. These formulas agree with the continuous-time $L^1$ test applied to a sampled exponential only when the discrete ratio lies strictly between zero and one.
+
+## Relating poles to bounded-input gain
+
+For a causal rational continuous-time system, BIBO stability requires every pole to lie strictly in the left half-plane; for a causal rational discrete system, every pole must lie strictly inside the unit circle. A pole on the imaginary axis or unit circle produces a nondecaying impulse-response component whose absolute integral or sum diverges. The pole condition is equivalent to the absolute integrability or summability test for causal systems.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For a bounded input $|x(t)|\le M$, the convolution inequality gives $|y(t)|\le M\int|h(\tau)|\,d\tau$, so absolute integrability is sufficient. For necessity, choose the bounded input $x(t)=\operatorname{sgn}(h(-t))$ on a large interval beyond the desired output time; then $y(0)$ accumulates $\int|h|$, which becomes unbounded if the integral diverges. The discrete argument is identical with a sum. For a causal geometric sequence, summing $A\sum r^n$ gives $A/(1-r)$ when $r<1$.
 
 ## Worked example
 
-A geometric sum for BIBO stability and absolute summability adds the powers of 4 from exponent 0 through exponent 5 minus 1. What is the total?
-
-The answer is **341**. The geometric sum is one plus 4 and so on through 4 to the 5 minus 1, which equals 341.
+For $h(t)=6e^{-3t}u(t)$, the $L^1$ norm is $6/3=2.00$, so a unit-amplitude sinusoidal input can produce at most magnitude two in the worst phase. For $h[n]=8(0.75)^nu[n]$, the absolute sum is $8/(1-0.75)=32$. For $h[n]=4(0.8)^{|n|}$, the absolute sum is $4(1+0.8)/(1-0.8)=4(1.8)/0.2=36$. All three systems are BIBO stable.
 
 ## Counterexample
 
-A counterexample to an overbroad version of BIBO stability and absolute summability drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The causal impulse response $h(t)=u(t-1)$ is bounded pointwise because it equals one after $t=1$. Nevertheless its absolute integral is infinite, and a unit step input produces the unbounded ramp $y(t)=\max(0,t-1)$. Boundedness of $h$ alone does not imply BIBO stability; absolute integrability is the correct criterion.
 
 ### Common mistake
 
-A common mistake in BIBO stability and absolute summability is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common error is to test only whether the impulse response stays finite as $t\to\infty$ or to check only one side of a two-sided sequence. Another mistake is to declare a discrete system stable at $|r|=1$; at $r=1$ the impulse response is constant and the absolute sum diverges. Always evaluate the sign-stripped integral or sum over the full support.
 
 ## Related concepts
 
-This lesson builds on Causality and impulse-response support and Series with positive terms. It provides the foundation for Bilateral Laplace transform and regions of convergence.
+This lesson builds on Causality and impulse-response support and Positive-term series convergence. It prepares Bilateral Laplace transform and regions of convergence and Z-transform and discrete regions of convergence.

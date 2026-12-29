@@ -1,44 +1,54 @@
 # Symplectomorphisms and generating functions
 
-Canonical transformations preserve the symplectic form and Poisson brackets, represented locally as Lagrangian graphs of Type I-IV generating functions. This lesson develops Symplectomorphisms and generating functions by fixing the definitions, proving the central structural statement and checking the result on a worked example before testing a counterexample.
+A change of phase-space coordinates preserves the form of Hamilton's equations for every Hamiltonian precisely when it is a symplectomorphism: a diffeomorphism pulling the symplectic form back to itself. Unlike general coordinate transformations on configuration space, symplectomorphisms mix positions and momenta freely while preserving symplectic areas and canonical Poisson brackets. Generating functions turn the nonlinear partial differential equations for a symplectomorphism into a single scalar potential whose mixed partial derivatives satisfy a nondegeneracy condition.
 
-## Symplectomorphisms and generating functions: definitions and notation
+## Symplectic Jacobian condition and Sp(2n, R)
 
-Canonical transformations preserve the symplectic form and Poisson brackets, represented locally as Lagrangian graphs of Type I-IV generating functions. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+A smooth diffeomorphism $\Phi \colon (M_1, \omega_1) \to (M_2, \omega_2)$ is a symplectomorphism when $\Phi^{*}\omega_2 = \omega_1$. In Darboux coordinates on $\mathbb{R}^{2n}$ with symplectic matrix $J = \begin{pmatrix} 0 & I_n \\ -I_n & 0 \end{pmatrix}$, the Jacobian matrix $S = D\Phi(q, p)$ satisfies the symplectic group identity $S^{T} J S = J$ at every point. Taking determinants shows $(\det S)^2 = 1$; in fact every symplectic matrix satisfies $\det S = +1$ (proven via the Pfaffian of $\Phi^{*}\omega^n = \omega^n$), so symplectomorphisms are automatically orientation- and volume-preserving.
 
-## Symplectomorphisms and generating functions: core result
+## Preservation of Poisson brackets and Hamilton's equations
 
-The central claim for Symplectomorphisms and generating functions is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Canonical transformations preserve the symplectic form and Poisson brackets, represented locally as Lagrangian graphs of Type I-IV generating functions. The proof below records the structural reason this works.
+If $\Phi$ is a symplectomorphism, then the pullback preserves Poisson brackets: $\{f \circ \Phi, g \circ \Phi\}_1 = \{f, g\}_2 \circ \Phi$. In canonical coordinates $(Q(q, p), P(q, p)) = \Phi(q, p)$, this condition is equivalent to the fundamental bracket relations $\{Q^i, Q^j\} = 0$, $\{P_i, P_j\} = 0$ and $\{Q^i, P_j\} = \delta^i_j$. Consequently, Hamilton's equations in the new coordinates retain their canonical structure with transformed Hamiltonian $\tilde{H} = H \circ \Phi^{-1}$.
 
-## Symplectomorphisms and generating functions: worked patterns
+## Generating functions of the four classical types
 
-Practice for Symplectomorphisms and generating functions varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Because $\Phi^{*}\omega_0 = \omega_0$ means $d\bigl(\sum p_i\,dq^i - \sum P_i\,dQ^i\bigr) = 0$, the Poincare lemma locally gives a scalar generating function $F_1(q, Q)$ satisfying $\sum p_i\,dq^i - \sum P_i\,dQ^i = dF_1$, which yields $p_i = \partial F_1/\partial q^i$ and $P_i = -\partial F_1/\partial Q^i$ whenever $\det(\partial^2 F_1 / \partial q^i \partial Q^j) \neq 0$. Legendre transforms of $F_1$ produce the remaining three classical types: $F_2(q, P)$ with $p_i = \partial F_2/\partial q^i$ and $Q^i = \partial F_2/\partial P_i$, $F_3(p, Q)$ and $F_4(p, P)$. Geometrically, the graph of $\Phi$ is a Lagrangian submanifold of $(M_1 \times M_2, \pi_1^{*}\omega_1 - \pi_2^{*}\omega_2)$.
 
 ## Definition
 
-Symplectomorphisms and generating functions: Canonical transformations preserve the symplectic form and Poisson brackets, represented locally as Lagrangian graphs of Type I-IV generating functions.
+Let $(M_1, \omega_1)$ and $(M_2, \omega_2)$ be symplectic manifolds. A diffeomorphism $\Phi \colon M_1 \to M_2$ is a **symplectomorphism** (or **canonical transformation**) if $\Phi^{*}\omega_2 = \omega_1$. On $\mathbb{R}^{2n}$ with $\omega_0 = \sum_{i=1}^n dq^i \wedge dp_i$, a linear map $S \in \mathrm{GL}(2n, \mathbb{R})$ lies in the **symplectic group** $\mathrm{Sp}(2n, \mathbb{R})$ if $S^{T} J S = J$. A **type-2 generating function** $F_2(q, P)$ is a smooth scalar function with $\det(\partial^2 F_2/\partial q^i \partial P_j) \neq 0$ defining $(q, p) \mapsto (Q, P)$ implicitly via
+$$p_i = \frac{\partial F_2}{\partial q^i}(q, P), \qquad Q^i = \frac{\partial F_2}{\partial P_i}(q, P).$$
 
 ## Theorem
 
-Under the definitions of Symplectomorphisms and generating functions, every finite instance satisfies the characterization summarized here: Canonical transformations preserve the symplectic form and Poisson brackets, represented locally as Lagrangian graphs of Type I-IV generating functions.
+Let $F_2(q, P)$ be a smooth function on an open subset of $\mathbb{R}^n \times \mathbb{R}^n$ whose mixed Hessian matrix $H_{ij} = \frac{\partial^2 F_2}{\partial q^i \partial P_j}$ is invertible at $(q_0, P_0)$. Then the equations $p_i = \partial F_2/\partial q^i$ and $Q^i = \partial F_2/\partial P_i$ locally define a symplectomorphism $\Phi(q, p) = (Q, P)$ satisfying $\sum_{i=1}^n dQ^i \wedge dP_i = \sum_{i=1}^n dq^i \wedge dp_i$.
 
 ## Proof
 
-Unpack the definition. The spaces, operators and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Consider the map $G(q, P) = (q, \nabla_q F_2(q, P))$. Its Jacobian matrix with respect to $(q, P)$ is block lower-triangular with identity block $I_n$ and lower-right block $H_{ij} = \partial^2 F_2/\partial q^i \partial P_j$. Because $\det H \neq 0$ at $(q_0, P_0)$, the inverse function theorem guarantees a smooth local inverse $(q, p) \mapsto (q, P(q, p))$. Substituting into $Q^i = \partial F_2/\partial P_i$ yields a smooth map $\Phi(q, p) = (Q(q, p), P(q, p))$.
+
+Now compute the exterior derivative of the one-form $\eta = \sum_{i=1}^n p_i\,dq^i + \sum_{i=1}^n Q^i\,dP_i$. By the defining equations, $\eta = dF_2(q, P)$. Taking the exterior derivative gives
+$$0 = d^2 F_2 = d\eta = \sum_{i=1}^{n} dp_i \wedge dq^i + \sum_{i=1}^{n} dQ^i \wedge dP_i.$$
+Rearranging using $dp_i \wedge dq^i = -dq^i \wedge dp_i$ yields
+$$\sum_{i=1}^{n} dQ^i \wedge dP_i = \sum_{i=1}^{n} dq^i \wedge dp_i,$$
+so $\Phi^{*}\omega_0 = \omega_0$. Since $\Phi^{*}\omega_0^n = \omega_0^n \neq 0$, $D\Phi$ is invertible and $\Phi$ is a local symplectomorphism.
 
 ## Worked example
 
-A symmetric table in a finite model for Symplectomorphisms and generating functions has 12 rows and 12 columns. How many independent entries does it have?
-
-The answer is **78**. A symmetric table is fixed by its diagonal and upper triangle, giving 12 times 12 plus 1 divided by 2 = 78 entries.
+Consider the type-2 generating function on $\mathbb{R}^2$ given by $F_2(q, P) = 3qP + 2q^2 + 5P^2$. Its mixed second derivative is $\partial^2 F_2/\partial q \partial P = 3 \neq 0$, so the theorem applies globally. Computing the canonical relations:
+$$p = \frac{\partial F_2}{\partial q} = 3P + 4q, \qquad Q = \frac{\partial F_2}{\partial P} = 3q + 10P.$$
+Solving for $(Q, P)$ in terms of $(q, p)$ gives $P = \frac{1}{3}(p - 4q)$ and $Q = 3q + \frac{10}{3}(p - 4q) = -\frac{31}{3}q + \frac{10}{3}p$.
+Checking the Jacobian determinant (equivalent to $S^T J S = J$ for $n = 1$):
+$$\det D\Phi = \left(-\frac{31}{3}\right)\left(\frac{1}{3}\right) - \left(\frac{10}{3}\right)\left(-\frac{4}{3}\right) = \frac{-31 + 40}{9} = \frac{9}{9} = 1.$$
+Evaluating at $(q, p) = (1, 10)$ yields $P = 2$ and $Q = 23$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Symplectomorphisms and generating functions drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Dropping the invertibility of the mixed Hessian breaks the theorem. Take $F_2(q, P) = q^2 + P^2$ on $\mathbb{R}^2$. Here $\partial^2 F_2/\partial q \partial P = 0$. The relations $p = 2q$ and $Q = 2P$ cannot be solved for $P$ as a function of $(q, p)$: instead they constrain $(q, p)$ to the line $p = 2q$ and leave $P$ undetermined, so no local map $(q, p) \mapsto (Q, P)$ exists. Similarly, for $n = 2$ the volume-preserving scaling $(Q^1, Q^2, P_1, P_2) = (2q^1, q^2/2, 2p_1, p_2/2)$ has $\det S = 1$, yet $\{Q^1, P_1\} = 4 \neq 1$, proving that $\det S = 1$ alone does not ensure symplecticity when $n \ge 2$.
 
 ### Common mistake
 
-A common mistake in Symplectomorphisms and generating functions is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students frequently check only $\det(D\Phi) = 1$ to claim a transformation in four-dimensional phase space is canonical. While $\mathrm{Sp}(2, \mathbb{R}) = \mathrm{SL}(2, \mathbb{R})$ in two dimensions, for $n \ge 2$ the symplectic group $\mathrm{Sp}(2n, \mathbb{R})$ has dimension $n(2n+1)$, which is strictly smaller than $\dim \mathrm{SL}(2n, \mathbb{R}) = 4n^2 - 1$; one must verify the full matrix identity $S^{T} J S = J$ or all canonical Poisson brackets.
 
 ## Related concepts
 

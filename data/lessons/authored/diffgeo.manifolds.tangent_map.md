@@ -1,45 +1,33 @@
 # Tangent maps and differentials
 
-The differential of a smooth map pushes tangent vectors forward through coordinate derivatives and forms a linear map between tangent spaces. This lesson develops Tangent maps and differentials by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Tangent maps and differentials: definitions and notation
-
-The differential of a smooth map pushes tangent vectors forward through coordinate derivatives and forms a linear map between tangent spaces. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Tangent maps and differentials: core result
-
-The central claim for Tangent maps and differentials is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The differential of a smooth map pushes tangent vectors forward through coordinate derivatives and forms a linear map between tangent spaces. The proof below records the structural reason this works.
-
-## Tangent maps and differentials: worked patterns
-
-Practice for Tangent maps and differentials varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+The differential of a smooth map is the linear map on tangent vectors induced by differentiating curves through a point. In coordinates it is represented by the Jacobian matrix.
 
 ## Definition
 
-Tangent maps and differentials: The differential of a smooth map pushes tangent vectors forward through coordinate derivatives and forms a linear map between tangent spaces.
+For a smooth map $f:M^m\to N^n$ and $p\in M$, the differential $df_p:T_pM\to T_{f(p)}N$ sends the velocity class $[\gamma]$ of a smooth curve with $\gamma(0)=p$ to $[f\circ\gamma]$. In local coordinates $x$ and $y$, the matrix entries are $(df_p)^i{}_j=\partial\hat f^i/\partial x^j$ at $x(p)$. This is an $n\times m$ matrix. The differential is linear and vanishes on the zero tangent vector.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Tangent maps and differentials, every finite instance satisfies the characterization summarized here: The differential of a smooth map pushes tangent vectors forward through coordinate derivatives and forms a linear map between tangent spaces.
+**Theorem.** If $f$ and $g$ are smooth then $d(g\circ f)_p=dg_{f(p)}\circ df_p$. A diffeomorphism has invertible differential at every point, with inverse $d(f^{-1})_{f(p)}$. The map $f$ is an immersion at $p$ exactly when $df_p$ is injective and a submersion at $p$ exactly when $df_p$ is surjective.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** For a curve $\gamma$ with $\gamma(0)=p$ and $\gamma'(0)=v$, differentiate $g\circ f\circ\gamma$ at $0$ by the chain rule to obtain $dg_{f(p)}(df_p(v))$. Coordinate differentiation gives the Jacobian formula. Applying the chain rule to $f^{-1}\circ f=\mathrm{id}$ proves the inverse statement.
 
 ## Worked example
 
-A finite metric growth rule in Tangent maps and differentials has value 7 times the radius plus 10. What is the value when the radius is 13?
-
-The answer is **101**. Substitute the radius 13: 7 times 13 plus 10 = 101.
+Let $f:\mathbb R^2\to\mathbb R^3$ be $f(x,y)=(x,y,x^2+y^2)$. The Jacobian at $(x,y)$ is
+$$df_{(x,y)}=\begin{pmatrix}1&0\\0&1\\2x&2y\end{pmatrix}.$$
+At $(1,2)$ applying $df$ to $v=(3,-1)$ gives
+$$df_{(1,2)}(3,-1)=(3,-1,2\cdot3+4\cdot(-1))=(3,-1,2).$$
+The first two rows show rank $2$ everywhere, so $f$ is an immersion.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Tangent maps and differentials drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+For $f(x)=x^2$ at $p=0$ the differential is multiplication by $f'(0)=0$, hence not injective. The map is smooth but is not an immersion at $0$.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Tangent maps and differentials is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Do not confuse the differential of a map $f:M\to N$ with the exterior derivative $df:T_pM\to\mathbb R$ of a scalar function, which is a covector. In coordinates these objects have different shapes and transposing them without a metric is invalid.
 
 ## Related concepts
 
-This lesson builds on Smooth maps and diffeomorphisms and The derivative of a parametrised curve. It provides the foundation for Immersions and submersions, Cotangent bundle, Lie derivative and flows, Vector bundles and Ehresmann connections on principal bundles.
+Builds on smooth maps and diffeomorphisms plus parametric derivatives. It leads to immersions and submersions, the cotangent bundle and Lie derivatives.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Wigner's theorem on symmetry transformations: definitions and notation",
+    "label": "Ray space and transition-probability symmetries",
+    "section": "Ray space and transition-probability symmetries",
     "subgoals": [
-      "State the definitions and notation for Wigner's theorem on symmetry transformations",
-      "Identify the variables, constraints and hypotheses in Wigner's theorem on symmetry transformations",
-      "Write a finite instance using the notation"
+      "Compute ray transition probabilities P([phi], [psi]) = |<phi, psi>|^2 / (||phi||^2 ||psi||^2)",
+      "Verify invariance of transition probabilities under local phase changes and ray symmetries",
+      "Explain why physical quantum symmetries act directly on projective Hilbert space P(H)"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Wigner's theorem on symmetry transformations: core result",
+    "label": "Unitary versus antiunitary realizations",
+    "section": "Unitary versus antiunitary realizations",
     "subgoals": [
-      "Explain the central statement for Wigner's theorem on symmetry transformations in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate inner products and superpositions under an antiunitary operator U = V K",
+      "Determine whether a symmetry group connected to the identity must act unitarily",
+      "Explain why time reversal requires an antiunitary lift to preserve positivity of the Hamiltonian"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Wigner's theorem on symmetry transformations: worked patterns",
+    "label": "Phase ambiguity and Bargmann invariants",
+    "section": "Phase ambiguity and Bargmann invariants",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Wigner's theorem on symmetry transformations",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the three-ray Bargmann invariant <psi_1, psi_2><psi_2, psi_3><psi_3, psi_1>",
+      "Use conjugation of the Bargmann invariant to distinguish antiunitary from unitary lifts",
+      "Prove that two unitary representatives of the same ray symmetry differ by a constant global phase"
     ]
   }
 ]

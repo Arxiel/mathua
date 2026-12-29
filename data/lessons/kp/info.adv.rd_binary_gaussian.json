@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Binary and Gaussian rate-distortion curves: definitions and notation",
+    "label": "Binary rate-distortion curve",
+    "section": "Binary rate-distortion curve",
     "subgoals": [
-      "State the definitions and notation for Binary and Gaussian rate-distortion curves",
-      "Identify the variables, constraints and hypotheses in Binary and Gaussian rate-distortion curves",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Binary rate-distortion curve",
+      "Work through the derivation or bound in Binary rate-distortion curve",
+      "Apply Binary rate-distortion curve to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Binary and Gaussian rate-distortion curves: core result",
+    "label": "Gaussian rate-distortion curve",
+    "section": "Gaussian rate-distortion curve",
     "subgoals": [
-      "Explain the central statement for Binary and Gaussian rate-distortion curves in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Gaussian rate-distortion curve",
+      "Work through the derivation or bound in Gaussian rate-distortion curve",
+      "Apply Gaussian rate-distortion curve to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Binary and Gaussian rate-distortion curves: worked patterns",
+    "label": "Comparing curves and designing quantizers",
+    "section": "Comparing curves and designing quantizers",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Binary and Gaussian rate-distortion curves",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Comparing curves and designing quantizers",
+      "Work through the derivation or bound in Comparing curves and designing quantizers",
+      "Apply Comparing curves and designing quantizers to a concrete finite instance"
     ]
   }
 ]
