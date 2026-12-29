@@ -26,7 +26,7 @@ Start at the root with one history of length zero. At each step every history in
 
 ## Worked example
 
-A two-player entry game tree has a root where player 1 chooses Out or In. Out ends immediately with payoffs $(2,0)$. In leads to player 2's node where player 2 chooses Fight or Accommodate. Fight ends with $(0,-1)$ and Accommodate ends with $(1,1)$. The tree has three terminal histories, two decision nodes and four edges. If represented as a complete binary tree of depth $2$, terminal histories would be $2^2=4$ and edges would be $2(2^2-1)/(2-1)=6$. Player 2 acts at one information set with two actions, so player 2 has $2^1=2$ pure strategies.
+A two-player entry game tree has a root where player 1 chooses Out or In. Out ends immediately with payoffs $(2,0)$. In leads to player 2's node where player 2 chooses Fight or Accommodate. Fight ends with $(0,-1)$ and Accommodate ends with $(1,1)$. The tree has three terminal histories, two decision nodes and four edges. If represented as a complete binary tree of depth 2, terminal histories would be $2^2=4$ and edges would be $2(2^2-1)/(2-1)=6$. Player 2 acts at one information set with two actions, so player 2 has $2^1=2$ pure strategies.
 
 ## Counterexample
 

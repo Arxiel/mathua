@@ -14,15 +14,15 @@ Equivalently $S$ is locally the zero set of $m-k$ smooth functions with independ
 $$T_pF^{-1}(c)=\ker dF_p$$
 at each of its points. If $m<n$ a regular value cannot lie in the image when $m-n<0$; if $m=n$ the level set is discrete.
 
-**Proof sketch.** Translate $c$ to $0$ and choose coordinates around $p$ and $c$. Since $dF_p$ has rank $n$, an $n\times n$ minor of the Jacobian is invertible. By the implicit function theorem the corresponding $n$ coordinates solve as smooth functions of the remaining $m-n$ variables, giving a graph over an open set of $\mathbb R^{m-n}$. Differentiating $F(x)=c$ shows tangent vectors lie in $\ker dF_p$, and both spaces have dimension $m-n$.
+**Proof sketch.** Translate $c$ to 0 and choose coordinates around $p$ and $c$. Since $dF_p$ has rank $n$, an $n\times n$ minor of the Jacobian is invertible. By the implicit function theorem the corresponding $n$ coordinates solve as smooth functions of the remaining $m-n$ variables, giving a graph over an open set of $\mathbb R^{m-n}$. Differentiating $F(x)=c$ shows tangent vectors lie in $\ker dF_p$, and both spaces have dimension $m-n$.
 
 ## Worked example
 
-Let $F:\mathbb R^4\to\mathbb R^2$ be $F(x_1,x_2,x_3,x_4)=(x_1,x_2)$. The differential is the constant $2\times4$ matrix with rows $(1,0,0,0)$ and $(0,1,0,0)$, which has rank $2$ everywhere. Every value is regular and $F^{-1}(c)$ is an embedded $2$-submanifold, the affine plane $x_1=c_1$ and $x_2=c_2$. For a curved example, $S^2$ in $\mathbb R^3$ has dimension $2$ and tangent space at $p$ orthogonal to $p$.
+Let $F:\mathbb R^4\to\mathbb R^2$ be $F(x_1,x_2,x_3,x_4)=(x_1,x_2)$. The differential is the constant $2\times4$ matrix with rows $(1,0,0,0)$ and $(0,1,0,0)$, which has rank 2 everywhere. Every value is regular and $F^{-1}(c)$ is an embedded 2-submanifold, the affine plane $x_1=c_1$ and $x_2=c_2$. For a curved example, $S^2$ in $\mathbb R^3$ has dimension 2 and tangent space at $p$ orthogonal to $p$.
 
 ## Counterexample
 
-For $F(x,y)=x^2-y^2$ the differential vanishes at $(0,0)$, so $0$ is not a regular value. The level set $F^{-1}(0)$ is the union of the lines $y=x$ and $y=-x$, which is not a $1$-submanifold near the origin.
+For $F(x,y)=x^2-y^2$ the differential vanishes at $(0,0)$, so 0 is not a regular value. The level set $F^{-1}(0)$ is the union of the lines $y=x$ and $y=-x$, which is not a 1-submanifold near the origin.
 
 ## Common misconceptions
 

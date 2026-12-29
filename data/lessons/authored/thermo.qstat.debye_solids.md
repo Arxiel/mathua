@@ -4,7 +4,7 @@ Einstein explained why solid heat capacities drop below the classical Dulong-Pet
 
 ## Debye frequency and Debye temperature from sound speed
 
-A 3D crystal of $N$ atoms in volume $V$ has $3$ acoustic polarizations ($1$ longitudinal and $2$ transverse) with effective sound speed $c_s$. Truncating the phonon $k$-sphere at cutoff $k_D$ so total modes equal $3N$ gives
+A 3D crystal of $N$ atoms in volume $V$ has 3 acoustic polarizations (1 longitudinal and 2 transverse) with effective sound speed $c_s$. Truncating the phonon $k$-sphere at cutoff $k_D$ so total modes equal $3N$ gives
 $$3\frac{V k_D^3}{6\pi^2} = 3N \implies k_D = \left(6\pi^2 \frac{N}{V}\right)^{1/3}, \qquad \omega_D = c_s k_D, \qquad \Theta_D = \frac{\hbar\omega_D}{k_B}.$$
 Stiff, light crystals like diamond have very high $\Theta_D \approx 2200\text{ K}$; soft, heavy lead has $\Theta_D \approx 105\text{ K}$.
 
@@ -24,7 +24,7 @@ $$U_{\text{zp}} = \frac{9}{8} N k_B \Theta_D.$$
 
 ## Derivation
 
-With $3$ acoustic polarizations and $\omega = c_s k$, the phonon frequency density of states is $g(\omega) = 3V\omega^2/(2\pi^2 c_s^3) = 9N\omega^2/\omega_D^3$ for $0 \le \omega \le \omega_D$ (and $0$ above $\omega_D$). The thermal vibrational energy is
+With 3 acoustic polarizations and $\omega = c_s k$, the phonon frequency density of states is $g(\omega) = 3V\omega^2/(2\pi^2 c_s^3) = 9N\omega^2/\omega_D^3$ for $0 \le \omega \le \omega_D$ (and 0 above $\omega_D$). The thermal vibrational energy is
 $$U_{\text{th}} = \int_0^{\omega_D} \frac{\hbar\omega}{e^{\beta\hbar\omega} - 1}\frac{9N\omega^2}{\omega_D^3}\,d\omega = 9N k_B T \left(\frac{T}{\Theta_D}\right)^3 \int_0^{\Theta_D/T} \frac{x^3\,dx}{e^x - 1}.$$
 For $T \ll \Theta_D$, the upper limit extends to $\infty$, where $\int_0^\infty x^3/(e^x - 1)\,dx = \pi^4/15$, giving $U_{\text{th}} = \frac{3\pi^4}{5} N k_B T^4/\Theta_D^3$ and $C_V = \partial U_{\text{th}}/\partial T = \frac{12\pi^4}{5} N k_B (T/\Theta_D)^3$. For $T \gg \Theta_D$, $x^3/(e^x - 1) \approx x^2$ integrates to $\frac{1}{3}(\Theta_D/T)^3$, yielding $U_{\text{th}} \to 3Nk_B T$ and $C_V \to 3Nk_B$.
 

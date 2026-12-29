@@ -4,7 +4,7 @@ Network simplex adapts the primal simplex method to minimum-cost flow by restric
 
 ## Definition and notation
 
-Let $G = (V, A)$ be a connected directed network with $n = |V|$ nodes and $m = |A|$ arcs. A basis $B \subset A$ is a spanning tree: it is acyclic and connects all $n$ nodes, so $|B| = n - 1$. The remaining $m - n + 1$ arcs are nonbasic and sit at either their lower bound $0$ or their upper bound $u_{ij}$. A basic flow $x_B$ is determined uniquely by the node balances after nonbasic arcs are fixed at bounds.
+Let $G = (V, A)$ be a connected directed network with $n = |V|$ nodes and $m = |A|$ arcs. A basis $B \subset A$ is a spanning tree: it is acyclic and connects all $n$ nodes, so $|B| = n - 1$. The remaining $m - n + 1$ arcs are nonbasic and sit at either their lower bound 0 or their upper bound $u_{ij}$. A basic flow $x_B$ is determined uniquely by the node balances after nonbasic arcs are fixed at bounds.
 
 For a basis $B$, node potentials $\pi_i$ satisfy $\pi_i - \pi_j = c_{ij}$ along each basic arc $(i,j)$ or the equivalent convention $\pi_j - \pi_i = c_{ij}$. The reduced cost of an arc is
 $$\bar c_{ij} = c_{ij} + \pi_i - \pi_j,$$
@@ -22,7 +22,7 @@ The ratio test limits $\theta$ by the first cycle arc whose lower or upper bound
 
 Initialization requires a feasible spanning-tree basis, often found by a phase-one artificial arc method or a known basic feasible flow. Each iteration performs four steps: compute node potentials from the tree, scan nonbasic arcs for a violating reduced cost, select an entering arc, then perform the cycle ratio test to choose the leaving arc and update flows.
 
-Worked example. A connected network has $n = 5$ nodes and $m = 9$ arcs. A spanning-tree basis therefore has $5 - 1 = 4$ tree arcs and $9 - 4 = 5$ nonbasic arcs. Suppose $2$ of the nonbasic arcs are currently fixed at their upper bounds. Then $5 - 2 = 3$ nonbasic arcs remain at lower bounds. For a basis pivot, suppose shifting flow $\theta = 4$ units around the fundamental cycle has entering arc cost $c_{\text{enter}} = 9$ and leaving reverse arc cost $c_{\text{leave}} = 5$. The objective change is
+Worked example. A connected network has $n = 5$ nodes and $m = 9$ arcs. A spanning-tree basis therefore has $5 - 1 = 4$ tree arcs and $9 - 4 = 5$ nonbasic arcs. Suppose 2 of the nonbasic arcs are currently fixed at their upper bounds. Then $5 - 2 = 3$ nonbasic arcs remain at lower bounds. For a basis pivot, suppose shifting flow $\theta = 4$ units around the fundamental cycle has entering arc cost $c_{\text{enter}} = 9$ and leaving reverse arc cost $c_{\text{leave}} = 5$. The objective change is
 $$\Delta = \theta(c_{\text{enter}} - c_{\text{leave}}) = 4(9 - 5) = 16.$$
 Because the pivot was selected as improving, a negative value would indicate a cost decrease, while the positive value here reflects the stated cost orientation.
 

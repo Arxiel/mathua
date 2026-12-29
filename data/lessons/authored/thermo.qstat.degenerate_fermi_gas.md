@@ -4,7 +4,7 @@ Because Pauli exclusion fills every state up to $\varepsilon_F$, a 3D Fermi gas 
 
 ## Ground-state mean energy and degeneracy pressure
 
-Integrating $\varepsilon g(\varepsilon)$ from $0$ to $\varepsilon_F$ for 3D non-relativistic fermions ($g(\varepsilon) \propto \varepsilon^{1/2}$) yields the $T = 0$ internal energy and degeneracy pressure ($P = \frac{2}{3}U/V$):
+Integrating $\varepsilon g(\varepsilon)$ from 0 to $\varepsilon_F$ for 3D non-relativistic fermions ($g(\varepsilon) \propto \varepsilon^{1/2}$) yields the $T = 0$ internal energy and degeneracy pressure ($P = \frac{2}{3}U/V$):
 $$U_0 = \frac{3}{5} N \varepsilon_F, \qquad P_0 = \frac{2}{3}\frac{U_0}{V} = \frac{2}{5} n \varepsilon_F \propto \frac{n^{5/3}}{m}.$$
 
 ## Fermi gas bulk modulus and compressibility
@@ -45,7 +45,7 @@ As $T \to 0$, $C_V = \gamma_{\text{el}} T \to 0$ linearly, satisfying the third 
 
 ### Common mistake
 
-Using the classical formula $U = \frac{3}{2}N k_B T$ for conduction electrons in a metal at $300\text{ K}$ predicts an electronic specific heat nearly $100$ times larger than measured experimentally. Pauli blocking suppresses $C_V$ by $O(T/T_F)$.
+Using the classical formula $U = \frac{3}{2}N k_B T$ for conduction electrons in a metal at $300\text{ K}$ predicts an electronic specific heat nearly 100 times larger than measured experimentally. Pauli blocking suppresses $C_V$ by $O(T/T_F)$.
 
 ## Related concepts
 

@@ -8,7 +8,7 @@ For a single-server queue with general stationary interarrival times and service
 $$W_q \approx \frac{\rho}{1-\rho} \cdot \frac{c_a^2 + c_s^2}{2} \cdot \frac{1}{\mu}.$$
 Equivalently, in terms of mean service time $s = 1/\mu$, $W_q \approx \frac{\rho}{1-\rho} \frac{c_a^2+c_s^2}{2} s$. Mean queue length follows from Little's law:
 $$L_q = \lambda W_q \approx \frac{\rho}{1-\rho} \cdot \frac{c_a^2 + c_s^2}{2} \cdot \frac{\lambda}{\mu} = \rho^2 \frac{c_a^2+c_s^2}{2(1-\rho)}.$$
-For exponential arrivals and service, $c_a^2 = c_s^2 = 1$, so the formula reduces to $W_q = \rho/(\mu(1-\rho)) = \rho/(\mu-\lambda)$, the exact $M/M/1$ waiting time. In heavy traffic with $\rho = 0.9$, the prefactor $\rho/(1-\rho)$ equals $9$.
+For exponential arrivals and service, $c_a^2 = c_s^2 = 1$, so the formula reduces to $W_q = \rho/(\mu(1-\rho)) = \rho/(\mu-\lambda)$, the exact $M/M/1$ waiting time. In heavy traffic with $\rho = 0.9$, the prefactor $\rho/(1-\rho)$ equals 9.
 
 ## Assumptions and derivation
 

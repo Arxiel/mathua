@@ -34,13 +34,13 @@ Pooled safety stock is
 $$SS_{\text{pool}} = 2 \times 20 \times \sqrt{9} = 40 \times 3 = 120 \text{ units}.$$
 The pooling saving is $360 - 120 = 240$ units, matching $z\sigma(k-\sqrt{k}) = 40(9-3) = 240$.
 
-For a coefficient-of-variation example, suppose $k = 4$ sites each have mean $\mu = 100$ and standard deviation $\sigma = 30$. Pooled mean is $400$ and pooled standard deviation is $30\sqrt{4} = 60$, so pooled coefficient of variation is $60/400 = 0.15$ or $15$ percent. The formula gives $100 \times 30/(100\sqrt{4}) = 15$ percent.
+For a coefficient-of-variation example, suppose $k = 4$ sites each have mean $\mu = 100$ and standard deviation $\sigma = 30$. Pooled mean is 400 and pooled standard deviation is $30\sqrt{4} = 60$, so pooled coefficient of variation is $60/400 = 0.15$ or 15 percent. The formula gives $100 \times 30/(100\sqrt{4}) = 15$ percent.
 
 ## Counterexample
 
 Perfect positive correlation destroys pooling benefits. Suppose all $k$ sites experience demand shocks together so $\operatorname{Corr}(D_i,D_j) = 1$. Then pooled variance is $k^2\sigma^2$ and pooled standard deviation is $k\sigma$, equal to the sum of separate standard deviations. Pooled safety stock is $z k\sigma$, identical to separate safety stock, so the square-root saving vanishes.
 
-A second counterexample is pooling safety stock without accounting for increased lead time or transportation cost from a central warehouse to remote sites. Centralization may reduce safety stock by $240$ units yet increase expedited shipping cost or extend effective lead time, raising total cost. Risk pooling reduces inventory risk but is not automatically cost minimizing.
+A second counterexample is pooling safety stock without accounting for increased lead time or transportation cost from a central warehouse to remote sites. Centralization may reduce safety stock by 240 units yet increase expedited shipping cost or extend effective lead time, raising total cost. Risk pooling reduces inventory risk but is not automatically cost minimizing.
 
 ## Common mistakes
 

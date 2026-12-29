@@ -31,11 +31,11 @@ For whole life $Z=v^{K_x+1}$, squaring gives $Z^2=(v^2)^{K_x+1}$. Taking expecta
 
 ## Worked example
 
-Use $p=0.9$ and $i=0.05$. The discount factor is $v=20/21=0.952381$, and the mean is $A_x=qv/(1-pv)=2/3$. For the second moment, $v^2=400/441=0.907029$ and $pv^2=0.816327$, so $1-pv^2=0.183673=9/49$. Thus $\mathrm{E}[Z^2]=(0.1)(0.907029)/(0.183673)=40/81=0.493827$. The variance is $40/81-4/9=4/81=0.049383$. If the face amount is $B=1{,}000$, the variance of the benefit present value is $1{,}000^2(4/81)=49{,}382.72$ and the standard deviation is about $222.22$.
+Use $p=0.9$ and $i=0.05$. The discount factor is $v=20/21=0.952381$, and the mean is $A_x=qv/(1-pv)=2/3$. For the second moment, $v^2=400/441=0.907029$ and $pv^2=0.816327$, so $1-pv^2=0.183673=9/49$. Thus $\mathrm{E}[Z^2]=(0.1)(0.907029)/(0.183673)=40/81=0.493827$. The variance is $40/81-4/9=4/81=0.049383$. If the face amount is $B=1{,}000$, the variance of the benefit present value is $1{,}000^2(4/81)=49{,}382.72$ and the standard deviation is about 222.22.
 
 ## Counterexample
 
-A common misuse is to compute the second moment by squaring the mortality probabilities as well as the discount factor, using $p^2v^2$ in the denominator or $q^2$ in the numerator. That would compute the expectation of a different random variable and gives the wrong variance. For example with $p=0.9$, $i=0.05$, replacing $p v^2$ by $p^2 v^2=0.734694$ gives a second moment of $0.090703/0.265306=0.341875$ instead of $0.493827$. Another failure occurs if the benefit timing depends on interest rates, such as a variable-rate contract; then $Z$ is not simply $Bv^{K+1}$ and the rule of moments with a single deterministic $v$ does not apply.
+A common misuse is to compute the second moment by squaring the mortality probabilities as well as the discount factor, using $p^2v^2$ in the denominator or $q^2$ in the numerator. That would compute the expectation of a different random variable and gives the wrong variance. For example with $p=0.9$, $i=0.05$, replacing $p v^2$ by $p^2 v^2=0.734694$ gives a second moment of $0.090703/0.265306=0.341875$ instead of 0.493827. Another failure occurs if the benefit timing depends on interest rates, such as a variable-rate contract; then $Z$ is not simply $Bv^{K+1}$ and the rule of moments with a single deterministic $v$ does not apply.
 
 ## Common mistake
 

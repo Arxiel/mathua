@@ -30,7 +30,7 @@ Worked example. A one-state discounted MDP has immediate reward $r = 40$, self-l
 $$V = 40 + 0.5 \times 0.8 V = 40 + 0.4V,$$
 so $0.6V = 40$ and $V = 40/0.6 \approx 66.67$.
 
-For a policy-improvement comparison, action A gives reward $15$ and next value $40$, while action B gives reward $10$ and next value $30$, with $\beta = 0.5$. Then
+For a policy-improvement comparison, action A gives reward 15 and next value 40, while action B gives reward 10 and next value 30, with $\beta = 0.5$. Then
 $$Q_A = 15 + 0.5 \times 40 = 35, \qquad Q_B = 10 + 0.5 \times 30 = 25,$$
 so the advantage of A over B is $35 - 25 = 10$ and A is selected.
 

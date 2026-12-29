@@ -20,7 +20,7 @@ Consequently two affine subspaces obtained by different equation lists coincide 
 
 ## Worked example and failure modes
 
-**Worked example.** In $\mathbb{A}^3_{\mathbb{F}_3}$ impose the equations $x+y+z=1$ and $x-y=0$. The coefficient matrix has rows $(1,1,1)$ and $(1,-1,0)$ over $\mathbb{F}_3$. The determinant of the first two columns is $-1-1=-2\equiv1\not\equiv0$, so the rank is $2$. The solution set therefore has dimension $3-2=1$ and contains $3^1=3$ points. Solving gives $y=x$ and $z=1-2x=1+x$ in $\mathbb{F}_3$, so the points are $(0,0,1),(1,1,2),(2,2,0)$.
+**Worked example.** In $\mathbb{A}^3_{\mathbb{F}_3}$ impose the equations $x+y+z=1$ and $x-y=0$. The coefficient matrix has rows $(1,1,1)$ and $(1,-1,0)$ over $\mathbb{F}_3$. The determinant of the first two columns is $-1-1=-2\equiv1\not\equiv0$, so the rank is 2. The solution set therefore has dimension $3-2=1$ and contains $3^1=3$ points. Solving gives $y=x$ and $z=1-2x=1+x$ in $\mathbb{F}_3$, so the points are $(0,0,1),(1,1,2),(2,2,0)$.
 
 **Counterexample.** The equations $x=0$ and $x=1$ in $\mathbb{A}^1_k$ are inconsistent, so their common zero set is empty. The empty set is an affine algebraic set but is not an affine subspace, and its dimension is conventionally minus infinity. One must check consistency before applying the formula $n-\operatorname{rank}(A)$.
 

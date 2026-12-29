@@ -26,7 +26,7 @@ If a finite category has $n$ objects, $k$ endomorphisms at each object and $m$ m
 
 ## Worked example
 
-A discrete category has $5$ objects. The number of full subcategories with exactly $2$ objects is $\binom{5}{2}=10$ and the total number of full subcategories is $2^5=32$. Now let a finite category have $4$ objects, $3$ endomorphisms at each object and $2$ morphisms between each ordered pair of distinct objects. A full subcategory on $2$ objects has $2\cdot 3+2\cdot 1\cdot 2=10$ morphisms.
+A discrete category has 5 objects. The number of full subcategories with exactly 2 objects is $\binom{5}{2}=10$ and the total number of full subcategories is $2^5=32$. Now let a finite category have 4 objects, 3 endomorphisms at each object and 2 morphisms between each ordered pair of distinct objects. A full subcategory on 2 objects has $2\cdot 3+2\cdot 1\cdot 2=10$ morphisms.
 
 ## Counterexample and common mistake
 

@@ -18,13 +18,13 @@ Dividing by $P$ defines convexity, so the second-order Taylor polynomial for $P(
 
 ## Bond convexity and immunization: worked example and boundary cases
 
-For the three-year bond with face value $1000$ dollars, coupon rate $5$ percent and yield $6$ percent, convexity is
+For the three-year bond with face value 1000 dollars, coupon rate 5 percent and yield 6 percent, convexity is
 $$C=\frac{1}{973.27(1.06)^2}\sum_{t=1}^{3} t(t+1)\frac{CF_t}{1.06^t}=10.00.$$
-A $6$ percentage point upward yield shift gives a duration-plus-convexity estimate of
+A 6 percentage point upward yield shift gives a duration-plus-convexity estimate of
 $$\frac{\Delta P}{P}\approx -2.70(0.06)+\frac{1}{2}10.00(0.06)^2,$$
-which is $-14.37$ percent. For immunization, a liability with duration $6$ years can be matched by bonds of durations $3$ and $9$ years only if
+which is $-14.37$ percent. For immunization, a liability with duration 6 years can be matched by bonds of durations 3 and 9 years only if
 $$w_1=\frac{9-6}{9-3}=0.50.$$
-So $50$ percent is placed in the shorter bond and $50$ percent in the longer bond. At the boundary where the liability duration equals $3$ years the solution places $100$ percent in the first bond, and when it equals $9$ years the weight on the first bond is zero.
+So 50 percent is placed in the shorter bond and 50 percent in the longer bond. At the boundary where the liability duration equals 3 years the solution places 100 percent in the first bond, and when it equals 9 years the weight on the first bond is zero.
 
 ## Counterexample and common pitfalls
 

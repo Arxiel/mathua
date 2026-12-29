@@ -16,7 +16,7 @@ Backward induction is a dynamic programming solution of the Bellman equation abo
 
 Consider a one-step tree with $S_0=100$, $u=1.2$, $d=0.9$, $r=5$ percent, and an American put with strike $K=110$. The risk-neutral probability is $q=(1.05-0.9)/(1.2-0.9)=0.5$. The continuation value is
 $$\frac{0.5\max(110-120,0)+0.5\max(110-90,0)}{1.05}=9.52\text{ dollars},$$
-while immediate exercise pays $110-100=10.00$ dollars. Because $10>9.52$, the holder exercises immediately and the American put value is $10.00$ dollars, strictly above its continuation value. If the strike were instead $100$, immediate exercise would pay zero while continuation would be positive, so the option would be held. For an American call with the same tree and $K=100$, immediate exercise pays $0$ at time zero and continuation equals the European call price; the call is never exercised early on a non-dividend-paying stock.
+while immediate exercise pays $110-100=10.00$ dollars. Because $10>9.52$, the holder exercises immediately and the American put value is 10.00 dollars, strictly above its continuation value. If the strike were instead 100, immediate exercise would pay zero while continuation would be positive, so the option would be held. For an American call with the same tree and $K=100$, immediate exercise pays 0 at time zero and continuation equals the European call price; the call is never exercised early on a non-dividend-paying stock.
 
 ## Counterexample and common pitfalls
 

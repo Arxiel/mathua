@@ -39,7 +39,7 @@ Limited fluctuation credibility relies on a normal approximation and can fail ba
 
 ## Common mistake
 
-A common mistake is to write $Z=n/n_F$ instead of $\sqrt{n/n_F}$; that overstates the influence of small samples and contradicts the square-root rate of standard error reduction. Another error is to enter tolerance $k$ as a percentage number such as $5$ rather than as a fraction $0.05$, which inflates $n_F$ by a factor of $10{,}000$. Learners also confuse the two-sided quantile $z=1.96$ for 95 percent confidence with the one-sided $z=1.645$, and they sometimes apply the formula with $Z>1$ instead of capping at full credibility.
+A common mistake is to write $Z=n/n_F$ instead of $\sqrt{n/n_F}$; that overstates the influence of small samples and contradicts the square-root rate of standard error reduction. Another error is to enter tolerance $k$ as a percentage number such as 5 rather than as a fraction 0.05, which inflates $n_F$ by a factor of $10{,}000$. Learners also confuse the two-sided quantile $z=1.96$ for 95 percent confidence with the one-sided $z=1.645$, and they sometimes apply the formula with $Z>1$ instead of capping at full credibility.
 
 ## Related concepts
 

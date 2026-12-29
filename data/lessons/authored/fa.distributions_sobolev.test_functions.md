@@ -4,7 +4,7 @@ Test functions are smooth functions with compact support. They are the probes ag
 
 ## Compactly supported smooth functions and supports
 
-Let $\Omega\subseteq\mathbb{R}^n$ be an open set. The space $C_c^\infty(\Omega)$ consists of functions $\varphi:\Omega\to\mathbb{C}$ that are infinitely differentiable and whose support $\operatorname{supp}\varphi=\overline{\{x:\varphi(x)\ne0\}}$ is a compact subset of $\Omega$. The support is the closure of the nonzero set, not the nonzero set itself. Standard bump functions exist: for $|x|<1$ put $\varphi(x)=\exp(-1/(1-|x|^2))$ and $\varphi(x)=0$ for $|x|\ge1$; then $\varphi\in C_c^\infty(\mathbb{R}^n)$ with support the closed unit ball. The space $C_c^\infty(\Omega)$ is not empty for any nonempty open $\Omega$, because one may rescale and translate a bump function into a small ball inside $\Omega$. A function supported in a compact interval $[a,b]\subset\mathbb{R}$ has support length $b-a$; with $a=6$ and $b=23$ the length is $17$. Products, derivatives and linear combinations of test functions remain in $C_c^\infty(\Omega)$, and the support of a derivative is contained in the support of the original function.
+Let $\Omega\subseteq\mathbb{R}^n$ be an open set. The space $C_c^\infty(\Omega)$ consists of functions $\varphi:\Omega\to\mathbb{C}$ that are infinitely differentiable and whose support $\operatorname{supp}\varphi=\overline{\{x:\varphi(x)\ne0\}}$ is a compact subset of $\Omega$. The support is the closure of the nonzero set, not the nonzero set itself. Standard bump functions exist: for $|x|<1$ put $\varphi(x)=\exp(-1/(1-|x|^2))$ and $\varphi(x)=0$ for $|x|\ge1$; then $\varphi\in C_c^\infty(\mathbb{R}^n)$ with support the closed unit ball. The space $C_c^\infty(\Omega)$ is not empty for any nonempty open $\Omega$, because one may rescale and translate a bump function into a small ball inside $\Omega$. A function supported in a compact interval $[a,b]\subset\mathbb{R}$ has support length $b-a$; with $a=6$ and $b=23$ the length is 17. Products, derivatives and linear combinations of test functions remain in $C_c^\infty(\Omega)$, and the support of a derivative is contained in the support of the original function.
 
 ## Mollifiers and scaling
 
@@ -16,7 +16,7 @@ Then $\eta_\varepsilon\in C_c^\infty(\mathbb{R}^n)$, $\int\eta_\varepsilon=1$ an
 
 ### Proof sketch
 
-The factor $\varepsilon^{-n}$ compensates the change of variables so that the integral remains $1$, while the pointwise height scales by $\varepsilon^{-n}$: if the unscaled peak is $A=1000$ and $\varepsilon=5$ in $\mathbb{R}^3$, the new peak is $1000/5^3=8$.
+The factor $\varepsilon^{-n}$ compensates the change of variables so that the integral remains 1, while the pointwise height scales by $\varepsilon^{-n}$: if the unscaled peak is $A=1000$ and $\varepsilon=5$ in $\mathbb{R}^3$, the new peak is $1000/5^3=8$.
 
 ## Worked example
 
@@ -28,7 +28,7 @@ Test functions can localize integrations and integrate by parts without boundary
 
 ## Counterexample
 
-The characteristic function $\chi_{[0,1]}$ on $\mathbb{R}$ is compactly supported and lies in $L^\infty(\mathbb{R})$, but it is not a test function: it has jump discontinuities at $0$ and $1$ and is not even continuous, let alone infinitely differentiable. In the other direction, a compactly supported real-analytic function on $\mathbb{R}$ is identically zero by the identity theorem, so the smooth compactly supported bump functions of $C_c^\infty$ cannot be replaced by analytic functions. Smoothness without analyticity is exactly what permits nontrivial compact support.
+The characteristic function $\chi_{[0,1]}$ on $\mathbb{R}$ is compactly supported and lies in $L^\infty(\mathbb{R})$, but it is not a test function: it has jump discontinuities at 0 and 1 and is not even continuous, let alone infinitely differentiable. In the other direction, a compactly supported real-analytic function on $\mathbb{R}$ is identically zero by the identity theorem, so the smooth compactly supported bump functions of $C_c^\infty$ cannot be replaced by analytic functions. Smoothness without analyticity is exactly what permits nontrivial compact support.
 
 ### Common mistake
 

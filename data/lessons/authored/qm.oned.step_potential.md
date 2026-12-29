@@ -40,7 +40,7 @@ As $E \gg V_0$, $k_2/k_1 \to 1$ so $R \to 0$ and $T \to 1$ (classical limit). As
 
 ### Common mistake
 
-A classic mistake is setting $T = |t|^2 = 4 k_1^2/(k_1 + k_2)^2$, which exceeds $1$ whenever $k_1 > k_2$ and violates flux conservation. Always multiply $|t|^2$ by $k_2/k_1$ when asymptotic potentials differ.
+A classic mistake is setting $T = |t|^2 = 4 k_1^2/(k_1 + k_2)^2$, which exceeds 1 whenever $k_1 > k_2$ and violates flux conservation. Always multiply $|t|^2$ by $k_2/k_1$ when asymptotic potentials differ.
 
 ## Related concepts
 

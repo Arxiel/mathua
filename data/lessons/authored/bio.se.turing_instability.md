@@ -22,7 +22,7 @@ Set $r=D_v/D_u$ and require $a r-d>2\sqrt{r\Delta}$ for instability. Write $s=\s
 
 ## Worked example
 
-Take $a=2$, $d=3$, $b=4$, $c=2$, $D_u=1$ and $D_v=10$. Then $\Delta=bc-ad=4\cdot 2-2\cdot 3=8-6=2>0$, and $a-d=2-3=-1<0$, so the reaction steady state is stable without diffusion. The Turing margin is $aD_v-dD_u-2\sqrt{D_uD_v\Delta}=2\cdot 10-3\cdot 1-2\sqrt{1\cdot 10\cdot 2}=20-3-2\sqrt{20}\approx 17-8.944=8.056>0$, so diffusion destabilizes at least one mode. The critical ratio is $s_c=(\sqrt{2}+\sqrt{2+2\cdot 3})/2=(\sqrt{2}+\sqrt{8})/2=(1.414+2.828)/2=2.121$, giving $r_c=s_c^2\approx 4.50$. The chosen ratio $D_v/D_u=10$ exceeds $4.50$ and lies in the unstable regime.
+Take $a=2$, $d=3$, $b=4$, $c=2$, $D_u=1$ and $D_v=10$. Then $\Delta=bc-ad=4\cdot 2-2\cdot 3=8-6=2>0$, and $a-d=2-3=-1<0$, so the reaction steady state is stable without diffusion. The Turing margin is $aD_v-dD_u-2\sqrt{D_uD_v\Delta}=2\cdot 10-3\cdot 1-2\sqrt{1\cdot 10\cdot 2}=20-3-2\sqrt{20}\approx 17-8.944=8.056>0$, so diffusion destabilizes at least one mode. The critical ratio is $s_c=(\sqrt{2}+\sqrt{2+2\cdot 3})/2=(\sqrt{2}+\sqrt{8})/2=(1.414+2.828)/2=2.121$, giving $r_c=s_c^2\approx 4.50$. The chosen ratio $D_v/D_u=10$ exceeds 4.50 and lies in the unstable regime.
 
 ## Counterexample and limitations
 

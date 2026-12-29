@@ -18,15 +18,15 @@ This proves the security market line. Beta is also the slope of the regression o
 
 ## Capital asset pricing model and beta: worked example and boundary cases
 
-Suppose the risk-free rate is $3$ percent, the expected market return is $9$ percent and an asset has beta $1.2$. CAPM gives
+Suppose the risk-free rate is 3 percent, the expected market return is 9 percent and an asset has beta 1.2. CAPM gives
 $$E[R_i]=3+1.2(9-3)=10.20\text{ percent}.$$
-If the asset actually returned $11.5$ percent over the period, its Jensen alpha is
+If the asset actually returned 11.5 percent over the period, its Jensen alpha is
 $$\alpha=11.5-10.20=1.30\text{ percent}.$$
-The positive alpha indicates that the realized return exceeded the compensation required for its systematic risk. As a second check, an asset with covariance $0.03$ with the market and market variance $0.05$ has beta $0.60$; a zero-beta asset has required return equal to the risk-free rate regardless of its total volatility.
+The positive alpha indicates that the realized return exceeded the compensation required for its systematic risk. As a second check, an asset with covariance 0.03 with the market and market variance 0.05 has beta 0.60; a zero-beta asset has required return equal to the risk-free rate regardless of its total volatility.
 
 ## Counterexample and common pitfalls
 
-The statement that a high-volatility stock must have a high expected return under CAPM is false. Beta measures systematic risk, not total risk. Take a stock with annual volatility $60$ percent but zero covariance with the market because its movements are driven entirely by idiosyncratic news. Its beta is zero, so CAPM assigns expected return equal to the risk-free rate even though its total volatility is very high. A mean-variance investor can diversify away the idiosyncratic component, so the market does not pay a premium for it. The example respects positive market variance and shows why total volatility and beta are distinct.
+The statement that a high-volatility stock must have a high expected return under CAPM is false. Beta measures systematic risk, not total risk. Take a stock with annual volatility 60 percent but zero covariance with the market because its movements are driven entirely by idiosyncratic news. Its beta is zero, so CAPM assigns expected return equal to the risk-free rate even though its total volatility is very high. A mean-variance investor can diversify away the idiosyncratic component, so the market does not pay a premium for it. The example respects positive market variance and shows why total volatility and beta are distinct.
 
 ### Common mistake
 

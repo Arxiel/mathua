@@ -16,7 +16,7 @@ Upsampling by $L$ inserts zeros between original samples and raises the sample r
 
 ## Polyphase implementation cost
 
-In polyphase decimation the $N$ filter taps are partitioned by index modulo $M$ into $M$ shorter branch filters of length $N/M$. Because only one input sample per output is shifted into each branch in turn, each output requires only $N/M$ multiplications instead of $N$. For example a length-$48$ filter with decimation factor $6$ uses eight multiplications per output sample. Polyphase decomposition does not change the input-output transfer function; it changes the order of filtering and downsampling using noble identities.
+In polyphase decimation the $N$ filter taps are partitioned by index modulo $M$ into $M$ shorter branch filters of length $N/M$. Because only one input sample per output is shifted into each branch in turn, each output requires only $N/M$ multiplications instead of $N$. For example a length-48 filter with decimation factor 6 uses eight multiplications per output sample. Polyphase decomposition does not change the input-output transfer function; it changes the order of filtering and downsampling using noble identities.
 
 ## Derivation
 
@@ -24,11 +24,11 @@ Downsampling keeps the subsequence at multiples of $M$, which stretches its DTFT
 
 ## Worked example
 
-A signal sampled at $2400$ Hz decimated by $M=6$ has output rate $2400/6=400$ Hz. A $400$ Hz signal upsampled by $L=5$ has output rate $400\times5=2000$ Hz. A length-$48$ FIR filter implemented as a polyphase decimator with $M=6$ uses $48/6=8$ multiplications per output sample.
+A signal sampled at 2400 Hz decimated by $M=6$ has output rate $2400/6=400$ Hz. A 400 Hz signal upsampled by $L=5$ has output rate $400\times5=2000$ Hz. A length-48 FIR filter implemented as a polyphase decimator with $M=6$ uses $48/6=8$ multiplications per output sample.
 
 ## Counterexample
 
-Suppose a $600$ Hz tone is sampled at $1000$ Hz and then downsampled by keeping every second sample without an anti-aliasing filter. The new rate is $500$ Hz with Nyquist frequency $250$ Hz, and the kept samples obey $\cos(2\pi\cdot600\cdot2n/1000)=\cos(2\pi\cdot1.2n)=\cos(2\pi\cdot0.2n)$, which looks like a $100$ Hz tone. The original $600$ Hz content aliases to a fictitious low frequency because the anti-aliasing filter was omitted.
+Suppose a 600 Hz tone is sampled at 1000 Hz and then downsampled by keeping every second sample without an anti-aliasing filter. The new rate is 500 Hz with Nyquist frequency 250 Hz, and the kept samples obey $\cos(2\pi\cdot600\cdot2n/1000)=\cos(2\pi\cdot1.2n)=\cos(2\pi\cdot0.2n)$, which looks like a 100 Hz tone. The original 600 Hz content aliases to a fictitious low frequency because the anti-aliasing filter was omitted.
 
 ### Common mistake
 

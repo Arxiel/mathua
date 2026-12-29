@@ -14,11 +14,11 @@ A Riemannian manifold $(M,g)$ is metrically complete if every Cauchy sequence in
 
 ## Worked example
 
-On a round sphere of radius $R$ completeness follows from compactness, and every geodesic extends indefinitely. A full great circle has length $2\pi R$, so at $R=3$ the period is $6\pi$. In the punctured Euclidean plane $\mathbb R^2\setminus\{0\}$, the sequence $(1/n,0)$ is Cauchy because its pairwise distances tend to zero, but it has no limit in the punctured plane, so the space is incomplete. The radial geodesic at distance $2$ from the origin cannot reach the missing origin even though its remaining radial length would be $2$.
+On a round sphere of radius $R$ completeness follows from compactness, and every geodesic extends indefinitely. A full great circle has length $2\pi R$, so at $R=3$ the period is $6\pi$. In the punctured Euclidean plane $\mathbb R^2\setminus\{0\}$, the sequence $(1/n,0)$ is Cauchy because its pairwise distances tend to zero, but it has no limit in the punctured plane, so the space is incomplete. The radial geodesic at distance 2 from the origin cannot reach the missing origin even though its remaining radial length would be 2.
 
 ## Counterexample
 
-The open interval $(0,1)$ with the usual metric is bounded and every geodesic of the form $\gamma(t)=t$ stays inside only for limited time, while the sequence $1/n$ is Cauchy with limit $0$ outside the space. Thus boundedness does not imply completeness. The punctured plane also shows that completeness can fail from removing a single point.
+The open interval $(0,1)$ with the usual metric is bounded and every geodesic of the form $\gamma(t)=t$ stays inside only for limited time, while the sequence $1/n$ is Cauchy with limit 0 outside the space. Thus boundedness does not imply completeness. The punctured plane also shows that completeness can fail from removing a single point.
 
 ## Common misconceptions
 

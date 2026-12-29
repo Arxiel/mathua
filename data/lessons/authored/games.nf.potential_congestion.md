@@ -12,7 +12,7 @@ where $k_r(s)$ is the number of users of resource $r$ in profile $s$. A player c
 
 On a resource with latency $a m$ used by $k$ players, each player pays $ak$ and the total social cost is $k\cdot ak=ak^2$. With two resources the total latency cost is
 $$\text{SC}=a k_1^2+b k_2^2.$$
-For example if resource 1 has $k_1=2$ users with slope $3$ and resource 2 has $k_2=4$ users with slope $1$, total cost is $3(2^2)+1(4^2)=12+16=28$. A pure Nash equilibrium of the congestion game is a profile in which no player can lower its own cost by unilaterally changing resources.
+For example if resource 1 has $k_1=2$ users with slope 3 and resource 2 has $k_2=4$ users with slope 1, total cost is $3(2^2)+1(4^2)=12+16=28$. A pure Nash equilibrium of the congestion game is a profile in which no player can lower its own cost by unilaterally changing resources.
 
 ## Rosenthal's potential value
 
@@ -34,7 +34,7 @@ For linear latencies $c_r(m)=a_r m$ this gives the closed form $\Phi=\sum_r a_r 
 
 ## Worked example
 
-Two resources have latencies $4m$ and $m$, meaning $a=4$ and $b=1$. Suppose resource 1 currently has $k_1=3$ users and resource 2 has $k_2=1$ user. A player on resource 1 pays $4(3)=12$ and considers moving to resource 2, where joining makes $2$ users and the cost becomes $1(2)=2$, a change of $2-12=-10$. The total social cost before the move is $4(9)+1(1)=37$; the potential is $4(3)(4)/2+1(1)(2)/2=24+1=25$. After the move the social cost becomes $4(2^2)+1(2^2)=16+4=20$ and the potential becomes $4(2)(3)/2+1(2)(3)/2=12+3=15$, a potential decrease of $10$ that matches the mover's cost decrease.
+Two resources have latencies $4m$ and $m$, meaning $a=4$ and $b=1$. Suppose resource 1 currently has $k_1=3$ users and resource 2 has $k_2=1$ user. A player on resource 1 pays $4(3)=12$ and considers moving to resource 2, where joining makes 2 users and the cost becomes $1(2)=2$, a change of $2-12=-10$. The total social cost before the move is $4(9)+1(1)=37$; the potential is $4(3)(4)/2+1(1)(2)/2=24+1=25$. After the move the social cost becomes $4(2^2)+1(2^2)=16+4=20$ and the potential becomes $4(2)(3)/2+1(2)(3)/2=12+3=15$, a potential decrease of 10 that matches the mover's cost decrease.
 
 ## Counterexample
 

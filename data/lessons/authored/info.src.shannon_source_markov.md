@@ -28,13 +28,13 @@ Dividing by $n$ and letting $n\to\infty$ gives the entropy rate $H(X_2\mid X_1)=
 
 ## Worked example
 
-Take a stationary binary Markov source that flips with probability $a=1/4$ from state $0$ and with probability $b=1/2$ from state $1$. Stationarity gives $\pi_0=b/(a+b)=2/3$ and $\pi_1=1/3$. Its entropy rate is
+Take a stationary binary Markov source that flips with probability $a=1/4$ from state 0 and with probability $b=1/2$ from state 1. Stationarity gives $\pi_0=b/(a+b)=2/3$ and $\pi_1=1/3$. Its entropy rate is
 $$H(\mathcal X)=\tfrac23 h_2(1/4)+\tfrac13 h_2(1/2)=\tfrac23(0.811278)+\tfrac13(1)=0.874185\text{ bits per symbol}.$$
-The first-symbol entropy is $H(\pi)=h_2(1/3)=0.918296$ bits, so a block of $n=10$ symbols has entropy $0.918296+9(0.874185)=8.785961$ bits. For a transition table with counts $4,2,1,1$ out of $8$ the joint entropy is $1.75$ bits, the marginal entropy is $h_2(1/4)=0.811278$ bits and the conditional entropy is $0.938722$ bits.
+The first-symbol entropy is $H(\pi)=h_2(1/3)=0.918296$ bits, so a block of $n=10$ symbols has entropy $0.918296+9(0.874185)=8.785961$ bits. For a transition table with counts 4,2,1,1 out of 8 the joint entropy is 1.75 bits, the marginal entropy is $h_2(1/4)=0.811278$ bits and the conditional entropy is 0.938722 bits.
 
 ## Counterexample
 
-Stationarity matters. Consider a mixture process that selects either the all-zero sequence or the all-one sequence with probability $1/2$ each. The marginal of every single symbol is uniform with entropy $1$ bit, yet the conditional entropy rate is zero because the next symbol is determined by the past. This process is not ergodic and no stationary transition matrix with positive mixing captures it; quoting $H(X_1)=1$ bit per symbol as the compression rate overstates the rate by one full bit.
+Stationarity matters. Consider a mixture process that selects either the all-zero sequence or the all-one sequence with probability $1/2$ each. The marginal of every single symbol is uniform with entropy 1 bit, yet the conditional entropy rate is zero because the next symbol is determined by the past. This process is not ergodic and no stationary transition matrix with positive mixing captures it; quoting $H(X_1)=1$ bit per symbol as the compression rate overstates the rate by one full bit.
 
 ### Common mistake
 

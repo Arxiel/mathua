@@ -4,7 +4,7 @@ An elliptic curve is a smooth projective curve of genus one together with a chos
 
 ## Definitions and hypotheses
 
-Let $k$ be an algebraically closed field of characteristic not equal to $2$ or $3$. An elliptic curve over $k$ is a smooth projective curve $E$ of genus one equipped with a rational point $O\in E$ as origin. In Weierstrass form it is the smooth projective closure of
+Let $k$ be an algebraically closed field of characteristic not equal to 2 or 3. An elliptic curve over $k$ is a smooth projective curve $E$ of genus one equipped with a rational point $O\in E$ as origin. In Weierstrass form it is the smooth projective closure of
 $$y^2=x^3+ax+b,\qquad a,b\in k,\quad \Delta=-16(4a^3+27b^2)\neq0,$$
 with $O=[0:1:0]$ the point at infinity.
 
@@ -12,7 +12,7 @@ with $O=[0:1:0]$ the point at infinity.
 
 ## Theorem and proof
 
-**Theorem.** Let $E$ be an elliptic curve over an algebraically closed field $k$ of characteristic not equal to $2$ or $3$ (and for torsion statements, characteristic zero or prime to $n$). Then:
+**Theorem.** Let $E$ be an elliptic curve over an algebraically closed field $k$ of characteristic not equal to 2 or 3 (and for torsion statements, characteristic zero or prime to $n$). Then:
 1. The map $P\mapsto [P]-[O]$ identifies $E(k)$ bijectively with $\operatorname{Pic}^0(E)$, so the chord-tangent rule makes $E(k)$ an abelian group.
 2. For every integer $n\ge1$ the $n$-torsion subgroup satisfies $E[n]\cong(\mathbb{Z}/n\mathbb{Z})^2$, so it has $n^2$ points over $k$.
 3. The canonical divisor of $E$ is principal, and a nonzero holomorphic differential $\omega$ on $E$ satisfies $\operatorname{div}(\omega)=0$.

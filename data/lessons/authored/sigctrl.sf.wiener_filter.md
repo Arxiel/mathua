@@ -28,7 +28,7 @@ Suppose at a frequency $S_{ss}=60$ and $S_{nn}=20$ in compatible units. The opti
 
 ## Counterexample
 
-Using $H=S_{ss}/S_{nn}$ or $H=1/(1+S_{nn}/S_{ss})$ is not equivalent to the Wiener ratio. At equal densities $S_{ss}=S_{nn}=1$, the correct gain is $1/2$ with residual error $1/2$. Choosing $H=S_{ss}/S_{nn}=1$ passes the noise unchanged and gives error $1$, while choosing $H=1/(1+1)=1/2$ happens to agree here but fails at other ratios because it is the complement of the correct expression. Testing unequal densities exposes the error.
+Using $H=S_{ss}/S_{nn}$ or $H=1/(1+S_{nn}/S_{ss})$ is not equivalent to the Wiener ratio. At equal densities $S_{ss}=S_{nn}=1$, the correct gain is $1/2$ with residual error $1/2$. Choosing $H=S_{ss}/S_{nn}=1$ passes the noise unchanged and gives error 1, while choosing $H=1/(1+1)=1/2$ happens to agree here but fails at other ratios because it is the complement of the correct expression. Testing unequal densities exposes the error.
 
 ### Common mistake
 

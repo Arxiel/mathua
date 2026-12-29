@@ -41,7 +41,7 @@ Checking the critical compressibility factor gives $Z_c = (6.25 \times 10^6)(1.2
 
 ## Limiting cases and validity
 
-For $T > T_c$ ($T_r > 1$), $(\partial P/\partial v)_T < 0$ everywhere and no phase separation occurs at any pressure. As $T \to T_c^-$, the coexistence density difference vanishes as $(T_c - T)^{\beta}$ with mean-field exponent $\beta = 1/2$, whereas real three-dimensional fluids exhibit $\beta \approx 0.326$ and $Z_c \approx 0.27$ to $0.30$ due to long-wavelength critical fluctuations ignored by mean-field theory.
+For $T > T_c$ ($T_r > 1$), $(\partial P/\partial v)_T < 0$ everywhere and no phase separation occurs at any pressure. As $T \to T_c^-$, the coexistence density difference vanishes as $(T_c - T)^{\beta}$ with mean-field exponent $\beta = 1/2$, whereas real three-dimensional fluids exhibit $\beta \approx 0.326$ and $Z_c \approx 0.27$ to 0.30 due to long-wavelength critical fluctuations ignored by mean-field theory.
 
 ### Common mistake
 

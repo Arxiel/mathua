@@ -18,11 +18,11 @@ In particular any two projective lines in $\mathbb{P}^2_k$ meet, while in $\math
 
 **Proof sketch.** The intersection $\mathbb{P}(W_1)\cap\mathbb{P}(W_2)=\mathbb{P}(W_1\cap W_2)$ when $W_1\cap W_2\neq\{0\}$. By the dimension formula for vector subspaces,
 $$\dim(W_1\cap W_2)=\dim W_1+\dim W_2-\dim(W_1+W_2)\ge (r+1)+(s+1)-(n+1)=r+s+1-n.$$
-Subtracting one for projectivization gives $\dim\mathbb{P}(W_1\cap W_2)\ge r+s-n$. When $r=s=1$ and $n=2$ the lower bound is $0$, so the intersection cannot be empty. The finite-field point count repeats the vector-space count from projective space inside dimension $r$. This derivation shows the extra plus one that distinguishes projective incidence from affine incidence of vector subspaces.
+Subtracting one for projectivization gives $\dim\mathbb{P}(W_1\cap W_2)\ge r+s-n$. When $r=s=1$ and $n=2$ the lower bound is 0, so the intersection cannot be empty. The finite-field point count repeats the vector-space count from projective space inside dimension $r$. This derivation shows the extra plus one that distinguishes projective incidence from affine incidence of vector subspaces.
 
 ## Worked example and failure modes
 
-**Worked example.** In $\mathbb{P}^2_k$ the two lines $L_1=V(x_0)$ and $L_2=V(x_1)$ are defined by homogeneous linear equations of rank one each. Their intersection requires $x_0=x_1=0$, so it is the single point $[0:0:1]$ of dimension $0$. Over $\mathbb{F}_3$ the line $L_1=V(x_0)$ has projective dimension $1$, hence $(3^2-1)/(3-1)=4$ points, namely $[0:1:0],[0:0:1],[0:1:1],[0:1:2]$.
+**Worked example.** In $\mathbb{P}^2_k$ the two lines $L_1=V(x_0)$ and $L_2=V(x_1)$ are defined by homogeneous linear equations of rank one each. Their intersection requires $x_0=x_1=0$, so it is the single point $[0:0:1]$ of dimension 0. Over $\mathbb{F}_3$ the line $L_1=V(x_0)$ has projective dimension 1, hence $(3^2-1)/(3-1)=4$ points, namely $[0:1:0],[0:0:1],[0:1:1],[0:1:2]$.
 
 **Counterexample.** The claim that any two projective subspaces of positive dimension meet fails in $\mathbb{P}^3_k$. Let $L_1=V(x_0,x_1)$ and $L_2=V(x_2,x_3)$. A point in the intersection would have all four coordinates zero, which is not a projective point, so $L_1\cap L_2=\emptyset$. Here the dimension inequality gives $1+1-3=-1$, which permits emptiness and does not require a point.
 

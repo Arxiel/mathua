@@ -18,15 +18,15 @@ For an investment, accepting a project when $NPV>0$ is equivalent to earning mor
 
 ## Present value and annuities: worked example and boundary cases
 
-A project costs $1200$ dollars today and pays $500$ dollars after one year and $700$ dollars after two years at a discount rate of $5$ percent. The present value of the inflows is
+A project costs 1200 dollars today and pays 500 dollars after one year and 700 dollars after two years at a discount rate of 5 percent. The present value of the inflows is
 $$PV=\frac{500}{1.05}+\frac{700}{1.05^2}=1111.11\text{ dollars},$$
-so the net present value is $NPV=1111.11-1200=-88.89$ dollars, and the project destroys value at a $5$ percent hurdle rate. As a second check, an ordinary annuity paying $200$ dollars for $5$ years at $4$ percent has
+so the net present value is $NPV=1111.11-1200=-88.89$ dollars, and the project destroys value at a 5 percent hurdle rate. As a second check, an ordinary annuity paying 200 dollars for 5 years at 4 percent has
 $$PV_{\text{ann}}=200\frac{1-1.04^{-5}}{0.04}=890.36\text{ dollars}.$$
-When the rate is $0$, the annuity value collapses to $5\times 200=1000$ dollars; as $n\to\infty$ with $r>0$ it approaches $200/0.04=5000$ dollars.
+When the rate is 0, the annuity value collapses to $5\times 200=1000$ dollars; as $n\to\infty$ with $r>0$ it approaches $200/0.04=5000$ dollars.
 
 ## Counterexample and common pitfalls
 
-The claim that a positive undiscounted surplus guarantees a positive net present value is false. Consider an investment costing $1000$ dollars today that returns $1050$ dollars in one year, evaluated at a $10$ percent discount rate. The undiscounted surplus is $+50$ dollars, but the present value of the inflow is $1050/1.10\approx 954.55$ dollars, so $NPV\approx -45.45$ dollars. The example satisfies every condition of the NPV formula and shows that the timing of cash flows changes the decision.
+The claim that a positive undiscounted surplus guarantees a positive net present value is false. Consider an investment costing 1000 dollars today that returns 1050 dollars in one year, evaluated at a 10 percent discount rate. The undiscounted surplus is $+50$ dollars, but the present value of the inflow is $1050/1.10\approx 954.55$ dollars, so $NPV\approx -45.45$ dollars. The example satisfies every condition of the NPV formula and shows that the timing of cash flows changes the decision.
 
 ### Common mistake
 

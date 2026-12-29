@@ -28,7 +28,7 @@ and parity checks: $C-P=10.45-5.57=4.88\approx S-Ke^{-rT}=100-95.12=4.88$. At th
 
 ## Counterexample and common pitfalls
 
-The claim that the Black-Scholes European put formula also gives the price of an American put is false. Consider a deep in-the-money American put with $K=110$, $S=100$, $r=5$ percent and small volatility. Immediate exercise pays $10$ dollars whereas waiting discounts the strike payment and exposes the holder to the stock recovering; in a one-step comparison the American value can be strictly above the European value. Since the closed-form formula assumes European exercise and no early stopping, it can understate the American put. The example satisfies the European formula's own hypotheses while violating the European exercise restriction, which is exactly the hypothesis that fails for the American option.
+The claim that the Black-Scholes European put formula also gives the price of an American put is false. Consider a deep in-the-money American put with $K=110$, $S=100$, $r=5$ percent and small volatility. Immediate exercise pays 10 dollars whereas waiting discounts the strike payment and exposes the holder to the stock recovering; in a one-step comparison the American value can be strictly above the European value. Since the closed-form formula assumes European exercise and no early stopping, it can understate the American put. The example satisfies the European formula's own hypotheses while violating the European exercise restriction, which is exactly the hypothesis that fails for the American option.
 
 ### Common mistake
 

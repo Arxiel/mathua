@@ -31,7 +31,7 @@ Consider the linear estimator $Z\bar X_i+(1-Z)\mu$ for risk $i$ with exposure $m
 
 ## Worked example
 
-Take exposure $m=6$, structural parameter $k=4$, observed mean $\bar X=1{,}500$ and collective mean $\mu=1{,}000$. The credibility factor is $Z=6/(6+4)=0.6$, and the estimate is $0.6(1{,}500)+0.4(1{,}000)=900+400=1{,}300$. With exposure $m=4$ and $k=6$, $Z=4/(4+6)=0.4$. For two groups with exposures $m_1=4$ and $m_2=6$ and $k=5$, the combined exposure is $10$ and the combined factor is $10/(10+5)=10/15=0.666667$. If $k$ is computed from $\mathrm{EPV}=300$ and $\mathrm{VHM}=150$, then $k=2$, and with $m=6$ the factor is $6/8=0.75$.
+Take exposure $m=6$, structural parameter $k=4$, observed mean $\bar X=1{,}500$ and collective mean $\mu=1{,}000$. The credibility factor is $Z=6/(6+4)=0.6$, and the estimate is $0.6(1{,}500)+0.4(1{,}000)=900+400=1{,}300$. With exposure $m=4$ and $k=6$, $Z=4/(4+6)=0.4$. For two groups with exposures $m_1=4$ and $m_2=6$ and $k=5$, the combined exposure is 10 and the combined factor is $10/(10+5)=10/15=0.666667$. If $k$ is computed from $\mathrm{EPV}=300$ and $\mathrm{VHM}=150$, then $k=2$, and with $m=6$ the factor is $6/8=0.75$.
 
 ## Counterexample
 

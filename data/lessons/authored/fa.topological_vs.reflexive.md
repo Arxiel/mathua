@@ -20,7 +20,7 @@ The Riesz representation theorem identifies $H^*$ with $H$ via $f_y(x)=\langle x
 
 For $y=(-64,-120)$ written as $8(-8,-15)$ the norm is $8\sqrt{64+225}=8\cdot17=136$.
 
-For the space $\mathbb{R}^2$ with the $\ell^1$ norm, the dual norm of $f(x,y)=ax+by$ is the $\ell^\infty$ norm $\max(|a|,|b|)$ because the extreme points of the $\ell^1$ unit ball are $(\pm1,0)$ and $(0,\pm1)$. With $a=10$ and $b=-4$ the dual norm is $10$. More generally $\ell^p$ is reflexive for $1<p<\infty$ because its dual is $\ell^q$ with $q=p/(p-1)$, whose dual is again $\ell^p$ under the canonical pairing.
+For the space $\mathbb{R}^2$ with the $\ell^1$ norm, the dual norm of $f(x,y)=ax+by$ is the $\ell^\infty$ norm $\max(|a|,|b|)$ because the extreme points of the $\ell^1$ unit ball are $(\pm1,0)$ and $(0,\pm1)$. With $a=10$ and $b=-4$ the dual norm is 10. More generally $\ell^p$ is reflexive for $1<p<\infty$ because its dual is $\ell^q$ with $q=p/(p-1)$, whose dual is again $\ell^p$ under the canonical pairing.
 
 ## Reflexivity, weak compactness and finite-dimensional checks
 

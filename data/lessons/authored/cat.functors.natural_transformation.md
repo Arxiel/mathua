@@ -26,11 +26,11 @@ Let $D$ be the discrete category on $n$ objects and $C$ the thin category of a c
 
 ## Worked example
 
-On the discrete category with $3$ objects, suppose $F$ assigns a $2$-element set to each object and $G$ assigns a $4$-element set to each object. A component at one object is a function from a $2$-element set to a $4$-element set, with $4^2=16$ choices. Independence gives $16^3=4096$ natural transformations. Let $D$ be discrete on $4$ objects and $C$ a chain with $3$ elements. The number of ordered pairs of functors admitting a natural transformation is $(3\cdot4/2)^4=6^4=1296$.
+On the discrete category with 3 objects, suppose $F$ assigns a 2-element set to each object and $G$ assigns a 4-element set to each object. A component at one object is a function from a 2-element set to a 4-element set, with $4^2=16$ choices. Independence gives $16^3=4096$ natural transformations. Let $D$ be discrete on 4 objects and $C$ a chain with 3 elements. The number of ordered pairs of functors admitting a natural transformation is $(3\cdot4/2)^4=6^4=1296$.
 
 ## Counterexample and common mistake
 
-The naturality square is not automatic. Let $F=G$ be the identity functor on $\mathbf{Set}$ and define $\alpha_X:X\to X$ to be the identity for every set $X$ except $X=\{0,1\}$, where $\alpha_X$ swaps $0$ and $1$. For the function $f:\{*\}\to\{0,1\}$ with $f(*)=0$, naturality requires $\alpha_{\{0,1\}}(f(*))=f(\alpha_{\{*\}}(*))$, which says $1=0$. Thus this family of components is not a natural transformation.
+The naturality square is not automatic. Let $F=G$ be the identity functor on $\mathbf{Set}$ and define $\alpha_X:X\to X$ to be the identity for every set $X$ except $X=\{0,1\}$, where $\alpha_X$ swaps 0 and 1. For the function $f:\{*\}\to\{0,1\}$ with $f(*)=0$, naturality requires $\alpha_{\{0,1\}}(f(*))=f(\alpha_{\{*\}}(*))$, which says $1=0$. Thus this family of components is not a natural transformation.
 
 ### Common mistake
 

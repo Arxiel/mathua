@@ -31,11 +31,11 @@ By definition, $K_x=k$ exactly when the life survives $k$ complete years and the
 
 ## Worked example
 
-Let annual survival be constant at $p=0.90$ for a life aged $50$. The probability that $K_{50}=3$ is $p^3(1-p)=0.9^3(0.1)=0.0729$. The curtate life expectancy is $e_{50}=0.9/0.1=9.0$ years, while the complete expectation under the same exponential-like geometric approximation would be larger by roughly half a year. The temporary curtate expectation over $10$ years is $e_{50:\overline{10}|}=0.9(1-0.9^{10})/0.1=0.9(1-0.3486784401)/0.1=5.861894$ years. The variance is $\mathrm{Var}(K_{50})=0.9/(0.1)^2=90$, so the standard deviation is about $9.49$ years.
+Let annual survival be constant at $p=0.90$ for a life aged 50. The probability that $K_{50}=3$ is $p^3(1-p)=0.9^3(0.1)=0.0729$. The curtate life expectancy is $e_{50}=0.9/0.1=9.0$ years, while the complete expectation under the same exponential-like geometric approximation would be larger by roughly half a year. The temporary curtate expectation over 10 years is $e_{50:\overline{10}|}=0.9(1-0.9^{10})/0.1=0.9(1-0.3486784401)/0.1=5.861894$ years. The variance is $\mathrm{Var}(K_{50})=0.9/(0.1)^2=90$, so the standard deviation is about 9.49 years.
 
 ## Counterexample
 
-The geometric formulas fail when annual survival varies with age. Suppose a life aged $60$ has survival $0.99$ in the first year and $0.50$ in the second, with death certain by the third. Then the true probabilities are $\Pr(K=0)=0.01$, $\Pr(K=1)=0.99(0.01)=0.0099$ and $\Pr(K=2)=0.99(0.50)=0.495$, so the mean is $0.0099+0.99=0.9999$ years. Using a geometric model fitted to the first-year survival $p=0.99$ would give mean $99$ years, a gross overstatement because it ignores the sharp rise in second-year mortality. Another edge case is $p=1$, where $K_x$ has infinite mean and the formula $p/(1-p)$ divides by zero.
+The geometric formulas fail when annual survival varies with age. Suppose a life aged 60 has survival 0.99 in the first year and 0.50 in the second, with death certain by the third. Then the true probabilities are $\Pr(K=0)=0.01$, $\Pr(K=1)=0.99(0.01)=0.0099$ and $\Pr(K=2)=0.99(0.50)=0.495$, so the mean is $0.0099+0.99=0.9999$ years. Using a geometric model fitted to the first-year survival $p=0.99$ would give mean 99 years, a gross overstatement because it ignores the sharp rise in second-year mortality. Another edge case is $p=1$, where $K_x$ has infinite mean and the formula $p/(1-p)$ divides by zero.
 
 ## Common mistake
 

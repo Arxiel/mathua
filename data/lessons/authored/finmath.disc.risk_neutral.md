@@ -18,9 +18,9 @@ The martingale condition for the stock gives one linear equation in the unknown 
 
 ## Risk-neutral probability and martingale pricing: worked example and boundary cases
 
-Take a stock at $S_0=100$ with one-step up price $120$, down price $90$ and risk-free rate $5$ percent. The risk-neutral probability is
+Take a stock at $S_0=100$ with one-step up price 120, down price 90 and risk-free rate 5 percent. The risk-neutral probability is
 $$q=\frac{100(1.05)-90}{120-90}=\frac{15}{30}=0.5.$$
-A call with strike $100$ has payoffs $20$ and $0$, so its risk-neutral price is
+A call with strike 100 has payoffs 20 and 0, so its risk-neutral price is
 $$C_0=\frac{0.5(20)+0.5(0)}{1.05}=9.52\text{ dollars}.$$
 A digital claim paying one dollar in the up state costs $0.5/1.05=0.4762$ dollars. As a consistency check, the risk-neutral expected stock price is
 $$\mathbb{E}^{\mathbb{Q}}[S_1]=0.5(120)+0.5(90)=105.00\text{ dollars}=100(1.05),$$
@@ -28,7 +28,7 @@ so the discounted stock price is a martingale. At the boundary where the stock p
 
 ## Counterexample and common pitfalls
 
-The claim that risk-neutral probabilities are the true probabilities of future stock moves is false. Suppose the physical up probability is $0.7$ while the risk-neutral up probability is $0.5$. The physical expected stock price is
+The claim that risk-neutral probabilities are the true probabilities of future stock moves is false. Suppose the physical up probability is 0.7 while the risk-neutral up probability is 0.5. The physical expected stock price is
 $$\mathbb{E}^{\mathbb{P}}[S_1]=0.7(120)+0.3(90)=111.00\text{ dollars},$$
 which corresponds to a 11 percent physical expected return rather than the 5 percent risk-free rate. Risk-neutral pricing replaces $\mathbb{P}$ by $\mathbb{Q}$ and discounts at the risk-free rate, so the two measures answer different questions and both are consistent with the same stock states.
 

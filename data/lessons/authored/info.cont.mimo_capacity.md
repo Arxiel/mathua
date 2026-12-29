@@ -30,7 +30,7 @@ Take a rank-one MIMO channel with channel gain $g=4$, transmit power $P=2$ and n
 $$C=\tfrac12\log_2\left(1+\frac{gP}{N}\right)=\tfrac12\log_2(1+8)=\tfrac12\log_2 9=1.584963\text{ bits per use}.$$
 Now take $r=2$ equal eigenmodes each with gain $\lambda=2$, total power $P=4$ and noise $N=1$. Equal power split gives $P_1=P_2=2$ and capacity
 $$C=2\cdot\tfrac12\log_2\left(1+\frac{2\cdot2}{1}\right)=\log_2 5=2.321928\text{ bits per use}.$$
-A $4\times4$ antenna array with uncorrelated equal gains of rank $4$ has at most four parallel spatial streams because $\min(4,4)=4$.
+A $4\times4$ antenna array with uncorrelated equal gains of rank 4 has at most four parallel spatial streams because $\min(4,4)=4$.
 
 ## Counterexample
 

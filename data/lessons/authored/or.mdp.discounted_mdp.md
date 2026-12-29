@@ -30,11 +30,11 @@ Two major exact methods solve discounted MDPs: value iteration repeatedly applie
 Worked example. A stationary policy alternates between reward $r_1 = 20$ in state 1 and reward $r_2 = 10$ in state 2, returning to state 1 after state 2. With discount factor $\beta = 0.5$, the value of state 1 is
 $$V_1 = \frac{20 + 0.5 \times 10}{1 - 0.5^2} = \frac{20 + 5}{0.75} = \frac{25}{0.75} \approx 33.33.$$
 
-For a Bellman backup, action A gives reward $10$ and transitions to value $20$; action B gives reward $8$ and transitions to value $30$; discount factor is $\beta = 0.5$. Then
+For a Bellman backup, action A gives reward 10 and transitions to value 20; action B gives reward 8 and transitions to value 30; discount factor is $\beta = 0.5$. Then
 $$Q_A = 10 + 0.5 \times 20 = 20.00, \qquad Q_B = 8 + 0.5 \times 30 = 23.00.$$
 The optimal backup value is $\max(20, 23) = 23.00$ and action B is selected.
 
-For a discounted cash flow of $r = 1000$ received in $T = 2$ periods with per-period discount rate $10$ percent, $\beta = (100-10)/100 = 0.90$ and present value is
+For a discounted cash flow of $r = 1000$ received in $T = 2$ periods with per-period discount rate 10 percent, $\beta = (100-10)/100 = 0.90$ and present value is
 $$1000 \times 0.90^2 = 1000 \times 0.81 = 810.00.$$
 
 ## Counterexample

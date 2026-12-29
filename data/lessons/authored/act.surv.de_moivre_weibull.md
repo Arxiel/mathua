@@ -8,11 +8,11 @@ Under De Moivre's law with limiting age $\omega$, the survival function is $S(y)
 
 ## De Moivre force and expected lifetime
 
-The De Moivre force is $\mu(y)=1/(\omega-y)$, which increases with age and approaches infinity as $y\to\omega$. At age $x+s$ with $0\le s<\omega-x$, $\mu(x+s)=1/(\omega-x-s)$. With $\omega=110$, $x=30$ and $s=0$, $\mu(30)=1/80=0.0125$; with $s=20$, $\mu(50)=1/60=0.016667$. The complete expectation of future lifetime is $e_x=\int_0^{\omega-x}(\omega-x-t)/(\omega-x)\,dt=(\omega-x)/2$, so at age $30$ with $\omega=110$, $e_{30}=40$ years, and the variance of remaining lifetime is $(\omega-x)^2/12=80^2/12=533.333$.
+The De Moivre force is $\mu(y)=1/(\omega-y)$, which increases with age and approaches infinity as $y\to\omega$. At age $x+s$ with $0\le s<\omega-x$, $\mu(x+s)=1/(\omega-x-s)$. With $\omega=110$, $x=30$ and $s=0$, $\mu(30)=1/80=0.0125$; with $s=20$, $\mu(50)=1/60=0.016667$. The complete expectation of future lifetime is $e_x=\int_0^{\omega-x}(\omega-x-t)/(\omega-x)\,dt=(\omega-x)/2$, so at age 30 with $\omega=110$, $e_{30}=40$ years, and the variance of remaining lifetime is $(\omega-x)^2/12=80^2/12=533.333$.
 
 ## Weibull survival model
 
-The Weibull survival function with scale $\lambda>0$ and shape $k>0$ is $S(t)=\exp(-(t/\lambda)^k)$ for $t\ge0$. Its hazard is $\mu(t)=\frac{k}{\lambda}(t/\lambda)^{k-1}$. When $k<1$ the hazard decreases from infinity at $t=0$, when $k=1$ the model reduces to exponential survival with constant hazard $1/\lambda$, and when $k>1$ the hazard increases with age. For example with $\lambda=50$ and $k=2$, $S(30)=\exp(-(30/50)^2)=\exp(-0.36)=0.697676$ and the hazard at $t=30$ is $(2/50)(30/50)=0.024$ per year; the probability of surviving from $30$ to $40$ is $S(40)/S(30)=\exp(-0.64+0.36)=\exp(-0.28)=0.755784$.
+The Weibull survival function with scale $\lambda>0$ and shape $k>0$ is $S(t)=\exp(-(t/\lambda)^k)$ for $t\ge0$. Its hazard is $\mu(t)=\frac{k}{\lambda}(t/\lambda)^{k-1}$. When $k<1$ the hazard decreases from infinity at $t=0$, when $k=1$ the model reduces to exponential survival with constant hazard $1/\lambda$, and when $k>1$ the hazard increases with age. For example with $\lambda=50$ and $k=2$, $S(30)=\exp(-(30/50)^2)=\exp(-0.36)=0.697676$ and the hazard at $t=30$ is $(2/50)(30/50)=0.024$ per year; the probability of surviving from 30 to 40 is $S(40)/S(30)=\exp(-0.64+0.36)=\exp(-0.28)=0.755784$.
 
 ## Definition and notation
 
@@ -31,11 +31,11 @@ For De Moivre, start from the constant density $f(y)=1/\omega$ on $[0,\omega)$. 
 
 ## Worked example
 
-Under De Moivre with $\omega=110$, a life aged $30$ has conditional survival to age $50$ equal to ${}_{20}p_{30}=S(50)/S(30)=(60/110)/(80/110)=0.75$. The force at age $30$ is $\mu(30)=1/(110-30)=0.0125$ per year, and complete life expectancy is $e_{30}=(110-30)/2=40$ years. Under a Weibull law with $\lambda=50$ and $k=2$, survival to $t=30$ is $S(30)=\exp(-(30/50)^2)=\exp(-0.36)=0.697676$. The hazard at $t=30$ is $\mu(30)=(2/50)(30/50)^{1}=0.024$ per year, and the probability of surviving from $30$ to $40$ is $S(40)/S(30)=\exp(-(0.8)^2+(0.6)^2)=\exp(-0.64+0.36)=\exp(-0.28)=0.755784$.
+Under De Moivre with $\omega=110$, a life aged 30 has conditional survival to age 50 equal to ${}_{20}p_{30}=S(50)/S(30)=(60/110)/(80/110)=0.75$. The force at age 30 is $\mu(30)=1/(110-30)=0.0125$ per year, and complete life expectancy is $e_{30}=(110-30)/2=40$ years. Under a Weibull law with $\lambda=50$ and $k=2$, survival to $t=30$ is $S(30)=\exp(-(30/50)^2)=\exp(-0.36)=0.697676$. The hazard at $t=30$ is $\mu(30)=(2/50)(30/50)^{1}=0.024$ per year, and the probability of surviving from 30 to 40 is $S(40)/S(30)=\exp(-(0.8)^2+(0.6)^2)=\exp(-0.64+0.36)=\exp(-0.28)=0.755784$.
 
 ## Counterexample
 
-De Moivre gives zero survival beyond $\omega$, so predicting survival to age $\omega+1$ is not merely small, it is impossible under the model; applying the formula $(\omega-x-t)/(\omega-x)$ for $t>\omega-x$ yields a negative probability, which is invalid. Weibull avoids that boundary but can be misused if $k<1$ at advanced ages because the hazard decreases without bound as $t\to0$ and continues decreasing, contradicting observed old-age mortality. For example with $k=0.5$ and $\lambda=50$, the hazard at age $1$ is $(0.5/50)(1/50)^{-0.5}=0.01(7.071)=0.0707$, while at age $80$ it is $0.01(80/50)^{-0.5}=0.01(0.7906)=0.00791$, a decreasing hazard that decreases mortality risk with age.
+De Moivre gives zero survival beyond $\omega$, so predicting survival to age $\omega+1$ is not merely small, it is impossible under the model; applying the formula $(\omega-x-t)/(\omega-x)$ for $t>\omega-x$ yields a negative probability, which is invalid. Weibull avoids that boundary but can be misused if $k<1$ at advanced ages because the hazard decreases without bound as $t\to0$ and continues decreasing, contradicting observed old-age mortality. For example with $k=0.5$ and $\lambda=50$, the hazard at age 1 is $(0.5/50)(1/50)^{-0.5}=0.01(7.071)=0.0707$, while at age 80 it is $0.01(80/50)^{-0.5}=0.01(0.7906)=0.00791$, a decreasing hazard that decreases mortality risk with age.
 
 ## Common mistake
 

@@ -4,7 +4,7 @@ The compound negative binomial model arises when Poisson claim frequency is mixe
 
 ## Variance of Poisson-gamma mixed frequency
 
-Let $\Lambda$ follow a gamma distribution with shape $\alpha>0$ and scale $\theta>0$, so $\mathrm{E}[\Lambda]=\alpha\theta$ and $\operatorname{Var}(\Lambda)=\alpha\theta^2$. Conditional on $\Lambda=\lambda$, claim count $N$ is Poisson with mean $\lambda$. By the law of total expectation, $\mathrm{E}[N]=\mathrm{E}[\Lambda]=\alpha\theta$. By the law of total variance, $\operatorname{Var}(N)=\mathrm{E}[\Lambda]+\operatorname{Var}(\Lambda)=\alpha\theta+\alpha\theta^2=\alpha\theta(1+\theta)$. With $\alpha=5$ and $\theta=0.4$, mean is $2$ and variance is $5(0.4)(1.4)=2.8$, exceeding the mean by $0.8$.
+Let $\Lambda$ follow a gamma distribution with shape $\alpha>0$ and scale $\theta>0$, so $\mathrm{E}[\Lambda]=\alpha\theta$ and $\operatorname{Var}(\Lambda)=\alpha\theta^2$. Conditional on $\Lambda=\lambda$, claim count $N$ is Poisson with mean $\lambda$. By the law of total expectation, $\mathrm{E}[N]=\mathrm{E}[\Lambda]=\alpha\theta$. By the law of total variance, $\operatorname{Var}(N)=\mathrm{E}[\Lambda]+\operatorname{Var}(\Lambda)=\alpha\theta+\alpha\theta^2=\alpha\theta(1+\theta)$. With $\alpha=5$ and $\theta=0.4$, mean is 2 and variance is $5(0.4)(1.4)=2.8$, exceeding the mean by 0.8.
 
 ## Aggregate variance under compound negative binomial frequency
 
@@ -31,7 +31,7 @@ Condition on $\Lambda$. E[N]=E[E[N|\Lambda]]=E[\Lambda]=\alpha\theta$. The law o
 
 ## Worked example
 
-Take gamma shape $\alpha=5$, scale $\theta=0.4$, severity mean $\mu=1{,}000$ and severity variance $\sigma^2=250{,}000$. The frequency mean is $\alpha\theta=5(0.4)=2$ and frequency variance is $\alpha\theta(1+\theta)=2(1.4)=2.8$. Aggregate mean is $2(1{,}000)=2{,}000$. Aggregate variance is $\alpha\theta\sigma^2+\alpha\theta(1+\theta)\mu^2=2(250{,}000)+2.8(1{,}000{,}000)=500{,}000+2{,}800{,}000=3{,}300{,}000$. For the zero-claim probability with $\alpha=3$ and $\theta=0.5$, $(1+0.5)^{-3}=1.5^{-3}=0.296296$, compared with the Poisson value $e^{-1.5}=0.223130$ at the same mean $1.5$.
+Take gamma shape $\alpha=5$, scale $\theta=0.4$, severity mean $\mu=1{,}000$ and severity variance $\sigma^2=250{,}000$. The frequency mean is $\alpha\theta=5(0.4)=2$ and frequency variance is $\alpha\theta(1+\theta)=2(1.4)=2.8$. Aggregate mean is $2(1{,}000)=2{,}000$. Aggregate variance is $\alpha\theta\sigma^2+\alpha\theta(1+\theta)\mu^2=2(250{,}000)+2.8(1{,}000{,}000)=500{,}000+2{,}800{,}000=3{,}300{,}000$. For the zero-claim probability with $\alpha=3$ and $\theta=0.5$, $(1+0.5)^{-3}=1.5^{-3}=0.296296$, compared with the Poisson value $e^{-1.5}=0.223130$ at the same mean 1.5.
 
 ## Counterexample
 

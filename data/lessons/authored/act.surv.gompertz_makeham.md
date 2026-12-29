@@ -4,7 +4,7 @@ Gompertz and Makeham laws are parametric mortality models that represent the exp
 
 ## Gompertz force of mortality B c to the x
 
-The Gompertz law sets $\mu(y)=Bc^y$ with $B>0$ and $c>1$. The parameter $B$ controls the overall level of senescent mortality at age zero, while $c$ is the annual growth factor of the hazard. Because $\ln\mu(y)=\ln B+(\ln c)y$, a plot of log force against age is a straight line with intercept $\ln B$ and slope $\ln c$; two observed forces at distinct ages determine $B$ and $c$ exactly. For $B=0.0004$ and $c=1.1$, the hazard at age $50$ is $0.0004(1.1^{50})\approx0.04696$ per year.
+The Gompertz law sets $\mu(y)=Bc^y$ with $B>0$ and $c>1$. The parameter $B$ controls the overall level of senescent mortality at age zero, while $c$ is the annual growth factor of the hazard. Because $\ln\mu(y)=\ln B+(\ln c)y$, a plot of log force against age is a straight line with intercept $\ln B$ and slope $\ln c$; two observed forces at distinct ages determine $B$ and $c$ exactly. For $B=0.0004$ and $c=1.1$, the hazard at age 50 is $0.0004(1.1^{50})\approx0.04696$ per year.
 
 ## Makeham force with constant background A
 
@@ -31,11 +31,11 @@ For Gompertz, $\int c^y\,dy=c^y/\ln c$, so $\int_0^x Bc^y\,dy=B(c^x-1)/\ln c$ an
 
 ## Worked example
 
-Take a Gompertz law with $B=0.0004$ and $c=1.1$. First $1.1^{50}\approx117.39085$, so $\mu(50)=0.0004(117.39085)=0.046956$ per year. Over the next $10$ years $1.1^{10}\approx2.593742$, so $c^{10}-1=1.593742$ and the cumulative hazard is $0.046956(1.593742)/\ln(1.1)=0.046956(16.7210)=0.7851$. Thus ${}_{10}p_{50}=e^{-0.7851}=0.4561$. If instead a Makeham law has $A=0.002$ with the same $B$ and $c$, then $\mu(50)=0.002+0.046956=0.048956$, and ten-year survival becomes $e^{-0.7851-0.002(10)}=e^{-0.8051}=0.4470$.
+Take a Gompertz law with $B=0.0004$ and $c=1.1$. First $1.1^{50}\approx117.39085$, so $\mu(50)=0.0004(117.39085)=0.046956$ per year. Over the next 10 years $1.1^{10}\approx2.593742$, so $c^{10}-1=1.593742$ and the cumulative hazard is $0.046956(1.593742)/\ln(1.1)=0.046956(16.7210)=0.7851$. Thus ${}_{10}p_{50}=e^{-0.7851}=0.4561$. If instead a Makeham law has $A=0.002$ with the same $B$ and $c$, then $\mu(50)=0.002+0.046956=0.048956$, and ten-year survival becomes $e^{-0.7851-0.002(10)}=e^{-0.8051}=0.4470$.
 
 ## Counterexample
 
-Extrapolating a Gompertz fit to very old ages can produce hazards that exceed one or make survival numerically indistinguishable from zero, even though the formula remains algebraic. For example with $c=1.15$ and $B=0.001$, at age $90$ the hazard is $0.001(1.15^{90})\approx0.001(292000)=292$ per year, which is absurd as a realistic annual risk and shows the model is a local empirical law rather than a universal biological description. Similarly, fitting Makeham with a negative $A$ to data at middle ages can produce a negative force at young ages, violating the nonnegativity required for a valid hazard.
+Extrapolating a Gompertz fit to very old ages can produce hazards that exceed one or make survival numerically indistinguishable from zero, even though the formula remains algebraic. For example with $c=1.15$ and $B=0.001$, at age 90 the hazard is $0.001(1.15^{90})\approx0.001(292000)=292$ per year, which is absurd as a realistic annual risk and shows the model is a local empirical law rather than a universal biological description. Similarly, fitting Makeham with a negative $A$ to data at middle ages can produce a negative force at young ages, violating the nonnegativity required for a valid hazard.
 
 ## Common mistake
 

@@ -55,7 +55,7 @@ Unit check: $\sqrt{\text{H/F}} = \sqrt{(\Omega\cdot\text{s})/(\text{s}/\Omega)} 
 
 ### Common mistake
 
-Confusing linear frequency $f_0 = \omega_0/(2\pi)$ (in $\text{Hz}$) with angular frequency $\omega_0 = 1/\sqrt{LC}$ (in $\text{rad/s}$), or writing $\gamma = R/L$ instead of $\gamma = R/(2L)$, which misses the factor of $2$ in $R_c = 2\sqrt{L/C}$.
+Confusing linear frequency $f_0 = \omega_0/(2\pi)$ (in $\text{Hz}$) with angular frequency $\omega_0 = 1/\sqrt{LC}$ (in $\text{rad/s}$), or writing $\gamma = R/L$ instead of $\gamma = R/(2L)$, which misses the factor of 2 in $R_c = 2\sqrt{L/C}$.
 
 ## Related concepts
 

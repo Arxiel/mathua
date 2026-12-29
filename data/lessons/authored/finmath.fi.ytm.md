@@ -18,13 +18,13 @@ and the economically relevant yield is $y=x-1>-1$. For longer maturities, no clo
 
 ## Yield to maturity and internal rate of return: worked example and boundary cases
 
-A two-year annual-coupon bond has face value $1000$ dollars, coupon rate $5$ percent and price $980$ dollars. The coupon is $50$ dollars and the second cash flow is $1050$ dollars. The quadratic is $980x^2-50x-1050=0$, with positive root
+A two-year annual-coupon bond has face value 1000 dollars, coupon rate 5 percent and price 980 dollars. The coupon is 50 dollars and the second cash flow is 1050 dollars. The quadratic is $980x^2-50x-1050=0$, with positive root
 $$x=\frac{50+\sqrt{50^2+4(980)(1050)}}{2(980)}=1.0609$$
-and therefore $y=(x-1)\times 100=6.09$ percent. The yield exceeds the $5$ percent coupon rate because the bond was purchased below par. As boundary checks, a par bond with $y=c$ returns the coupon rate exactly, and a zero-coupon bond with $P=1000$, $F=1000$ returns $y=0$.
+and therefore $y=(x-1)\times 100=6.09$ percent. The yield exceeds the 5 percent coupon rate because the bond was purchased below par. As boundary checks, a par bond with $y=c$ returns the coupon rate exactly, and a zero-coupon bond with $P=1000$, $F=1000$ returns $y=0$.
 
 ## Counterexample and common pitfalls
 
-The assertion that every cash-flow stream has a unique internal rate of return is false. Consider the cash flows $(-100,230,-132)$ at times $0,1,2$. The IRR equation is $-100+230/(1+y)-132/(1+y)^2=0$, and both $y=0.10$ and $y=0.20$ satisfy it: at $10$ percent the present value is $-100+209.09-109.09=0$, and at $20$ percent it is $-100+191.67-91.67=0$. The pattern has two sign changes, which violates the single-sign-change condition for uniqueness.
+The assertion that every cash-flow stream has a unique internal rate of return is false. Consider the cash flows $(-100,230,-132)$ at times 0,1,2. The IRR equation is $-100+230/(1+y)-132/(1+y)^2=0$, and both $y=0.10$ and $y=0.20$ satisfy it: at 10 percent the present value is $-100+209.09-109.09=0$, and at 20 percent it is $-100+191.67-91.67=0$. The pattern has two sign changes, which violates the single-sign-change condition for uniqueness.
 
 ### Common mistake
 

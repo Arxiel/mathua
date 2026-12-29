@@ -12,7 +12,7 @@ with the top Chern class of the complexified tangent bundle in the complex case.
 
 **Theorem.** The Euler class satisfies naturality $f^*e(E)=e(f^*E)$, the Whitney product formula $e(E\oplus F)=e(E)\cup e(F)$ when both bundles are oriented and ranks add appropriately, and $e(E)=0$ if $E$ admits a nowhere-zero section. For a closed oriented surface of genus $g$,
 $$\int_\Sigma e(T\Sigma)=\chi(\Sigma)=2-2g.$$
-More generally for a closed oriented even-dimensional manifold $M$, $\int_M e(TM)=\chi(M)$. For a closed nonorientable surface the ordinary integral Euler class is replaced by twisted coefficients or by a Stiefel-Whitney class $w_2$ modulo $2$.
+More generally for a closed oriented even-dimensional manifold $M$, $\int_M e(TM)=\chi(M)$. For a closed nonorientable surface the ordinary integral Euler class is replaced by twisted coefficients or by a Stiefel-Whitney class $w_2$ modulo 2.
 
 **Proof sketch.** Over the sphere bundle $S(E)$ of an oriented rank-$r$ bundle, the pullback of the Euler class is the obstruction to a section of the sphere bundle; by obstruction theory the primary obstruction lies in $H^r(M;\mathbb Z)$, and a globally nonvanishing section trivializes the sphere bundle so the class vanishes. For a Whitney sum of oriented bundles the sphere bundle construction factors through the join, giving the multiplicative Euler class. Chern-Weil proof of Gauss-Bonnet: for a closed oriented even-dimensional Riemannian manifold, the Pfaffian of the curvature matrix of the Levi-Civita connection is a closed $r$-form whose de Rham class is $e(TM)$; its integral equals the Euler characteristic by the Gauss-Bonnet-Chern theorem, proved by locally integrating over a triangulation using the Gauss-Bonnet formula on geodesic simplices. In dimension two the Pfaffian reduces to $K\,dA$, recovering the classical Gauss-Bonnet theorem.
 
@@ -20,7 +20,7 @@ More generally for a closed oriented even-dimensional manifold $M$, $\int_M e(TM
 
 For a closed orientable surface of genus $g=2$, the Euler characteristic is
 $$\chi=2-2g=2-4=-2,$$
-so $\int_\Sigma e(T\Sigma)=-2$. For $g=3$ the value is $2-6=-4$, and for the sphere $g=0$ it is $2$. For a compact orientable surface of genus $1$ with $2$ boundary components, the Euler characteristic is $2-2\cdot1-2=-2$, and the tangent bundle Euler number relative to the boundary gives the same value.
+so $\int_\Sigma e(T\Sigma)=-2$. For $g=3$ the value is $2-6=-4$, and for the sphere $g=0$ it is 2. For a compact orientable surface of genus 1 with 2 boundary components, the Euler characteristic is $2-2\cdot1-2=-2$, and the tangent bundle Euler number relative to the boundary gives the same value.
 
 ## Counterexample
 

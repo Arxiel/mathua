@@ -28,7 +28,7 @@ Membership in $A_\epsilon^{(n)}$ is equivalent to $|-(1/n)\log_2 p(x^n)-H(X)|\le
 
 Take an iid source with entropy $H=3/2$ bits, block length $n=4$ and tolerance $\epsilon=1/2$ bit. Every typical sequence then satisfies
 $$2^{-4(3/2+1/2)}\le p(x^4)\le 2^{-4(3/2-1/2)},$$
-that is $2^{-8}\le p(x^4)\le 2^{-4}$, or between $1/256$ and $1/16$. The size upper bound is $|A_{1/2}^{(4)}|\le 2^8=256$. If the probability of the typical set is at least $1-\epsilon=1/2$, the lower size bound is $|A_{1/2}^{(4)}|\ge (1/2)2^{4}=8$. Thus the typical set contains between $8$ and $256$ sequences for these parameters.
+that is $2^{-8}\le p(x^4)\le 2^{-4}$, or between $1/256$ and $1/16$. The size upper bound is $|A_{1/2}^{(4)}|\le 2^8=256$. If the probability of the typical set is at least $1-\epsilon=1/2$, the lower size bound is $|A_{1/2}^{(4)}|\ge (1/2)2^{4}=8$. Thus the typical set contains between 8 and 256 sequences for these parameters.
 
 ## Counterexample
 

@@ -32,7 +32,7 @@ The joint probability $P(X=1,Y=0)$ is $p(1)W(0\mid 1)=\tfrac14\cdot\tfrac14=\tfr
 
 ## Counterexample
 
-Uniform input does not always maximize mutual information. For a binary channel with $W(1\mid 0)=0$ and $W(1\mid 1)=1/2$, uniform input gives output probability $1/4$ and mutual information $h_2(1/4)-\tfrac12 h_2(1/2)=0.811278-0.5=0.311278$ bits. Choosing $p(1)=0.4$ gives output probability $0.2$ and $I=h_2(0.2)-0.4=0.721928-0.4=0.321928$ bits, which is larger. The channel is not symmetric so uniform input is not optimal.
+Uniform input does not always maximize mutual information. For a binary channel with $W(1\mid 0)=0$ and $W(1\mid 1)=1/2$, uniform input gives output probability $1/4$ and mutual information $h_2(1/4)-\tfrac12 h_2(1/2)=0.811278-0.5=0.311278$ bits. Choosing $p(1)=0.4$ gives output probability 0.2 and $I=h_2(0.2)-0.4=0.721928-0.4=0.321928$ bits, which is larger. The channel is not symmetric so uniform input is not optimal.
 
 ### Common mistake
 

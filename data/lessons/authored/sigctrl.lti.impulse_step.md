@@ -24,11 +24,11 @@ Approximate $\delta(t)$ by narrow rectangular pulses of height $1/\epsilon$ and 
 
 ## Worked example
 
-Evaluate $\int_{-\infty}^{\infty}(3t^2-2t+1)\delta(t-4)\,dt$. Sifting samples the polynomial at $t=4$, giving $3(16)-2(4)+1=48-8+1=41$. Next, for $x(t)=4u(t)+5\delta(t-2)$, integrate from $-\infty$ to $7$: the step contributes $4\times7=28$ and the impulse contributes $5$, so the total is $33$. In discrete time, $x[k]=2$ on $0\le k\le4$ plus $3\delta[k-2]$ has accumulated sum $2\times5+3=13$ at any upper index at least four.
+Evaluate $\int_{-\infty}^{\infty}(3t^2-2t+1)\delta(t-4)\,dt$. Sifting samples the polynomial at $t=4$, giving $3(16)-2(4)+1=48-8+1=41$. Next, for $x(t)=4u(t)+5\delta(t-2)$, integrate from $-\infty$ to 7: the step contributes $4\times7=28$ and the impulse contributes 5, so the total is 33. In discrete time, $x[k]=2$ on $0\le k\le4$ plus $3\delta[k-2]$ has accumulated sum $2\times5+3=13$ at any upper index at least four.
 
 ## Counterexample
 
-A tempting claim is $\int f(t)\delta(2t-4)\,dt=f(4)$. The scaled impulse satisfies $\delta(2t-4)=\delta(t-2)/2$, so the integral equals $f(2)/2$. For $f(t)=t^2$ the true value is $2$ while the naive evaluation at $t=4$ gives $16$, showing that ignoring the scale factor is invalid.
+A tempting claim is $\int f(t)\delta(2t-4)\,dt=f(4)$. The scaled impulse satisfies $\delta(2t-4)=\delta(t-2)/2$, so the integral equals $f(2)/2$. For $f(t)=t^2$ the true value is 2 while the naive evaluation at $t=4$ gives 16, showing that ignoring the scale factor is invalid.
 
 ### Common mistake
 

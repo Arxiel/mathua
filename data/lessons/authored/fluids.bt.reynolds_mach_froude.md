@@ -6,7 +6,7 @@ Dynamic similarity requires that model and prototype have the same values of the
 
 The Reynolds number is
 $$Re = \frac{\rho U L}{\mu} = \frac{UL}{\nu}.$$
-For water with density $\rho = 1000\text{ kg/m}^3$, viscosity $\mu = 1\text{ mPa s} = 1.0\times10^{-3}\text{ Pa s}$, speed $U = 2.0\text{ m/s}$ and length $L = 100\text{ mm} = 0.10\text{ m}$, $Re = 1000(2.0)(0.10)/(1.0\times10^{-3}) = 2.00\times10^5$. Values below roughly $2000$ in pipe flow suggest laminar behavior, while higher values indicate turbulence; the exact transition depends on disturbance level and geometry. At low $Re$ viscosity dominates and Stokes flow applies, whereas at high $Re$ thin boundary layers and inviscid outer flow appear.
+For water with density $\rho = 1000\text{ kg/m}^3$, viscosity $\mu = 1\text{ mPa s} = 1.0\times10^{-3}\text{ Pa s}$, speed $U = 2.0\text{ m/s}$ and length $L = 100\text{ mm} = 0.10\text{ m}$, $Re = 1000(2.0)(0.10)/(1.0\times10^{-3}) = 2.00\times10^5$. Values below roughly 2000 in pipe flow suggest laminar behavior, while higher values indicate turbulence; the exact transition depends on disturbance level and geometry. At low $Re$ viscosity dominates and Stokes flow applies, whereas at high $Re$ thin boundary layers and inviscid outer flow appear.
 
 ## Mach number and compressibility
 

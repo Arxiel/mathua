@@ -4,7 +4,7 @@ The leaky integrate-and-fire model idealizes a neuron as a leaky capacitor that 
 
 ## Model assumptions
 
-Let $V(t)$ be membrane potential relative to rest and $V_{rest}=0$. The subthreshold dynamics are $\tau\frac{dV}{dt}=-V+RI$ where $\tau>0$ is membrane time constant, $R$ input resistance and $I$ input current. Define drive $V_{in}=RI$. When $V$ reaches threshold $V_{th}>0$ the neuron emits a spike and $V$ resets to $0$, optionally after an absolute refractory period $t_{ref}\ge 0$ during which it cannot spike. With constant $I$ and $V_{in}>V_{th}$ firing is periodic; with $V_{in}\le V_{th}$ the neuron never reaches threshold. No adaptation, synaptic noise or action-potential waveform is included.
+Let $V(t)$ be membrane potential relative to rest and $V_{rest}=0$. The subthreshold dynamics are $\tau\frac{dV}{dt}=-V+RI$ where $\tau>0$ is membrane time constant, $R$ input resistance and $I$ input current. Define drive $V_{in}=RI$. When $V$ reaches threshold $V_{th}>0$ the neuron emits a spike and $V$ resets to 0, optionally after an absolute refractory period $t_{ref}\ge 0$ during which it cannot spike. With constant $I$ and $V_{in}>V_{th}$ firing is periodic; with $V_{in}\le V_{th}$ the neuron never reaches threshold. No adaptation, synaptic noise or action-potential waveform is included.
 
 ## Leaky integrate-and-fire equation
 
@@ -22,7 +22,7 @@ Without a refractory period the periodic firing rate is $f=1/T=\frac{1}{\tau\ln(
 
 ## Worked example
 
-Take $\tau=20$ ms, $V_{in}=30$ mV and $V_{th}=10$ mV. The threshold crossing time is $T=20\ln\frac{30}{30-10}=20\ln(1.5)\approx 20\cdot 0.4055=8.11$ ms. Without refractory period the rate is $1000/8.11\approx 123.3$ Hz. With an absolute refractory period of $t_{ref}=2$ ms the cycle is $8.11+2=10.11$ ms and the rate is $1000/10.11\approx 98.9$ Hz. If the drive is only $V_{in}=8$ mV below threshold $10$ mV, the neuron never fires because the steady voltage $V(\infty)=8$ mV stays below threshold.
+Take $\tau=20$ ms, $V_{in}=30$ mV and $V_{th}=10$ mV. The threshold crossing time is $T=20\ln\frac{30}{30-10}=20\ln(1.5)\approx 20\cdot 0.4055=8.11$ ms. Without refractory period the rate is $1000/8.11\approx 123.3$ Hz. With an absolute refractory period of $t_{ref}=2$ ms the cycle is $8.11+2=10.11$ ms and the rate is $1000/10.11\approx 98.9$ Hz. If the drive is only $V_{in}=8$ mV below threshold 10 mV, the neuron never fires because the steady voltage $V(\infty)=8$ mV stays below threshold.
 
 ## Counterexample and limitations
 

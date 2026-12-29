@@ -6,7 +6,7 @@ Perfect Bayesian equilibrium combines sequential rationality with Bayes-consiste
 
 Suppose a signal is sent by $h$ high types and $l$ low types in a population. The posterior probability that a signaler is the high type is
 $$\Pr(H\mid\text{signal})=\frac{h}{h+l}.$$
-For example if $60$ high types and $140$ low types send the signal, the posterior is $60/(60+140)=30$ percent. In general Bayes' rule multiplies prior probabilities by likelihoods and normalizes by the total probability of the signal. When the prior is not directly given as counts, convert joint frequencies to the same denominator before dividing.
+For example if 60 high types and 140 low types send the signal, the posterior is $60/(60+140)=30$ percent. In general Bayes' rule multiplies prior probabilities by likelihoods and normalizes by the total probability of the signal. When the prior is not directly given as counts, convert joint frequencies to the same denominator before dividing.
 
 ## Sequential rationality given beliefs
 
@@ -34,11 +34,11 @@ where $\Pr(x\mid\sigma)$ is the product of the sender's action probabilities and
 
 ## Worked example
 
-A sender is high with prior probability $50$ percent. High types always send signal S while low types send S with probability $20$ percent. The joint probability of S is $0.5(1)+0.5(0.2)=0.6$, of which the high type contributes $0.5$, so the posterior probability on high is $0.5/0.6=5/6\approx83.33$ percent. If the receiver's action pays $120$ against high and $30$ against low, its expected payoff is $(5/6)(120)+(1/6)(30)=105$. Choosing this action is sequentially rational at the information set after S.
+A sender is high with prior probability 50 percent. High types always send signal S while low types send S with probability 20 percent. The joint probability of S is $0.5(1)+0.5(0.2)=0.6$, of which the high type contributes 0.5, so the posterior probability on high is $0.5/0.6=5/6\approx83.33$ percent. If the receiver's action pays 120 against high and 30 against low, its expected payoff is $(5/6)(120)+(1/6)(30)=105$. Choosing this action is sequentially rational at the information set after S.
 
 ## Counterexample
 
-A strategy profile with sequentially rational actions but inconsistent beliefs is not a PBE. Suppose high types send S with probability $1$ and low types send S with probability $1$, yet the receiver after S believes the sender is high with probability $90$ percent even though the prior is $50$ percent. Because S is on path, Bayes' rule forces the posterior to equal the prior $50$ percent, so the $90$ percent belief violates Bayes consistency. Likewise an action at an off-path node must be optimal for some belief, not for an arbitrary belief unrelated to payoffs.
+A strategy profile with sequentially rational actions but inconsistent beliefs is not a PBE. Suppose high types send S with probability 1 and low types send S with probability 1, yet the receiver after S believes the sender is high with probability 90 percent even though the prior is 50 percent. Because S is on path, Bayes' rule forces the posterior to equal the prior 50 percent, so the 90 percent belief violates Bayes consistency. Likewise an action at an off-path node must be optimal for some belief, not for an arbitrary belief unrelated to payoffs.
 
 ### Common mistake
 

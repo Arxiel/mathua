@@ -14,7 +14,7 @@ When gradients are not small, squared length change uses the Green-Lagrange tens
 
 The principal strains are eigenvalues of the symmetric strain tensor; along those directions the shear component vanishes. For $\varepsilon = [[0.02, 0.01], [0.01, -0.01]]$, the eigenvalues are
 $$\varepsilon_{1,2} = \frac{a+b}{2} \pm \sqrt{\left(\frac{a-b}{2}\right)^2 + c^2} = 0.005 \pm \sqrt{0.015^2 + 0.01^2} = 0.0230,\; -0.0130.$$
-The maximum principal strain is $0.0230$. Its trace $a+b = 0.01$ equals the sum of principal strains and measures volumetric strain in small deformation.
+The maximum principal strain is 0.0230. Its trace $a+b = 0.01$ equals the sum of principal strains and measures volumetric strain in small deformation.
 
 ## Definitions and governing equations
 

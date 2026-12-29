@@ -26,7 +26,7 @@ View a cyclic group as a one-object category. A functor between one-object group
 
 ## Worked example
 
-On a finite category with $5$ objects, $2$ endomorphisms at each object and $3$ morphisms between distinct objects, natural transformations y(A) to y(B) for distinct A,B number $3$. Fully faithful functors from a $3$-object discrete category to a $5$-object discrete category number $5\cdot4\cdot3=60$. Fully faithful functors from the cyclic group $C_3$ to $C_6$ number $\varphi(3)=2$, corresponding to sending the generator to either element of order $3$ in $C_6$.
+On a finite category with 5 objects, 2 endomorphisms at each object and 3 morphisms between distinct objects, natural transformations y(A) to y(B) for distinct A,B number 3. Fully faithful functors from a 3-object discrete category to a 5-object discrete category number $5\cdot4\cdot3=60$. Fully faithful functors from the cyclic group $C_3$ to $C_6$ number $\varphi(3)=2$, corresponding to sending the generator to either element of order 3 in $C_6$.
 
 ## Counterexample and common mistake
 

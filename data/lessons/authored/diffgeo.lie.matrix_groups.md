@@ -4,7 +4,7 @@ Matrix Lie groups are closed subgroups of general linear groups. They combine sm
 
 ## Definition
 
-A matrix Lie group is a closed subgroup $G\subseteq\mathrm{GL}(n,\mathbb R)$ or $\mathrm{GL}(n,\mathbb C)$ equipped with the subspace topology and smooth manifold structure. The standard examples are $\mathrm{GL}(n,\mathbb R)$, $\mathrm{SL}(n,\mathbb R)=\{A:\det A=1\}$, $\mathrm{O}(n)=\{A:A^TA=I\}$, $\mathrm{SO}(n)=\{A\in\mathrm{O}(n):\det A=1\}$, $\mathrm{U}(n)=\{A:A^*A=I\}$, $\mathrm{SU}(n)=\{A\in\mathrm{U}(n):\det A=1\}$ and the Heisenberg group of upper-triangular matrices with diagonal entries $1$. Smoothness of multiplication and inversion holds because they are rational operations restricted to the closed subgroup.
+A matrix Lie group is a closed subgroup $G\subseteq\mathrm{GL}(n,\mathbb R)$ or $\mathrm{GL}(n,\mathbb C)$ equipped with the subspace topology and smooth manifold structure. The standard examples are $\mathrm{GL}(n,\mathbb R)$, $\mathrm{SL}(n,\mathbb R)=\{A:\det A=1\}$, $\mathrm{O}(n)=\{A:A^TA=I\}$, $\mathrm{SO}(n)=\{A\in\mathrm{O}(n):\det A=1\}$, $\mathrm{U}(n)=\{A:A^*A=I\}$, $\mathrm{SU}(n)=\{A\in\mathrm{U}(n):\det A=1\}$ and the Heisenberg group of upper-triangular matrices with diagonal entries 1. Smoothness of multiplication and inversion holds because they are rational operations restricted to the closed subgroup.
 
 ## Theorem and proof
 
@@ -21,7 +21,7 @@ The group $\mathrm{O}(n)$ has two connected components distinguished by the sign
 
 For $n=3$, the dimension of $\mathrm{SO}(3)$ is
 $$\frac{3\cdot2}{2}=3,$$
-and the dimension of $\mathrm{SU}(3)$ is $3^2-1=8$. The group $\mathrm{SU}(2)\cong S^3$ has dimension $3$ and is simply connected, while $\mathrm{SO}(3)\cong\mathbb{RP}^3$ has dimension $3$ with fundamental group $\mathbb Z_2$. The center of $\mathrm{SU}(2)$ is $\{\pm I\}$ of order $2$; for general $\mathrm{SU}(n)$ the center consists of scalar matrices $\lambda I$ with $\lambda^n=1$, an order-$n$ cyclic group.
+and the dimension of $\mathrm{SU}(3)$ is $3^2-1=8$. The group $\mathrm{SU}(2)\cong S^3$ has dimension 3 and is simply connected, while $\mathrm{SO}(3)\cong\mathbb{RP}^3$ has dimension 3 with fundamental group $\mathbb Z_2$. The center of $\mathrm{SU}(2)$ is $\{\pm I\}$ of order 2; for general $\mathrm{SU}(n)$ the center consists of scalar matrices $\lambda I$ with $\lambda^n=1$, an order-$n$ cyclic group.
 
 ## Counterexample
 

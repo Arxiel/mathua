@@ -8,19 +8,19 @@ A collection $\mathcal{B}$ of coalitions with weights $w_S\ge0$ is balanced if f
 $$\sum_{S\ni i}w_S=1.$$
 The Bondareva-Shapley core condition requires $\sum_{S\in\mathcal{B}}w_Sv(S)\le v(N)$ for every balanced collection. For the collection assigning weight $1/2$ to each of the three pairs in a three-player game with pair value $p$, the weighted sum is
 $$\tfrac12 p+\tfrac12 p+\tfrac12 p=\frac{3p}{2}.$$
-For example with $p=20$ the weighted sum is $30$.
+For example with $p=20$ the weighted sum is 30.
 
 ## Core surplus and the balanced inequality
 
 For the three-pair balanced collection and grand value $V$, the Bondareva-Shapley inequality reads $3p/2\le V$. The surplus
 $$V-\frac{3p}{2}$$
-measures how much slack the grand coalition has above the balanced weighted sum. For example with $p=40$ and $V=80$, the weighted pair sum is $60$, leaving surplus $20$. A nonnegative surplus means this particular balanced inequality does not obstruct the existence of a core allocation.
+measures how much slack the grand coalition has above the balanced weighted sum. For example with $p=40$ and $V=80$, the weighted pair sum is 60, leaving surplus 20. A nonnegative surplus means this particular balanced inequality does not obstruct the existence of a core allocation.
 
 ## Shortfall and minimum grand value
 
 If the balanced inequality fails, the shortfall is
 $$\max\left(0,\ \frac{3p}{2}-V\right).$$
-This is the smallest increase in the grand-coalition value needed to make the three-pair balanced inequality hold. For example with $p=50$ and $V=60$, the weighted pair sum is $75>60$, so the shortfall is $75-60=15$; raising $V$ to $75$ restores the inequality. When $V$ is already at least $3p/2$, the shortfall is zero.
+This is the smallest increase in the grand-coalition value needed to make the three-pair balanced inequality hold. For example with $p=50$ and $V=60$, the weighted pair sum is $75>60$, so the shortfall is $75-60=15$; raising $V$ to 75 restores the inequality. When $V$ is already at least $3p/2$, the shortfall is zero.
 
 ## Definition
 
@@ -36,11 +36,11 @@ by balance, so necessity of $\sum_Sw_Sv(S)\le v(N)$ is immediate. Sufficiency fo
 
 ## Worked example
 
-In a symmetric three-player game, every pair has value $p=30$ and the grand coalition has value $V=50$. The balanced collection with weight $1/2$ on each pair has weighted sum $(3/2)(30)=45\le50$, so this inequality passes. A second balanced collection with weight $1$ on the grand coalition gives $V\le V$, which always holds. Since $V=50\ge45$, the obvious balanced obstruction is absent and the core contains allocations such as the equal split $(50/3,50/3,50/3)$ provided other coalition values satisfy their constraints.
+In a symmetric three-player game, every pair has value $p=30$ and the grand coalition has value $V=50$. The balanced collection with weight $1/2$ on each pair has weighted sum $(3/2)(30)=45\le50$, so this inequality passes. A second balanced collection with weight 1 on the grand coalition gives $V\le V$, which always holds. Since $V=50\ge45$, the obvious balanced obstruction is absent and the core contains allocations such as the equal split $(50/3,50/3,50/3)$ provided other coalition values satisfy their constraints.
 
 ## Counterexample
 
-If $V=40$ with pair value $p=30$, the weighted sum is $45>40$ and the balanced inequality fails. Writing $x(N)=40$, if every pair required at least $30$, summing all three pair inequalities would give $2x(N)=80\ge90$, a contradiction. Hence no core allocation exists. This witness shows how a balanced collection can certify core emptiness without enumerating all payoff vectors.
+If $V=40$ with pair value $p=30$, the weighted sum is $45>40$ and the balanced inequality fails. Writing $x(N)=40$, if every pair required at least 30, summing all three pair inequalities would give $2x(N)=80\ge90$, a contradiction. Hence no core allocation exists. This witness shows how a balanced collection can certify core emptiness without enumerating all payoff vectors.
 
 ### Common mistake
 

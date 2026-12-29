@@ -12,7 +12,7 @@ For $L(s)=K/[s(s+a)]$ with $a>0$, the phase at a gain crossover $\omega_c$ tuned
 
 ## Gain margin from phase crossover magnitude
 
-At the phase crossover frequency the loop phase is $-180^\circ$, so the feedback signal returns in phase with the error and any loop magnitude above one grows the oscillation. If the magnitude there is $m$ in linear units, the gain margin in dB is $-20\log_{10}m$. A magnitude of $0.25$ gives $12.04$ dB of gain margin; a magnitude of one gives zero decibels and marginal stability.
+At the phase crossover frequency the loop phase is $-180^\circ$, so the feedback signal returns in phase with the error and any loop magnitude above one grows the oscillation. If the magnitude there is $m$ in linear units, the gain margin in dB is $-20\log_{10}m$. A magnitude of 0.25 gives 12.04 dB of gain margin; a magnitude of one gives zero decibels and marginal stability.
 
 ## Delay margin and phase robustness
 
@@ -24,7 +24,7 @@ The closed-loop characteristic equation is $1+L(j\omega)=0$. Crossing the stabil
 
 ## Worked example
 
-For $L(s)=K/[s(s+4)]$ tuned so that the gain crossover is $\omega_c=4$ rad/s, the phase margin is $90^\circ-\arctan(4/4)=90^\circ-45^\circ=45.00^\circ$. If at phase crossover the loop magnitude is $25$ percent of unity, the gain margin is $-20\log_{10}(0.25)=20\log_{10}4\approx12.04$ dB. With phase margin $30^\circ$ at $\omega_c=2$ rad/s, the delay margin is $(30\pi/180)/2=(\pi/6)/2\approx0.26$ s.
+For $L(s)=K/[s(s+4)]$ tuned so that the gain crossover is $\omega_c=4$ rad/s, the phase margin is $90^\circ-\arctan(4/4)=90^\circ-45^\circ=45.00^\circ$. If at phase crossover the loop magnitude is 25 percent of unity, the gain margin is $-20\log_{10}(0.25)=20\log_{10}4\approx12.04$ dB. With phase margin $30^\circ$ at $\omega_c=2$ rad/s, the delay margin is $(30\pi/180)/2=(\pi/6)/2\approx0.26$ s.
 
 ## Counterexample
 

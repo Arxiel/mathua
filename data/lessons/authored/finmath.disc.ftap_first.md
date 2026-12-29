@@ -14,13 +14,13 @@ If a strictly positive state-price vector exists, then for any portfolio with pa
 
 ## First Fundamental Theorem of Asset Pricing: worked example and boundary cases
 
-Suppose a one-period two-state model has strictly positive state prices $\psi_u=0.45$ and $\psi_d=0.45$. The price of a bond paying one dollar in each state is $0.45+0.45=0.90$, so the gross risk-free return is $1/0.90=1.1111$ and the annual risk-free rate is $11.11$ percent. A security paying $100$ dollars in the up state and $40$ dollars in the down state has price
+Suppose a one-period two-state model has strictly positive state prices $\psi_u=0.45$ and $\psi_d=0.45$. The price of a bond paying one dollar in each state is $0.45+0.45=0.90$, so the gross risk-free return is $1/0.90=1.1111$ and the annual risk-free rate is 11.11 percent. A security paying 100 dollars in the up state and 40 dollars in the down state has price
 $$p=0.45(100)+0.45(40)=63.00\text{ dollars}.$$
 Equivalently the risk-neutral probability is $q=0.45/0.90=0.5$ and the price is $0.90[0.5(100)+0.5(40)]=63.00$ dollars. At the boundary where state prices are tiny and positive, the implied risk-free rate is large and positive; when the state-price sum equals one, the implied risk-free rate is zero.
 
 ## Counterexample and common pitfalls
 
-The claim that no arbitrage only requires state prices to sum to the bond price without requiring positivity is false. Suppose $\psi_u=0.6$ and $\psi_d=-0.1$. A claim paying one dollar only in the down state and zero in the up state would have price $-0.1$ under this pricing vector. An investor could receive $0.1$ dollars today for buying that claim, pay nothing further, and receive at least zero in every state and one dollar in the down state, which is an arbitrage. Thus nonpositive state prices violate the theorem and the no-arbitrage hypothesis, even though the sum of the state prices might be arranged to match a bond price.
+The claim that no arbitrage only requires state prices to sum to the bond price without requiring positivity is false. Suppose $\psi_u=0.6$ and $\psi_d=-0.1$. A claim paying one dollar only in the down state and zero in the up state would have price $-0.1$ under this pricing vector. An investor could receive 0.1 dollars today for buying that claim, pay nothing further, and receive at least zero in every state and one dollar in the down state, which is an arbitrage. Thus nonpositive state prices violate the theorem and the no-arbitrage hypothesis, even though the sum of the state prices might be arranged to match a bond price.
 
 ### Common mistake
 

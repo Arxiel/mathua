@@ -26,7 +26,7 @@ If $f:X\to Z$ is a map whose fiber over every point of a set $Z$ with $m$ elemen
 
 ## Worked example
 
-In $\mathbf{Set}$ let $Z$ have $3$ elements and let both maps have fibers of size $2$ over every point. The pullback has $3\cdot2\cdot2=12$ elements. In a chain with $10$ objects, the number of ordered pairs whose pullback is the $3$-rd object is $2(10-3)+1=15$. If a map $f:X\to Z$ with $|Z|=6$ has fibers of size $3$ and $Y\subseteq Z$ has $4$ elements, the pullback of $f$ along $Y\hookrightarrow Z$ has $3\cdot4=12$ elements.
+In $\mathbf{Set}$ let $Z$ have 3 elements and let both maps have fibers of size 2 over every point. The pullback has $3\cdot2\cdot2=12$ elements. In a chain with 10 objects, the number of ordered pairs whose pullback is the 3-rd object is $2(10-3)+1=15$. If a map $f:X\to Z$ with $|Z|=6$ has fibers of size 3 and $Y\subseteq Z$ has 4 elements, the pullback of $f$ along $Y\hookrightarrow Z$ has $3\cdot4=12$ elements.
 
 ## Counterexample and common mistake
 

@@ -25,7 +25,7 @@ In 2D, conserving $p_x$, $p_y$ and $K$ gives three scalar equations for four fin
 
 ## Derivation
 
-In 1D, rewrite momentum conservation as $m_1(v_{1i} - v_{1f}) = m_2(v_{2f} - v_{2i})$ and kinetic energy conservation (multiplying by $2$) as
+In 1D, rewrite momentum conservation as $m_1(v_{1i} - v_{1f}) = m_2(v_{2f} - v_{2i})$ and kinetic energy conservation (multiplying by 2) as
 $$m_1(v_{1i} - v_{1f})(v_{1i} + v_{1f}) = m_2(v_{2f} - v_{2i})(v_{2f} + v_{2i}).$$
 For any nontrivial collision ($v_{1f} \neq v_{1i}$), divide the second identity by the first to obtain $v_{1i} + v_{1f} = v_{2i} + v_{2f}$, hence $v_{2f} = v_{1i} + v_{1f} - v_{2i}$. Substituting into $m_1 v_{1f} + m_2 v_{2f} = m_1 v_{1i} + m_2 v_{2i}$ gives $(m_1 + m_2)v_{1f} = (m_1 - m_2)v_{1i} + 2m_2 v_{2i}$, establishing the closed-form 1D formulas.
 

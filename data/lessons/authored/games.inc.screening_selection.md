@@ -6,13 +6,13 @@ Adverse selection arises when one side of a market cannot observe quality and th
 
 Suppose a fraction $p$ percent of units are high quality with value $v_H$ and the remaining units are low quality with value $v_L$. A risk-neutral buyer values a random unit at
 $$E[v]=\frac{p}{100}v_H+\left(1-\frac{p}{100}\right)v_L.$$
-For example with $p=30$, $v_H=200$ and $v_L=80$, the expected value is $0.3(200)+0.7(80)=116$. If sellers withdraw high-quality units when the market price is below $200$, the average quality falls, illustrating the lemons feedback loop.
+For example with $p=30$, $v_H=200$ and $v_L=80$, the expected value is $0.3(200)+0.7(80)=116$. If sellers withdraw high-quality units when the market price is below 200, the average quality falls, illustrating the lemons feedback loop.
 
 ## Screening menus and self-selection
 
 A screening menu offers bundles with prices and quantities or deductibles designed so each type selects its intended bundle. A buyer who values a bundle at $v$ and pays price $p$ receives surplus
 $$u=v-p.$$
-For example if a high type values a full-coverage bundle at $220$ and pays $170$, its surplus is $50$. Incentive compatibility requires that the high type prefers the high bundle to the low bundle and the low type prefers the low bundle to the high bundle, which is achieved by adjusting deductibles or coverage levels and prices.
+For example if a high type values a full-coverage bundle at 220 and pays 170, its surplus is 50. Incentive compatibility requires that the high type prefers the high bundle to the low bundle and the low type prefers the low bundle to the high bundle, which is achieved by adjusting deductibles or coverage levels and prices.
 
 ## Minimum high-quality fraction for a target value
 
@@ -20,7 +20,7 @@ If the buyer requires expected value at least $T$, the minimum percentage $p$ of
 $$\frac{p}{100}v_H+\left(1-\frac{p}{100}\right)v_L\ge T,$$
 so
 $$p_{\min}=\frac{100(T-v_L)}{v_H-v_L}$$
-rounded up to an integer percentage. For example with $v_H=180$, $v_L=60$ and $T=120$, the threshold is $100(60)/120=50$ percent. At least half the units must be high quality for the buyer's expected value to reach $120$. If the market has only $30$ percent high-quality units, trade breaks down at that target.
+rounded up to an integer percentage. For example with $v_H=180$, $v_L=60$ and $T=120$, the threshold is $100(60)/120=50$ percent. At least half the units must be high quality for the buyer's expected value to reach 120. If the market has only 30 percent high-quality units, trade breaks down at that target.
 
 ## Definition
 
@@ -34,11 +34,11 @@ Adding them yields $(v_H-v_L)(q_H-q_L)\ge0$, so any separating menu must give th
 
 ## Worked example
 
-An insurer faces applicants with claims cost $500$ with probability $40$ percent and $100$ with probability $60$ percent. Expected cost per applicant is $0.4(500)+0.6(100)=260$. If the insurer charges a single premium equal to $260$, high-risk applicants cost exactly $500$ and low-risk cost $100$; low-risk applicants subsidize high-risk ones. A screening menu can offer a high-deductible policy at a lower premium that low-risk types select and a full-coverage policy at a higher premium that high-risk types select, reducing cross-subsidy while maintaining incentive compatibility.
+An insurer faces applicants with claims cost 500 with probability 40 percent and 100 with probability 60 percent. Expected cost per applicant is $0.4(500)+0.6(100)=260$. If the insurer charges a single premium equal to 260, high-risk applicants cost exactly 500 and low-risk cost 100; low-risk applicants subsidize high-risk ones. A screening menu can offer a high-deductible policy at a lower premium that low-risk types select and a full-coverage policy at a higher premium that high-risk types select, reducing cross-subsidy while maintaining incentive compatibility.
 
 ## Counterexample
 
-A single price equal to population average cost can unravel. Suppose high-quality sellers require at least $180$ and low-quality sellers require at least $60$, while high and low qualities are initially equally likely so buyers are willing to pay the average value $120$. If the price is $120$, high-quality sellers exit because $120<180$, leaving only low-quality units worth $60$. Buyers then will not pay $120$, so the market collapses to the low-quality price or disappears entirely.
+A single price equal to population average cost can unravel. Suppose high-quality sellers require at least 180 and low-quality sellers require at least 60, while high and low qualities are initially equally likely so buyers are willing to pay the average value 120. If the price is 120, high-quality sellers exit because $120<180$, leaving only low-quality units worth 60. Buyers then will not pay 120, so the market collapses to the low-quality price or disappears entirely.
 
 ### Common mistake
 

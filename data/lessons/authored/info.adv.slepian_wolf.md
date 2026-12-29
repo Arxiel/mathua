@@ -26,7 +26,7 @@ Achievability follows from random binning: each typical $x^n$ and $y^n$ is assig
 
 Let two correlated sources have $H(X)=3$ bits, $H(Y)=3$ bits and $I(X;Y)=1$ bit per symbol. Then the joint entropy is
 $$H(X,Y)=H(X)+H(Y)-I(X;Y)=3+3-1=5\text{ bits per symbol pair}.$$
-The conditional entropies are $H(X\mid Y)=3-1=2$ bits and $H(Y\mid X)=3-1=2$ bits. The Slepian-Wolf constraints are therefore $R_1\ge 2$, $R_2\ge 2$ and $R_1+R_2\ge 5$. The symmetric operating point $(2.5,2.5)$ is achievable by time sharing between the corners $(2,3)$ and $(3,2)$, and the minimum total rate is $5$ bits per symbol pair. Separate marginal compression would spend $3+3=6$ bits and waste the one bit of mutual information.
+The conditional entropies are $H(X\mid Y)=3-1=2$ bits and $H(Y\mid X)=3-1=2$ bits. The Slepian-Wolf constraints are therefore $R_1\ge 2$, $R_2\ge 2$ and $R_1+R_2\ge 5$. The symmetric operating point $(2.5,2.5)$ is achievable by time sharing between the corners $(2,3)$ and $(3,2)$, and the minimum total rate is 5 bits per symbol pair. Separate marginal compression would spend $3+3=6$ bits and waste the one bit of mutual information.
 
 ## Counterexample
 

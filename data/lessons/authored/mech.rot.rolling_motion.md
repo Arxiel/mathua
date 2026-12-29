@@ -4,7 +4,7 @@ Race a solid sphere, a solid cylinder and a hollow hoop down the same ramp from 
 
 ## Definition
 
-Consider a symmetric rigid body of mass $M > 0$ ($\text{kg}$), outer radius $R > 0$ ($\text{m}$) and center-of-mass moment of inertia $I_{\text{cm}} = \beta M R^2$ (dimensionless shape factor $\beta$: $2/5$ for solid sphere, $1/2$ for solid cylinder, $2/3$ for hollow sphere, $1$ for hoop). Fixed-axis rotational dynamics obeys $\tau_{\text{net}} = I\alpha$ ($\alpha$ in $\text{rad/s}^2$). Rolling without slipping requires zero instantaneous velocity at the ground contact point:
+Consider a symmetric rigid body of mass $M > 0$ ($\text{kg}$), outer radius $R > 0$ ($\text{m}$) and center-of-mass moment of inertia $I_{\text{cm}} = \beta M R^2$ (dimensionless shape factor $\beta$: $2/5$ for solid sphere, $1/2$ for solid cylinder, $2/3$ for hollow sphere, 1 for hoop). Fixed-axis rotational dynamics obeys $\tau_{\text{net}} = I\alpha$ ($\alpha$ in $\text{rad/s}^2$). Rolling without slipping requires zero instantaneous velocity at the ground contact point:
 $$v_{\text{cm}} = R\omega, \qquad a_{\text{cm}} = R\alpha.$$
 
 ## Fixed-axis rotational dynamics and angular acceleration

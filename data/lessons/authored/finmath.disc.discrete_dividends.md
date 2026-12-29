@@ -16,13 +16,13 @@ A share of stock bought today is entitled to the dividend if held through the ex
 
 ## Discrete dividends and early exercise: worked example and boundary cases
 
-Consider a stock trading at $100$ dollars, a dividend of $5$ dollars paid at option expiry in one year, a strike of $100$ dollars, a risk-free rate of $5$ percent with annual compounding and a European put price of $6$ dollars. The dividend present value is $5/1.05=4.7619$ dollars, and parity gives
+Consider a stock trading at 100 dollars, a dividend of 5 dollars paid at option expiry in one year, a strike of 100 dollars, a risk-free rate of 5 percent with annual compounding and a European put price of 6 dollars. The dividend present value is $5/1.05=4.7619$ dollars, and parity gives
 $$c=p+S_0-\frac{K+D}{1.05}=6+100-\frac{105}{1.05}=6.00\text{ dollars}.$$
-The one-year forward price with the dividend paid at maturity is $F_0=100(1.05)-5=100.00$ dollars. If no dividend were paid, the forward price would be $105$ dollars instead. At the boundary where the dividend is zero, the parity equation reduces to $c=p+S_0-K/(1+r)^T$ and the forward price is $S_0(1+r)$; when the dividend is paid immediately at time zero, $PV(D)=D$ and the ex-dividend stock price drops to $S_0-D$.
+The one-year forward price with the dividend paid at maturity is $F_0=100(1.05)-5=100.00$ dollars. If no dividend were paid, the forward price would be 105 dollars instead. At the boundary where the dividend is zero, the parity equation reduces to $c=p+S_0-K/(1+r)^T$ and the forward price is $S_0(1+r)$; when the dividend is paid immediately at time zero, $PV(D)=D$ and the ex-dividend stock price drops to $S_0-D$.
 
 ## Counterexample and common pitfalls
 
-The no-dividend rule that an American call is never optimally exercised early is false once a dividend is present. Suppose a deep in-the-money American call has strike $50$ dollars, the stock trades at $100$ dollars and a dividend of $10$ dollars goes ex-dividend tomorrow. The call has little remaining time value because it is already deep in the money, while waiting until after the ex-date loses the $10$ dollar dividend because the stock price will drop by approximately $10$ dollars. Exercising immediately before the ex-date captures the dividend and preserves the intrinsic payoff $100-50=50$ dollars. The example satisfies positive strike, stock price and dividend and shows why the no-dividend theorem requires the zero-dividend hypothesis.
+The no-dividend rule that an American call is never optimally exercised early is false once a dividend is present. Suppose a deep in-the-money American call has strike 50 dollars, the stock trades at 100 dollars and a dividend of 10 dollars goes ex-dividend tomorrow. The call has little remaining time value because it is already deep in the money, while waiting until after the ex-date loses the 10 dollar dividend because the stock price will drop by approximately 10 dollars. Exercising immediately before the ex-date captures the dividend and preserves the intrinsic payoff $100-50=50$ dollars. The example satisfies positive strike, stock price and dividend and shows why the no-dividend theorem requires the zero-dividend hypothesis.
 
 ### Common mistake
 

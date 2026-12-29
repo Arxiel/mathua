@@ -24,7 +24,7 @@ Start from the defining series for $Ar^nu[n]$: $X(z)=\sum_{n=0}^{\infty}A(rz^{-1
 
 ## Worked example
 
-For $x[n]=6(0.5)^nu[n]$ and $z=3$, the transform value is $6\times3/(3-0.5)=18/2.5=7.20$. For a length-four sequence equal to $3$ on $0\le n\le3$ at $z=2$, the value is $3(1-2^{-4})/(1-1/2)=3(15/16)/(1/2)=45/8\approx5.63$. For $x[n]=5\delta[n-1]-2\delta[n-2]$ at $z=2$, $X(2)=5/2-2/4=2.50-0.50=2.00$.
+For $x[n]=6(0.5)^nu[n]$ and $z=3$, the transform value is $6\times3/(3-0.5)=18/2.5=7.20$. For a length-four sequence equal to 3 on $0\le n\le3$ at $z=2$, the value is $3(1-2^{-4})/(1-1/2)=3(15/16)/(1/2)=45/8\approx5.63$. For $x[n]=5\delta[n-1]-2\delta[n-2]$ at $z=2$, $X(2)=5/2-2/4=2.50-0.50=2.00$.
 
 ## Counterexample
 

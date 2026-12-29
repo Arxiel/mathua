@@ -41,7 +41,7 @@ while $j^0 = \psi^{\dagger}(\gamma^0)^2\psi = \psi^{\dagger}\psi \ge 0$.
 
 For (3), note that $\alpha^i = \gamma^0\gamma^i$ and $\beta = \gamma^0$ are Hermitian, traceless and satisfy $\{\alpha^i, \alpha^j\} = 2\delta^{ij}I_4$, $\{\alpha^i, \beta\} = 0$ and $\beta^2 = I_4$. Squaring $H_D(\mathbf{p})$ gives
 $$H_D(\mathbf{p})^2 = \sum_{i, j} \frac{1}{2}\{\alpha^i, \alpha^j\}p_i p_j + m\sum_i \{\alpha^i, \beta\}p_i + m^2\beta^2 = (|\mathbf{p}|^2 + m^2)I_4 = E_{\mathbf{p}}^2 I_4.$$
-Thus every eigenvalue of the Hermitian $4 \times 4$ matrix $H_D(\mathbf{p})$ is $+E_{\mathbf{p}}$ or $-E_{\mathbf{p}}$. Because $\operatorname{Tr}(H_D(\mathbf{p})) = \sum p_i\operatorname{Tr}(\alpha^i) + m\operatorname{Tr}(\beta) = 0$, the sum of the four eigenvalues vanishes, forcing exact multiplicities $2$ for $+E_{\mathbf{p}}$ and $2$ for $-E_{\mathbf{p}}$.
+Thus every eigenvalue of the Hermitian $4 \times 4$ matrix $H_D(\mathbf{p})$ is $+E_{\mathbf{p}}$ or $-E_{\mathbf{p}}$. Because $\operatorname{Tr}(H_D(\mathbf{p})) = \sum p_i\operatorname{Tr}(\alpha^i) + m\operatorname{Tr}(\beta) = 0$, the sum of the four eigenvalues vanishes, forcing exact multiplicities 2 for $+E_{\mathbf{p}}$ and 2 for $-E_{\mathbf{p}}$.
 
 ## Worked example
 

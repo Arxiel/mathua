@@ -18,11 +18,11 @@ Because volatility is linear in $y$ when the risk-free asset has zero volatility
 
 ## Efficient frontier and two-fund separation: worked example and boundary cases
 
-Suppose the risk-free rate is $2$ percent, the tangency portfolio has expected return $10$ percent and volatility $20$ percent, and an investor targets an expected return of $8$ percent. Two-fund separation requires
+Suppose the risk-free rate is 2 percent, the tangency portfolio has expected return 10 percent and volatility 20 percent, and an investor targets an expected return of 8 percent. Two-fund separation requires
 $$y=\frac{8-2}{10-2}=0.75,$$
-so the investor places $75.00$ percent in the tangency portfolio and the rest in the risk-free asset. The portfolio volatility is then
+so the investor places 75.00 percent in the tangency portfolio and the rest in the risk-free asset. The portfolio volatility is then
 $$\sigma_p=0.75\times 20=15.00\text{ percent},$$
-and the tangency Sharpe ratio is $(10-2)/20=0.40$. At the boundary $R=r_f$ the weight $y$ is zero and volatility is zero; at $R=\mu_T$ the weight is one and volatility equals $20$ percent. If $y>1$ is permitted, the investor borrows at $r_f$ to lever the tangency portfolio and moves further up the same straight line.
+and the tangency Sharpe ratio is $(10-2)/20=0.40$. At the boundary $R=r_f$ the weight $y$ is zero and volatility is zero; at $R=\mu_T$ the weight is one and volatility equals 20 percent. If $y>1$ is permitted, the investor borrows at $r_f$ to lever the tangency portfolio and moves further up the same straight line.
 
 ## Counterexample and common pitfalls
 

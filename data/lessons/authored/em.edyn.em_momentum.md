@@ -52,7 +52,7 @@ Unit check: $(\text{W/m}^2)/(\text{m/s}) = (\text{N}\cdot\text{m/s})/(\text{m}^3
 
 ### Common mistake
 
-Omitting the factor of $2$ for a perfectly reflecting mirror compared with a black absorber, or computing electrostatic conductor surface pressure as $\varepsilon_0 E^2$ instead of $\frac{1}{2}\varepsilon_0 E^2$ (forgetting that the field averages to $\frac{1}{2}E_{\text{out}}$ across the thin surface charge layer).
+Omitting the factor of 2 for a perfectly reflecting mirror compared with a black absorber, or computing electrostatic conductor surface pressure as $\varepsilon_0 E^2$ instead of $\frac{1}{2}\varepsilon_0 E^2$ (forgetting that the field averages to $\frac{1}{2}E_{\text{out}}$ across the thin surface charge layer).
 
 ## Related concepts
 

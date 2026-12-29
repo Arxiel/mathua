@@ -26,7 +26,7 @@ On a finite discrete space with $n$ points and stalks of size $k$, the product f
 
 ## Worked example and failure modes
 
-**Worked example.** Let $X=\{p,q\}$ be a discrete space with two points and let $\mathcal{F}$ be a sheaf of sets with $\mathcal{F}(\{p\})=A$, $\mathcal{F}(\{q\})=B$ and stalks of sizes $k_1,k_2$. Then the sheaf condition forces $\mathcal{F}(X)\cong A\times B$. If $k_1=3$ and $k_2=4$, then $|\mathcal{F}(X)|=3\cdot4=12$. Every pair of local sections on $\{p\}$ and $\{q\}$ glues uniquely because the intersection is empty, and there are $12$ such pairs.
+**Worked example.** Let $X=\{p,q\}$ be a discrete space with two points and let $\mathcal{F}$ be a sheaf of sets with $\mathcal{F}(\{p\})=A$, $\mathcal{F}(\{q\})=B$ and stalks of sizes $k_1,k_2$. Then the sheaf condition forces $\mathcal{F}(X)\cong A\times B$. If $k_1=3$ and $k_2=4$, then $|\mathcal{F}(X)|=3\cdot4=12$. Every pair of local sections on $\{p\}$ and $\{q\}$ glues uniquely because the intersection is empty, and there are 12 such pairs.
 
 **Counterexample.** The presheaf of bounded continuous real-valued functions on $\mathbb{R}$ with ordinary restriction is not a sheaf. Cover $\mathbb{R}$ by the open intervals $U_n=(n-1,n+1)$ for $n\in\mathbb{Z}$ and let $f_n(x)=x$ on each $U_n$. Each $f_n$ is bounded on the bounded interval $U_n$ because $|x|\le |n|+1$ there. The restrictions agree on every overlap $U_m\cap U_n$ because both equal the function $x$. A glued global section would have to be a bounded continuous function on $\mathbb{R}$ restricting to $x$ on each $U_n$, hence equal to $x$ everywhere, which is unbounded. Thus compatible local bounded sections do not glue to a bounded global section.
 

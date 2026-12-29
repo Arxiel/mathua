@@ -30,7 +30,7 @@ For the joint distribution $p(0,0)=1/2$, $p(0,1)=1/4$, $p(1,0)=1/8$ and $p(1,1)=
 $$H(X,Y)=\tfrac12\cdot 1+\tfrac14\cdot 2+\tfrac18\cdot 3+\tfrac18\cdot 3=\tfrac74=1.75\text{ bits}.$$
 The $X$ marginal is $(3/4,1/4)$ so $H(X)=h_2(1/4)=0.811278$ bits. The chain identity then yields
 $$H(Y\mid X)=H(X,Y)-H(X)=1.75-0.811278=0.938722\text{ bits}.$$
-Checking row by row: row $X=0$ has conditional law $(2/3,1/3)$ with entropy $h_2(1/3)=0.918296$ bits weighted by $3/4$ to give $0.688722$, while row $X=1$ is uniform with entropy $1$ bit weighted by $1/4$ to give $0.25$. The sum is again $0.938722$ bits, so the two methods agree.
+Checking row by row: row $X=0$ has conditional law $(2/3,1/3)$ with entropy $h_2(1/3)=0.918296$ bits weighted by $3/4$ to give 0.688722, while row $X=1$ is uniform with entropy 1 bit weighted by $1/4$ to give 0.25. The sum is again 0.938722 bits, so the two methods agree.
 
 ## Counterexample
 

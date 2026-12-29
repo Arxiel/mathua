@@ -4,7 +4,7 @@ A bounded operator on a Hilbert space is self-adjoint when it equals its adjoint
 
 ## Self-adjointness and real spectrum
 
-Let $H$ be a complex Hilbert space and $T\in B(H)$. Then $T$ is **self-adjoint** when $\langle Tx,y\rangle=\langle x,Ty\rangle$ for all $x,y\in H$, equivalently $T=T^*$. Over a complex Hilbert space, self-adjointness is equivalent to $\langle Tx,x\rangle\in\mathbb{R}$ for all $x\in H$; this follows from polarization, because the imaginary parts of $\langle Tx,y\rangle$ and $\langle x,Ty\rangle$ are recovered from quadratic forms. If $T$ is self-adjoint and $Tx=\lambda x$ with $x\ne0$, then $\lambda\|x\|^2=\langle Tx,x\rangle=\overline{\langle Tx,x\rangle}=\overline{\lambda}\|x\|^2$, so $\lambda\in\mathbb{R}$. If $Tx=\lambda x$ and $Ty=\mu y$ with $\lambda\ne\mu$, then $\lambda\langle x,y\rangle=\langle Tx,y\rangle=\langle x,Ty\rangle=\mu\langle x,y\rangle$, forcing $\langle x,y\rangle=0$. For the symmetric $2\times2$ matrix $A=[[a,b],[b,d]]$ the trace is $a+d$; with $a=4$, $b=1$ and $d=2$ the trace is $6$, which equals the sum of the two real eigenvalues.
+Let $H$ be a complex Hilbert space and $T\in B(H)$. Then $T$ is **self-adjoint** when $\langle Tx,y\rangle=\langle x,Ty\rangle$ for all $x,y\in H$, equivalently $T=T^*$. Over a complex Hilbert space, self-adjointness is equivalent to $\langle Tx,x\rangle\in\mathbb{R}$ for all $x\in H$; this follows from polarization, because the imaginary parts of $\langle Tx,y\rangle$ and $\langle x,Ty\rangle$ are recovered from quadratic forms. If $T$ is self-adjoint and $Tx=\lambda x$ with $x\ne0$, then $\lambda\|x\|^2=\langle Tx,x\rangle=\overline{\langle Tx,x\rangle}=\overline{\lambda}\|x\|^2$, so $\lambda\in\mathbb{R}$. If $Tx=\lambda x$ and $Ty=\mu y$ with $\lambda\ne\mu$, then $\lambda\langle x,y\rangle=\langle Tx,y\rangle=\langle x,Ty\rangle=\mu\langle x,y\rangle$, forcing $\langle x,y\rangle=0$. For the symmetric $2\times2$ matrix $A=[[a,b],[b,d]]$ the trace is $a+d$; with $a=4$, $b=1$ and $d=2$ the trace is 6, which equals the sum of the two real eigenvalues.
 
 ## Quadratic forms and Rayleigh quotients
 
@@ -32,7 +32,7 @@ On $\mathbb{R}^2$ let $T$ be the quarter-turn $T(x,y)=(-y,x)$. Then $\langle Tx,
 
 ### Common mistake
 
-Thinking that a matrix with real eigenvalues is automatically self-adjoint, or that a bounded operator automatically has the spectral theorem. The upper triangular matrix $[[1,1],[0,2]]$ has real eigenvalues $1$ and $2$ but is not self-adjoint, and its eigenvectors are not orthogonal. Self-adjointness requires $T=T^*$, which forces orthogonal eigenspaces and real spectrum.
+Thinking that a matrix with real eigenvalues is automatically self-adjoint, or that a bounded operator automatically has the spectral theorem. The upper triangular matrix $[[1,1],[0,2]]$ has real eigenvalues 1 and 2 but is not self-adjoint, and its eigenvectors are not orthogonal. Self-adjointness requires $T=T^*$, which forces orthogonal eigenspaces and real spectrum.
 
 ## Related concepts
 

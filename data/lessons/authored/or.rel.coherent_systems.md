@@ -28,10 +28,10 @@ For the series-parallel configuration, branch 1 works with probability $p_1 p_2$
 
 Identify the system logic as a monotone Boolean function, reduce it to minimal path sets or minimal cut sets, then compute probability under independence using products for series and one minus products for parallel. For a small tree of series and parallel blocks, simplify bottom-up block by block; each block's reliability becomes the effective component probability at its parent. Check boundary cases: a block with no path fails, a parallel block with any perfectly reliable component is perfectly reliable.
 
-Worked example. A series system has three independent components with reliabilities $90$, $80$ and $70$ percent. Its system reliability is
+Worked example. A series system has three independent components with reliabilities 90, 80 and 70 percent. Its system reliability is
 $$R = 0.90 \times 0.80 \times 0.70 = 0.504 = 50.40 \text{ percent}.$$
 
-A parallel system has three independent components with reliabilities $50$, $40$ and $30$ percent. Its failure probability is $0.50 \times 0.60 \times 0.70 = 0.21$, so system reliability is
+A parallel system has three independent components with reliabilities 50, 40 and 30 percent. Its failure probability is $0.50 \times 0.60 \times 0.70 = 0.21$, so system reliability is
 $$R = 1 - 0.21 = 0.79 = 79.00 \text{ percent}.$$
 
 For a two-branch series-parallel system, let $p_1 = 80$ percent and $p_2 = 90$ percent be components in series on branch 1 and let $p_3 = 60$ percent be the single component on branch 2. Branch 1 reliability is $0.80 \times 0.90 = 0.72$. Then
@@ -39,13 +39,13 @@ $$R = 1 - (1 - 0.72)(1 - 0.60) = 1 - 0.28 \times 0.40 = 1 - 0.112 = 0.888 = 88.8
 
 ## Counterexample
 
-Independence is essential to multiplying component reliabilities in series. Suppose two components each have reliability $0.90$ but fail together due to a shared power supply so their states are perfectly correlated. Then the series system works only when both work, which occurs with probability $0.90$, not $0.90^2 = 0.81$. Positive dependence increases series reliability relative to the independence product while reducing parallel reliability because common-cause failure defeats redundancy.
+Independence is essential to multiplying component reliabilities in series. Suppose two components each have reliability 0.90 but fail together due to a shared power supply so their states are perfectly correlated. Then the series system works only when both work, which occurs with probability 0.90, not $0.90^2 = 0.81$. Positive dependence increases series reliability relative to the independence product while reducing parallel reliability because common-cause failure defeats redundancy.
 
 A second counterexample is a nonmonotone structure function such as a system that works only if exactly one of two components works (an exclusive-or configuration). It fails if both work, so improving one component from working to failed can turn a working system into a failed one; coherence fails and series-parallel reliability algebra does not apply.
 
 ## Common mistakes
 
-Students frequently multiply failure probabilities for a parallel system instead of multiplying them for failure and then subtracting from one. For two components with reliabilities $0.9$ and $0.9$, parallel reliability is $1 - 0.1 \times 0.1 = 0.99$, not $0.1 \times 0.1 = 0.01$ or $0.9 \times 0.9 = 0.81$.
+Students frequently multiply failure probabilities for a parallel system instead of multiplying them for failure and then subtracting from one. For two components with reliabilities 0.9 and 0.9, parallel reliability is $1 - 0.1 \times 0.1 = 0.99$, not $0.1 \times 0.1 = 0.01$ or $0.9 \times 0.9 = 0.81$.
 
 Another mistake applies independence formulas to components with shared environment or common-cause failures. A third confuses a minimal path set with a minimal cut set; path sets are sufficient for success while cut sets are sufficient for failure. When combining branch reliabilities, students sometimes average reliabilities of parallel branches instead of computing $1 - \prod(1-R_i)$.
 

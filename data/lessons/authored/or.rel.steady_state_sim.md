@@ -10,7 +10,7 @@ or in percent terms $B(\rho_{\%}/100)^w$ when decay factor is given as a percent
 
 In the method of batch means, a long post-warm-up run of length $m$ is divided into $b$ consecutive batches of length $k$ with $m = bk$ and batch means $\bar Y_1,\dots,\bar Y_b$ are computed. If batch means are approximately independent normal with sample standard deviation $s_b$, the overall mean estimator has standard error
 $$\mathrm{SE} = \frac{s_b}{\sqrt{b}}.$$
-An approximate $95$ percent confidence interval for the steady-state mean is
+An approximate 95 percent confidence interval for the steady-state mean is
 $$\bar Y \pm z_{0.975}\frac{s_b}{\sqrt{b}}, \qquad z_{0.975} \approx 1.96,$$
 when $b$ is large enough for the normal approximation; for small $b$ use Student-$t$ critical value $t_{b-1,0.975}$. The half-width is $1.96\, s_b/\sqrt{b}$.
 
@@ -30,7 +30,7 @@ Run the simulation with a generous warm-up, inspect time-series plots or cumulat
 
 Worked example. A steady-state queue simulation forms $b = 16$ batch means with sample standard deviation $s_b = 5$. The batch-means standard error is
 $$\mathrm{SE} = \frac{5}{\sqrt{16}} = \frac{5}{4} = 1.2500.$$
-The approximate $95$ percent confidence half-width is
+The approximate 95 percent confidence half-width is
 $$1.96 \times \frac{5}{\sqrt{16}} = 1.96 \times 1.25 = 2.450.$$
 
 If a simulation starts with initial transient bias $B = 80$ and the bias decays by factor $\rho = 0.80$ per warm-up period, after $w = 3$ warm-up periods the remaining bias is
@@ -47,7 +47,7 @@ A second counterexample is choosing batch size too small when outputs are strong
 
 Students often compute standard error as $s/\sqrt{n}$ using the total number of individual observations $n$ rather than the number of batch means $b$. Because batch means are the independent units for inference, denominator is $\sqrt{b}$, not $\sqrt{n}$; within-batch variability is absorbed into $s_b$.
 
-Another mistake confuses standard deviation $s_b$ with standard error and omits $\sqrt{b}$ in the confidence half-width or uses $z = 1$ instead of $1.96$ for 95 percent coverage. In batch means, students sometimes use zero warm-up deletion because "the simulation runs long enough" and include initialization transient, causing bias. Finally, applying a confidence interval for a mean to a ratio or quantile estimate without appropriate variance estimator understates uncertainty; batch means can be applied to batch estimates of those functionals when batches are independent, with different scaling.
+Another mistake confuses standard deviation $s_b$ with standard error and omits $\sqrt{b}$ in the confidence half-width or uses $z = 1$ instead of 1.96 for 95 percent coverage. In batch means, students sometimes use zero warm-up deletion because "the simulation runs long enough" and include initialization transient, causing bias. Finally, applying a confidence interval for a mean to a ratio or quantile estimate without appropriate variance estimator understates uncertainty; batch means can be applied to batch estimates of those functionals when batches are independent, with different scaling.
 
 ## Related concepts
 

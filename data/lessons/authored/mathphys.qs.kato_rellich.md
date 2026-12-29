@@ -10,7 +10,7 @@ The infimum $a_0$ of all admissible $a$ is called the **$A$-bound** of $B$. When
 
 ## The Kato-Rellich theorem and Neumann series resolvent
 
-The Kato-Rellich theorem guarantees that if $A$ is self-adjoint and $B$ is symmetric with $A$-bound $a_0 < 1$, then $A + B$ is self-adjoint on $\mathcal{D}(A)$ and essentially self-adjoint on any core of $A$. The proof reduces self-adjointness to surjectivity of $A + B \pm i\mu I$ for large $\mu > 0$: factoring out $(A \pm i\mu I)$ yields $I + B(A \pm i\mu I)^{-1}$, whose perturbation norm $\|B(A \pm i\mu I)^{-1}\| \le a + b/\mu$ drops strictly below $1$ for $\mu > b/(1-a)$, making it invertible by a convergent Neumann series.
+The Kato-Rellich theorem guarantees that if $A$ is self-adjoint and $B$ is symmetric with $A$-bound $a_0 < 1$, then $A + B$ is self-adjoint on $\mathcal{D}(A)$ and essentially self-adjoint on any core of $A$. The proof reduces self-adjointness to surjectivity of $A + B \pm i\mu I$ for large $\mu > 0$: factoring out $(A \pm i\mu I)$ yields $I + B(A \pm i\mu I)^{-1}$, whose perturbation norm $\|B(A \pm i\mu I)^{-1}\| \le a + b/\mu$ drops strictly below 1 for $\mu > b/(1-a)$, making it invertible by a convergent Neumann series.
 
 ## Application to Coulomb and L^2 + L^infinity potentials
 
@@ -41,7 +41,7 @@ is surjective onto $\mathcal{H}$, which forces $\operatorname{Ran}(A + B \pm i\m
 
 ## Worked example
 
-Suppose $A$ is a nonnegative self-adjoint Hamiltonian ($A \ge 0$) and $B$ is a symmetric perturbation satisfying $\|B\psi\| \le 0.4\|A\psi\| + 12\|\psi\|$ for all $\psi \in \mathcal{D}(A)$. Since $a = 0.4 < 1$, Kato-Rellich applies. To make the Neumann contraction ratio $q = a + b/\mu$ strictly less than $1$, we require
+Suppose $A$ is a nonnegative self-adjoint Hamiltonian ($A \ge 0$) and $B$ is a symmetric perturbation satisfying $\|B\psi\| \le 0.4\|A\psi\| + 12\|\psi\|$ for all $\psi \in \mathcal{D}(A)$. Since $a = 0.4 < 1$, Kato-Rellich applies. To make the Neumann contraction ratio $q = a + b/\mu$ strictly less than 1, we require
 $$0.4 + \frac{12}{\mu} < 1 \iff \frac{12}{\mu} < 0.6 \iff \mu > 20.$$
 Choosing $\mu = 30$ gives $\|B(A \pm 30iI)^{-1}\| \le 0.4 + 12/30 = 0.8 < 1$. Moreover, because $A \ge 0$, the theorem guarantees the ground-state energy lower bound
 $$A + B \ge -\frac{b}{1 - a}I = -\frac{12}{0.6}I = -20I.$$

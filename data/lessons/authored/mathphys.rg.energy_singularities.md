@@ -42,9 +42,9 @@ Substitute the orthogonal decomposition $B_{\mu\nu} = \frac{1}{3}\theta h_{\mu\n
 
 Now impose $\omega_{\mu\nu} = 0$ and $R_{\mu\nu}u^\mu u^\nu \ge 0$. Since $\sigma_{\mu\nu}$ is purely spatial, $\sigma_{\mu\nu}\sigma^{\mu\nu} \ge 0$, so
 $$\frac{d\theta}{d\tau} \le -\frac{1}{3}\theta^2.$$
-For $\theta(0) = \theta_0 < 0$, $\theta(\tau)$ remains strictly negative, so dividing by $\theta^2 > 0$ gives $\frac{d}{d\tau}\!\left(\frac{1}{\theta}\right) = -\frac{1}{\theta^2}\frac{d\theta}{d\tau} \ge \frac{1}{3}$. Integrating from $0$ to $\tau$ yields
+For $\theta(0) = \theta_0 < 0$, $\theta(\tau)$ remains strictly negative, so dividing by $\theta^2 > 0$ gives $\frac{d}{d\tau}\!\left(\frac{1}{\theta}\right) = -\frac{1}{\theta^2}\frac{d\theta}{d\tau} \ge \frac{1}{3}$. Integrating from 0 to $\tau$ yields
 $$\frac{1}{\theta(\tau)} \ge \frac{1}{\theta_0} + \frac{\tau}{3} = -\frac{1}{|\theta_0|} + \frac{\tau}{3}.$$
-As $\tau$ approaches $\frac{3}{|\theta_0|}$, the right-hand side approaches $0$ from below, forcing $\theta(\tau) \to -\infty$ at some $\tau_* \le \frac{3}{|\theta_0|}$! For null congruences, the screen space has dimension $n - 2 = 2$, replacing $\frac{1}{3}\theta^2$ by $\frac{1}{2}\theta^2$ and yielding $\lambda_* \le \frac{2}{|\theta_0|}$.
+As $\tau$ approaches $\frac{3}{|\theta_0|}$, the right-hand side approaches 0 from below, forcing $\theta(\tau) \to -\infty$ at some $\tau_* \le \frac{3}{|\theta_0|}$! For null congruences, the screen space has dimension $n - 2 = 2$, replacing $\frac{1}{3}\theta^2$ by $\frac{1}{2}\theta^2$ and yielding $\lambda_* \le \frac{2}{|\theta_0|}$.
 
 ## Worked example
 

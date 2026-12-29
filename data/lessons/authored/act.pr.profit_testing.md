@@ -4,7 +4,7 @@ Profit testing projects the cash flows of an insurance policy year by year and m
 
 ## Annual profit from reserve roll-forward
 
-In a one-year profit project, the insurer starts with reserve $V_0$, receives gross premium $G$, pays expense $E$, and earns interest at rate $i$ on the net fund. At year end it pays death claims $qB$ and must set up ending reserve $V_1$ for survivors. The annual profit is $({V_0+G-E})(1+i)-qB-(1-q)V_1$. With $V_0=1{,}000$, $G=1{,}500$, $E=100$, $i=0.05$, $q=0.02$, $B=50{,}000$ and $V_1=1{,}100$, the fund before claims is $2{,}400(1.05)=2{,}520$; death claims are $0.02(50{,}000)=1{,}000$ and reserve requirement is $0.98(1{,}100)=1{,}078$, leaving profit $442$.
+In a one-year profit project, the insurer starts with reserve $V_0$, receives gross premium $G$, pays expense $E$, and earns interest at rate $i$ on the net fund. At year end it pays death claims $qB$ and must set up ending reserve $V_1$ for survivors. The annual profit is $({V_0+G-E})(1+i)-qB-(1-q)V_1$. With $V_0=1{,}000$, $G=1{,}500$, $E=100$, $i=0.05$, $q=0.02$, $B=50{,}000$ and $V_1=1{,}100$, the fund before claims is $2{,}400(1.05)=2{,}520$; death claims are $0.02(50{,}000)=1{,}000$ and reserve requirement is $0.98(1{,}100)=1{,}078$, leaving profit 442.
 
 ## Present value of profit signature
 
@@ -12,7 +12,7 @@ The profit signature lists the expected profit emerging at the end of each year.
 
 ## Asset share roll-forward per surviving policy
 
-An asset share tracks the accumulated amount per surviving policy from premiums and investment returns minus expenses and claims. Starting with asset share $AS_0$ at the beginning of the year, the end-of-year asset share per survivor is $AS_1=((AS_0+G-E)(1+i)-qB)/(1-q)$. With $AS_0=100$, $G=150$, $E=10$, $i=0.05$, $q=0.02$ and $B=1{,}000$, the fund after interest is $(240)(1.05)=252$, death claims are $0.02(1{,}000)=20$, and dividing the remaining $232$ by $0.98$ gives $AS_1=236.73$. Comparing the asset share with the reserve or surrender value reveals whether the policy is generating surplus.
+An asset share tracks the accumulated amount per surviving policy from premiums and investment returns minus expenses and claims. Starting with asset share $AS_0$ at the beginning of the year, the end-of-year asset share per survivor is $AS_1=((AS_0+G-E)(1+i)-qB)/(1-q)$. With $AS_0=100$, $G=150$, $E=10$, $i=0.05$, $q=0.02$ and $B=1{,}000$, the fund after interest is $(240)(1.05)=252$, death claims are $0.02(1{,}000)=20$, and dividing the remaining 232 by 0.98 gives $AS_1=236.73$. Comparing the asset share with the reserve or surrender value reveals whether the policy is generating surplus.
 
 ## Definition and notation
 
@@ -35,7 +35,7 @@ One-year project: $V_0=1{,}000$, $G=1{,}500$, $E=100$, $i=0.05$, $q=0.02$, $B=50
 
 ## Counterexample
 
-Using a single deterministic interest rate and expected mortality in a profit test ignores the variability of outcomes, so a positive expected present value does not guarantee solvency in adverse scenarios. For instance, if mortality is $q=0.02$ in the projection but an epidemic raises it to $0.10$ while the reserve and premium are fixed, annual profit in the example falls by $0.08(50{,}000)=4{,}000$ for claims plus the change in reserve transfer, turning the $442$ profit deeply negative. Another misuse is to discount profits at the investment rate earned on assets; if liabilities are risky, the risk discount rate must include a risk margin and cannot equal the asset earning rate without justification.
+Using a single deterministic interest rate and expected mortality in a profit test ignores the variability of outcomes, so a positive expected present value does not guarantee solvency in adverse scenarios. For instance, if mortality is $q=0.02$ in the projection but an epidemic raises it to 0.10 while the reserve and premium are fixed, annual profit in the example falls by $0.08(50{,}000)=4{,}000$ for claims plus the change in reserve transfer, turning the 442 profit deeply negative. Another misuse is to discount profits at the investment rate earned on assets; if liabilities are risky, the risk discount rate must include a risk margin and cannot equal the asset earning rate without justification.
 
 ## Common mistake
 

@@ -8,7 +8,7 @@ Let $F:S\mapsto F(S)$ be the functor sending a set $S$ to the vector space with 
 
 ## Free vector spaces and forgetful functor
 
-If the field has $q$ elements and $S$ has $n$ elements, the free vector space $F(S)$ has dimension $n$ over $k$, hence has $q^n$ elements. For example over $\mathbb{F}_2$ on a $3$-element set, the free vector space has $2^3=8$ elements, including the zero vector. The unit of the adjunction is the inclusion $S\to U(F(S))$ sending each element to itself as a basis vector.
+If the field has $q$ elements and $S$ has $n$ elements, the free vector space $F(S)$ has dimension $n$ over $k$, hence has $q^n$ elements. For example over $\mathbb{F}_2$ on a 3-element set, the free vector space has $2^3=8$ elements, including the zero vector. The unit of the adjunction is the inclusion $S\to U(F(S))$ sending each element to itself as a basis vector.
 
 ## Linear maps from a free vector space
 
@@ -16,7 +16,7 @@ A linear map from $F(S)$ to a vector space $V$ is determined by its values on th
 
 ## Nonzero elements and the unit
 
-The image of the unit $\eta_S:S\to F(S)$ consists of the $n$ basis vectors, which are nonzero. The whole free vector space has $q^n$ elements, so it has $q^n-1$ nonzero elements. The extra nonzero elements outside the image of the unit are linear combinations of basis vectors. Over $\mathbb{F}_2$ on a $2$-element set, the free space has $4$ elements and $3$ nonzero elements, while the unit image has only the $2$ basis vectors.
+The image of the unit $\eta_S:S\to F(S)$ consists of the $n$ basis vectors, which are nonzero. The whole free vector space has $q^n$ elements, so it has $q^n-1$ nonzero elements. The extra nonzero elements outside the image of the unit are linear combinations of basis vectors. Over $\mathbb{F}_2$ on a 2-element set, the free space has 4 elements and 3 nonzero elements, while the unit image has only the 2 basis vectors.
 
 ## Theorem and proof sketch
 
@@ -26,7 +26,7 @@ The image of the unit $\eta_S:S\to F(S)$ consists of the $n$ basis vectors, whic
 
 ## Worked example
 
-Over $\mathbb{F}_3$, let $S$ have $2$ elements and let $V$ have dimension $2$. Then $|V|=3^2=9$ and there are $9^2=81$ linear maps from the $2$-dimensional free vector space to $V$. The free vector space on $S$ has $3^2=9$ elements and $8$ nonzero elements. The image of the unit contains the $2$ basis vectors.
+Over $\mathbb{F}_3$, let $S$ have 2 elements and let $V$ have dimension 2. Then $|V|=3^2=9$ and there are $9^2=81$ linear maps from the 2-dimensional free vector space to $V$. The free vector space on $S$ has $3^2=9$ elements and 8 nonzero elements. The image of the unit contains the 2 basis vectors.
 
 ## Counterexample and common mistake
 

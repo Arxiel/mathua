@@ -12,7 +12,7 @@ A pair $(c,u)$ is a universal element exactly when $F$ is represented by $c$ and
 
 ## Universal elements as isomorphisms
 
-For the covariant hom functor $F=\operatorname{Hom}(A,-)$, an element $u\in F(B)=\operatorname{Hom}(A,B)$ is universal exactly when $u$ is an isomorphism $A\to B$. Indeed the induced map $\operatorname{Hom}(B,X)\to\operatorname{Hom}(A,X)$ is precomposition with $u$, which is a bijection for all $X$ exactly when $u$ is invertible. Thus in finite sets the universal elements in $\operatorname{Hom}(A,B)$ are exactly the bijections from $A$ to $B$, numbering $n!$ when $|A|=|B|=n$ and $0$ otherwise.
+For the covariant hom functor $F=\operatorname{Hom}(A,-)$, an element $u\in F(B)=\operatorname{Hom}(A,B)$ is universal exactly when $u$ is an isomorphism $A\to B$. Indeed the induced map $\operatorname{Hom}(B,X)\to\operatorname{Hom}(A,X)$ is precomposition with $u$, which is a bijection for all $X$ exactly when $u$ is invertible. Thus in finite sets the universal elements in $\operatorname{Hom}(A,B)$ are exactly the bijections from $A$ to $B$, numbering $n!$ when $|A|=|B|=n$ and 0 otherwise.
 
 ## Universal elements in groupoids
 
@@ -26,7 +26,7 @@ In a connected groupoid every morphism between two objects is an isomorphism. If
 
 ## Worked example
 
-In $\mathbf{Set}$ let $F(X)=X^3$ and let $A$ have $3$ elements. Then $F(A)=A^3$ has $3^3=27$ elements and exactly $3!=6$ of them are universal elements because they are the tuples listing all elements of $A$ once. If $A$ has $4$ elements, $F(A)$ has $64$ elements and none is universal since $4\ne3$. In a connected groupoid with $4$ objects and $2$ isomorphisms between every pair, there are $2$ universal elements of $\operatorname{Hom}(A,-)$ in $\operatorname{Hom}(A,B)$ for fixed $A,B$.
+In $\mathbf{Set}$ let $F(X)=X^3$ and let $A$ have 3 elements. Then $F(A)=A^3$ has $3^3=27$ elements and exactly $3!=6$ of them are universal elements because they are the tuples listing all elements of $A$ once. If $A$ has 4 elements, $F(A)$ has 64 elements and none is universal since $4\ne3$. In a connected groupoid with 4 objects and 2 isomorphisms between every pair, there are 2 universal elements of $\operatorname{Hom}(A,-)$ in $\operatorname{Hom}(A,B)$ for fixed $A,B$.
 
 ## Counterexample and common mistake
 

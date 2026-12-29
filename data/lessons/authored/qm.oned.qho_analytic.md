@@ -40,7 +40,7 @@ As $n \to \infty$, the envelope of $|\psi_n|^2$ peaks near $\pm x_{\text{tp}}$, 
 
 ### Common mistake
 
-Students often start the QHO index at $n = 1$ (as in the infinite well) or set $E_0 = 0$. The harmonic oscillator starts at $n = 0$ with $0$ nodes and nonzero zero-point energy $\frac{1}{2}\hbar\omega$.
+Students often start the QHO index at $n = 1$ (as in the infinite well) or set $E_0 = 0$. The harmonic oscillator starts at $n = 0$ with 0 nodes and nonzero zero-point energy $\frac{1}{2}\hbar\omega$.
 
 ## Related concepts
 

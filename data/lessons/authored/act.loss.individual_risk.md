@@ -35,7 +35,7 @@ Take a homogeneous portfolio with $n=50$, $q=0.02$ and $c=10{,}000$. Expected ag
 
 ## Counterexample
 
-The individual risk model breaks if policies are positively correlated, as when all policies in a region are exposed to the same earthquake. Suppose 100 policies each have claim probability $0.01$ and claim $10{,}000$, but claims occur all together with probability $0.01$ and none otherwise. Then expected loss is still $100(0.01)(10{,}000)=10{,}000$, matching the independent formula, but the variance is $(0.01)(0.99)(100\cdot10{,}000)^2=980{,}100{,}000{,}000$, vastly larger than the independent variance $100(0.01)(0.99)(10^8)=9{,}900{,}000$. Independence is essential for the variance formula, and ignoring correlation can dramatically understate capital.
+The individual risk model breaks if policies are positively correlated, as when all policies in a region are exposed to the same earthquake. Suppose 100 policies each have claim probability 0.01 and claim $10{,}000$, but claims occur all together with probability 0.01 and none otherwise. Then expected loss is still $100(0.01)(10{,}000)=10{,}000$, matching the independent formula, but the variance is $(0.01)(0.99)(100\cdot10{,}000)^2=980{,}100{,}000{,}000$, vastly larger than the independent variance $100(0.01)(0.99)(10^8)=9{,}900{,}000$. Independence is essential for the variance formula, and ignoring correlation can dramatically understate capital.
 
 ## Common mistake
 

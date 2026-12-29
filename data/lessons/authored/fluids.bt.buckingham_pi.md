@@ -12,7 +12,7 @@ With $F = 1.0\text{ N}$, $\rho = 1000\text{ kg/m}^3$, $U = 2.0\text{ m/s}$ and $
 
 The Strouhal number is the dimensionless frequency of periodic flow, formed from shedding frequency $f$, characteristic length $L$ and flow speed $U$:
 $$St = \frac{fL}{U}.$$
-With a vortex street shedding at $f = 100\text{ Hz}$ behind a body of length $L = 0.05\text{ m}$ in a stream of $U = 10\text{ m/s}$, $St = 100(0.05)/10 = 0.500$. For flow past a circular cylinder at moderate Reynolds numbers, the Strouhal number stays near $0.2$ over a broad range, which makes it a practical dimensionless shedding frequency and allows scale-model prediction of vortex-induced vibration. The group has no dimensions because $f$ has units 1/s, $L$ has m and $U$ has m/s.
+With a vortex street shedding at $f = 100\text{ Hz}$ behind a body of length $L = 0.05\text{ m}$ in a stream of $U = 10\text{ m/s}$, $St = 100(0.05)/10 = 0.500$. For flow past a circular cylinder at moderate Reynolds numbers, the Strouhal number stays near 0.2 over a broad range, which makes it a practical dimensionless shedding frequency and allows scale-model prediction of vortex-induced vibration. The group has no dimensions because $f$ has units 1/s, $L$ has m and $U$ has m/s.
 
 ## Euler number and dynamic pressure scaling
 

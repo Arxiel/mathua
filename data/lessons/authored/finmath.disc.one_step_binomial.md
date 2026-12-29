@@ -32,7 +32,7 @@ Its cost is $\Delta S_0+B=66.67-57.14=9.52$ dollars, matching the risk-neutral p
 
 ## Counterexample and common pitfalls
 
-If the no-arbitrage bounds are violated, the risk-neutral formula produces an invalid probability. Take $S_0=100$, $u=1.2$, $d=0.9$ and $r=25$ percent, so $1+r=1.25>u=1.2$. Then $q=(1.25-0.9)/(1.2-0.9)=1.1667$, which exceeds one. The violation corresponds to an arbitrage: short one share of stock for $100$ dollars and invest the proceeds in the bond at $25$ percent, which grows to $125$ dollars. Buying the stock back at maturity costs $120$ dollars in the up state or $90$ dollars in the down state, so the strategy locks in a profit of at least $5$ dollars in every state. Thus any claim that arbitrary parameters can be plugged into the binomial formula while ignoring $d<1+r<u$ is false.
+If the no-arbitrage bounds are violated, the risk-neutral formula produces an invalid probability. Take $S_0=100$, $u=1.2$, $d=0.9$ and $r=25$ percent, so $1+r=1.25>u=1.2$. Then $q=(1.25-0.9)/(1.2-0.9)=1.1667$, which exceeds one. The violation corresponds to an arbitrage: short one share of stock for 100 dollars and invest the proceeds in the bond at 25 percent, which grows to 125 dollars. Buying the stock back at maturity costs 120 dollars in the up state or 90 dollars in the down state, so the strategy locks in a profit of at least 5 dollars in every state. Thus any claim that arbitrary parameters can be plugged into the binomial formula while ignoring $d<1+r<u$ is false.
 
 ### Common mistake
 

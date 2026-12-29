@@ -26,7 +26,7 @@ Build one variable per state and one inequality per state-action pair. Solve the
 
 Worked example. A discounted MDP has $n = 5$ states and $m = 3$ actions per state. The primal Bellman LP has one constraint for every state-action pair, so the number of constraints is
 $$5 \times 3 = 15.$$
-The primal has $5$ value variables before any free-variable splitting.
+The primal has 5 value variables before any free-variable splitting.
 
 For a slack calculation, suppose a candidate value function assigns $V(s) = 100$ to state $s$. For an action with immediate reward $r = 10$ and next-state value $V(s') = 60$ under discount factor $\beta = 0.5$, the Bellman right-hand side is
 $$10 + 0.5 \times 60 = 40,$$

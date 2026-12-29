@@ -24,7 +24,7 @@ Combine the three terms over the common denominator $s$: $C(s)=(K_d s^2+K_p s+K_
 
 ## Worked example
 
-For $K_p=4$, $K_i=6$, $K_d=1$ and $\omega=2$ rad/s, the imaginary part is $2\times1-6/2=2-3=-1$, so the magnitude is $\sqrt{4^2+(-1)^2}=\sqrt{17}\approx4.12$. For a plant $1/(10s+1)$ with proportional gain $4$, the closed-loop time constant is $10/(1+4)=2.00$ s. For a PI controller with $K_p=5$ and $K_i=20$, the break frequency is $20/5=4.00$ rad/s.
+For $K_p=4$, $K_i=6$, $K_d=1$ and $\omega=2$ rad/s, the imaginary part is $2\times1-6/2=2-3=-1$, so the magnitude is $\sqrt{4^2+(-1)^2}=\sqrt{17}\approx4.12$. For a plant $1/(10s+1)$ with proportional gain 4, the closed-loop time constant is $10/(1+4)=2.00$ s. For a PI controller with $K_p=5$ and $K_i=20$, the break frequency is $20/5=4.00$ rad/s.
 
 ## Counterexample
 

@@ -46,7 +46,7 @@ In the low-temperature limit $T \to 0$, $\Delta G \to \Delta H$, so exothermic p
 
 ### Common mistake
 
-Forgetting to convert $\Delta H$ from kilojoules to joules (or $\Delta S$ from $\text{J/K}$ to $\text{kJ/K}$) before evaluating $\Delta G = \Delta H - T\Delta S$ produces a factor-of-$1000$ error in $T_{\text{eq}}$ and the wrong sign of $\Delta G$. Always unify energy units first.
+Forgetting to convert $\Delta H$ from kilojoules to joules (or $\Delta S$ from $\text{J/K}$ to $\text{kJ/K}$) before evaluating $\Delta G = \Delta H - T\Delta S$ produces a factor-of-1000 error in $T_{\text{eq}}$ and the wrong sign of $\Delta G$. Always unify energy units first.
 
 ## Related concepts
 

@@ -39,7 +39,7 @@ If $\mathrm{VHM}=0$, all risks have the same true mean and $k$ is infinite; then
 
 ## Common mistake
 
-A common error is to place $k$ in the numerator, writing $Z=k/(n+k)$ or $Z=n/(n+k)$ with $k$ inverted. If $\mathrm{EPV}$ is large relative to $\mathrm{VHM}$, credibility should be low, so $k=\mathrm{EPV}/\mathrm{VHM}$ belongs in the denominator with $n$ in the numerator. Another mistake is to use $k=\mathrm{VHM}/\mathrm{EPV}$; for $\mathrm{EPV}=500$ and $\mathrm{VHM}=250$ the correct $k$ is $2$, not $0.5$. Learners also confuse the credibility estimate with the posterior variance or standard deviation; $Z$ is a weight on the mean, not a variance reduction percentage.
+A common error is to place $k$ in the numerator, writing $Z=k/(n+k)$ or $Z=n/(n+k)$ with $k$ inverted. If $\mathrm{EPV}$ is large relative to $\mathrm{VHM}$, credibility should be low, so $k=\mathrm{EPV}/\mathrm{VHM}$ belongs in the denominator with $n$ in the numerator. Another mistake is to use $k=\mathrm{VHM}/\mathrm{EPV}$; for $\mathrm{EPV}=500$ and $\mathrm{VHM}=250$ the correct $k$ is 2, not 0.5. Learners also confuse the credibility estimate with the posterior variance or standard deviation; $Z$ is a weight on the mean, not a variance reduction percentage.
 
 ## Related concepts
 

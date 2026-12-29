@@ -24,7 +24,7 @@ For plane curves $X=\mathbb{A}^2_k$ this is $\dim_k k[[x,y]]/(f,g)$ because comp
 
 **Worked example.** In $\mathbb{A}^2_k$ let $C=V(y-x^2)$ be the parabola and $D=V(y)$ the $x$-axis. Their intersection points satisfy $y=0$ and $0=x^2$, so the only point is $P=(0,0)$. Locally
 $$k[[x,y]]/(y-x^2,y)\cong k[[x]]/(x^2),$$
-which has basis $1,x$ and dimension $2$. Thus $I_P(C,D)=2$: the $x$-axis is tangent to the parabola at the origin and meets it with multiplicity two. By contrast the vertical line $V(x)$ meets $C$ at $P$ with
+which has basis $1,x$ and dimension 2. Thus $I_P(C,D)=2$: the $x$-axis is tangent to the parabola at the origin and meets it with multiplicity two. By contrast the vertical line $V(x)$ meets $C$ at $P$ with
 $$k[[x,y]]/(y-x^2,x)\cong k[[y]]/(y)\cong k,$$
 so $I_P(C,V(x))=1$ because the line is transverse to the parabola at the origin.
 

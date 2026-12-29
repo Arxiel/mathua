@@ -26,7 +26,7 @@ Worked example. At a finite-horizon state, action A yields immediate reward $r_A
 $$Q_A = 12 + 30 = 42, \qquad Q_B = 18 + 20 = 38,$$
 so the optimal value is $\max(42, 38) = 42$ and action A is optimal.
 
-For a probabilistic backup with immediate reward $r = 5$, probability $p = 60$ percent of continuation value $V_1 = 40$ and $40$ percent of continuation value $V_2 = 20$, the expected value is
+For a probabilistic backup with immediate reward $r = 5$, probability $p = 60$ percent of continuation value $V_1 = 40$ and 40 percent of continuation value $V_2 = 20$, the expected value is
 $$V = 5 + 0.60 \times 40 + 0.40 \times 20 = 5 + 24 + 8 = 37.00.$$
 
 For a constant reward $r = 50$ received for $T = 4$ periods with discount factor $\beta = 0.5$, the finite geometric sum is
@@ -34,7 +34,7 @@ $$V_4 = 50 \frac{1 - 0.5^4}{1 - 0.5} = 50 \frac{0.9375}{0.5} = 93.75.$$
 
 ## Counterexample
 
-Choosing the action with the largest immediate reward ignores continuation value. Suppose action A gives immediate reward $5$ but leads to continuation value $100$, while action B gives immediate reward $20$ but leads to continuation value $0$. Myopic selection chooses B with total $20$, while action A gives $105$ and is far better. The Bellman recursion combines immediate and future rewards; a greedy rule that examines only $r(s,a)$ is not Bellman optimal.
+Choosing the action with the largest immediate reward ignores continuation value. Suppose action A gives immediate reward 5 but leads to continuation value 100, while action B gives immediate reward 20 but leads to continuation value 0. Myopic selection chooses B with total 20, while action A gives 105 and is far better. The Bellman recursion combines immediate and future rewards; a greedy rule that examines only $r(s,a)$ is not Bellman optimal.
 
 A second failure is applying an infinite-horizon stationary policy rule to a finite-horizon problem without tracking time remaining. With finite horizon, the optimal action can depend on stages remaining because the continuation value $V_t$ changes with $t$. Reusing a single policy computed for stationary rewards can be suboptimal near the horizon end.
 

@@ -45,7 +45,7 @@ As $T \to 0\text{ K}$, classical $v_{\text{rms}} \to 0$, though quantum zero-poi
 
 ### Common mistake
 
-Substituting molar mass in grams per mole (such as $32$ instead of $0.032\text{ kg/mol}$) into $\sqrt{3RT/M}$ underestimates $v_{\text{rms}}$ by a factor of $\sqrt{1000} \approx 31.6$. Always convert $M$ to $\text{kg/mol}$.
+Substituting molar mass in grams per mole (such as 32 instead of $0.032\text{ kg/mol}$) into $\sqrt{3RT/M}$ underestimates $v_{\text{rms}}$ by a factor of $\sqrt{1000} \approx 31.6$. Always convert $M$ to $\text{kg/mol}$.
 
 ## Related concepts
 

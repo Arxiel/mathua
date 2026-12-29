@@ -16,7 +16,7 @@ Thus every solution of the first-order self-duality PDE automatically solves the
 
 ## Explicit BPST instanton and moduli space dimension
 
-For $G = \mathrm{SU}(2)$ on $\mathbb{R}^4$, the explicit $k = 1$ **BPST instanton** centered at $x_0 \in \mathbb{R}^4$ with arbitrary scale size $\rho > 0$ has potential $A_\mu(x) = \frac{|x - x_0|^2}{|x - x_0|^2 + \rho^2} g(x)^{-1}\partial_\mu g(x)$ (where $g(x) = \frac{(x_4 - x_{0,4})I + i(\mathbf{x} - \mathbf{x}_0)\cdot\boldsymbol{\sigma}}{|x - x_0|} \in \mathrm{SU}(2)$ winds once around $S^3_\infty \to \mathrm{SU}(2) \cong S^3$, realizing $\pi_3(\mathrm{SU}(2)) \cong \mathbb{Z}$). Its curvature density peaks at $x_0$ as $\frac{192\rho^4}{(|x - x_0|^2 + \rho^2)^4}$ and integrates cleanly to $S_{\mathrm{YM}} = \frac{8\pi^2}{g^2}$ independent of $\rho$ (by 4D conformal invariance!). By the Atiyah-Hitchin-Singer index theorem, the moduli space of charge-$k$ $\mathrm{SU}(2)$ instantons on $S^4$ (modulo framed gauge transformations) has dimension $8k - 3$ (for $k = 1$: 4 position coordinates $x_0$ plus 1 scale size $\rho$, totaling $5$!).
+For $G = \mathrm{SU}(2)$ on $\mathbb{R}^4$, the explicit $k = 1$ **BPST instanton** centered at $x_0 \in \mathbb{R}^4$ with arbitrary scale size $\rho > 0$ has potential $A_\mu(x) = \frac{|x - x_0|^2}{|x - x_0|^2 + \rho^2} g(x)^{-1}\partial_\mu g(x)$ (where $g(x) = \frac{(x_4 - x_{0,4})I + i(\mathbf{x} - \mathbf{x}_0)\cdot\boldsymbol{\sigma}}{|x - x_0|} \in \mathrm{SU}(2)$ winds once around $S^3_\infty \to \mathrm{SU}(2) \cong S^3$, realizing $\pi_3(\mathrm{SU}(2)) \cong \mathbb{Z}$). Its curvature density peaks at $x_0$ as $\frac{192\rho^4}{(|x - x_0|^2 + \rho^2)^4}$ and integrates cleanly to $S_{\mathrm{YM}} = \frac{8\pi^2}{g^2}$ independent of $\rho$ (by 4D conformal invariance!). By the Atiyah-Hitchin-Singer index theorem, the moduli space of charge-$k$ $\mathrm{SU}(2)$ instantons on $S^4$ (modulo framed gauge transformations) has dimension $8k - 3$ (for $k = 1$: 4 position coordinates $x_0$ plus 1 scale size $\rho$, totaling 5!).
 
 ## Definition
 
@@ -38,7 +38,7 @@ Expand the integrand using $\star^2 = +1$ on two-forms in 4D Euclidean space and
 $$(F \mp \star F) \wedge \star(F \mp \star F) = F \wedge \star F + (\star F) \wedge F \mp 2 F \wedge F = 2(F \wedge \star F) \mp 2(F \wedge F).$$
 Substituting into the inequality yields
 $$0 \le -\frac{1}{g^2}\int_{\mathbb{R}^4} \operatorname{Tr}(F \wedge \star F) \pm \frac{1}{g^2}\int_{\mathbb{R}^4} \operatorname{Tr}(F \wedge F) = 2 S_{\mathrm{YM}}[A] \mp \frac{16\pi^2 k}{g^2}.$$
-Dividing by $2$ gives BOTH $S_{\mathrm{YM}}[A] \ge +\frac{8\pi^2 k}{g^2}$ and $S_{\mathrm{YM}}[A] \ge -\frac{8\pi^2 k}{g^2}$, so $S_{\mathrm{YM}}[A] \ge \frac{8\pi^2 |k|}{g^2}$! Equality occurs if and only if $F \mp \star F = 0$ identically, i.e. $\star F = \pm F$. Finally, whenever $\star F = \pm F$, the Bianchi identity $d_A F = 0$ immediately gives $d_A(\star F) = \pm d_A F = 0$.
+Dividing by 2 gives BOTH $S_{\mathrm{YM}}[A] \ge +\frac{8\pi^2 k}{g^2}$ and $S_{\mathrm{YM}}[A] \ge -\frac{8\pi^2 k}{g^2}$, so $S_{\mathrm{YM}}[A] \ge \frac{8\pi^2 |k|}{g^2}$! Equality occurs if and only if $F \mp \star F = 0$ identically, i.e. $\star F = \pm F$. Finally, whenever $\star F = \pm F$, the Bianchi identity $d_A F = 0$ immediately gives $d_A(\star F) = \pm d_A F = 0$.
 
 ## Worked example
 

@@ -27,7 +27,7 @@ confirming that $\{|c_n|^2\}$ forms a valid normalized discrete probability dist
 
 ## Worked example
 
-Consider $\psi(x) = A(1 - |x|/L)$ on $[-L, L]$ ($0$ outside) with $L = 6\,\mathrm{nm}$. Find $A$ and $P(|x| \le L/2)$.
+Consider $\psi(x) = A(1 - |x|/L)$ on $[-L, L]$ (0 outside) with $L = 6\,\mathrm{nm}$. Find $A$ and $P(|x| \le L/2)$.
 
 1. Normalization by even symmetry:
 $$1 = 2 A^2\int_0^L\left(1 - \frac{x}{L}\right)^2\mathrm{d}x = \frac{2}{3}A^2 L \implies A = \sqrt{\frac{3}{2L}} = \sqrt{\frac{3}{12\,\mathrm{nm}}} = 0.50\,\mathrm{nm^{-1/2}}.$$

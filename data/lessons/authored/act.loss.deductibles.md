@@ -12,7 +12,7 @@ Under a franchise deductible, the insurer pays the full loss $X$ if $X>d$ and pa
 
 ## Loss elimination ratio under exponential severity
 
-The loss elimination ratio measures the fraction of ground-up expected loss removed by a deductible: $\mathrm{LER}=\mathrm{E}[X]-\mathrm{E}[(X-d)_+]/\mathrm{E}[X]$ for a loss or the analogous reduction for limited losses. For exponential severity, $\mathrm{LER}=1-e^{-d/\theta}$. With $\theta=1{,}000$ and $d=200$, $\mathrm{LER}=1-e^{-0.2}=1-0.818731=0.181269$, so the deductible eliminates about $18.13$ percent of expected loss. The LER increases with $d/\theta$ and approaches one as the deductible grows large relative to the mean loss, but it does so at a decreasing rate.
+The loss elimination ratio measures the fraction of ground-up expected loss removed by a deductible: $\mathrm{LER}=\mathrm{E}[X]-\mathrm{E}[(X-d)_+]/\mathrm{E}[X]$ for a loss or the analogous reduction for limited losses. For exponential severity, $\mathrm{LER}=1-e^{-d/\theta}$. With $\theta=1{,}000$ and $d=200$, $\mathrm{LER}=1-e^{-0.2}=1-0.818731=0.181269$, so the deductible eliminates about 18.13 percent of expected loss. The LER increases with $d/\theta$ and approaches one as the deductible grows large relative to the mean loss, but it does so at a decreasing rate.
 
 ## Definition and notation
 

@@ -35,7 +35,7 @@ Take exponential claims with mean $\mu=1{,}000$, safety loading $\theta=0.20$ an
 
 ## Counterexample
 
-The exact formula $\psi(u)=\frac{1}{1+\theta}e^{-Ru}$ is special to exponential claim sizes. For a Pareto severity distribution the ruin probability decays as a power law rather than exponentially, so using the exponential formula with the same mean and loading understates ruin risk at large capital. Another failure is using Lundberg's inequality as if it were an equality: at $u=\ln 2/R$, the bound equals $0.5$, while for exponential claims the exact probability is $0.5/(1+\theta)<0.5$; reporting the bound as the ruin probability overstates it. Finally, if $\theta\le0$, the net profit condition fails and ruin occurs almost surely from any finite capital, so neither the inequality nor the exact formula applies.
+The exact formula $\psi(u)=\frac{1}{1+\theta}e^{-Ru}$ is special to exponential claim sizes. For a Pareto severity distribution the ruin probability decays as a power law rather than exponentially, so using the exponential formula with the same mean and loading understates ruin risk at large capital. Another failure is using Lundberg's inequality as if it were an equality: at $u=\ln 2/R$, the bound equals 0.5, while for exponential claims the exact probability is $0.5/(1+\theta)<0.5$; reporting the bound as the ruin probability overstates it. Finally, if $\theta\le0$, the net profit condition fails and ruin occurs almost surely from any finite capital, so neither the inequality nor the exact formula applies.
 
 ## Common mistake
 

@@ -32,13 +32,13 @@ the renormalized exponential-divergence update. Alternating the two maximization
 
 Consider a binary channel with $W(1\mid 0)=1/4$, $W(1\mid 1)=3/4$ and initial input $q(0)=3/4$, $q(1)=1/4$. The output probability is
 $$r(1)=\tfrac34\cdot\tfrac14+\tfrac14\cdot\tfrac34=\tfrac{3}{16}+\tfrac{3}{16}=\tfrac38.$$
-The auxiliary posterior for input $0$ given output $1$ is
+The auxiliary posterior for input 0 given output 1 is
 $$Q(0\mid 1)=\frac{(3/4)(1/4)}{3/8}=\frac{3/16}{3/8}=\frac12.$$
 The mutual information at this input is $I(q,W)=H(3/8)-\tfrac34 h_2(1/4)-\tfrac14 h_2(3/4)=0.954434-0.811278=0.143156$ bits. Because the rows are symmetric and the optimum is uniform, the update moves $q$ toward $(1/2,1/2)$ where the mutual information reaches capacity $1-h_2(1/4)=0.188722$ bits.
 
 ## Counterexample
 
-One Blahut-Arimoto update does not reach capacity for an asymmetric channel. Consider the binary channel with $W(1\mid 0)=0$ and $W(1\mid 1)=1/2$, where uniform input gives mutual information $0.311278$ bits while capacity is higher. Computing the divergence of each row from the uniform output $r(1)=1/4$ gives different values for the two inputs, so the multiplicative update changes the input probabilities and increases mutual information. A single step remains below the optimum, and convergence requires repeated alternating updates.
+One Blahut-Arimoto update does not reach capacity for an asymmetric channel. Consider the binary channel with $W(1\mid 0)=0$ and $W(1\mid 1)=1/2$, where uniform input gives mutual information 0.311278 bits while capacity is higher. Computing the divergence of each row from the uniform output $r(1)=1/4$ gives different values for the two inputs, so the multiplicative update changes the input probabilities and increases mutual information. A single step remains below the optimum, and convergence requires repeated alternating updates.
 
 ### Common mistake
 

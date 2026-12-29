@@ -22,7 +22,7 @@ has zero divergence. Both identities are consequences of the Jacobi identity for
 
 ## Worked example
 
-If two cyclic terms of the first Bianchi identity are $2W$ and $5W$ for a fixed nonzero vector $W$, then $2W+5W+C W=0$, so the coefficient of $W$ in the third term is $C=-(2+5)=-7$. For the contracted second identity, if the scalar curvature derivative along a direction is $8$, then the corresponding Ricci divergence is $8/2=4$. On a 3-manifold the algebraic count is $3^2(3^2-1)/12=72/12=6$.
+If two cyclic terms of the first Bianchi identity are $2W$ and $5W$ for a fixed nonzero vector $W$, then $2W+5W+C W=0$, so the coefficient of $W$ in the third term is $C=-(2+5)=-7$. For the contracted second identity, if the scalar curvature derivative along a direction is 8, then the corresponding Ricci divergence is $8/2=4$. On a 3-manifold the algebraic count is $3^2(3^2-1)/12=72/12=6$.
 
 ## Counterexample
 

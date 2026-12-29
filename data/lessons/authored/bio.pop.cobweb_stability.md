@@ -22,7 +22,7 @@ For a contraction with $0<a<1$ the cobweb approaches the fixed point monotonical
 
 ## Worked example
 
-Take the logistic map with $r=2.5$. The nonzero fixed point is $x^*=1-1/2.5=0.6$ and the multiplier is $\mu=2-2.5=-0.5$. Starting from $x_0=0.4$, the first step gives $x_1=2.5(0.4)(0.6)=0.6$, already at the fixed point. Starting from $x_0=0.2$, $x_1=2.5(0.2)(0.8)=0.4$ and $x_2=2.5(0.4)(0.6)=0.6$. The deviation from $0.6$ went from $-0.4$ to $-0.2$, a factor of $0.5$ per step matching $|\mu|=0.5$. For a linear map with multiplier $0.8$, after 10 steps only $0.8^{10}\approx 0.1074$ of the initial deviation remains.
+Take the logistic map with $r=2.5$. The nonzero fixed point is $x^*=1-1/2.5=0.6$ and the multiplier is $\mu=2-2.5=-0.5$. Starting from $x_0=0.4$, the first step gives $x_1=2.5(0.4)(0.6)=0.6$, already at the fixed point. Starting from $x_0=0.2$, $x_1=2.5(0.2)(0.8)=0.4$ and $x_2=2.5(0.4)(0.6)=0.6$. The deviation from 0.6 went from $-0.4$ to $-0.2$, a factor of 0.5 per step matching $|\mu|=0.5$. For a linear map with multiplier 0.8, after 10 steps only $0.8^{10}\approx 0.1074$ of the initial deviation remains.
 
 ## Counterexample and limitations
 

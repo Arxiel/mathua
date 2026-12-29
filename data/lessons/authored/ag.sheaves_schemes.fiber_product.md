@@ -27,7 +27,7 @@ The rational points satisfy $q$ choices for the first coordinate times $q$ choic
 $$\operatorname{Spec}\mathbb{Q}\times_{\operatorname{Spec}\mathbb{Z}}\operatorname{Spec}\mathbb{F}_p\cong\operatorname{Spec}(\mathbb{Q}\otimes_{\mathbb{Z}}\mathbb{F}_p)=\operatorname{Spec}0=\emptyset,$$
 because in $\mathbb{Q}\otimes_{\mathbb{Z}}\mathbb{F}_p$ one has $1\otimes1=(p\cdot(1/p))\otimes1=(1/p)\otimes(p\cdot1)=(1/p)\otimes0=0$. Thus no prime of $\mathbb{Z}$ sits simultaneously over characteristic zero and characteristic $p$.
 
-**Common mistake.** Students often assume the fiber over a point is just the set-theoretic preimage or that it is always reduced. The morphism $\mathbb{A}^1_k\to\mathbb{A}^1_k$ given by $x\mapsto x^2$ has fiber over $0$ equal to $\operatorname{Spec}k[x]/(x^2)$, a nonreduced double point even though the source is smooth. Scheme-theoretic fibers require tensor products with residue fields and preserve nilpotent information that ordinary point preimages discard.
+**Common mistake.** Students often assume the fiber over a point is just the set-theoretic preimage or that it is always reduced. The morphism $\mathbb{A}^1_k\to\mathbb{A}^1_k$ given by $x\mapsto x^2$ has fiber over 0 equal to $\operatorname{Spec}k[x]/(x^2)$, a nonreduced double point even though the source is smooth. Scheme-theoretic fibers require tensor products with residue fields and preserve nilpotent information that ordinary point preimages discard.
 
 ## Related concepts
 

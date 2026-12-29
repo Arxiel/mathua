@@ -31,7 +31,7 @@ Starting from one year of accumulation, $(1+i^{(m)}/m)^m=1+i$, taking m-th roots
 
 ## Worked example
 
-Take $i=0.06$, $m=12$ and UDD mortality with $A_x=0.40$. First $i^{(12)}=12(1.06^{1/12}-1)=0.058411$, so $A_x^{(12)}=(0.06/0.058411)(0.40)=0.410884$. Next $d^{(12)}=12(1-1.06^{-1/12})=0.058128$, so $\ddot a_x^{(12)}=(1-0.410884)/0.058128=10.134859$. As a check, $1-0.058128(10.134859)=1-0.589116=0.410884$, returning the m-thly insurance value. For the Woolhouse approximation with $\ddot a_x=12$ and $\mu_x=0.02$, $\delta=\ln(1.06)=0.058269$, the corrections are $0.458333$ and $0.006477$, giving $11.535190$.
+Take $i=0.06$, $m=12$ and UDD mortality with $A_x=0.40$. First $i^{(12)}=12(1.06^{1/12}-1)=0.058411$, so $A_x^{(12)}=(0.06/0.058411)(0.40)=0.410884$. Next $d^{(12)}=12(1-1.06^{-1/12})=0.058128$, so $\ddot a_x^{(12)}=(1-0.410884)/0.058128=10.134859$. As a check, $1-0.058128(10.134859)=1-0.589116=0.410884$, returning the m-thly insurance value. For the Woolhouse approximation with $\ddot a_x=12$ and $\mu_x=0.02$, $\delta=\ln(1.06)=0.058269$, the corrections are 0.458333 and 0.006477, giving 11.535190.
 
 ## Counterexample
 

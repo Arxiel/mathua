@@ -27,15 +27,15 @@ For antithetic variates, the pair average has variance $(v+v+2\rho v)/4 = v(1+\r
 
 For CRN, couple simulations by using the same stream of uniforms for corresponding events or time periods in both systems, compute response $X$ in scenario A and $Y$ in scenario B for each replication, then estimate mean difference and its variance from paired differences $D_k = X_k - Y_k$. For antithetic variates, for each replication draw $U$, evaluate $X_1 = f(U)$ and $X_2 = f(1-U)$ or equivalently generate one uniform and feed its complement in the second run, form the pair average and average over $N$ independent pairs. Estimate standard error from pair averages.
 
-Worked example. For antithetic pair averages, suppose each outcome has variance $v = 100$ and the pair correlation is $\rho = -0.60$ (so correlation magnitude $0.60$). The variance of the pair average is
+Worked example. For antithetic pair averages, suppose each outcome has variance $v = 100$ and the pair correlation is $\rho = -0.60$ (so correlation magnitude 0.60). The variance of the pair average is
 $$\operatorname{Var}(\bar X_{\text{pair}}) = \frac{v(1-r)}{2} = \frac{100(1 - 0.60)}{2} = \frac{40}{2} = 20.00.$$
 This is below the independent-average variance $v/2 = 50$, showing variance reduction.
 
 For CRN difference variance, suppose each response has variance $v = 50$ and positive correlation from shared random numbers is $\rho = 0.80$. The variance of $X - Y$ is
 $$\operatorname{Var}(X - Y) = 2v(1-\rho) = 2 \times 50 \times (1 - 0.80) = 100 \times 0.20 = 20.00.$$
-Independent runs with $\rho = 0$ would have difference variance $100$.
+Independent runs with $\rho = 0$ would have difference variance 100.
 
-For standard error with $N = 25$ independent antithetic pairs, $v = 100$ and $r = 0.60$ correlation magnitude, pair-average variance is $100(1-0.60)/2 = 20$ and standard error of the mean of $25$ pairs is
+For standard error with $N = 25$ independent antithetic pairs, $v = 100$ and $r = 0.60$ correlation magnitude, pair-average variance is $100(1-0.60)/2 = 20$ and standard error of the mean of 25 pairs is
 $$\mathrm{SE} = \sqrt{\frac{v(1-r)}{2N}} = \sqrt{\frac{100 \times 0.40}{50}} = \sqrt{0.80} \approx 0.8944.$$
 
 ## Counterexample
@@ -46,7 +46,7 @@ A second counterexample is using CRN when the two scenario responses are negativ
 
 ## Common mistakes
 
-Students often write the antithetic pair-average variance as $v(1+\rho)/2$ with $\rho$ taken as a positive correlation magnitude rather than the actual negative correlation coefficient. If correlation is stated as $0.60$ negative, then $\rho = -0.60$ and $1+\rho = 0.40$. Using $1+0.60 = 1.60$ incorrectly suggests variance increase.
+Students often write the antithetic pair-average variance as $v(1+\rho)/2$ with $\rho$ taken as a positive correlation magnitude rather than the actual negative correlation coefficient. If correlation is stated as 0.60 negative, then $\rho = -0.60$ and $1+\rho = 0.40$. Using $1+0.60 = 1.60$ incorrectly suggests variance increase.
 
 Another mistake uses CRN to estimate each scenario separately and assumes each individual estimator has variance reduced; CRN reduces variance of differences, not necessarily marginal means. In antithetic sampling, students pair $U$ with itself or forget independence across pairs, underestimating standard error. Finally, dividing by $N$ when there are $2N$ total observations but only $N$ independent pairs is a subtle bookkeeping error; when pair averages are treated as the $N$ independent units, variance divides by $N$ after computing pair-average variance.
 

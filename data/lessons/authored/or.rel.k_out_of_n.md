@@ -26,11 +26,11 @@ The majority threshold $k = \lfloor n/2 \rfloor + 1$ is the smallest integer str
 
 Identify $n$ and required $k$, verify or assume identical independent component probability $p$, then sum binomial terms from $i = k$ to $n$ using combinations, powers $p^i$ and $(1-p)^{n-i}$. For expected working components, multiply $n$ by $p$ when identical. For failure tolerance, subtract $k$ from $n$. Use enough precision or exact arithmetic when probabilities are close to boundaries.
 
-Worked example. A $2$-out-of-$3$ system has $n = 3$ identical independent components with working probability $p = 0.80$. Its reliability is
+Worked example. A 2-out-of-3 system has $n = 3$ identical independent components with working probability $p = 0.80$. Its reliability is
 $$R_{2,3}(0.8) = \binom{3}{2}(0.8)^2(0.2) + \binom{3}{3}(0.8)^3 = 3 \times 0.64 \times 0.2 + 0.512 = 0.384 + 0.512 = 0.896.$$
-Thus the system works with probability $0.8960$.
+Thus the system works with probability 0.8960.
 
-If a system has $n = 50$ independent components each working with probability $90$ percent, expected working count is
+If a system has $n = 50$ independent components each working with probability 90 percent, expected working count is
 $$\mathbb{E}[X] = 50 \times 0.90 = 45.00 \text{ components}.$$
 
 For a majority system on $n = 7$ components, the minimum required working count is $k = \lfloor 7/2 \rfloor + 1 = 4$, so the system tolerates up to
@@ -38,17 +38,17 @@ $$7 - 4 = 3 \text{ component failures}.$$
 
 ## Counterexample
 
-A $2$-out-of-$3$ system with heterogeneous components cannot use a single binomial sum with a common $p$. Suppose components have reliabilities $0.9$, $0.8$ and $0.5$. The system works if exactly two or all three work, with probability
+A 2-out-of-3 system with heterogeneous components cannot use a single binomial sum with a common $p$. Suppose components have reliabilities 0.9, 0.8 and 0.5. The system works if exactly two or all three work, with probability
 $$p_1p_2(1-p_3) + p_1(1-p_2)p_3 + (1-p_1)p_2p_3 + p_1p_2p_3.$$
 Substituting the three reliabilities gives
 $$0.9 \times 0.8 \times 0.5 + 0.9 \times 0.2 \times 0.5 + 0.1 \times 0.8 \times 0.5 + 0.9 \times 0.8 \times 0.5 = 0.36 + 0.09 + 0.04 + 0.36 = 0.85.$$
-Using a common average $p = (0.9+0.8+0.5)/3 \approx 0.7333$ in the binomial formula $3p^2-2p^3$ gives about $0.8244$, which differs from $0.85$, so treating heterogeneous components as identical is invalid.
+Using a common average $p = (0.9+0.8+0.5)/3 \approx 0.7333$ in the binomial formula $3p^2-2p^3$ gives about 0.8244, which differs from 0.85, so treating heterogeneous components as identical is invalid.
 
-A second counterexample to independence is correlated failure. If three components are in a $2$-out-of-$3$ arrangement but share a common power supply that fails with probability $0.1$, then system reliability is bounded by $0.9$ times the conditional reliability, potentially much lower than the independent calculation. The binomial model ignores common-cause failures.
+A second counterexample to independence is correlated failure. If three components are in a 2-out-of-3 arrangement but share a common power supply that fails with probability 0.1, then system reliability is bounded by 0.9 times the conditional reliability, potentially much lower than the independent calculation. The binomial model ignores common-cause failures.
 
 ## Common mistakes
 
-Students often write the sum starting at $i = k-1$ or use strict inequality, which shifts the threshold by one. For $2$-out-of-$3$, terms $i=2$ and $i=3$ only, not $i=1$. Another mistake computes reliability as $\binom{n}{k}p^k(1-p)^{n-k}$ alone, counting only exactly $k$ working components and omitting configurations with more than $k$ working.
+Students often write the sum starting at $i = k-1$ or use strict inequality, which shifts the threshold by one. For 2-out-of-3, terms $i=2$ and $i=3$ only, not $i=1$. Another mistake computes reliability as $\binom{n}{k}p^k(1-p)^{n-k}$ alone, counting only exactly $k$ working components and omitting configurations with more than $k$ working.
 
 A common conceptual error assumes expected number of working components is $n$ times reliability or that linearity of expectation requires independence. Linearity holds regardless, but variance and system reliability need dependence structure. Finally, students confuse failure tolerance $n-k$ with allowed failed components before system failure and with $k-1$ in majority definitions.
 

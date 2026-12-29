@@ -22,7 +22,7 @@ For a point $P=(a_1,\dots,a_n)$ the evaluation map $\mathrm{ev}_P : k[x_1,\dots,
 
 ## Worked example and failure modes
 
-**Worked example.** Take $X=V(xy-1)\subset \mathbb{A}^2_{\mathbb{F}_5}$. In the finite field with five elements, a point satisfies $xy=1$ exactly when $x\in\mathbb{F}_5^\times$ and $y=x^{-1}$. The four units $1,2,3,4$ have inverses $1,3,2,4$ respectively, so $X$ has $4$ points: $(1,1),(2,3),(3,2),(4,4)$. Its ideal is $(xy-1)$ because $xy-1$ is irreducible in $\mathbb{F}_5[x,y]$.
+**Worked example.** Take $X=V(xy-1)\subset \mathbb{A}^2_{\mathbb{F}_5}$. In the finite field with five elements, a point satisfies $xy=1$ exactly when $x\in\mathbb{F}_5^\times$ and $y=x^{-1}$. The four units 1,2,3,4 have inverses 1,3,2,4 respectively, so $X$ has 4 points: $(1,1),(2,3),(3,2),(4,4)$. Its ideal is $(xy-1)$ because $xy-1$ is irreducible in $\mathbb{F}_5[x,y]$.
 
 **Counterexample.** Arbitrary unions of affine algebraic sets need not be algebraic. Over $\mathbb{C}$ the union $\bigcup_{n\in\mathbb{Z}}\{(n,0)\}$ is an infinite proper subset of $\mathbb{A}^1$, hence not closed in the cofinite Zariski topology, so it is not an affine algebraic set. Only finite unions preserve algebraicity.
 

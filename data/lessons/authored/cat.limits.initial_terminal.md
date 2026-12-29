@@ -4,7 +4,7 @@ An initial object has exactly one morphism to every object, while a terminal obj
 
 ## Definition and notation
 
-In a category $\mathcal{C}$, an object $0$ is **initial** if for every object $x$ there is exactly one morphism $0\to x$. An object $1$ is **terminal** if for every object $x$ there is exactly one morphism $x\to 1$. An object that is both initial and terminal is called a **zero object**. Initial and terminal objects are dual notions under passage to the opposite category.
+In a category $\mathcal{C}$, an object 0 is **initial** if for every object $x$ there is exactly one morphism $0\to x$. An object 1 is **terminal** if for every object $x$ there is exactly one morphism $x\to 1$. An object that is both initial and terminal is called a **zero object**. Initial and terminal objects are dual notions under passage to the opposite category.
 
 ## Initial and terminal objects
 
@@ -20,13 +20,13 @@ Any two initial objects are isomorphic and the isomorphism between them is uniqu
 
 ## Theorem and proof sketch
 
-**Proposition.** If $0$ and $0'$ are both initial objects, then there is a unique isomorphism $0\to0'$. Dually, any two terminal objects are uniquely isomorphic.
+**Proposition.** If 0 and $0'$ are both initial objects, then there is a unique isomorphism $0\to0'$. Dually, any two terminal objects are uniquely isomorphic.
 
-- Proof. By initiality of $0$ there is a unique morphism $f:0\to0'$ and by initiality of $0'$ there is a unique morphism $g:0'\to0$. The composite $g\circ f:0\to0$ is an endomorphism of $0$. By initiality of $0$ the only morphism from $0$ to itself is the identity $1_0$, so $g\circ f=1_0$. Similarly $f\circ g=1_{0'}$, so $f$ and $g$ are inverse isomorphisms. Uniqueness follows because any isomorphism between initial objects is in particular a morphism between them and such a morphism is unique. The terminal case is dual.
+- Proof. By initiality of 0 there is a unique morphism $f:0\to0'$ and by initiality of $0'$ there is a unique morphism $g:0'\to0$. The composite $g\circ f:0\to0$ is an endomorphism of 0. By initiality of 0 the only morphism from 0 to itself is the identity $1_0$, so $g\circ f=1_0$. Similarly $f\circ g=1_{0'}$, so $f$ and $g$ are inverse isomorphisms. Uniqueness follows because any isomorphism between initial objects is in particular a morphism between them and such a morphism is unique. The terminal case is dual.
 
 ## Worked example
 
-In the product of a $3$-element chain and a $4$-element chain viewed as a thin category, there are $3\cdot4=12$ objects. The bottom element is initial, with $12$ morphisms out of it in total. The top element is terminal, with $12$ morphisms into it in total. In the indiscrete category on $5$ objects, all $5$ objects are initial and all $5$ are terminal.
+In the product of a 3-element chain and a 4-element chain viewed as a thin category, there are $3\cdot4=12$ objects. The bottom element is initial, with 12 morphisms out of it in total. The top element is terminal, with 12 morphisms into it in total. In the indiscrete category on 5 objects, all 5 objects are initial and all 5 are terminal.
 
 ## Counterexample and common mistake
 

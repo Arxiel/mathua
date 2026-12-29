@@ -35,11 +35,11 @@ Normal example: $\mu=100{,}000$, $\sigma=20{,}000$, $\alpha=0.95$ and $z=1.645$ 
 
 ## Counterexample
 
-Value-at-Risk fails subadditivity. Take two independent default risks each losing $100$ with probability $0.05$ and zero otherwise. At $\alpha=0.95$, each individual loss has $\operatorname{VaR}_{0.95}=0$ because $\Pr(L=0)=0.95\ge0.95$, but the combined loss is positive whenever either defaults, with probability $1-0.95^2=0.0975>0.05$, so $\operatorname{VaR}_{0.95}(L_1+L_2)=200$. Thus $\operatorname{VaR}_{0.95}(L_1+L_2)=200>0+0=\operatorname{VaR}(L_1)+\operatorname{VaR}(L_2)$, violating subadditivity. Another limitation is tail blindness: VaR at 95 percent says nothing about the average loss conditional on exceeding the 95th percentile, which is why TVaR is used alongside or instead of VaR.
+Value-at-Risk fails subadditivity. Take two independent default risks each losing 100 with probability 0.05 and zero otherwise. At $\alpha=0.95$, each individual loss has $\operatorname{VaR}_{0.95}=0$ because $\Pr(L=0)=0.95\ge0.95$, but the combined loss is positive whenever either defaults, with probability $1-0.95^2=0.0975>0.05$, so $\operatorname{VaR}_{0.95}(L_1+L_2)=200$. Thus $\operatorname{VaR}_{0.95}(L_1+L_2)=200>0+0=\operatorname{VaR}(L_1)+\operatorname{VaR}(L_2)$, violating subadditivity. Another limitation is tail blindness: VaR at 95 percent says nothing about the average loss conditional on exceeding the 95th percentile, which is why TVaR is used alongside or instead of VaR.
 
 ## Common mistake
 
-A common error is to use $-\theta\ln(\alpha)$ instead of $-\theta\ln(1-\alpha)$ for exponential VaR; at $\alpha=0.95$ the wrong expression gives $51.29$ instead of $2{,}995.73$. Another mistake is to substitute a one-sided quantile for VaR while using a two-sided confidence statement, mixing $z=1.96$ with a 95 percent one-sided VaR that should use $z=1.645$. In the normal approximation for compound Poisson aggregate, learners also forget the factor $2$ in the variance $2\lambda\theta^2$, using $\lambda\theta^2$ and understating the standard deviation by $\sqrt2$.
+A common error is to use $-\theta\ln(\alpha)$ instead of $-\theta\ln(1-\alpha)$ for exponential VaR; at $\alpha=0.95$ the wrong expression gives 51.29 instead of $2{,}995.73$. Another mistake is to substitute a one-sided quantile for VaR while using a two-sided confidence statement, mixing $z=1.96$ with a 95 percent one-sided VaR that should use $z=1.645$. In the normal approximation for compound Poisson aggregate, learners also forget the factor 2 in the variance $2\lambda\theta^2$, using $\lambda\theta^2$ and understating the standard deviation by $\sqrt2$.
 
 ## Related concepts
 

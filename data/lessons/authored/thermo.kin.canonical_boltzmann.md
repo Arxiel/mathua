@@ -9,7 +9,7 @@ $$P_i = \frac{e^{-\beta E_i}}{Z}, \qquad Z = \sum_j e^{-\beta E_j}, \qquad \frac
 
 ## Two-level system thermal populations and Schottky energy
 
-Consider a two-state system with energies $0$ and $\Delta > 0$. Its partition function is $Z = 1 + e^{-\beta \Delta}$, giving excited probability and mean energy
+Consider a two-state system with energies 0 and $\Delta > 0$. Its partition function is $Z = 1 + e^{-\beta \Delta}$, giving excited probability and mean energy
 $$P_{\text{exc}} = \frac{e^{-\beta \Delta}}{1 + e^{-\beta \Delta}} = \frac{1}{e^{\beta \Delta} + 1}, \qquad \langle E \rangle = \frac{\Delta}{e^{\beta \Delta} + 1}.$$
 For symmetric levels $-\varepsilon$ and $+\varepsilon$ (a spin-$1/2$ dipole in a magnetic field), $\langle E \rangle = -\varepsilon \tanh(\beta \varepsilon)$.
 
@@ -41,7 +41,7 @@ Dimensional check: $\beta \Delta$ is dimensionless, and $P(E_1) + P(E_2) = 2/3 +
 
 ## Limiting cases and validity
 
-As $T \to 0$ ($\beta \to \infty$), $e^{-\beta \Delta} \to 0$ and the system freezes into its ground state ($P_1 \to 1$, $\langle E \rangle \to 0$). As $T \to \infty$ ($\beta \to 0$), all Boltzmann factors approach $1$ and every microstate becomes equally likely ($P_{\text{exc}} \to g_2/(g_1 + g_2)$). The derivation assumes the bath is far larger than the system ($E_i \ll E_{\text{tot}}$) and interactions across the boundary are weak.
+As $T \to 0$ ($\beta \to \infty$), $e^{-\beta \Delta} \to 0$ and the system freezes into its ground state ($P_1 \to 1$, $\langle E \rangle \to 0$). As $T \to \infty$ ($\beta \to 0$), all Boltzmann factors approach 1 and every microstate becomes equally likely ($P_{\text{exc}} \to g_2/(g_1 + g_2)$). The derivation assumes the bath is far larger than the system ($E_i \ll E_{\text{tot}}$) and interactions across the boundary are weak.
 
 ### Common mistake
 

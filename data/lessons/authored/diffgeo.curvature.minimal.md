@@ -20,11 +20,11 @@ The integrand comes from the variation of the volume element and the mean curvat
 
 The catenoid with waist parameter $a$ has parametrization
 $$X(u,v)=(a\cosh(v/a)\cos u,\ a\cosh(v/a)\sin u,\ v).$$
-Its principal curvatures are $\pm1/(a\cosh^2(v/a))$. At the waist $v=0$ with $a=2$ they are $1/2$ and $-1/2$, so the mean curvature is $0$, the Gaussian curvature is $K=(1/2)(-1/2)=-1/4$, and the squared norm of the second fundamental form is $(1/2)^2+(-1/2)^2=1/2$.
+Its principal curvatures are $\pm1/(a\cosh^2(v/a))$. At the waist $v=0$ with $a=2$ they are $1/2$ and $-1/2$, so the mean curvature is 0, the Gaussian curvature is $K=(1/2)(-1/2)=-1/4$, and the squared norm of the second fundamental form is $(1/2)^2+(-1/2)^2=1/2$.
 
 ## Counterexample
 
-The round sphere of radius $R$ has principal curvatures $1/R$ and $1/R$, so its mean curvature is $1/R\ne0$ and it is not minimal. The cylinder of radius $R$ has principal curvatures $1/R$ and $0$, so its mean curvature is $1/(2R)\ne0$; its Gaussian curvature is zero but it is not a minimal surface. Thus zero Gaussian curvature and minimality are different conditions.
+The round sphere of radius $R$ has principal curvatures $1/R$ and $1/R$, so its mean curvature is $1/R\ne0$ and it is not minimal. The cylinder of radius $R$ has principal curvatures $1/R$ and 0, so its mean curvature is $1/(2R)\ne0$; its Gaussian curvature is zero but it is not a minimal surface. Thus zero Gaussian curvature and minimality are different conditions.
 
 ## Common misconceptions
 

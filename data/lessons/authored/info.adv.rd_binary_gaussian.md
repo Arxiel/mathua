@@ -6,13 +6,13 @@ Two rate-distortion curves recur throughout lossy compression: the fair binary s
 
 For a fair binary source under Hamming distortion $D\in[0,1/2]$ the curve is
 $$R_{\mathrm{bin}}(D)=1-h_2(D),\qquad D(R)=\frac12\bigl(1-\sqrt{1-2^{1-2R}}\bigr)$$
-for $0\le R\le1$. At $D=0$ the rate is $1$ bit per symbol, at $D=1/4$ the rate is $1-h_2(1/4)=0.188722$ bits and at $D=1/2$ the rate is zero. For a biased source with $p\ne1/2$ the formula shifts to $R(D)=h_2(p)-h_2(D)$ on $0\le D\le\min(p,1-p)$, so the maximum rate at zero distortion is $h_2(p)$ rather than one bit.
+for $0\le R\le1$. At $D=0$ the rate is 1 bit per symbol, at $D=1/4$ the rate is $1-h_2(1/4)=0.188722$ bits and at $D=1/2$ the rate is zero. For a biased source with $p\ne1/2$ the formula shifts to $R(D)=h_2(p)-h_2(D)$ on $0\le D\le\min(p,1-p)$, so the maximum rate at zero distortion is $h_2(p)$ rather than one bit.
 
 ## Gaussian rate-distortion curve
 
 For a Gaussian source with variance $\sigma^2$ and squared-error distortion the curve is
 $$R_{\mathrm{G}}(D)=\frac12\log_2\frac{\sigma^2}{D},\qquad D\in(0,\sigma^2],$$
-with inverse $D(R)=\sigma^2 2^{-2R}$. Each extra bit of rate reduces the allowed squared error by a factor of four, or about $6.02$ dB of distortion-to-signal ratio. At variance $16$ the rate at distortion $D=1$ is $2$ bits per symbol, while at rate $R=1$ the distortion is $16\cdot 2^{-2}=4$.
+with inverse $D(R)=\sigma^2 2^{-2R}$. Each extra bit of rate reduces the allowed squared error by a factor of four, or about 6.02 dB of distortion-to-signal ratio. At variance 16 the rate at distortion $D=1$ is 2 bits per symbol, while at rate $R=1$ the distortion is $16\cdot 2^{-2}=4$.
 
 ## Comparing curves and designing quantizers
 
@@ -26,13 +26,13 @@ For a fair binary source $H(X)=1$ and Fano's inequality bounds $H(X\mid\hat X)\l
 
 Take the fair binary source at Hamming distortion $D=1/8$. The binary entropy is $h_2(1/8)=0.543564$ bits, so
 $$R_{\mathrm{bin}}(1/8)=1-0.543564=0.456436\text{ bits per symbol}.$$
-For a Gaussian source of variance $8$ at squared-error distortion $D=1$ the rate is
+For a Gaussian source of variance 8 at squared-error distortion $D=1$ the rate is
 $$R_{\mathrm{G}}(1)=\tfrac12\log_2 8=\tfrac12\cdot 3=1.5\text{ bits per symbol}.$$
 Conversely at rate $R=1.5$ bits per symbol the Gaussian distortion is $D=8\cdot 2^{-3}=1$, matching the forward computation. At $D=1/4$ the fair binary source requires $1-h_2(1/4)=0.188722$ bits, showing that binary distortion near its threshold is cheap in rate.
 
 ## Counterexample
 
-Applying the Gaussian entropy formula to a binary source gives inconsistent numbers. A fair binary variable with error probability $D=1/8$ under Hamming distortion has true rate $0.456436$ bits, but if one substitutes variance $1/4$ and distortion $1/8$ into the Gaussian formula, one obtains $\tfrac12\log_2((1/4)/(1/8))=\tfrac12\log_2 2=0.5$ bits. The distortion measures and source geometries are different, so the mismatch is not a rounding error.
+Applying the Gaussian entropy formula to a binary source gives inconsistent numbers. A fair binary variable with error probability $D=1/8$ under Hamming distortion has true rate 0.456436 bits, but if one substitutes variance $1/4$ and distortion $1/8$ into the Gaussian formula, one obtains $\tfrac12\log_2((1/4)/(1/8))=\tfrac12\log_2 2=0.5$ bits. The distortion measures and source geometries are different, so the mismatch is not a rounding error.
 
 ### Common mistake
 

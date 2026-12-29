@@ -20,7 +20,7 @@ The formula is multiplicative for powers: $\rho(a^k)=\rho(a)^k$ for every positi
 
 ## Worked example
 
-If an operator satisfies $\|A^n\|=p$ with $n$ positive, then $p^{1/n}$ is a directly computable candidate for $\rho(A)$; with $n=5$ and $p=32$ the fifth root is $2$. Likewise if $\rho(A)=9$, then $\rho(A^4)=9^4=6561$. The formula is an asymptotic statement: the sequence $\|a^n\|^{1/n}$ may oscillate before converging, so one must take the limit or infimum rather than just the first term.
+If an operator satisfies $\|A^n\|=p$ with $n$ positive, then $p^{1/n}$ is a directly computable candidate for $\rho(A)$; with $n=5$ and $p=32$ the fifth root is 2. Likewise if $\rho(A)=9$, then $\rho(A^4)=9^4=6561$. The formula is an asymptotic statement: the sequence $\|a^n\|^{1/n}$ may oscillate before converging, so one must take the limit or infimum rather than just the first term.
 
 ## Triangular matrices and off-diagonal independence
 

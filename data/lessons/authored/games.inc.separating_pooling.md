@@ -18,7 +18,7 @@ For example with $p=40$, $w_H=250$ and $w_L=150$, the pooling wage is $0.4(250)+
 
 With equal priors on high and low types, the pooling wage is $(w_H+w_L)/2$. For the low type not to mimic the high type's separating education $e$, its mimicry payoff $w_H-c_L e$ must be at most the pooling payoff, so
 $$e\ge\frac{w_H-w_{\text{pool}}}{c_L}=\frac{w_H-w_L}{2c_L}.$$
-For example with $w_H=300$, $w_L=100$ and $c_L=20$, the pooling wage is $200$, and the minimum separating education is $(300-200)/20=5$ units. At $e=5$ the low type is exactly indifferent and any larger education strictly deters mimicry.
+For example with $w_H=300$, $w_L=100$ and $c_L=20$, the pooling wage is 200, and the minimum separating education is $(300-200)/20=5$ units. At $e=5$ the low type is exactly indifferent and any larger education strictly deters mimicry.
 
 ## Definition
 
@@ -30,7 +30,7 @@ Separating incentives compare the payoff from the assigned signal with the payof
 
 ## Worked example
 
-Suppose high and low types are equally likely and produce $280$ and $120$. Low-type education costs $c_L=16$ per unit. A pooling wage is $(280+120)/2=200$. To prevent the low type from mimicking a separating education $e$, the condition is $280-16e\le200$, so $16e\ge80$ and $e\ge5$. If the high type has cost $c_H=8$ per unit, its separating payoff at $e=5$ is $280-40=240$, which exceeds the pooling wage $200$, so both incentive constraints hold and separation is possible.
+Suppose high and low types are equally likely and produce 280 and 120. Low-type education costs $c_L=16$ per unit. A pooling wage is $(280+120)/2=200$. To prevent the low type from mimicking a separating education $e$, the condition is $280-16e\le200$, so $16e\ge80$ and $e\ge5$. If the high type has cost $c_H=8$ per unit, its separating payoff at $e=5$ is $280-40=240$, which exceeds the pooling wage 200, so both incentive constraints hold and separation is possible.
 
 ## Counterexample
 

@@ -8,7 +8,7 @@ For a real monic polynomial $P(s)=s^n+a_{n-1}s^{n-1}+\cdots+a_0$, form the Routh
 
 ## Cubic stability condition and critical gain
 
-For the monic cubic $s^3+a_2s^2+a_1s+a_0$ with $a_2,a_1,a_0>0$, the Routh array has first-column entries $1$, $a_2$ and $b_1=(a_2a_1-a_0)/a_2$. Stability requires $b_1>0$, equivalently $a_2a_1>a_0$. For the family $s^3+A s^2+B s+K$ with positive constant coefficients $A,B$, the critical gain where $b_1$ vanishes is $K=AB$; at this value a pair of roots lies on the imaginary axis and the system is marginally stable rather than stable.
+For the monic cubic $s^3+a_2s^2+a_1s+a_0$ with $a_2,a_1,a_0>0$, the Routh array has first-column entries 1, $a_2$ and $b_1=(a_2a_1-a_0)/a_2$. Stability requires $b_1>0$, equivalently $a_2a_1>a_0$. For the family $s^3+A s^2+B s+K$ with positive constant coefficients $A,B$, the critical gain where $b_1$ vanishes is $K=AB$; at this value a pair of roots lies on the imaginary axis and the system is marginally stable rather than stable.
 
 ## First-column Routh array construction
 
@@ -28,7 +28,7 @@ For $s^3+5s^2+15s+K$, the critical gain is $K=5\times15=75$. For $s^3+4s^2+9s+20
 
 ## Counterexample
 
-All positive coefficients are necessary for stability of a real polynomial but not sufficient. The cubic $s^3+s^2+s+2$ has positive coefficients $1,1,1,2$, yet its Routh entry is $b_1=(1\times1-2)/1=-1$. The first column $1,1,-1$ has one sign change, so the polynomial has one pair of right-half-plane roots and is unstable despite the positive coefficients.
+All positive coefficients are necessary for stability of a real polynomial but not sufficient. The cubic $s^3+s^2+s+2$ has positive coefficients 1,1,1,2, yet its Routh entry is $b_1=(1\times1-2)/1=-1$. The first column $1,1,-1$ has one sign change, so the polynomial has one pair of right-half-plane roots and is unstable despite the positive coefficients.
 
 ### Common mistake
 

@@ -22,7 +22,7 @@ In dimension $n$, the space of algebraic curvature tensors has dimension $n^2(n^
 
 In dimension $n=4$ the number of independent curvature components is
 $$\frac{4^2(4^2-1)}{12}=\frac{16\cdot15}{12}=20.$$
-For a space of constant sectional curvature $K$, the curvature endomorphism is $R(X,Y)Z=K(g(Y,Z)X-g(X,Z)Y)$. In dimension $2$ there is only one independent component, and the Gauss equation identifies it with the Gaussian curvature $K$; for the unit sphere $K=1$ and $R(e_1,e_2)e_2=e_1$.
+For a space of constant sectional curvature $K$, the curvature endomorphism is $R(X,Y)Z=K(g(Y,Z)X-g(X,Z)Y)$. In dimension 2 there is only one independent component, and the Gauss equation identifies it with the Gaussian curvature $K$; for the unit sphere $K=1$ and $R(e_1,e_2)e_2=e_1$.
 
 ## Counterexample
 

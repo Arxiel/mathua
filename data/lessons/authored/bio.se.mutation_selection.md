@@ -4,7 +4,7 @@ Mutation constantly introduces deleterious alleles while selection removes them.
 
 ## Model assumptions
 
-Consider a large population with no drift, constant selection and mutation rates small enough that double mutants can be neglected. For haploid deleterious allele frequency $q$, mutation from wild type to mutant occurs at rate $\mu$ per generation and selection against the mutant has coefficient $s>0$, giving equilibrium $q^*\approx \mu/s$ when $q$ is small. For a diploid deleterious allele with dominance coefficient $h$, genotype fitnesses are $1$, $1-hs$ and $1-s$; for partial dominance $h>0$ the equilibrium is $q^*\approx\frac{\mu}{hs}$ in the weak-selection approximation. For the quasispecies model consider a master sequence with fitness superiority $\sigma>1$ over a mutant cloud, genome length $L$ sites and equal per-site mutation rate $u$; the error threshold is $u_c\approx\frac{\ln\sigma}{L}$ per site.
+Consider a large population with no drift, constant selection and mutation rates small enough that double mutants can be neglected. For haploid deleterious allele frequency $q$, mutation from wild type to mutant occurs at rate $\mu$ per generation and selection against the mutant has coefficient $s>0$, giving equilibrium $q^*\approx \mu/s$ when $q$ is small. For a diploid deleterious allele with dominance coefficient $h$, genotype fitnesses are 1, $1-hs$ and $1-s$; for partial dominance $h>0$ the equilibrium is $q^*\approx\frac{\mu}{hs}$ in the weak-selection approximation. For the quasispecies model consider a master sequence with fitness superiority $\sigma>1$ over a mutant cloud, genome length $L$ sites and equal per-site mutation rate $u$; the error threshold is $u_c\approx\frac{\ln\sigma}{L}$ per site.
 
 ## Derivation
 
@@ -22,7 +22,7 @@ In the quasispecies model a master sequence of genome length $L$ replicates with
 
 ## Worked example
 
-Take a haploid deleterious allele with mutation rate $\mu=2\times 10^{-5}$ and selection coefficient $s=0.02$. Then $q^*\approx\mu/s=2\times 10^{-5}/0.02=10^{-3}$. Expressed in units of $10^{-5}$ this is $100$ units of $10^{-5}$. For a diploid partially dominant allele with the same $\mu=2\times 10^{-5}$, $s=0.02$ and $h=0.5$, $q^*\approx\mu/(hs)=2\times 10^{-5}/(0.5\cdot 0.02)=2\times 10^{-5}/0.01=0.002$, twice the haploid value because selection against heterozygotes is only half as strong. For a quasispecies with superiority $\sigma=4$ and genome length $L=200$, the per-site error threshold is $u_c\approx\ln 4/200=1.3863/200\approx 0.00693$, or $6.93$ in units of $10^{-3}$ per site.
+Take a haploid deleterious allele with mutation rate $\mu=2\times 10^{-5}$ and selection coefficient $s=0.02$. Then $q^*\approx\mu/s=2\times 10^{-5}/0.02=10^{-3}$. Expressed in units of $10^{-5}$ this is 100 units of $10^{-5}$. For a diploid partially dominant allele with the same $\mu=2\times 10^{-5}$, $s=0.02$ and $h=0.5$, $q^*\approx\mu/(hs)=2\times 10^{-5}/(0.5\cdot 0.02)=2\times 10^{-5}/0.01=0.002$, twice the haploid value because selection against heterozygotes is only half as strong. For a quasispecies with superiority $\sigma=4$ and genome length $L=200$, the per-site error threshold is $u_c\approx\ln 4/200=1.3863/200\approx 0.00693$, or 6.93 in units of $10^{-3}$ per site.
 
 ## Counterexample and limitations
 

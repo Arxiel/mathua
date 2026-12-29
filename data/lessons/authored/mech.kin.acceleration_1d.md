@@ -26,7 +26,7 @@ This identity is especially practical for stopping distances, vertical free-fall
 
 Start from $dv/dt = a$ with constant $a$ and integrate from $t' = 0$ to $t' = t$:
 $$v(t) - v_0 = \int_0^t a\,dt' = at \implies v(t) = v_0 + at.$$
-Substitute $dx/dt = v_0 + at$ and integrate once more from $0$ to $t$:
+Substitute $dx/dt = v_0 + at$ and integrate once more from 0 to $t$:
 $$x(t) - x_0 = \int_0^t (v_0 + at')\,dt' = v_0 t + \frac{1}{2}at^2.$$
 To eliminate time, solve the first relation for $t = (v - v_0)/a$ (for $a \neq 0$) and substitute into $\Delta x = \frac{1}{2}(v_0 + v)t$:
 $$\Delta x = \frac{v^2 - v_0^2}{2a} \implies v^2 = v_0^2 + 2a\Delta x.$$

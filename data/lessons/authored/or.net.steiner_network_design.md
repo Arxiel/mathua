@@ -27,13 +27,13 @@ A basic branch-and-cut scheme solves the LP relaxation with linking constraints,
 Worked example. A design opens two arcs with fixed charges $f_1 = 150$ and $f_2 = 80$. It sends $d = 12$ units of flow on the first arc at unit cost $c_1 = 3$ and no flow on the second. Total cost is
 $$150 + 80 + 12 \times 3 = 230 + 36 = 266.$$
 
-In a complete graph cut separating $a = 4$ nodes from $b = 6$ nodes, the number of crossing edges is $4 \times 6 = 24$. Every Steiner tree connecting terminals on both sides must include at least one of those $24$ edges.
+In a complete graph cut separating $a = 4$ nodes from $b = 6$ nodes, the number of crossing edges is $4 \times 6 = 24$. Every Steiner tree connecting terminals on both sides must include at least one of those 24 edges.
 
 For capacity expansion, suppose demand is $d = 50$, each parallel candidate arc has capacity $u = 20$ and fixed opening cost $f = 100$. The minimum number of arcs by cut capacity is $\lceil 50/20 \rceil = 3$, so the minimum opening cost is $3 \times 100 = 300$.
 
 ## Counterexample
 
-The LP relaxation of the linking constraints can be strictly fractional and far below the integer optimum. Suppose demand is $10$, a single arc has capacity $10$ and fixed cost $100$ and unit flow cost is zero. Setting $y = 0.5$ and $x = 5$ is feasible in the relaxation and costs $50$, but no integer design can carry $10$ units unless $y = 1$, costing $100$. The relaxation underprices the fixed charge because it scales the opening decision linearly with flow.
+The LP relaxation of the linking constraints can be strictly fractional and far below the integer optimum. Suppose demand is 10, a single arc has capacity 10 and fixed cost 100 and unit flow cost is zero. Setting $y = 0.5$ and $x = 5$ is feasible in the relaxation and costs 50, but no integer design can carry 10 units unless $y = 1$, costing 100. The relaxation underprices the fixed charge because it scales the opening decision linearly with flow.
 
 Another failure is checking cut capacity only for the minimum cardinality cut. Different cuts have different opened capacities. A design can satisfy the cut with fewest edges and still violate a cut whose opened arcs are saturated. Every separating cut must be checked or separated algorithmically.
 

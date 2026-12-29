@@ -22,7 +22,7 @@ whose stochastic integral is Gaussian with variance $\sigma^2\int_0^t e^{-2\kapp
 
 ## Vasicek and CIR short-rate models: worked example and boundary cases
 
-Suppose a Vasicek model has current short rate $5$ percent, long-run mean $6$ percent and mean-reversion speed $\kappa=0.5$ per year. After $t=2$ years the expected short rate is
+Suppose a Vasicek model has current short rate 5 percent, long-run mean 6 percent and mean-reversion speed $\kappa=0.5$ per year. After $t=2$ years the expected short rate is
 $$E[r_2]=6+(5-6)e^{-0.5\times 2}=6-e^{-1}=5.63\text{ percent}.$$
 The expected rate moves most of the way toward the long-run mean over four mean-reversion half-lives. For a CIR model with $\kappa=0.5$, $\theta=0.06$ and $\sigma=0.20$, the Feller ratio is
 $$\frac{2\kappa\theta}{\sigma^2}=\frac{2(0.5)(0.06)}{0.04}=1.50,$$

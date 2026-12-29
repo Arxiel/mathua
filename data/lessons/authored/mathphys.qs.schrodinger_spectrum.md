@@ -39,7 +39,7 @@ Normalizing $\tilde{\phi}_n = \phi_n/\|\phi_n\|$ produces a singular Weyl sequen
 
 ## Worked example
 
-Consider the hydrogen-like Schrodinger operator $H = -\frac{1}{2}\Delta - \frac{Z}{|x|}$ on $L^2(\mathbb{R}^3)$ (atomic units $\hbar = m = e = 1$) with $Z = 3$. Since $-3/|x| \in L^2(\mathbb{R}^3) + L^{\infty}_0(\mathbb{R}^3)$ is $(-\frac{1}{2}\Delta)$-compact, Weyl's theorem gives $\sigma_{\mathrm{ess}}(H) = [0, \infty)$. Below the threshold $0$, the discrete spectrum consists of the Bohr eigenvalues
+Consider the hydrogen-like Schrodinger operator $H = -\frac{1}{2}\Delta - \frac{Z}{|x|}$ on $L^2(\mathbb{R}^3)$ (atomic units $\hbar = m = e = 1$) with $Z = 3$. Since $-3/|x| \in L^2(\mathbb{R}^3) + L^{\infty}_0(\mathbb{R}^3)$ is $(-\frac{1}{2}\Delta)$-compact, Weyl's theorem gives $\sigma_{\mathrm{ess}}(H) = [0, \infty)$. Below the threshold 0, the discrete spectrum consists of the Bohr eigenvalues
 $$E_n = -\frac{Z^2}{2n^2} = -\frac{9}{2n^2}, \qquad n = 1, 2, 3, \dots,$$
 with multiplicity $n^2$ (ignoring spin). For $n = 1$, $E_1 = -4.5$ (multiplicity 1); for $n = 2$, $E_2 = -1.125$ (multiplicity 4); for $n = 3$, $E_3 = -0.5$ (multiplicity 9). Notice that $E_n \to 0$, so $0 \in \sigma_{\mathrm{ess}}(H)$ is an accumulation point of $\sigma_{\mathrm{disc}}(H)$.
 

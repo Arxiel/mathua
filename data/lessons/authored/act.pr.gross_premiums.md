@@ -8,7 +8,7 @@ Suppose a policy with face amount $B$ and insurance value $A$ has annual annuity
 
 ## Gross premium with target profit margin
 
-When expenses and profit are specified as percentages of premium with no fixed amounts, the gross premium equation is $G\ddot a=B A+(c+r)G\ddot a$, where $c$ is the expense ratio and $r$ the target profit margin. Solving gives $G=B A/((1-c-r)\ddot a)$. For $B=100{,}000$, $A=0.30$, $\ddot a=12$, $c=0.10$ and $r=0.05$, the gross premium is $30{,}000/((0.85)(12))=30{,}000/10.2=2{,}941.18$. The combined load $c+r=0.15$ means $15$ percent of each premium is diverted from benefit funding, so the denominator shrinks by a factor of $0.85$ and the premium rises relative to the net premium of $2{,}500$.
+When expenses and profit are specified as percentages of premium with no fixed amounts, the gross premium equation is $G\ddot a=B A+(c+r)G\ddot a$, where $c$ is the expense ratio and $r$ the target profit margin. Solving gives $G=B A/((1-c-r)\ddot a)$. For $B=100{,}000$, $A=0.30$, $\ddot a=12$, $c=0.10$ and $r=0.05$, the gross premium is $30{,}000/((0.85)(12))=30{,}000/10.2=2{,}941.18$. The combined load $c+r=0.15$ means 15 percent of each premium is diverted from benefit funding, so the denominator shrinks by a factor of 0.85 and the premium rises relative to the net premium of $2{,}500$.
 
 ## Gross premium for term insurance with acquisition expense
 

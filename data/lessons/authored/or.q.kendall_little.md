@@ -27,10 +27,10 @@ To use Little's law, identify the region (system or queue), determine whether th
 Worked example. A clinic waiting room modeled as a stationary queue has arrival rate $\lambda = 18$ customers per hour and each customer spends an average of $W = 25$ minutes in the system. Convert sojourn time to hours: $25/60$ hour. Little's law gives
 $$L = 18 \times \frac{25}{60} = 7.50 \text{ customers on average in the system}.$$
 
-If instead the system has arrival rate $24$ per hour and average number in system $L = 10$, the average time in system is
+If instead the system has arrival rate 24 per hour and average number in system $L = 10$, the average time in system is
 $$W = \frac{10}{24} \text{ hours} = \frac{10}{24} \times 60 = 25.00 \text{ minutes}.$$
 
-For the queue alone, suppose arrivals are $30$ per hour and customers wait in queue an average of $W_q = 6$ minutes. Then
+For the queue alone, suppose arrivals are 30 per hour and customers wait in queue an average of $W_q = 6$ minutes. Then
 $$L_q = 30 \times \frac{6}{60} = 3.00 \text{ customers waiting}.$$
 
 ## Counterexample

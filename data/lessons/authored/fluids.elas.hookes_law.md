@@ -30,7 +30,7 @@ In uniaxial tension, set $\sigma_{22} = \sigma_{33} = \sigma_{12} = \sigma_{13} 
 
 ## Worked example
 
-A steel bar with $E = 200\text{ GPa}$, length $500\text{ mm}$ and extension $100\,\mu\text{m}$ carries what stress? A solid with $E = 200\text{ GPa}$ and $\nu = 0.30$ undergoes shear strain $0.0005$; what shear stress results? A fluid volume of $20\text{ L}$ with $K = 100\text{ GPa}$ is compressed by $10\text{ MPa}$; how much volume change occurs?
+A steel bar with $E = 200\text{ GPa}$, length $500\text{ mm}$ and extension $100\,\mu\text{m}$ carries what stress? A solid with $E = 200\text{ GPa}$ and $\nu = 0.30$ undergoes shear strain 0.0005; what shear stress results? A fluid volume of $20\text{ L}$ with $K = 100\text{ GPa}$ is compressed by $10\text{ MPa}$; how much volume change occurs?
 1. Axial strain: $\varepsilon = 0.100\text{ mm}/500\text{ mm} = 2.00\times10^{-4}$.
 2. Axial stress: $\sigma = (200\times10^9)(2.00\times10^{-4}) = 40.0\text{ MPa}$.
 3. Shear modulus: $G = 200/[2(1.30)] = 76.92\text{ GPa}$, so $\tau = G(0.0005) = 38.46\text{ MPa}$.

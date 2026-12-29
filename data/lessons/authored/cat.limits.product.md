@@ -26,7 +26,7 @@ In a thin category at most one morphism exists between any two objects, so a pro
 
 ## Worked example
 
-In $\mathbf{Set}$, a product of $3$ sets each of size $4$ has $4^3=64$ elements. The number of functions from a $2$-element set into this product is $(4^3)^2=4^6=4096$. In a thin category from the product of a $3$-element chain and a $4$-element chain, the number of ordered pairs of objects whose categorical product is the bottom element is $(2\cdot3-1)(2\cdot4-1)=5\cdot7=35$.
+In $\mathbf{Set}$, a product of 3 sets each of size 4 has $4^3=64$ elements. The number of functions from a 2-element set into this product is $(4^3)^2=4^6=4096$. In a thin category from the product of a 3-element chain and a 4-element chain, the number of ordered pairs of objects whose categorical product is the bottom element is $(2\cdot3-1)(2\cdot4-1)=5\cdot7=35$.
 
 ## Counterexample and common mistake
 

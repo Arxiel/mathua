@@ -12,7 +12,7 @@ For an exponential loss with mean $\theta$, the memoryless property implies that
 
 ## Expected shortfall of a two-point loss
 
-Expected shortfall can also be computed directly from the distribution of losses above the quantile. For a two-point loss that equals $0$ with probability $p_0$ and $L$ with probability $1-p_0$, suppose the confidence level $\alpha$ is less than $p_0$. Then the $(1-\alpha)$ upper tail includes the loss state with conditional probability $(1-p_0)/(1-\alpha)$ and the zero state otherwise, so $\operatorname{ES}_\alpha=(1-p_0)L/(1-\alpha)$. With $p_0=0.95$, $L=100{,}000$ and $\alpha=0.90$, this is $0.05(100{,}000)/0.10=50{,}000$. Here VaR is zero because $p_0>\alpha$, yet expected shortfall is positive, illustrating how ES sees tail risk that VaR misses.
+Expected shortfall can also be computed directly from the distribution of losses above the quantile. For a two-point loss that equals 0 with probability $p_0$ and $L$ with probability $1-p_0$, suppose the confidence level $\alpha$ is less than $p_0$. Then the $(1-\alpha)$ upper tail includes the loss state with conditional probability $(1-p_0)/(1-\alpha)$ and the zero state otherwise, so $\operatorname{ES}_\alpha=(1-p_0)L/(1-\alpha)$. With $p_0=0.95$, $L=100{,}000$ and $\alpha=0.90$, this is $0.05(100{,}000)/0.10=50{,}000$. Here VaR is zero because $p_0>\alpha$, yet expected shortfall is positive, illustrating how ES sees tail risk that VaR misses.
 
 ## Definition and notation
 

@@ -4,7 +4,7 @@ Unbounded operators arise as differential operators, multiplication by growing f
 
 ## Closed operators and graph norms
 
-Let $H,K$ be Hilbert spaces and let $T:\operatorname{dom}T\subseteq H\to K$ be a linear operator with dense domain. The graph of $T$ is $\Gamma(T)=\{(x,Tx):x\in\operatorname{dom}T\}\subseteq H\oplus K$ with norm $\|(x,y)\|=(\|x\|^2+\|y\|^2)^{1/2}$. Then $T$ is **closed** when $\Gamma(T)$ is a closed subspace of $H\oplus K$; equivalently whenever $x_n\in\operatorname{dom}T$ satisfies $x_n\to x$ and $Tx_n\to y$, one has $x\in\operatorname{dom}T$ and $Tx=y$. The graph norm on $\operatorname{dom}T$ is $\|x\|_G=(\|x\|^2+\|Tx\|^2)^{1/2}$; it makes $\operatorname{dom}T$ a Hilbert space exactly when $T$ is closed. If $\|x\|=sp$ and $\|Tx\|=sq$ where $s=5$ and $(p,q)=(12,35)$ is a Pythagorean pair with hypotenuse $37$, the graph norm is $5\cdot37=185$. The graph norm is strictly stronger than the original norm whenever $T$ is unbounded, and a bounded operator on all of $H$ is automatically closed because its graph is the continuous image of $H$.
+Let $H,K$ be Hilbert spaces and let $T:\operatorname{dom}T\subseteq H\to K$ be a linear operator with dense domain. The graph of $T$ is $\Gamma(T)=\{(x,Tx):x\in\operatorname{dom}T\}\subseteq H\oplus K$ with norm $\|(x,y)\|=(\|x\|^2+\|y\|^2)^{1/2}$. Then $T$ is **closed** when $\Gamma(T)$ is a closed subspace of $H\oplus K$; equivalently whenever $x_n\in\operatorname{dom}T$ satisfies $x_n\to x$ and $Tx_n\to y$, one has $x\in\operatorname{dom}T$ and $Tx=y$. The graph norm on $\operatorname{dom}T$ is $\|x\|_G=(\|x\|^2+\|Tx\|^2)^{1/2}$; it makes $\operatorname{dom}T$ a Hilbert space exactly when $T$ is closed. If $\|x\|=sp$ and $\|Tx\|=sq$ where $s=5$ and $(p,q)=(12,35)$ is a Pythagorean pair with hypotenuse 37, the graph norm is $5\cdot37=185$. The graph norm is strictly stronger than the original norm whenever $T$ is unbounded, and a bounded operator on all of $H$ is automatically closed because its graph is the continuous image of $H$.
 
 ## Multiplication operators and unboundedness
 
@@ -22,7 +22,7 @@ The operator $M_f$ is closed, is bounded iff $f\in L^\infty$, and then $\|M_f\|=
 
 ## Worked example
 
-For the multiplication operator by $f(t)=a t$ on $L^2(0,b)$ with $a=4$ and $b=9$ the essential supremum of $|f|$ is $a b=36$, so the norm of the bounded multiplication operator is $36$; on $L^2(\mathbb{R})$ multiplication by $t$ is unbounded because its essential supremum is infinite. Its spectrum is the essential range of $f$, and $M_f$ has an eigenvalue $\lambda$ only when the level set $\{f=\lambda\}$ has positive measure.
+For the multiplication operator by $f(t)=a t$ on $L^2(0,b)$ with $a=4$ and $b=9$ the essential supremum of $|f|$ is $a b=36$, so the norm of the bounded multiplication operator is 36; on $L^2(\mathbb{R})$ multiplication by $t$ is unbounded because its essential supremum is infinite. Its spectrum is the essential range of $f$, and $M_f$ has an eigenvalue $\lambda$ only when the level set $\{f=\lambda\}$ has positive measure.
 
 ## Adjoints, deficiency indices and extensions
 

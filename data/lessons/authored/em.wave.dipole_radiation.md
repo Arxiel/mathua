@@ -6,7 +6,7 @@ Stationary charges produce static Coulomb fields decaying as $1/r^2$, and unifor
 
 An ideal electric dipole oscillating harmonically along the $z$-axis with moment $p(t) = p_0\cos(\omega t)$ emits total time-averaged electromagnetic power across a distant sphere:
 $$\langle P \rangle = \frac{\mu_0 p_0^2 \omega^4}{12\pi c} = \frac{p_0^2 \omega^4}{12\pi \varepsilon_0 c^3}.$$
-Notice the dramatic fourth-power frequency scaling ($\langle P \rangle \propto \omega^4$): doubling oscillation frequency at fixed dipole amplitude multiplies radiated power by $16$.
+Notice the dramatic fourth-power frequency scaling ($\langle P \rangle \propto \omega^4$): doubling oscillation frequency at fixed dipole amplitude multiplies radiated power by 16.
 
 ## Angular radiation pattern and radiation resistance of a short dipole
 

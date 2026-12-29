@@ -20,17 +20,17 @@ In a general network the marginal cost of shortening the project by one unit is 
 
 Trial-and-error crashing can be organized as follows. First compute normal critical paths and project duration. Second identify crashable activities on critical paths and their slopes. Third choose the cheapest feasible way to reduce duration by one unit, either a single critical activity or a cut of parallel critical paths. Fourth update durations, recompute critical paths and repeat until the target is reached or no reduction capacity remains.
 
-Worked example. An activity has normal cost $200$ and can be crashed by $3$ time units at a linear crashing cost of $30$ per unit. Its total cost after crashing the full $3$ units is
+Worked example. An activity has normal cost 200 and can be crashed by 3 time units at a linear crashing cost of 30 per unit. Its total cost after crashing the full 3 units is
 $$200 + 30 \times 3 = 200 + 90 = 290.$$
-For a slope calculation, suppose normal time is $12$ at cost $100$ and crash time is $4$ at cost $340$. The slope is
+For a slope calculation, suppose normal time is 12 at cost 100 and crash time is 4 at cost 340. The slope is
 $$s = \frac{340 - 100}{12 - 4} = \frac{240}{8} = 30 \text{ per time unit}.$$
 
-For a serial chain with three activities, activity 1 costs $10$ per day and allows $2$ crash days, activity 2 costs $25$ per day and allows $3$ crash days and activity 3 costs $15$ per day and allows $4$ crash days. To shorten the chain by $5$ days, purchase the two cheapest days from activity 1 at $10$ per day and three days from activity 3 at $15$ per day. The minimum cost is
+For a serial chain with three activities, activity 1 costs 10 per day and allows 2 crash days, activity 2 costs 25 per day and allows 3 crash days and activity 3 costs 15 per day and allows 4 crash days. To shorten the chain by 5 days, purchase the two cheapest days from activity 1 at 10 per day and three days from activity 3 at 15 per day. The minimum cost is
 $$2 \times 10 + 3 \times 15 = 20 + 45 = 65.$$
 
 ## Counterexample
 
-Crashing the globally cheapest activity in a network can be wasted if that activity lies only on a noncritical path. Suppose two parallel paths have durations $10$ and $6$. Crashing an activity on the $6$-unit path by $2$ days reduces its length to $4$, but the project duration remains $10$ because the other path is unchanged. Cost increases with no schedule benefit.
+Crashing the globally cheapest activity in a network can be wasted if that activity lies only on a noncritical path. Suppose two parallel paths have durations 10 and 6. Crashing an activity on the 6-unit path by 2 days reduces its length to 4, but the project duration remains 10 because the other path is unchanged. Cost increases with no schedule benefit.
 
 A second failure is crashing one critical activity beyond the point where a parallel path becomes critical. After that point further reduction on the first path does not reduce the project duration unless the newly critical path is also compressed. A linear model that ignores slack recomputation overspends.
 

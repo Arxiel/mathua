@@ -4,13 +4,13 @@ Behavioral strategies specify independent randomizations at each information set
 
 ## Pure strategies versus behavior strategies
 
-A pure strategy assigns one action to each information set. If a player with perfect recall has $h$ information sets and $a$ available actions at each, there are $a^h$ pure strategies. For example $h=4$ information sets with $2$ actions each give $2^4=16$ pure strategies. A behavioral strategy instead specifies a probability distribution over actions separately at each information set, such as choosing action $A$ with probability $70$ percent at each node independently.
+A pure strategy assigns one action to each information set. If a player with perfect recall has $h$ information sets and $a$ available actions at each, there are $a^h$ pure strategies. For example $h=4$ information sets with 2 actions each give $2^4=16$ pure strategies. A behavioral strategy instead specifies a probability distribution over actions separately at each information set, such as choosing action $A$ with probability 70 percent at each node independently.
 
 ## Path probabilities under behavioral play
 
 Under a behavioral strategy, the probability of a path through several decision nodes is the product of the local action probabilities. If action probabilities along a path are $p,q,r$ percent, the path probability is
 $$\frac{p}{100}\cdot\frac{q}{100}\cdot\frac{r}{100}.$$
-Multiplying by $N$ independent playthroughs gives the expected number following the path. For example with $p=40$, $q=50$, $r=60$ percent and $1000$ playthroughs, the expected count is $1000\cdot0.4\cdot0.5\cdot0.6=120$. Multiplying local probabilities is valid because the randomizations occur at distinct information sets.
+Multiplying by $N$ independent playthroughs gives the expected number following the path. For example with $p=40$, $q=50$, $r=60$ percent and 1000 playthroughs, the expected count is $1000\cdot0.4\cdot0.5\cdot0.6=120$. Multiplying local probabilities is valid because the randomizations occur at distinct information sets.
 
 ## Expected payoff of a behavior strategy
 
@@ -28,7 +28,7 @@ For a single player with perfect recall, each pure strategy selects one action a
 
 ## Worked example
 
-A player acts at two information sets, each with actions Left and Right. The player has $2^2=4$ pure strategies: LL, LR, RL and RR. Suppose the player uses behavioral probabilities $p=60$ percent on Left at the first node and $q=80$ percent on Left at the second. The path probability of Left then Left is $0.6\cdot0.8=0.48$, of Left then Right is $0.6\cdot0.2=0.12$, of Right then Left is $0.4\cdot0.8=0.32$ and of Right then Right is $0.4\cdot0.2=0.08$. These sum to $1$ and are exactly the probabilities induced by the equivalent mixed strategy placing probability $0.48$ on LL, $0.12$ on LR, $0.32$ on RL and $0.08$ on RR.
+A player acts at two information sets, each with actions Left and Right. The player has $2^2=4$ pure strategies: LL, LR, RL and RR. Suppose the player uses behavioral probabilities $p=60$ percent on Left at the first node and $q=80$ percent on Left at the second. The path probability of Left then Left is $0.6\cdot0.8=0.48$, of Left then Right is $0.6\cdot0.2=0.12$, of Right then Left is $0.4\cdot0.8=0.32$ and of Right then Right is $0.4\cdot0.2=0.08$. These sum to 1 and are exactly the probabilities induced by the equivalent mixed strategy placing probability 0.48 on LL, 0.12 on LR, 0.32 on RL and 0.08 on RR.
 
 ## Counterexample
 

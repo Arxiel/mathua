@@ -8,7 +8,7 @@ Let $\mathbb{A}$ be a unital Banach algebra with $\|1\|=1$. The **units group** 
 
 ## Group operation and triangular inverses
 
-$G(\mathbb{A})$ is a group with identity $1$, multiplication inherited from $\mathbb{A}$ and inverse $u\mapsto u^{-1}$.
+$G(\mathbb{A})$ is a group with identity 1, multiplication inherited from $\mathbb{A}$ and inverse $u\mapsto u^{-1}$.
 
 ## Theorem
 
@@ -28,7 +28,7 @@ The units group is an open subset of the ambient algebra. For the full matrix al
 
 ## Counterexample
 
-The group $G(\mathbb{R})=\mathbb{R}\setminus\{0\}$ in $M_1(\mathbb{R})=\mathbb{R}$ is disconnected: $1$ cannot be joined to $-1$ by a continuous path avoiding $0$. This shows $G(\mathbb{A})$ need not be connected. For non-invertibility, the sequence $A_n=\begin{pmatrix}1/n&0\\0&1\end{pmatrix}$ in $G(M_2(\mathbb{R}))$ converges to $\begin{pmatrix}0&0\\0&1\end{pmatrix}\notin G(M_2(\mathbb{R}))$, so $G(\mathbb{A})$ is open but not closed.
+The group $G(\mathbb{R})=\mathbb{R}\setminus\{0\}$ in $M_1(\mathbb{R})=\mathbb{R}$ is disconnected: 1 cannot be joined to $-1$ by a continuous path avoiding 0. This shows $G(\mathbb{A})$ need not be connected. For non-invertibility, the sequence $A_n=\begin{pmatrix}1/n&0\\0&1\end{pmatrix}$ in $G(M_2(\mathbb{R}))$ converges to $\begin{pmatrix}0&0\\0&1\end{pmatrix}\notin G(M_2(\mathbb{R}))$, so $G(\mathbb{A})$ is open but not closed.
 
 ### Common mistake
 

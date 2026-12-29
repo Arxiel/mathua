@@ -8,7 +8,7 @@ Let $K$ be a convex subset of a real vector space. A point $x\in K$ is extreme w
 
 ## Faces of polytopes and incidence counts
 
-The $n$-dimensional cube $[0,a]^n$ has $2^n$ vertices and every vertex has $n$ incident edges, so its number of edges is $n2^{n-1}$. For $n=3$ and $a=1$ this gives $3\cdot4=12$ edges; for $n=8$ and $a=4$ it gives $8\cdot128=1024$. A face obtained by fixing $k$ of the $n$ coordinates to chosen boundary values leaves $n-k$ free coordinates, so its dimension is $n-k$; for $n=14$ and $k=7$ the face has dimension $7$. These formulas follow by counting coordinates: a vertex fixes all $n$ coordinates, an edge leaves one free coordinate, and a $d$-dimensional face fixes $n-d$ coordinates. The side length $a>0$ affects metric quantities such as edge length, not the combinatorics of faces.
+The $n$-dimensional cube $[0,a]^n$ has $2^n$ vertices and every vertex has $n$ incident edges, so its number of edges is $n2^{n-1}$. For $n=3$ and $a=1$ this gives $3\cdot4=12$ edges; for $n=8$ and $a=4$ it gives $8\cdot128=1024$. A face obtained by fixing $k$ of the $n$ coordinates to chosen boundary values leaves $n-k$ free coordinates, so its dimension is $n-k$; for $n=14$ and $k=7$ the face has dimension 7. These formulas follow by counting coordinates: a vertex fixes all $n$ coordinates, an edge leaves one free coordinate, and a $d$-dimensional face fixes $n-d$ coordinates. The side length $a>0$ affects metric quantities such as edge length, not the combinatorics of faces.
 
 ## Theorem
 
@@ -22,7 +22,7 @@ If $K\subseteq V$ and $L\subseteq W$ are compact convex sets, then $\operatornam
 
 ## Worked example
 
-For the product of the $\ell^1$ unit ball in $\mathbb{R}^m$, which has $2m$ extreme points, with the interval $[0,a]$, which has $2$ endpoints, the product has $4m$ extreme points. For $m=12$ and $a=5$ this gives $48$ extreme points.
+For the product of the $\ell^1$ unit ball in $\mathbb{R}^m$, which has $2m$ extreme points, with the interval $[0,a]$, which has 2 endpoints, the product has $4m$ extreme points. For $m=12$ and $a=5$ this gives 48 extreme points.
 
 ## Counterexample
 

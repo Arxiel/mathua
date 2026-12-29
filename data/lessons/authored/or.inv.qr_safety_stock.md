@@ -34,7 +34,7 @@ The coincidence with the numerical reorder point is incidental to these numbers;
 
 ## Counterexample
 
-Using the formula without the square root of lead time underestimates safety stock when lead time is long. With $\sigma = 9$, $L = 4$ and $z = 2$, correct safety stock is $36$, while using $z\sigma = 18$ ignores the accumulation of variance across four periods and doubles the stockout risk relative to the stated service level.
+Using the formula without the square root of lead time underestimates safety stock when lead time is long. With $\sigma = 9$, $L = 4$ and $z = 2$, correct safety stock is 36, while using $z\sigma = 18$ ignores the accumulation of variance across four periods and doubles the stockout risk relative to the stated service level.
 
 A second failure occurs when lead times are random or correlated with demand. If supplier lead time itself has large variance, lead-time demand variance includes both demand variability over the realized lead time and variability of the lead time itself. Simply using $\sigma\sqrt{L}$ with deterministic $L$ understates risk. Similarly, if consecutive demand periods are positively correlated, the variance of the sum over $L$ periods exceeds $L\sigma^2$, so the independence assumption fails.
 

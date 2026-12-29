@@ -12,7 +12,7 @@ Dropping from $n_i$ to $n_f < n_i$ emits a photon of energy $\Delta E = E_R Z^2(
 
 ## Quantum numbers and accidental $n^2$ degeneracy
 
-For principal quantum number $n \ge 1$, allowed subshells run $\ell = 0, \dots, n - 1$ with $2\ell + 1$ states each. Summing $\sum_{\ell=0}^{n-1}(2\ell + 1) = n^2$ gives spatial degeneracy; multiplying by $2$ electron spins produces periodic shell capacities $2n^2 = 2, 8, 18, 32, \dots$.
+For principal quantum number $n \ge 1$, allowed subshells run $\ell = 0, \dots, n - 1$ with $2\ell + 1$ states each. Summing $\sum_{\ell=0}^{n-1}(2\ell + 1) = n^2$ gives spatial degeneracy; multiplying by 2 electron spins produces periodic shell capacities $2n^2 = 2, 8, 18, 32, \dots$.
 
 ## Definition
 

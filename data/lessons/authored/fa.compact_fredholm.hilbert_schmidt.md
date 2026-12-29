@@ -12,7 +12,7 @@ Every Hilbert-Schmidt operator is compact, since $\sum_i\|Te_i\|^2<\infty$ impli
 
 ## Theorem
 
-The Hilbert-Schmidt class is a two-sided ideal: if $S\in B(H)$ then $\|ST\|_{HS}\le\|S\|\|T\|_{HS}$ and $\|TS\|_{HS}\le\|T\|_{HS}\|S\|$. With $\|S\|=8$ and $\|T\|_{HS}=6$ the guaranteed upper bound is $48$.
+The Hilbert-Schmidt class is a two-sided ideal: if $S\in B(H)$ then $\|ST\|_{HS}\le\|S\|\|T\|_{HS}$ and $\|TS\|_{HS}\le\|T\|_{HS}\|S\|$. With $\|S\|=8$ and $\|T\|_{HS}=6$ the guaranteed upper bound is 48.
 
 ### Proof sketch
 
@@ -32,7 +32,7 @@ On $\ell^2$ let $T=\operatorname{diag}(1/\sqrt n)$. Then $\|Te_n\|=1/\sqrt n\to0
 
 ### Common mistake
 
-Confusing the Hilbert-Schmidt norm with the operator norm, or thinking compactness implies Hilbert-Schmidt summability. The inequality is $\|T\|\le\|T\|_{HS}$ and can be strict: the identity on $\mathbb{C}^2$ has operator norm $1$ and Hilbert-Schmidt norm $\sqrt2$. Also the Hilbert-Schmidt norm is basis-independent only for complete orthonormal systems.
+Confusing the Hilbert-Schmidt norm with the operator norm, or thinking compactness implies Hilbert-Schmidt summability. The inequality is $\|T\|\le\|T\|_{HS}$ and can be strict: the identity on $\mathbb{C}^2$ has operator norm 1 and Hilbert-Schmidt norm $\sqrt2$. Also the Hilbert-Schmidt norm is basis-independent only for complete orthonormal systems.
 
 ## Related concepts
 

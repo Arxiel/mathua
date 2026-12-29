@@ -22,7 +22,7 @@ The total branch length of the coalescent tree is obtained by weighting each wai
 
 ## Worked example
 
-Take $N=1000$ and a sample of $n=5$ lineages. The expected time to first coalescence is $T_5=4N/[5\cdot 4]=4000/20=200$ generations. The expected TMRCA is $4N(1-1/5)=4000\cdot 0.8=3200$ generations. The harmonic number for $n-1=4$ is $H_4=1+1/2+1/3+1/4=2.08333$, so the expected total branch length is $4\cdot 1000\cdot 2.08333\approx 8333.33$ branch-generations. For comparison, for $n=2$ the total branch length is $4N H_1=4000$ branch-generations, while TMRCA is $2000$ generations because two branches coexist for 2000 generations on average.
+Take $N=1000$ and a sample of $n=5$ lineages. The expected time to first coalescence is $T_5=4N/[5\cdot 4]=4000/20=200$ generations. The expected TMRCA is $4N(1-1/5)=4000\cdot 0.8=3200$ generations. The harmonic number for $n-1=4$ is $H_4=1+1/2+1/3+1/4=2.08333$, so the expected total branch length is $4\cdot 1000\cdot 2.08333\approx 8333.33$ branch-generations. For comparison, for $n=2$ the total branch length is $4N H_1=4000$ branch-generations, while TMRCA is 2000 generations because two branches coexist for 2000 generations on average.
 
 ## Counterexample and limitations
 

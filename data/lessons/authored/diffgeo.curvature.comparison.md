@@ -20,7 +20,7 @@ Using the Ricci lower bound and the explicit sine functions makes this strictly 
 
 Let $M$ be a complete $n$-manifold with $\operatorname{Ric}(v,v)\ge(n-1)/9$ for every unit vector. Then $K=1/9$, so $\sqrt K=1/3$ and
 $$\operatorname{diam}(M)\le\frac{\pi}{1/3}=3\pi.$$
-The round sphere of radius $3$ attains equality with diameter $3\pi$. For a sectional upper bound $K\le1/4$, the first conjugate distance along any geodesic is at least $\pi/\sqrt{1/4}=2\pi$.
+The round sphere of radius 3 attains equality with diameter $3\pi$. For a sectional upper bound $K\le1/4$, the first conjugate distance along any geodesic is at least $\pi/\sqrt{1/4}=2\pi$.
 
 ## Counterexample
 

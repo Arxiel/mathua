@@ -8,7 +8,7 @@ Let $Y_i$ for $i=1,\dots,n$ be independent identically distributed discounted pa
 $$\hat V_n=\frac{1}{n}\sum_{i=1}^{n}Y_i.$$
 It is unbiased for the true price $V=E[Y]$ with finite variance $\sigma_Y^2$, and its standard error is
 $$SE(\hat V_n)=\frac{s_Y}{\sqrt{n}},$$
-where $s_Y$ is the sample standard deviation of the simulated payoffs. By the central limit theorem an approximate $95$ percent confidence interval is $\hat V_n\pm 1.96\,SE(\hat V_n)$ for large $n$. Antithetic variates pair each simulated normal $Z_i$ with $-Z_i$ to produce payoffs $Y_i(Z_i)$ and $Y_i(-Z_i)$ whose average has variance
+where $s_Y$ is the sample standard deviation of the simulated payoffs. By the central limit theorem an approximate 95 percent confidence interval is $\hat V_n\pm 1.96\,SE(\hat V_n)$ for large $n$. Antithetic variates pair each simulated normal $Z_i$ with $-Z_i$ to produce payoffs $Y_i(Z_i)$ and $Y_i(-Z_i)$ whose average has variance
 $$\operatorname{Var}\left(\frac{Y(Z)+Y(-Z)}{2}\right)=\frac{\sigma_Y^2+\sigma_{Y}^2}{4}+\frac{2\operatorname{Cov}(Y(Z),Y(-Z))}{4}
 =\frac{\sigma_Y^2}{2}(1+\rho_{\text{anti}}),$$
 where $\rho_{\text{anti}}$ is the correlation between paired payoffs; for negatively correlated pairs this is less than the variance $\sigma_Y^2/2$ of two independent draws, and if $\rho_{\text{anti}}=-1$ the pair average has zero variance. A control variate $X$ with known expectation $\mu_X$ defines
@@ -25,17 +25,17 @@ Unbiasedness follows from linearity of expectation: $E[\hat V_n]=\frac{1}{n}\sum
 
 Suppose a Monte Carlo option price estimator uses $n=10{,}000$ independent paths and has sample standard deviation $s=5$ dollars. The standard error is
 $$SE=\frac{5}{\sqrt{10{,}000}}=\frac{5}{100}=0.05\text{ dollars}.$$
-An approximate $95$ percent confidence interval has half-width $1.96\times 0.05\approx 0.098$ dollars. Looking at antithetic variates, if a single-sample estimator has variance $100$ and antithetic pairing produces correlation $-0.50$ between paired payoffs, the variance of the average of one pair is
+An approximate 95 percent confidence interval has half-width $1.96\times 0.05\approx 0.098$ dollars. Looking at antithetic variates, if a single-sample estimator has variance 100 and antithetic pairing produces correlation $-0.50$ between paired payoffs, the variance of the average of one pair is
 $$\frac{100}{2}(1-0.50)=25.00,$$
-compared with variance $50$ for two independent draws; the pair average has standard deviation $5$ rather than $7.07$. With a control variate whose covariance with the payoff is $60$ and whose own variance is $100$, the optimal coefficient is
+compared with variance 50 for two independent draws; the pair average has standard deviation 5 rather than 7.07. With a control variate whose covariance with the payoff is 60 and whose own variance is 100, the optimal coefficient is
 $$\beta^*=\frac{60}{100}=0.60.$$
 At the boundary of zero correlation $\rho_{\text{anti}}=0$, antithetic pairs have variance $\sigma_Y^2/2$, the same as two independent draws; for a perfectly negatively correlated linear payoff $\rho_{\text{anti}}=-1$ the pair average has zero variance. At the boundary $n=1$ the standard error equals the payoff standard deviation itself.
 
 ## Counterexample and common pitfalls
 
-The claim that doubling the number of simulated paths halves the standard error is false. Standard error scales as $1/\sqrt{n}$; with $s=5$ dollars and $n=10{,}000$ paths the standard error is $0.05$ dollars, while doubling to $n=20{,}000$ paths gives
+The claim that doubling the number of simulated paths halves the standard error is false. Standard error scales as $1/\sqrt{n}$; with $s=5$ dollars and $n=10{,}000$ paths the standard error is 0.05 dollars, while doubling to $n=20{,}000$ paths gives
 $$SE=\frac{5}{\sqrt{20{,}000}}\approx 0.04\text{ dollars},$$
-not $0.025$ dollars. To halve the standard error from $0.05$ to $0.025$ dollars requires quadrupling the paths to $40{,}000$, because $(1/2)^2=1/4$ in the variance. The calculation satisfies independent sampling with finite variance and shows the slow square-root convergence rate that motivates variance reduction.
+not 0.025 dollars. To halve the standard error from 0.05 to 0.025 dollars requires quadrupling the paths to $40{,}000$, because $(1/2)^2=1/4$ in the variance. The calculation satisfies independent sampling with finite variance and shows the slow square-root convergence rate that motivates variance reduction.
 
 ### Common mistake
 

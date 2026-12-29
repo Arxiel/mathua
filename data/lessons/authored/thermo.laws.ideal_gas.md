@@ -10,7 +10,7 @@ where $R = 8.314\text{ J/(mol}\cdot\text{K)}$ is the universal molar gas constan
 
 ## Combined gas law across state transitions
 
-For a closed sample with constant mole number $n$, the product $PV/T = nR$ remains constant between any two equilibrium states $1$ and $2$:
+For a closed sample with constant mole number $n$, the product $PV/T = nR$ remains constant between any two equilibrium states 1 and 2:
 $$\frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2}.$$
 Holding $T$ fixed recovers Boyle's law ($P_1 V_1 = P_2 V_2$); holding $P$ fixed recovers Charles's law ($V_1/T_1 = V_2/T_2$); holding $V$ fixed recovers Gay-Lussac's law ($P_1/T_1 = P_2/T_2$).
 

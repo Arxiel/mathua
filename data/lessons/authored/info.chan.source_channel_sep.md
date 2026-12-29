@@ -18,7 +18,7 @@ For source block length $n_s$ and entropy $H_s$ bits per symbol the block carrie
 
 Take a source with entropy $H_s=1.5$ bits per symbol and a channel with capacity $C=0.75$ bits per use. The minimum channel uses per source symbol is
 $$\frac{H_s}{C}=\frac{1.5}{0.75}=2.$$
-A block of $100$ source symbols carries $100\cdot 1.5=150$ bits and needs at least $\lceil 150/0.75\rceil=200$ channel uses. If the source produces $1000$ symbols per second, the required channel bit rate is $1000\cdot 1.5=1500$ bits per second. These numbers match the rate matching inequality and show how source entropy rather than raw alphabet size sets the channel demand.
+A block of 100 source symbols carries $100\cdot 1.5=150$ bits and needs at least $\lceil 150/0.75\rceil=200$ channel uses. If the source produces 1000 symbols per second, the required channel bit rate is $1000\cdot 1.5=1500$ bits per second. These numbers match the rate matching inequality and show how source entropy rather than raw alphabet size sets the channel demand.
 
 ## Counterexample
 

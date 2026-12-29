@@ -20,7 +20,7 @@ Gittins index optimality assumes independent arms, an infinite horizon with disc
 
 Upper confidence bound algorithms assume independent arms with rewards bounded in a known interval, for example Bernoulli rewards in $[0,1]$, so Hoeffding's inequality provides a high-probability upper bound on the true mean. For Bernoulli rewards, Hoeffding gives $\Pr(\hat\mu_k - \mu_k \le -\sqrt{2\ln T/n_k})$ small. The bonus decreases with $n_k$ as information accumulates and increases with $\ln T$ as more arms compete for confidence across horizon $T$. The UCB1 regret analysis shows expected pull counts of suboptimal arms grow at most logarithmically, yielding $O(\ln T)$ regret.
 
-The Gittins two-period formula comes directly from the definition restricted to stopping times $\tau \in \{1,2\}$. For $\tau = 1$, numerator $r_0$ divided by denominator $1$ equals $r_0$. For $\tau = 2$, expected discounted reward is $r_0 + \beta r_1$ and expected discounted time is $1+\beta$. The supremum over the two stopping times is their maximum and if $r_1 \le r_0$ then the weighted average is at most $r_0$, so the index equals $r_0$; if $r_1 > r_0$, continuing raises the index above $r_0$.
+The Gittins two-period formula comes directly from the definition restricted to stopping times $\tau \in \{1,2\}$. For $\tau = 1$, numerator $r_0$ divided by denominator 1 equals $r_0$. For $\tau = 2$, expected discounted reward is $r_0 + \beta r_1$ and expected discounted time is $1+\beta$. The supremum over the two stopping times is their maximum and if $r_1 \le r_0$ then the weighted average is at most $r_0$, so the index equals $r_0$; if $r_1 > r_0$, continuing raises the index above $r_0$.
 
 ## Algorithm and worked example
 
@@ -28,13 +28,13 @@ For a Gittins index policy, compute or approximate each arm's index from its cur
 
 Worked example. An arm has $s = 12$ successes in $n = 20$ pulls with total horizon $T = 500$. Its UCB1 index is
 $$\frac{12}{20} + \sqrt{\frac{2\ln 500}{20}} = 0.6000 + \sqrt{\frac{2 \times 6.2146}{20}} = 0.6000 + \sqrt{0.6215} \approx 1.3883.$$
-The empirical mean is $0.6$ and the exploration bonus is about $0.7883$, so optimism dominates until more pulls arrive.
+The empirical mean is 0.6 and the exploration bonus is about 0.7883, so optimism dominates until more pulls arrive.
 
-For a two-period deterministic reward stream with $r_0 = 10$, $r_1 = 20$ and discount factor $\beta = 0.5$, stopping after one period yields index $10$, while continuing two periods yields
+For a two-period deterministic reward stream with $r_0 = 10$, $r_1 = 20$ and discount factor $\beta = 0.5$, stopping after one period yields index 10, while continuing two periods yields
 $$\frac{10 + 0.5 \times 20}{1 + 0.5} = \frac{20}{1.5} \approx 13.33.$$
 The Gittins index is $\max(10, 13.33) = 13.33$.
 
-For a two-arm UCB comparison, suppose arm 1 has empirical mean $50$ with $n_1 = 10$ pulls, arm 2 has mean $45$ with $n_2 = 40$ pulls and horizon $T = 1000$. Bonuses are $\sqrt{2 \times 6.9078/10} \approx 1.1754$ and $\sqrt{2 \times 6.9078/40} \approx 0.5877$, giving scores $51.1754$ and $45.5877$ with difference $5.5877$ favoring arm 1.
+For a two-arm UCB comparison, suppose arm 1 has empirical mean 50 with $n_1 = 10$ pulls, arm 2 has mean 45 with $n_2 = 40$ pulls and horizon $T = 1000$. Bonuses are $\sqrt{2 \times 6.9078/10} \approx 1.1754$ and $\sqrt{2 \times 6.9078/40} \approx 0.5877$, giving scores 51.1754 and 45.5877 with difference 5.5877 favoring arm 1.
 
 ## Counterexample
 

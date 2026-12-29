@@ -24,7 +24,7 @@ Integrate the causal exponential from zero to infinity: $\int_0^{\infty}Ae^{-at}
 
 ## Worked example
 
-For $x(t)=6e^{-2t}u(t)$, the transform is $6/(s+2)$ on $\operatorname{Re}(s)>-2$. At $s=3$ the value is $6/(3+2)=1.20$. The two-sided signal $3e^{-2t}u(t)+4e^{5t}u(-t)$ has strip $-2<\operatorname{Re}(s)<5$ of width $7$. For $x(t)=4e^{-t}u(t)$, the transform of $tx(t)$ is $4/(s+1)^2$, which at $s=2$ equals $4/9\approx0.44$.
+For $x(t)=6e^{-2t}u(t)$, the transform is $6/(s+2)$ on $\operatorname{Re}(s)>-2$. At $s=3$ the value is $6/(3+2)=1.20$. The two-sided signal $3e^{-2t}u(t)+4e^{5t}u(-t)$ has strip $-2<\operatorname{Re}(s)<5$ of width 7. For $x(t)=4e^{-t}u(t)$, the transform of $tx(t)$ is $4/(s+1)^2$, which at $s=2$ equals $4/9\approx0.44$.
 
 ## Counterexample
 

@@ -24,7 +24,7 @@ Write the observer in error form: $\dot{\hat{x}}=A\hat{x}-BK\hat{x}+L(Cx-C\hat{x
 
 ## Worked example
 
-If state feedback places poles at $-2$ and $-5$ and an observer places estimation-error poles at $-8$ and $-10$, the combined closed-loop spectrum is $\{-2,-5,-8,-10\}$. The sum of all four eigenvalues is $-2-5-8-10=-25$. The minimum decay rate is $2$ per second, and the constant term of the combined characteristic polynomial is $2\times5\times8\times10=800$.
+If state feedback places poles at $-2$ and $-5$ and an observer places estimation-error poles at $-8$ and $-10$, the combined closed-loop spectrum is $\{-2,-5,-8,-10\}$. The sum of all four eigenvalues is $-2-5-8-10=-25$. The minimum decay rate is 2 per second, and the constant term of the combined characteristic polynomial is $2\times5\times8\times10=800$.
 
 ## Counterexample
 

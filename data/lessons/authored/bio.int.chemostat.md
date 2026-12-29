@@ -22,7 +22,7 @@ At positive steady state substitute $\mu(S^*)=D$ into the substrate equation: $0
 
 ## Worked example
 
-Let $\mu_{\max}=0.8$ per hour, $K_s=2$ mg/L, $D=0.4$ per hour, $S_0=20$ mg/L and $Y=0.5$. The residual substrate is $S^*=\frac{0.4\cdot 2}{0.8-0.4}=\frac{0.8}{0.4}=2$ mg/L. Biomass is $X^*=0.5(20-2)=9$ mg/L. The specific growth rate at $S=2$ is $\mu(2)=\frac{0.8\cdot 2}{2+2}=0.4$ per hour, matching $D$. If the dilution rate is raised to $0.6$, then $S^*=\frac{0.6\cdot 2}{0.8-0.6}=6$ mg/L and $X^*=0.5(20-6)=7$ mg/L. At $D=0.8$ the denominator vanishes and washout occurs.
+Let $\mu_{\max}=0.8$ per hour, $K_s=2$ mg/L, $D=0.4$ per hour, $S_0=20$ mg/L and $Y=0.5$. The residual substrate is $S^*=\frac{0.4\cdot 2}{0.8-0.4}=\frac{0.8}{0.4}=2$ mg/L. Biomass is $X^*=0.5(20-2)=9$ mg/L. The specific growth rate at $S=2$ is $\mu(2)=\frac{0.8\cdot 2}{2+2}=0.4$ per hour, matching $D$. If the dilution rate is raised to 0.6, then $S^*=\frac{0.6\cdot 2}{0.8-0.6}=6$ mg/L and $X^*=0.5(20-6)=7$ mg/L. At $D=0.8$ the denominator vanishes and washout occurs.
 
 ## Counterexample and limitations
 

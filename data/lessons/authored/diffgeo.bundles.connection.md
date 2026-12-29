@@ -17,7 +17,7 @@ $$A_\beta=g_{\beta\alpha}^{-1}A_\alpha g_{\beta\alpha}+g_{\beta\alpha}^{-1}dg_{\
 
 ## Worked example
 
-For the orthonormal frame bundle of a Riemannian $2$-manifold, the total space has dimension $2+1=3$ and the vertical fiber has dimension $1$; a principal connection therefore has a horizontal distribution of rank $2$. On a chart of the base the connection one-form is a $\mathfrak{so}(2)$-valued one-form with $2\cdot1=2$ scalar component functions. For a rank-one connection along a line with coefficient $A=3$, a section value $s=4$ and ordinary derivative $s'=5$, the covariant derivative is
+For the orthonormal frame bundle of a Riemannian 2-manifold, the total space has dimension $2+1=3$ and the vertical fiber has dimension 1; a principal connection therefore has a horizontal distribution of rank 2. On a chart of the base the connection one-form is a $\mathfrak{so}(2)$-valued one-form with $2\cdot1=2$ scalar component functions. For a rank-one connection along a line with coefficient $A=3$, a section value $s=4$ and ordinary derivative $s'=5$, the covariant derivative is
 $$\nabla s=s'+As=5+3\cdot4=17.$$
 
 ## Counterexample

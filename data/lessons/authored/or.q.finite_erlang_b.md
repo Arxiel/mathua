@@ -29,7 +29,7 @@ When $\rho = 1$, all $K+1$ states are equally likely and $P_K = 1/(K+1)$ by dire
 
 For Erlang B, compute $a$ if given $\lambda$ and $\mu$, then sum $a^n/n!$ from $n=0$ to $c$ and divide the last term by the sum. For $M/M/1/K$, compute $\rho = \lambda/\mu$, evaluate $P_K$ using the closed form, then multiply $\lambda$ by $1-P_K$ for throughput.
 
-Worked example. A loss system has offered load $a = 4$ erlangs and $c = 3$ servers. Compute terms $a^n/n!$: $1$, $4$, $8$ and $4^3/6 = 64/6 \approx 10.6667$. The sum is $1 + 4 + 8 + 10.6667 = 23.6667$. Erlang B blocking probability is
+Worked example. A loss system has offered load $a = 4$ erlangs and $c = 3$ servers. Compute terms $a^n/n!$: 1, 4, 8 and $4^3/6 = 64/6 \approx 10.6667$. The sum is $1 + 4 + 8 + 10.6667 = 23.6667$. Erlang B blocking probability is
 $$B(3,4) = \frac{10.6667}{23.6667} \approx 0.4507.$$
 
 For a finite-buffer $M/M/1/4$ queue with service rate $\mu = 20$ and arrival rate $\lambda = 15$ customers per hour, $\rho = 0.75$ and $K = 4$. Then

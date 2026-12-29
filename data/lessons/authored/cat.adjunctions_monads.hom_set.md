@@ -26,7 +26,7 @@ A finite category with $n$ objects and exactly $k$ morphisms in each hom-set bet
 
 ## Worked example
 
-In $\mathbf{Set}$ with $X$ a $4$-element set and $Y$ a $3$-element set, $\operatorname{Hom}(X,Y)$ has $3^4=81$ morphisms. For the product-exponential adjunction with $|A|=2$, $|X|=3$ and $|Y|=4$, $\operatorname{Hom}(A\times X,Y)$ has $4^{2\cdot3}=4^6=4096$ morphisms, matching $\operatorname{Hom}(X,Y^A)$ which has $(4^2)^3=16^3=4096$ morphisms. A finite category with $5$ objects and $2$ morphisms in each hom-set between distinct objects has $5\cdot4\cdot2=40$ nonidentity morphisms between distinct objects.
+In $\mathbf{Set}$ with $X$ a 4-element set and $Y$ a 3-element set, $\operatorname{Hom}(X,Y)$ has $3^4=81$ morphisms. For the product-exponential adjunction with $|A|=2$, $|X|=3$ and $|Y|=4$, $\operatorname{Hom}(A\times X,Y)$ has $4^{2\cdot3}=4^6=4096$ morphisms, matching $\operatorname{Hom}(X,Y^A)$ which has $(4^2)^3=16^3=4096$ morphisms. A finite category with 5 objects and 2 morphisms in each hom-set between distinct objects has $5\cdot4\cdot2=40$ nonidentity morphisms between distinct objects.
 
 ## Counterexample and common mistake
 

@@ -20,7 +20,7 @@ With $r=7$ and $s=3$ the bound is $\min(7,3)=3$. For sums into an $n$-dimensiona
 
 ## Rank-one norms and traces
 
-For $T(x)=\langle x,u\rangle v$ with $u,v\ne0$, Cauchy-Schwarz gives $\|Tx\|\le\|x\|\|u\|\|v\|$, and equality holds at $x=u/\|u\|$ because $T(u/\|u\|)=\|u\|v$. Hence $\|T\|=\|u\|\|v\|$. If $u=s(p,q)$ where $(p,q,h)$ is a Pythagorean triple and $v$ has length $t$, the norm is $sht$. With $s=9$, legs $p=-9$ and $q=-12$ of the triple $(9,12,15)$ give $\|u\|=9\cdot15=135$, and with $t=10$ the operator norm is $1350$. The adjoint is $T^*(y)=\langle y,v\rangle u$, and when domain and codomain coincide the trace is $\operatorname{tr}(T)=\langle v,u\rangle$ because $T$ has a single nonzero matrix entry in an orthonormal basis beginning with $u/\|u\|$ and $v/\|v\|$. The rank-one operator is compact and belongs to every Schatten class, with operator norm equal to its trace norm.
+For $T(x)=\langle x,u\rangle v$ with $u,v\ne0$, Cauchy-Schwarz gives $\|Tx\|\le\|x\|\|u\|\|v\|$, and equality holds at $x=u/\|u\|$ because $T(u/\|u\|)=\|u\|v$. Hence $\|T\|=\|u\|\|v\|$. If $u=s(p,q)$ where $(p,q,h)$ is a Pythagorean triple and $v$ has length $t$, the norm is $sht$. With $s=9$, legs $p=-9$ and $q=-12$ of the triple $(9,12,15)$ give $\|u\|=9\cdot15=135$, and with $t=10$ the operator norm is 1350. The adjoint is $T^*(y)=\langle y,v\rangle u$, and when domain and codomain coincide the trace is $\operatorname{tr}(T)=\langle v,u\rangle$ because $T$ has a single nonzero matrix entry in an orthonormal basis beginning with $u/\|u\|$ and $v/\|v\|$. The rank-one operator is compact and belongs to every Schatten class, with operator norm equal to its trace norm.
 
 ## Finite-rank approximation and density questions
 
@@ -28,7 +28,7 @@ On a Hilbert space every compact operator is the operator-norm limit of its fini
 
 ## Counterexample
 
-In $\mathbb{R}^2$ let $A(x,y)=(x,0)$ and $B(x,y)=(0,y)$ be the orthogonal projections onto the coordinate axes. Both have rank $1$, but $AB(x,y)=A(0,y)=(0,0)$, so $AB$ has rank $0$. This refutes the claim that $\operatorname{rank}(AB)=\min(\operatorname{rank}A,\operatorname{rank}B)$ always holds; the inequality can be strict when the image of $B$ lies in the kernel of $A$.
+In $\mathbb{R}^2$ let $A(x,y)=(x,0)$ and $B(x,y)=(0,y)$ be the orthogonal projections onto the coordinate axes. Both have rank 1, but $AB(x,y)=A(0,y)=(0,0)$, so $AB$ has rank 0. This refutes the claim that $\operatorname{rank}(AB)=\min(\operatorname{rank}A,\operatorname{rank}B)$ always holds; the inequality can be strict when the image of $B$ lies in the kernel of $A$.
 
 ### Common mistake
 

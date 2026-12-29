@@ -24,7 +24,7 @@ A similarity transformation can choose a basis adapted to the invariant subspace
 
 ## Worked example
 
-For $H(s)=\frac{(s+2)^1}{(s+2)^3(s+5)^2}$, cancelling one factor of $(s+2)$ leaves a denominator of degree $(3-1)+2=4$, so the minimal realization order is $4$. For a system with $n=7$ states and observability matrix rank $r=2$, the unobservable subspace has dimension $7-2=5$. For a diagonal four-mode realization with $B=[1,0,2,3]^T$ and $C=[4,5,0,2]$, modes one and four have both entries nonzero while modes two and three each have a zero entry, giving minimal order $2$.
+For $H(s)=\frac{(s+2)^1}{(s+2)^3(s+5)^2}$, cancelling one factor of $(s+2)$ leaves a denominator of degree $(3-1)+2=4$, so the minimal realization order is 4. For a system with $n=7$ states and observability matrix rank $r=2$, the unobservable subspace has dimension $7-2=5$. For a diagonal four-mode realization with $B=[1,0,2,3]^T$ and $C=[4,5,0,2]$, modes one and four have both entries nonzero while modes two and three each have a zero entry, giving minimal order 2.
 
 ## Counterexample
 

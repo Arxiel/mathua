@@ -16,7 +16,7 @@ For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, the trace is $a+d$ and the determi
 
 ## Controllable canonical companion matrix
 
-In controller canonical form the last row contains the negatives of the polynomial coefficients. For a third-order polynomial $s^3+a_2s^2+a_1s+a_0$, the companion matrix has diagonal entries $0$, $0$ and $-a_2$ because the $s^2$ coefficient appears in the last diagonal position. Its trace is therefore $-a_2$, its determinant is $-a_0$ and its characteristic polynomial reproduces the coefficients by construction. Changing state coordinates from an arbitrary controllable realization to this form preserves the transfer function.
+In controller canonical form the last row contains the negatives of the polynomial coefficients. For a third-order polynomial $s^3+a_2s^2+a_1s+a_0$, the companion matrix has diagonal entries 0, 0 and $-a_2$ because the $s^2$ coefficient appears in the last diagonal position. Its trace is therefore $-a_2$, its determinant is $-a_0$ and its characteristic polynomial reproduces the coefficients by construction. Changing state coordinates from an arbitrary controllable realization to this form preserves the transfer function.
 
 ## Derivation
 

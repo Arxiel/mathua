@@ -20,15 +20,15 @@ The singular values of $T$ are the nonnegative square roots of the nonzero eigen
 
 ## Worked example
 
-For a diagonal compact operator with diagonal entries $a=-15$, $b=15$ and $c=0$, the singular values are $15$, $15$ and $0$, the operator norm is $15$, the nuclear norm is $30$ and the rank is $2$. The minimax formula for singular values follows from the decomposition by restricting $T$ to the span of the first $k+1$ right singular vectors and noting that any rank-$k$ operator has a nonzero kernel there.
+For a diagonal compact operator with diagonal entries $a=-15$, $b=15$ and $c=0$, the singular values are 15, 15 and 0, the operator norm is 15, the nuclear norm is 30 and the rank is 2. The minimax formula for singular values follows from the decomposition by restricting $T$ to the span of the first $k+1$ right singular vectors and noting that any rank-$k$ operator has a nonzero kernel there.
 
 ## Diagonal and finite-dimensional examples
 
-For a diagonal compact operator $D=\operatorname{diag}(a,b,c)$ the standard basis is an orthonormal eigenbasis and the singular values are $|a|$, $|b|$ and $|c|$. The largest singular value is $\max(|a|,|b|,|c|)$, the nuclear norm is $|a|+|b|+|c|$ and the rank is the number of nonzero entries among $a,b,c$. For $a=-15$, $b=15$ and $c=0$ the largest singular value is $15$ and the nuclear norm is $30$. In finite dimensions the SVD is $T=F\Sigma E^*$ with unitary matrices $E$ and $F$ and a rectangular diagonal matrix $\Sigma$ of singular values. The rank equals the number of positive diagonal entries of $\Sigma$, and the kernel dimension is the number of zero singular values when the domain equals the codomain. For compact operators the same formulas hold with $e_n$ and $f_n$ sequences rather than finite bases.
+For a diagonal compact operator $D=\operatorname{diag}(a,b,c)$ the standard basis is an orthonormal eigenbasis and the singular values are $|a|$, $|b|$ and $|c|$. The largest singular value is $\max(|a|,|b|,|c|)$, the nuclear norm is $|a|+|b|+|c|$ and the rank is the number of nonzero entries among $a,b,c$. For $a=-15$, $b=15$ and $c=0$ the largest singular value is 15 and the nuclear norm is 30. In finite dimensions the SVD is $T=F\Sigma E^*$ with unitary matrices $E$ and $F$ and a rectangular diagonal matrix $\Sigma$ of singular values. The rank equals the number of positive diagonal entries of $\Sigma$, and the kernel dimension is the number of zero singular values when the domain equals the codomain. For compact operators the same formulas hold with $e_n$ and $f_n$ sequences rather than finite bases.
 
 ## Counterexample
 
-Let $I$ be the identity operator on infinite-dimensional $\ell^2$. Its singular values would all equal $1$, so they do not tend to zero and the SVD partial sums $P_N=\sum_{n=1}^N\langle\cdot,e_n\rangle e_n$ satisfy $\|I-P_N\|=1$ for every $N$. Hence the SVD series does not converge to $I$ in operator norm, even though it converges strongly. This refutes the claim that every bounded operator has a norm-convergent singular value decomposition; compactness is exactly what makes the tail norm tend to zero.
+Let $I$ be the identity operator on infinite-dimensional $\ell^2$. Its singular values would all equal 1, so they do not tend to zero and the SVD partial sums $P_N=\sum_{n=1}^N\langle\cdot,e_n\rangle e_n$ satisfy $\|I-P_N\|=1$ for every $N$. Hence the SVD series does not converge to $I$ in operator norm, even though it converges strongly. This refutes the claim that every bounded operator has a norm-convergent singular value decomposition; compactness is exactly what makes the tail norm tend to zero.
 
 ### Common mistake
 

@@ -26,7 +26,7 @@ By the Yoneda lemma, natural transformations $\operatorname{Hom}(A,-)\Rightarrow
 
 ## Worked example
 
-On the discrete category with $2$ objects, two functors assigning a $3$-element set to each object have $(3!)^2=6^2=36$ natural isomorphisms. Two functors from a discrete category on $3$ objects to a chain with $4$ elements are naturally isomorphic only when they agree everywhere, so there are $4^3=64$ naturally isomorphic ordered pairs. On finite sets, the number of natural isomorphisms from $\operatorname{Hom}(A,-)$ to $\operatorname{Hom}(B,-)$ is $4!=24$ when $|A|=|B|=4$ and is $0$ when the sizes differ.
+On the discrete category with 2 objects, two functors assigning a 3-element set to each object have $(3!)^2=6^2=36$ natural isomorphisms. Two functors from a discrete category on 3 objects to a chain with 4 elements are naturally isomorphic only when they agree everywhere, so there are $4^3=64$ naturally isomorphic ordered pairs. On finite sets, the number of natural isomorphisms from $\operatorname{Hom}(A,-)$ to $\operatorname{Hom}(B,-)$ is $4!=24$ when $|A|=|B|=4$ and is 0 when the sizes differ.
 
 ## Counterexample and common mistake
 

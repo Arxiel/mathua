@@ -30,7 +30,7 @@ The power set of $N$ contains $\sum_{j=0}^n\binom{n}{j}=2^n$ subsets by the bino
 
 ## Worked example
 
-A three-player TU game has $a=10$ and $b=4$, so $v(S)=10|S|+4\binom{|S|}{2}$. Then $v(\{1\})=10$, $v(\{1,2\})=20+4=24$, and $v(\{1,2,3\})=30+4(3)=42$. The game has $2^3=8$ subsets and $7$ nonempty coalitions. If players $1$ and $2$ are distinguished, the coalitions containing both are $\{1,2\}$ and $\{1,2,3\}$, which is $2^{3-2}=2$ coalitions.
+A three-player TU game has $a=10$ and $b=4$, so $v(S)=10|S|+4\binom{|S|}{2}$. Then $v(\{1\})=10$, $v(\{1,2\})=20+4=24$, and $v(\{1,2,3\})=30+4(3)=42$. The game has $2^3=8$ subsets and 7 nonempty coalitions. If players 1 and 2 are distinguished, the coalitions containing both are $\{1,2\}$ and $\{1,2,3\}$, which is $2^{3-2}=2$ coalitions.
 
 ## Counterexample
 

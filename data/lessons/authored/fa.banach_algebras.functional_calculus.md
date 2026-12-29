@@ -12,7 +12,7 @@ Define $f(a)=\frac{1}{2\pi i}\sum_j\int_{\Gamma_j}f(z)(z1-a)^{-1}\,dz$. The inte
 
 ### Proof sketch
 
-**Proof of well-definedness:** the resolvent identity and Cauchy's theorem show that deforming the contours inside $U\setminus\sigma(a)$ does not change the integral. The map $f\mapsto f(a)$ is an algebra homomorphism, agrees with polynomial calculus on polynomials and sends the constant $1$ to $1$. The spectral mapping theorem follows: $\sigma(f(a))=f(\sigma(a))$.
+**Proof of well-definedness:** the resolvent identity and Cauchy's theorem show that deforming the contours inside $U\setminus\sigma(a)$ does not change the integral. The map $f\mapsto f(a)$ is an algebra homomorphism, agrees with polynomial calculus on polynomials and sends the constant 1 to 1. The spectral mapping theorem follows: $\sigma(f(a))=f(\sigma(a))$.
 
 ## Worked example
 
@@ -24,11 +24,11 @@ If $J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}=\lambda I+N$ with $N^2=0$
 
 ## Rational functions and resolvent evaluation
 
-A rational function with denominator nonzero on the spectrum is the basic holomorphic functional calculus example. If $f(z)=1/(z-c)$ with $c\notin\sigma(a)$, then $f(a)=(a-c1)^{-1}$, which is the negative of the resolvent at $c$. For a scalar or diagonal eigenvalue $\lambda=a$ with $c=a-d$ and $d\ne0$, the value is $f(a)=1/d$. With $\lambda=-12$ and $d=100$ the value is $1/100=0.01$; more generally the value depends only on the gap $d=a-c$. This matches the Cauchy integral formula: a contour enclosing $\lambda$ but not $c$ gives residue $1$ and value $1/(\lambda-c)$. The same principle computes inverse powers: if $a$ is invertible, $f(z)=1/z$ is holomorphic on a neighborhood of $\sigma(a)$ and $f(a)=a^{-1}$. The formula is valid for every holomorphic $f$ on a neighborhood of the spectrum, not only for polynomials.
+A rational function with denominator nonzero on the spectrum is the basic holomorphic functional calculus example. If $f(z)=1/(z-c)$ with $c\notin\sigma(a)$, then $f(a)=(a-c1)^{-1}$, which is the negative of the resolvent at $c$. For a scalar or diagonal eigenvalue $\lambda=a$ with $c=a-d$ and $d\ne0$, the value is $f(a)=1/d$. With $\lambda=-12$ and $d=100$ the value is $1/100=0.01$; more generally the value depends only on the gap $d=a-c$. This matches the Cauchy integral formula: a contour enclosing $\lambda$ but not $c$ gives residue 1 and value $1/(\lambda-c)$. The same principle computes inverse powers: if $a$ is invertible, $f(z)=1/z$ is holomorphic on a neighborhood of $\sigma(a)$ and $f(a)=a^{-1}$. The formula is valid for every holomorphic $f$ on a neighborhood of the spectrum, not only for polynomials.
 
 ## Counterexample
 
-Let $f(z)=1/z$. On the spectrum $\sigma(a)=\{0\}$ the function $f$ has a pole at $0$ and is not holomorphic on any open neighborhood of the spectrum. Taking $a=0$ or the nilpotent $J=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, there is no element $f(a)$ obtained from the Cauchy integral because the resolvent $(z1-a)^{-1}$ has a pole inside every contour enclosing $0$. This shows why the hypothesis that $f$ is holomorphic on an open neighborhood of $\sigma(a)$ cannot be weakened to defining $f$ on the spectrum alone.
+Let $f(z)=1/z$. On the spectrum $\sigma(a)=\{0\}$ the function $f$ has a pole at 0 and is not holomorphic on any open neighborhood of the spectrum. Taking $a=0$ or the nilpotent $J=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, there is no element $f(a)$ obtained from the Cauchy integral because the resolvent $(z1-a)^{-1}$ has a pole inside every contour enclosing 0. This shows why the hypothesis that $f$ is holomorphic on an open neighborhood of $\sigma(a)$ cannot be weakened to defining $f$ on the spectrum alone.
 
 ### Common mistake
 

@@ -22,11 +22,11 @@ Let a source have probabilities $(1/3,1/3,1/3)$. Its entropy is $H=\log_2 3=1.58
 
 ## Counterexample
 
-The theorem does not promise that a single-symbol prefix code achieves $L=H$ for every source. For the three equiprobable symbols above every binary prefix code has expected length at least $5/3=1.666667$ bits and the Shannon code gives $2$ bits, both strictly above $\log_2 3=1.584963$ bits. The gap closes only as block length tends to infinity or when probabilities are dyadic.
+The theorem does not promise that a single-symbol prefix code achieves $L=H$ for every source. For the three equiprobable symbols above every binary prefix code has expected length at least $5/3=1.666667$ bits and the Shannon code gives 2 bits, both strictly above $\log_2 3=1.584963$ bits. The gap closes only as block length tends to infinity or when probabilities are dyadic.
 
 ### Common mistake
 
-Students often confuse the entropy lower bound with an achievable single-symbol length and claim that flat $2$-bit coding is optimal for three symbols, or claim that Shannon coding always produces a Huffman code. Shannon lengths are a constructive achievability tool with $L<H+1$, whereas Huffman coding gives the exact optimum for a fixed source and block length one.
+Students often confuse the entropy lower bound with an achievable single-symbol length and claim that flat 2-bit coding is optimal for three symbols, or claim that Shannon coding always produces a Huffman code. Shannon lengths are a constructive achievability tool with $L<H+1$, whereas Huffman coding gives the exact optimum for a fixed source and block length one.
 
 ## Related concepts
 

@@ -18,15 +18,15 @@ For a surface, $S=2K$. For constant sectional curvature $K$ in dimension $n$, $S
 
 ## Worked example
 
-On $S^4$ of radius $1$, $K=1$ on every 2-plane, so
+On $S^4$ of radius 1, $K=1$ on every 2-plane, so
 $$S=4\cdot3\cdot1=12.$$
-For a product $S^2\times S^3$ with constant curvatures $3$ on the $S^2$ factor and $1$ on the $S^3$ factor, the scalar curvature is
+For a product $S^2\times S^3$ with constant curvatures 3 on the $S^2$ factor and 1 on the $S^3$ factor, the scalar curvature is
 $$S=2\cdot1\cdot3+3\cdot2\cdot1=6+6=12.$$
-On a surface with principal curvatures $2$ and $3$, $K=6$ and $S=2K=12$.
+On a surface with principal curvatures 2 and 3, $K=6$ and $S=2K=12$.
 
 ## Counterexample
 
-Take the product $S^2\times H^2$ where $S^2$ has curvature $3$ and the hyperbolic factor has curvature $-1$. Its scalar curvature is $2\cdot1\cdot3+2\cdot1\cdot(-1)=6-2=4>0$, yet the hyperbolic planes have sectional curvature $-1$. Hence positive scalar curvature does not imply positive sectional curvature.
+Take the product $S^2\times H^2$ where $S^2$ has curvature 3 and the hyperbolic factor has curvature $-1$. Its scalar curvature is $2\cdot1\cdot3+2\cdot1\cdot(-1)=6-2=4>0$, yet the hyperbolic planes have sectional curvature $-1$. Hence positive scalar curvature does not imply positive sectional curvature.
 
 ## Common misconceptions
 

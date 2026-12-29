@@ -26,7 +26,7 @@ Isomorphisms in a presheaf category are natural isomorphisms, which are natural 
 
 ## Worked example
 
-For a discrete category on $2$ objects with target discrete on $3$ objects, the presheaf category has $3^2=9$ objects. On a discrete category on $2$ objects with presheaves assigning $2$-element sets and target assigning $3$-element sets per object, there are $(3^2)^2=3^4=81$ morphisms. If both presheaves assign $3$-element sets to each of $2$ objects, there are $(3!)^2=36$ natural isomorphisms.
+For a discrete category on 2 objects with target discrete on 3 objects, the presheaf category has $3^2=9$ objects. On a discrete category on 2 objects with presheaves assigning 2-element sets and target assigning 3-element sets per object, there are $(3^2)^2=3^4=81$ morphisms. If both presheaves assign 3-element sets to each of 2 objects, there are $(3!)^2=36$ natural isomorphisms.
 
 ## Counterexample and common mistake
 

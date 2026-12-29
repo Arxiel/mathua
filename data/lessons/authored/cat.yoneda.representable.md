@@ -26,7 +26,7 @@ If $F$ is represented by both $A$ and $B$, then $\operatorname{Hom}(A,-)$ and $\
 
 ## Worked example
 
-In finite sets, let $F(X)=X^3$ be the triple Cartesian product functor and let $A$ be a $4$-element set. There are $4^3=64$ natural transformations from $\operatorname{Hom}(A,-)$ to $F$. If a finite category has $5$ objects, $3$ endomorphisms at each object and $2$ morphisms from its representing object to each other object, the represented functor has $3+4\cdot2=11$ elements across all objects. Natural isomorphisms between $\operatorname{Hom}(A,-)$ and $\operatorname{Hom}(B,-)$ number $3!=6$ when both sets have size $3$ and $0$ otherwise.
+In finite sets, let $F(X)=X^3$ be the triple Cartesian product functor and let $A$ be a 4-element set. There are $4^3=64$ natural transformations from $\operatorname{Hom}(A,-)$ to $F$. If a finite category has 5 objects, 3 endomorphisms at each object and 2 morphisms from its representing object to each other object, the represented functor has $3+4\cdot2=11$ elements across all objects. Natural isomorphisms between $\operatorname{Hom}(A,-)$ and $\operatorname{Hom}(B,-)$ number $3!=6$ when both sets have size 3 and 0 otherwise.
 
 ## Counterexample and common mistake
 

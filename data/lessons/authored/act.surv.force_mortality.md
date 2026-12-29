@@ -27,15 +27,15 @@ For a survival function $S$ that is continuously differentiable and positive on 
 
 ## Derivation
 
-Differentiating the logarithm of $S$ gives $\frac{d}{dy}\ln S(y)=S'(y)/S(y)=-\mu(y)$. Integrating from $0$ to $x$ yields $\ln S(x)-\ln S(0)=-\int_0^x\mu(u)\,du$, and $S(0)=1$ gives $S(x)=e^{-\int_0^x\mu(u)\,du}$. For conditional survival from $x$ to $x+t$, divide $S(x+t)$ by $S(x)$ so the exponent is the negative of $\int_x^{x+t}\mu(u)\,du$. With $\mu(u)=a+bu$, evaluating the definite integral gives $at+b(xt+t^2/2)$ directly. For constant force, integrating $\mu$ across $t$ years gives $\mu t$ and $p=e^{-\mu t}$, so $\ln p=-\mu t$ and $\mu=-\ln(p)/t$.
+Differentiating the logarithm of $S$ gives $\frac{d}{dy}\ln S(y)=S'(y)/S(y)=-\mu(y)$. Integrating from 0 to $x$ yields $\ln S(x)-\ln S(0)=-\int_0^x\mu(u)\,du$, and $S(0)=1$ gives $S(x)=e^{-\int_0^x\mu(u)\,du}$. For conditional survival from $x$ to $x+t$, divide $S(x+t)$ by $S(x)$ so the exponent is the negative of $\int_x^{x+t}\mu(u)\,du$. With $\mu(u)=a+bu$, evaluating the definite integral gives $at+b(xt+t^2/2)$ directly. For constant force, integrating $\mu$ across $t$ years gives $\mu t$ and $p=e^{-\mu t}$, so $\ln p=-\mu t$ and $\mu=-\ln(p)/t$.
 
 ## Worked example
 
-Take the power survival law $S(y)=((100-y)/100)^2$. At age $x=60$, the force is $\mu(60)=2/(100-60)=0.05$ per year. The probability of surviving from $60$ to $70$ is $S(70)/S(60)=(30/100)^2/(40/100)^2=(0.3/0.4)^2=0.5625$. Now take the linear hazard $\mu(y)=0.01+0.0005y$. From age $40$ to $60$, the cumulative hazard is $0.01(20)+0.0005(60^2-40^2)/2=0.20+0.50=0.70$, so ${}_{20}p_{40}=e^{-0.70}=0.496585$. Finally, if a constant force gives $p=0.90$ over one year, $\mu=-\ln(0.90)=0.105361$ per year.
+Take the power survival law $S(y)=((100-y)/100)^2$. At age $x=60$, the force is $\mu(60)=2/(100-60)=0.05$ per year. The probability of surviving from 60 to 70 is $S(70)/S(60)=(30/100)^2/(40/100)^2=(0.3/0.4)^2=0.5625$. Now take the linear hazard $\mu(y)=0.01+0.0005y$. From age 40 to 60, the cumulative hazard is $0.01(20)+0.0005(60^2-40^2)/2=0.20+0.50=0.70$, so ${}_{20}p_{40}=e^{-0.70}=0.496585$. Finally, if a constant force gives $p=0.90$ over one year, $\mu=-\ln(0.90)=0.105361$ per year.
 
 ## Counterexample
 
-If the survival function is not positive on the interval, the logarithmic derivative fails: at a limiting age $\omega$ where $S(\omega)=0$ and $\mu(y)=\alpha/(\omega-y)$ blows up, the force is undefined at $\omega$ even though survival probabilities strictly below $\omega$ are well defined. Another failure occurs when $\mu$ changes with age but a student uses a single constant-force formula over a long period. Suppose $\mu(50)=0.02$ and $\mu(70)=0.08$; applying $\mu=-\ln({}_{20}p_{50})/20$ returns only an average hazard, not the force at age $50$ or $70$. The identity is valid for recovering survival from $\mu$, but not for recovering a nonconstant $\mu$ from one endpoint survival number.
+If the survival function is not positive on the interval, the logarithmic derivative fails: at a limiting age $\omega$ where $S(\omega)=0$ and $\mu(y)=\alpha/(\omega-y)$ blows up, the force is undefined at $\omega$ even though survival probabilities strictly below $\omega$ are well defined. Another failure occurs when $\mu$ changes with age but a student uses a single constant-force formula over a long period. Suppose $\mu(50)=0.02$ and $\mu(70)=0.08$; applying $\mu=-\ln({}_{20}p_{50})/20$ returns only an average hazard, not the force at age 50 or 70. The identity is valid for recovering survival from $\mu$, but not for recovering a nonconstant $\mu$ from one endpoint survival number.
 
 ## Common mistake
 

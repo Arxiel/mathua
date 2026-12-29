@@ -20,15 +20,15 @@ The equality in Krein-Milman is a closed convex hull statement: every $x\in K$ i
 
 ## Worked example
 
-For the unit ball of $\ell^1_n$ the extreme points are precisely the coordinate vectors $\pm e_i$, and there are $2n$ of them: for $n=16$ there are $32$, and for a ball of positive radius $r$ the extreme points are $\pm r e_i$ with the same count. The closed convex hull of these $2n$ points is the cross-polytope $\{|x_1|+\cdots+|x_n|\le r\}$.
+For the unit ball of $\ell^1_n$ the extreme points are precisely the coordinate vectors $\pm e_i$, and there are $2n$ of them: for $n=16$ there are 32, and for a ball of positive radius $r$ the extreme points are $\pm r e_i$ with the same count. The closed convex hull of these $2n$ points is the cross-polytope $\{|x_1|+\cdots+|x_n|\le r\}$.
 
 ## Extreme points of l1 balls, simplices and segments
 
-For the scaled standard simplex $S=\{x\in\mathbb{R}^n:x_i\ge0,\ \sum x_i\le r\}$ with $r>0$, the extreme points are $0$ and $r e_1,\dots,r e_n$, giving $n+1$ vertices; for $n=35$ and $r=4$ there are $36$ extreme points. On a segment between two points $P=(nA,0)$ and $Q=(0,nB)$ the extreme points are the two endpoints. A convex combination with barycentric weight $k/n$ on $P$ and $(n-k)/n$ on $Q$ is the point $(kA,(n-k)B)$. For $n=5$, $k=2$, $A=3$ and $B=4$ the point is $(6,12)$ and the sum of its coordinates is $6+12=18$. Every such point lies in the closed convex hull of the two endpoints, as the theorem predicts.
+For the scaled standard simplex $S=\{x\in\mathbb{R}^n:x_i\ge0,\ \sum x_i\le r\}$ with $r>0$, the extreme points are 0 and $r e_1,\dots,r e_n$, giving $n+1$ vertices; for $n=35$ and $r=4$ there are 36 extreme points. On a segment between two points $P=(nA,0)$ and $Q=(0,nB)$ the extreme points are the two endpoints. A convex combination with barycentric weight $k/n$ on $P$ and $(n-k)/n$ on $Q$ is the point $(kA,(n-k)B)$. For $n=5$, $k=2$, $A=3$ and $B=4$ the point is $(6,12)$ and the sum of its coordinates is $6+12=18$. Every such point lies in the closed convex hull of the two endpoints, as the theorem predicts.
 
 ## Counterexample
 
-The open interval $K=(0,1)$ in $\mathbb{R}$ is convex and nonempty but not compact, and it has no extreme points at all: for any $x\in(0,1)$ choose $t\in(0,1)$ small enough that $x-t$ and $x+t$ remain in $(0,1)$, then $x$ is the midpoint of those two distinct points. This shows why compactness or closedness cannot be dropped from Krein-Milman. The closed interval $[0,1]$ restores compactness and its extreme points are $0$ and $1$.
+The open interval $K=(0,1)$ in $\mathbb{R}$ is convex and nonempty but not compact, and it has no extreme points at all: for any $x\in(0,1)$ choose $t\in(0,1)$ small enough that $x-t$ and $x+t$ remain in $(0,1)$, then $x$ is the midpoint of those two distinct points. This shows why compactness or closedness cannot be dropped from Krein-Milman. The closed interval $[0,1]$ restores compactness and its extreme points are 0 and 1.
 
 ### Common mistake
 

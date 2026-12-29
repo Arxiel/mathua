@@ -20,13 +20,13 @@ Dividing by $P$ and multiplying by $\Delta y$ gives the linear approximation $\D
 
 ## Macaulay and modified duration: worked example and boundary cases
 
-For a three-year annual bond with face value $1000$ dollars, coupon rate $5$ percent and yield $6$ percent, the price is $P=973.27$ dollars. The discounted cash flows are $47.17$, $44.50$ and $881.60$ dollars at dates $1,2,3$, so the weighted average is
+For a three-year annual bond with face value 1000 dollars, coupon rate 5 percent and yield 6 percent, the price is $P=973.27$ dollars. The discounted cash flows are 47.17, 44.50 and 881.60 dollars at dates 1,2,3, so the weighted average is
 $$D_{\text{Mac}}=\frac{1\times 47.17+2\times 44.50+3\times 881.60}{973.27}=2.86\text{ years}.$$
-Modified duration is $D_{\text{mod}}=2.86/1.06=2.70$ years. A one percentage point rise in yield is therefore expected to lower the price by about $2.70$ percent. For a zero-coupon bond with the same maturity the duration is exactly $3$ years, and as $y\to 0$ modified duration approaches Macaulay duration.
+Modified duration is $D_{\text{mod}}=2.86/1.06=2.70$ years. A one percentage point rise in yield is therefore expected to lower the price by about 2.70 percent. For a zero-coupon bond with the same maturity the duration is exactly 3 years, and as $y\to 0$ modified duration approaches Macaulay duration.
 
 ## Counterexample and common pitfalls
 
-Using only linear duration for a large yield move fails systematically. For the same bond priced at $6$ percent, a rise to $12$ percent gives an exact price of $831.87$ dollars, whereas the duration approximation predicts $P(1-D_{\text{mod}}\times 0.06)=815.86$ dollars. The approximation overstates the loss because the bond's price-yield curve is convex, so the linear tangent lies below the true curve for both rate increases and decreases.
+Using only linear duration for a large yield move fails systematically. For the same bond priced at 6 percent, a rise to 12 percent gives an exact price of 831.87 dollars, whereas the duration approximation predicts $P(1-D_{\text{mod}}\times 0.06)=815.86$ dollars. The approximation overstates the loss because the bond's price-yield curve is convex, so the linear tangent lies below the true curve for both rate increases and decreases.
 
 ### Common mistake
 

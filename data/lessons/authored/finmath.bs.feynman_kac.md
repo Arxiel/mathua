@@ -22,7 +22,7 @@ Take $S=100$, $K=100$, $r=5$ percent, $\sigma=20$ percent, $q=0$ and $T=1$ year.
 $$d_2=\frac{\ln(100/100)+(0.05-0.5(0.20)^2)}{0.20}=\frac{0.03}{0.20}=0.15,$$
 so $N(d_2)\approx 0.5596$. The cash-or-nothing digital call price is
 $$e^{-0.05}N(0.15)=0.5323\text{ dollars}.$$
-A zero-coupon bond paying $100$ dollars in one year has price
+A zero-coupon bond paying 100 dollars in one year has price
 $$100e^{-0.05}=95.12\text{ dollars}.$$
 The risk-neutral expected log stock price is $\ln 100+(0.05-0.02)=4.6352$. At the boundary $r=0$ the discount factors equal one and the digital price equals $N(d_2)$; when the payoff is constant $g(S)=100$, the expectation is deterministic and reduces to the zero-coupon bond price $100e^{-r(T-t)}$ independent of volatility.
 

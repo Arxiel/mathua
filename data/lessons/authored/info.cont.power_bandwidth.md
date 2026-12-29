@@ -17,7 +17,7 @@ In decibels this is $10\log_{10}(\ln 2)\approx -1.591\text{ dB}$. This is the Sh
 
 ## Energy efficiency versus spectral efficiency
 
-At small spectral efficiency $r\to 0$ the required $E_b/N_0$ approaches $\ln 2$, which is energy-efficient but uses enormous bandwidth. At $r=1$ bit per second per hertz the required $E_b/N_0$ is $(2^1-1)/1=1$, which is $0$ dB. To get $r=2$ bits per second per hertz requires $(2^2-1)/2=1.5$, about $1.761$ dB. Increasing spectral efficiency above one therefore costs exponential energy per bit. The tradeoff is a universal bound on any reliable coding scheme over an AWGN channel.
+At small spectral efficiency $r\to 0$ the required $E_b/N_0$ approaches $\ln 2$, which is energy-efficient but uses enormous bandwidth. At $r=1$ bit per second per hertz the required $E_b/N_0$ is $(2^1-1)/1=1$, which is 0 dB. To get $r=2$ bits per second per hertz requires $(2^2-1)/2=1.5$, about 1.761 dB. Increasing spectral efficiency above one therefore costs exponential energy per bit. The tradeoff is a universal bound on any reliable coding scheme over an AWGN channel.
 
 ## Derivation
 
@@ -31,7 +31,7 @@ which is $-1.210$ dB. The gap above the Shannon limit is $0.756828-\ln 2=0.75682
 
 ## Counterexample
 
-The Shannon limit is not $0$ dB or $1$ linear. The $0$ dB point corresponds to spectral efficiency $r=1$ bit per second per hertz where $(2^1-1)/1=1$. Using the infinite-bandwidth limit at finite spectral efficiency underestimates the required energy; for example at $r=2$ the actual minimum is $1.5$ linear or $1.761$ dB, not $-1.591$ dB. Conversely one cannot achieve negative decibels below $-1.591$ dB by adding more bandwidth.
+The Shannon limit is not 0 dB or 1 linear. The 0 dB point corresponds to spectral efficiency $r=1$ bit per second per hertz where $(2^1-1)/1=1$. Using the infinite-bandwidth limit at finite spectral efficiency underestimates the required energy; for example at $r=2$ the actual minimum is 1.5 linear or 1.761 dB, not $-1.591$ dB. Conversely one cannot achieve negative decibels below $-1.591$ dB by adding more bandwidth.
 
 ### Common mistake
 

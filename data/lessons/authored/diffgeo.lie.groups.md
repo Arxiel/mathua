@@ -14,9 +14,9 @@ A Lie group is a smooth manifold $G$ with a group structure such that multiplica
 
 ## Worked example
 
-The torus $T^2=S^1\times S^1$ has dimension $2$ and is abelian. The quotient of $\mathrm{SO}(3)$ by $\mathrm{SO}(2)$ has dimension
+The torus $T^2=S^1\times S^1$ has dimension 2 and is abelian. The quotient of $\mathrm{SO}(3)$ by $\mathrm{SO}(2)$ has dimension
 $$\dim\mathrm{SO}(3)-\dim\mathrm{SO}(2)=3-1=2,$$
-and indeed $\mathrm{SO}(3)/\mathrm{SO}(2)\cong S^2$. The group $\mathrm{SU}(2)$ is simply connected of dimension $3$ and double covers $\mathrm{SO}(3)$ with kernel $\{\pm I\}$. The product $\mathrm{SO}(3)\times T^2$ has dimension $3+2=5$.
+and indeed $\mathrm{SO}(3)/\mathrm{SO}(2)\cong S^2$. The group $\mathrm{SU}(2)$ is simply connected of dimension 3 and double covers $\mathrm{SO}(3)$ with kernel $\{\pm I\}$. The product $\mathrm{SO}(3)\times T^2$ has dimension $3+2=5$.
 
 ## Counterexample
 

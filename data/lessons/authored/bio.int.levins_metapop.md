@@ -22,7 +22,7 @@ The threshold $c=e$ is a transcritical bifurcation where the nonzero equilibrium
 
 ## Worked example
 
-Take $c=0.6$ per year and $e=0.2$ per year. Then $p^*=1-0.2/0.6=2/3\approx 0.6667$, so about 66.67 percent of patches are occupied and 33.33 percent are empty. At $p=0.4$ the rate is $dp/dt=0.6\cdot 0.4\cdot 0.6-0.2\cdot 0.4=0.144-0.08=0.064$ per year, so occupancy increases toward $2/3$. If habitat management reduces $c$ to $0.15$ while $e=0.2$, then $c<e$ and occupancy declines to zero because $dp/dt\le 0$ for all $p\in[0,1]$.
+Take $c=0.6$ per year and $e=0.2$ per year. Then $p^*=1-0.2/0.6=2/3\approx 0.6667$, so about 66.67 percent of patches are occupied and 33.33 percent are empty. At $p=0.4$ the rate is $dp/dt=0.6\cdot 0.4\cdot 0.6-0.2\cdot 0.4=0.144-0.08=0.064$ per year, so occupancy increases toward $2/3$. If habitat management reduces $c$ to 0.15 while $e=0.2$, then $c<e$ and occupancy declines to zero because $dp/dt\le 0$ for all $p\in[0,1]$.
 
 ## Counterexample and limitations
 

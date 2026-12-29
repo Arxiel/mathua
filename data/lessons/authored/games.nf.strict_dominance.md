@@ -30,7 +30,7 @@ Fix a strategy $s_i'$ and let $s_i$ satisfy $u_i(s_i,s_{-i})\ge u_i(s_i',s_{-i})
 
 In the game
 $$\begin{pmatrix}6&5\\2&3\end{pmatrix}$$
-for the row player, row 1 strictly dominates row 2 because $6>2$ and $5>3$. The row player therefore chooses row 1 without knowing the column player's action. If instead row 2 paid $b_1=2$ and $b_2=3$ and row 1 paid $d_1=4$ more on the left and $d_2=2$ more on the right, then row 1 would pay $6$ and $5$, whose sum is $11$, and row 1 would strictly dominate row 2.
+for the row player, row 1 strictly dominates row 2 because $6>2$ and $5>3$. The row player therefore chooses row 1 without knowing the column player's action. If instead row 2 paid $b_1=2$ and $b_2=3$ and row 1 paid $d_1=4$ more on the left and $d_2=2$ more on the right, then row 1 would pay 6 and 5, whose sum is 11, and row 1 would strictly dominate row 2.
 
 ## Counterexample
 

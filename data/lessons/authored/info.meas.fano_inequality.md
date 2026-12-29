@@ -29,7 +29,7 @@ $$H(S\mid Y)\le h_2(P_e)+P_e\log_2(M-1)\le 1+P_e\log_2 M.$$
 
 Take a four-valued message and an estimator with error probability $P_e=1/8$. Then the binary entropy term is
 $$h_2(1/8)=-\tfrac18\log_2\tfrac18-\tfrac78\log_2\tfrac78=0.543564\text{ bits}.$$
-The error branch also pays $P_e\log_2(M-1)=(1/8)\log_2 3=0.198119$ bits, so Fano's bound is $0.543564+0.198119=0.741683$ bits. For the converse direction suppose $H(S\mid Y)=2$ bits and $M=4$. Then $P_e\ge(2-1)/\log_2 3=0.630930$, so an error rate below about $0.631$ is impossible at that residual entropy.
+The error branch also pays $P_e\log_2(M-1)=(1/8)\log_2 3=0.198119$ bits, so Fano's bound is $0.543564+0.198119=0.741683$ bits. For the converse direction suppose $H(S\mid Y)=2$ bits and $M=4$. Then $P_e\ge(2-1)/\log_2 3=0.630930$, so an error rate below about 0.631 is impossible at that residual entropy.
 
 ## Counterexample
 

@@ -27,7 +27,7 @@ Insert $|\psi\rangle = \sum_{b=1}^g c_b|\phi_b\rangle + \lambda|\psi^{(1)}_\perp
 
 (a) A doubly degenerate level ($E^{(0)} = 10.0\,\mathrm{eV}$) has $W = \begin{pmatrix} 0.40 & 0.30 \\ 0.30 & -0.40 \end{pmatrix}\,\mathrm{eV}$. Find $E_\pm^{(1)}$ and splitting. (b) Compute $g_J$ for $2p_{3/2}$ ($\ell = 1, s = \frac{1}{2}, j = \frac{3}{2}$).
 
-1. Eigenvalues of $W$: $E_\pm^{(1)} = 0 \pm \sqrt{0.40^2 + 0.30^2} = \pm 0.50\,\mathrm{eV}$ (levels $10.50$ and $9.50\,\mathrm{eV}$; splitting $1.00\,\mathrm{eV}$).
+1. Eigenvalues of $W$: $E_\pm^{(1)} = 0 \pm \sqrt{0.40^2 + 0.30^2} = \pm 0.50\,\mathrm{eV}$ (levels 10.50 and $9.50\,\mathrm{eV}$; splitting $1.00\,\mathrm{eV}$).
 2. Lande $g$-factor: $g_J = 1 + (15/4 + 3/4 - 2)/(30/4) = 1 + 1/3 = 4/3 \approx 1.333$.
 
 ## Limiting cases and validity

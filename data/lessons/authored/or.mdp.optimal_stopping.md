@@ -30,13 +30,13 @@ Worked example. In a secretary problem with $n = 5$ applicants, suppose the poli
 $$P_5(2) = \frac{2}{5}\left(\frac{1}{2} + \frac{1}{3} + \frac{1}{4}\right) = \frac{2}{5} \times \frac{13}{12} = \frac{26}{60} \approx 0.4333.$$
 Checking other cutoffs: $r=1$ gives $(1/5)(1+1/2+1/3+1/4) \approx 0.4167$, $r=3$ gives $(3/5)(1/3+1/4)=0.3500$ and $r=4$ gives $(4/5)(1/4)=0.2000$. Thus $r^* = 2$ is optimal for $n = 5$.
 
-For a two-stage optimal-stopping problem, suppose a current offer is $v = 40$. If the planner continues, the final offer is equally likely to be $20$, $50$ or $80$. The continuation value is
+For a two-stage optimal-stopping problem, suppose a current offer is $v = 40$. If the planner continues, the final offer is equally likely to be 20, 50 or 80. The continuation value is
 $$\frac{20 + 50 + 80}{3} = 50.00,$$
 so the optimal expected payoff is $\max(40, 50) = 50.00$ and the planner should continue.
 
 ## Counterexample
 
-A stopping rule that ignores time remaining or future information can be suboptimal. In the two-stage example, accepting the current offer $63$ merely because it exceeds the average of all possible offers can be worse than continuing if the true continuation distribution is favorable; conversely, always continuing at the last stage forfeits guaranteed positive rewards. The dynamic program must compare stop and continue values at the actual information set.
+A stopping rule that ignores time remaining or future information can be suboptimal. In the two-stage example, accepting the current offer 63 merely because it exceeds the average of all possible offers can be worse than continuing if the true continuation distribution is favorable; conversely, always continuing at the last stage forfeits guaranteed positive rewards. The dynamic program must compare stop and continue values at the actual information set.
 
 Another counterexample is applying the secretary cutoff to problems where cardinal values are observed and recall is allowed. With full cardinal values and recall, one can wait and choose the maximum among all observed values, achieving a different and generally higher success probability. The no-information, no-recall assumptions are essential to the secretary formula. Similarly, adversarial arrival order rather than uniformly random order can make the threshold strategy fail badly.
 

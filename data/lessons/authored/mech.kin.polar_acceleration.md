@@ -47,7 +47,7 @@ When $r = R$ is constant ($\dot{r} = \ddot{r} = 0$) and $\ddot{z} = 0$, $a_r = -
 
 ### Common mistake
 
-Students routinely forget the factor of $2$ in the transverse term $2\dot{r}\dot{\theta}$, writing $r\ddot{\theta} + \dot{r}\dot{\theta}$ instead. One contribution $\dot{r}\dot{\theta}$ comes from differentiating $r$ inside $r\dot{\theta}\hat{\boldsymbol{\theta}}$ and the second identical contribution comes from differentiating $\hat{\mathbf{r}}$ inside $\dot{r}\hat{\mathbf{r}}$. Both are mandatory.
+Students routinely forget the factor of 2 in the transverse term $2\dot{r}\dot{\theta}$, writing $r\ddot{\theta} + \dot{r}\dot{\theta}$ instead. One contribution $\dot{r}\dot{\theta}$ comes from differentiating $r$ inside $r\dot{\theta}\hat{\boldsymbol{\theta}}$ and the second identical contribution comes from differentiating $\hat{\mathbf{r}}$ inside $\dot{r}\hat{\mathbf{r}}$. Both are mandatory.
 
 ## Related concepts
 

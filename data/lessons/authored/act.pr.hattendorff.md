@@ -8,7 +8,7 @@ Partition the total loss at issue into one-year components. For a policy in forc
 
 ## Orthogonality and total variance of annual losses
 
-Hattendorff orthogonality says the annual allocated losses are pairwise uncorrelated, so the variance of their sum is the sum of their variances. If three annual loss components have variances $1{,}200.50$, $800.25$ and $400.10$, the total variance is $1{,}200.50+800.25+400.10=2{,}400.85$, with no cross-year covariance terms. In the two-year example with $B=100{,}000$, $q_0=0.05$, $q_1=0.06$, $V_1=1{,}000$ and $i=0.05$, the first-year term is $v^2(0.05)(0.95)(99{,}000)^2=422{,}265{,}306$ and the second-year term is $v^4(0.95)(0.06)(0.94)(100{,}000)^2=440{,}803{,}986$, summing to $863{,}069{,}292$.
+Hattendorff orthogonality says the annual allocated losses are pairwise uncorrelated, so the variance of their sum is the sum of their variances. If three annual loss components have variances $1{,}200.50$, 800.25 and 400.10, the total variance is $1{,}200.50+800.25+400.10=2{,}400.85$, with no cross-year covariance terms. In the two-year example with $B=100{,}000$, $q_0=0.05$, $q_1=0.06$, $V_1=1{,}000$ and $i=0.05$, the first-year term is $v^2(0.05)(0.95)(99{,}000)^2=422{,}265{,}306$ and the second-year term is $v^4(0.95)(0.06)(0.94)(100{,}000)^2=440{,}803{,}986$, summing to $863{,}069{,}292$.
 
 ## Conditional one-year loss variance
 

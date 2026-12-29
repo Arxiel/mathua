@@ -8,7 +8,7 @@ Let $\mathfrak g$ be a finite-dimensional complex semisimple Lie algebra. A Cart
 $$\mathfrak g_\alpha=\{X\in\mathfrak g:[H,X]=\alpha(H)X\text{ for all }H\in\mathfrak h\}.$$
 The roots $\Phi=\{\alpha\ne0:\mathfrak g_\alpha\ne0\}$ form a finite root system in $\mathfrak h^*$: it spans $\mathfrak h^*$, is invariant under reflections $s_\alpha(\beta)=\beta-\frac{2\langle\beta,\alpha\rangle}{\langle\alpha,\alpha\rangle}\alpha$, and satisfies $\frac{2\langle\beta,\alpha\rangle}{\langle\alpha,\alpha\rangle}\in\mathbb Z$. Choose simple roots $\alpha_1,\dots,\alpha_r$ with $r=\dim\mathfrak h$. The Cartan matrix is
 $$A_{ij}=\frac{2\langle\alpha_i,\alpha_j\rangle}{\langle\alpha_j,\alpha_j\rangle}$$
-(in a standard column convention), with diagonal entries $2$, nonpositive off-diagonal integers and $A_{ij}A_{ji}\in\{0,1,2,3\}$ for simple roots.
+(in a standard column convention), with diagonal entries 2, nonpositive off-diagonal integers and $A_{ij}A_{ji}\in\{0,1,2,3\}$ for simple roots.
 
 ## Theorem and proof
 
@@ -22,17 +22,17 @@ The root counts include $|\Phi(A_n)|=n(n+1)$, $|\Phi(B_n)|=2n^2$, $|\Phi(C_n)|=2
 
 ## Worked example
 
-The type $A_2$ root system corresponds to $\mathfrak{sl}(3,\mathbb C)$. Its rank is $2$, and the number of roots is
+The type $A_2$ root system corresponds to $\mathfrak{sl}(3,\mathbb C)$. Its rank is 2, and the number of roots is
 $$|\Phi|=2(2+1)=6.$$
 The dimension is $\operatorname{rank}+|\Phi|=2+6=8=3^2-1$. The simple roots give the Cartan matrix
 $$\begin{pmatrix}2&-1\\-1&2\end{pmatrix},$$
-whose determinant is $4-1=3$. For type $B_3$ the root count is $2\cdot3^2=18$, so the corresponding simple Lie algebra has dimension $3+18=21=\dim\mathfrak{so}(7,\mathbb C)$. The Cartan matrix of a rank-$4$ simple Lie algebra has $4^2=16$ entries.
+whose determinant is $4-1=3$. For type $B_3$ the root count is $2\cdot3^2=18$, so the corresponding simple Lie algebra has dimension $3+18=21=\dim\mathfrak{so}(7,\mathbb C)$. The Cartan matrix of a rank-4 simple Lie algebra has $4^2=16$ entries.
 
 ## Counterexample
 
 The symmetric integer matrix
 $$\begin{pmatrix}2&-2\\-2&2\end{pmatrix}$$
-has diagonal entries $2$ and nonpositive off-diagonal entries, and its determinant is zero, so it is a Cartan matrix of affine type $A_1^{(1)}$, not of a finite-dimensional semisimple Lie algebra. Similarly an arbitrary integer matrix with diagonal $2$ need not satisfy the root system constraints: a matrix with off-diagonal product greater than $3$ does not come from a finite root system. Thus checking the diagonal only is insufficient.
+has diagonal entries 2 and nonpositive off-diagonal entries, and its determinant is zero, so it is a Cartan matrix of affine type $A_1^{(1)}$, not of a finite-dimensional semisimple Lie algebra. Similarly an arbitrary integer matrix with diagonal 2 need not satisfy the root system constraints: a matrix with off-diagonal product greater than 3 does not come from a finite root system. Thus checking the diagonal only is insufficient.
 
 ## Common misconceptions
 

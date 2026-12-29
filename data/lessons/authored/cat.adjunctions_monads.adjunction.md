@@ -26,7 +26,7 @@ Let $D_n$ and $D_m$ be discrete categories on $n$ and $m$ objects. A functor $F:
 
 ## Worked example
 
-In $\mathbf{Set}$ let $A$ have $2$ elements, $X$ have $3$ elements and $Y$ have $4$ elements. The set $Y^A$ has $4^2=16$ functions from $A$ to $Y$ and the number of morphisms $X\to Y^A$ is $16^3=4096=4^{2\cdot3}$. On the other side, $A\times X$ has $2\cdot3=6$ elements and there are $4^6=4096$ functions $A\times X\to Y$, matching the adjunction. Between discrete categories on $3$ objects, there are $3!=6$ functors with a right adjoint.
+In $\mathbf{Set}$ let $A$ have 2 elements, $X$ have 3 elements and $Y$ have 4 elements. The set $Y^A$ has $4^2=16$ functions from $A$ to $Y$ and the number of morphisms $X\to Y^A$ is $16^3=4096=4^{2\cdot3}$. On the other side, $A\times X$ has $2\cdot3=6$ elements and there are $4^6=4096$ functions $A\times X\to Y$, matching the adjunction. Between discrete categories on 3 objects, there are $3!=6$ functors with a right adjoint.
 
 ## Counterexample and common mistake
 

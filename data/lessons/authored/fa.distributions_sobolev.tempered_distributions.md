@@ -4,7 +4,7 @@ Tempered distributions are continuous linear functionals on the Schwartz space o
 
 ## Schwartz space and tempered distributions
 
-The Schwartz space $\mathcal{S}(\mathbb{R}^n)$ consists of smooth functions $\varphi$ such that $\sup_{x\in\mathbb{R}^n}|x^\alpha\partial^\beta\varphi(x)|<\infty$ for all multi-indices $\alpha,\beta$. It is a Frechet space with the countable family of seminorms $p_{\alpha,\beta}(\varphi)=\sup_x|x^\alpha\partial^\beta\varphi(x)|$. A **tempered distribution** is a continuous linear functional $T:\mathcal{S}(\mathbb{R}^n)\to\mathbb{C}$. Continuity means there exist finitely many multi-indices and a constant $C$ with $|T(\varphi)|\le C\sum p_{\alpha_i,\beta_i}(\varphi)$. Every Schwartz function is tempered, every polynomial defines a tempered distribution, and every locally integrable function $f$ satisfying a polynomial growth bound $|f(x)|\le C(1+|x|)^N$ is tempered. The delta distribution and all its derivatives are tempered. The scaling degree of the derivative $D^k\delta$ in $\mathbb{R}^n$ is $n+k$; with $n=4$ and $k=12$ this is $16$. Under dilation $\delta$ scales as $\lambda^{-n}$ and each derivative adds one to the scaling degree.
+The Schwartz space $\mathcal{S}(\mathbb{R}^n)$ consists of smooth functions $\varphi$ such that $\sup_{x\in\mathbb{R}^n}|x^\alpha\partial^\beta\varphi(x)|<\infty$ for all multi-indices $\alpha,\beta$. It is a Frechet space with the countable family of seminorms $p_{\alpha,\beta}(\varphi)=\sup_x|x^\alpha\partial^\beta\varphi(x)|$. A **tempered distribution** is a continuous linear functional $T:\mathcal{S}(\mathbb{R}^n)\to\mathbb{C}$. Continuity means there exist finitely many multi-indices and a constant $C$ with $|T(\varphi)|\le C\sum p_{\alpha_i,\beta_i}(\varphi)$. Every Schwartz function is tempered, every polynomial defines a tempered distribution, and every locally integrable function $f$ satisfying a polynomial growth bound $|f(x)|\le C(1+|x|)^N$ is tempered. The delta distribution and all its derivatives are tempered. The scaling degree of the derivative $D^k\delta$ in $\mathbb{R}^n$ is $n+k$; with $n=4$ and $k=12$ this is 16. Under dilation $\delta$ scales as $\lambda^{-n}$ and each derivative adds one to the scaling degree.
 
 ## Operations on tempered distributions
 
@@ -12,7 +12,7 @@ Tempered distributions are closed under differentiation, multiplication by polyn
 
 ## Order of a tempered distribution
 
-For a tempered distribution $T$ one defines its order from the least derivative order needed in a continuity estimate against weighted Schwartz seminorms; every tempered distribution has finite order. The derivative $\delta^{(k)}$ has order $k$, the delta itself has order $0$, and a polynomial $p$ as a regular distribution has order $0$ in the derivative sense because the weight seminorm absorbs the polynomial growth.
+For a tempered distribution $T$ one defines its order from the least derivative order needed in a continuity estimate against weighted Schwartz seminorms; every tempered distribution has finite order. The derivative $\delta^{(k)}$ has order $k$, the delta itself has order 0, and a polynomial $p$ as a regular distribution has order 0 in the derivative sense because the weight seminorm absorbs the polynomial growth.
 
 ## Theorem
 
@@ -20,7 +20,7 @@ The order of a sum $T+S$ is at most the maximum of the orders of $T$ and $S$: if
 
 ## Worked example
 
-With $a=4$ and $b=8$ the upper bound is $8$.
+With $a=4$ and $b=8$ the upper bound is 8.
 
 ### Proof sketch
 

@@ -8,7 +8,7 @@ Let $x_t\in[0,1]$ be population density scaled by carrying capacity and let $r\i
 
 ## Discrete logistic map and period doubling
 
-For $0<r<1$ the only fixed point in $[0,1]$ is $x=0$ and it is stable because the multiplier is $r<1$. For $1<r<3$ the nonzero fixed point $x^*=1-1/r$ exists and is stable because $f'(x^*)=r(1-2x^*)=2-r$ has magnitude less than one. At $r=3$ the multiplier is $-1$ and a period-doubling bifurcation occurs: $x^*$ becomes unstable and a stable two-cycle appears. Further period doublings occur at $r\approx 3.449$, $3.544$ and so on with intervals shrinking by a factor near 4.669 until the accumulation point $r_\infty\approx 3.5699$, beyond which chaotic orbits exist.
+For $0<r<1$ the only fixed point in $[0,1]$ is $x=0$ and it is stable because the multiplier is $r<1$. For $1<r<3$ the nonzero fixed point $x^*=1-1/r$ exists and is stable because $f'(x^*)=r(1-2x^*)=2-r$ has magnitude less than one. At $r=3$ the multiplier is $-1$ and a period-doubling bifurcation occurs: $x^*$ becomes unstable and a stable two-cycle appears. Further period doublings occur at $r\approx 3.449$, 3.544 and so on with intervals shrinking by a factor near 4.669 until the accumulation point $r_\infty\approx 3.5699$, beyond which chaotic orbits exist.
 
 ## Derivation
 

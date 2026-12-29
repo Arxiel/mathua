@@ -22,7 +22,7 @@ Suppose a stock has physical expected return $\mu=10$ percent, volatility $\sigm
 $$\lambda=\frac{\mu-r}{\sigma}=\frac{0.10-0.04}{0.20}=0.30.$$
 For a sample path with $W_T=-1$ over $T=1$ year, the Radon-Nikodym density for the change of measure is
 $$\zeta_T=\exp\left(-0.30(-1)-\frac{1}{2}(0.30)^2(1)\right)=e^{0.255}=1.2905.$$
-If the stock trades at $100$ dollars and pays a continuous dividend yield of $1$ percent, its risk-neutral expected price after one year is
+If the stock trades at 100 dollars and pays a continuous dividend yield of 1 percent, its risk-neutral expected price after one year is
 $$E^{\mathbb{Q}}[S_T]=100e^{(0.04-0.01)\times 1}=103.05\text{ dollars}.$$
 At the boundary $\lambda=0$, the density is identically one, the two measures coincide and the physical drift already equals the risk-free rate. For constant coefficients the density stays positive for every finite $W_T$, reflecting equivalence of $\mathbb{P}$ and $\mathbb{Q}$.
 

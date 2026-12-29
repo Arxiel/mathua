@@ -16,7 +16,7 @@ This high-resolution approximation improves as the number of levels increases. F
 
 ## Rate and resolution of scalar quantizers
 
-A uniform quantizer with $N$ reconstruction levels carries at most $\log_2 N$ bits per sample if the level is encoded with a fixed-length prefix code. Increasing resolution by one bit doubles $N$ and halves $\Delta$, reducing distortion by a factor of four or about $6.02$ dB. The high-resolution approximation $H(X^{\Delta})\approx h(X)+\log_2(1/\Delta)$ says that finer grids have larger discrete entropy because the same continuous uncertainty is spread over more cells.
+A uniform quantizer with $N$ reconstruction levels carries at most $\log_2 N$ bits per sample if the level is encoded with a fixed-length prefix code. Increasing resolution by one bit doubles $N$ and halves $\Delta$, reducing distortion by a factor of four or about 6.02 dB. The high-resolution approximation $H(X^{\Delta})\approx h(X)+\log_2(1/\Delta)$ says that finer grids have larger discrete entropy because the same continuous uncertainty is spread over more cells.
 
 ## Derivation
 

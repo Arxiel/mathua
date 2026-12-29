@@ -26,11 +26,11 @@ Viewing a monoid or group as a one-object category turns monoid homomorphisms in
 
 ## Worked example
 
-A thin category from a chain of $4$ elements has $4\cdot5/2=10$ morphisms. The product of a chain of $3$ elements and a chain of $2$ elements has $(3\cdot4/2)(2\cdot3/2)=6\cdot3=18$ morphisms. The number of order-preserving maps from a $3$-element chain to a $4$-element chain is $\binom{3+4-1}{3}=\binom{6}{3}=20$. Regard $C_6$ and $C_9$ as one-object categories; the number of functors $C_6\to C_9$ is $\gcd(6,9)=3$.
+A thin category from a chain of 4 elements has $4\cdot5/2=10$ morphisms. The product of a chain of 3 elements and a chain of 2 elements has $(3\cdot4/2)(2\cdot3/2)=6\cdot3=18$ morphisms. The number of order-preserving maps from a 3-element chain to a 4-element chain is $\binom{3+4-1}{3}=\binom{6}{3}=20$. Regard $C_6$ and $C_9$ as one-object categories; the number of functors $C_6\to C_9$ is $\gcd(6,9)=3$.
 
 ## Counterexample and common mistake
 
-Not every category with few morphisms is thin. The one-object category whose endomorphisms are the cyclic group of order $3$ has three morphisms from the object to itself, so it is a monoid but not a thin category. In a thin category the endomorphism monoid of each object is trivial, containing only the identity.
+Not every category with few morphisms is thin. The one-object category whose endomorphisms are the cyclic group of order 3 has three morphisms from the object to itself, so it is a monoid but not a thin category. In a thin category the endomorphism monoid of each object is trivial, containing only the identity.
 
 ### Common mistake
 

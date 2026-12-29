@@ -30,11 +30,11 @@ For each $\sigma$, define the best-response set $BR(\sigma)=\prod_i\arg\max_{\si
 
 In matching pennies
 $$\begin{pmatrix}(1,-1)&(-1,1)\\(-1,1)&(1,-1)\end{pmatrix}$$
-neither player has a pure best-response pair, yet mixing $50$-$50$ yields expected payoff $0$ from either pure strategy for both players, so the unique equilibrium is the fully mixed profile. The mixed strategy of each player lies in the one-dimensional simplex $\Delta_2$, and the product strategy space is a segment of dimension $(2-1)+(2-1)=2$. The best-response correspondence maps the segment to itself with a fixed point at its midpoint.
+neither player has a pure best-response pair, yet mixing 50-50 yields expected payoff 0 from either pure strategy for both players, so the unique equilibrium is the fully mixed profile. The mixed strategy of each player lies in the one-dimensional simplex $\Delta_2$, and the product strategy space is a segment of dimension $(2-1)+(2-1)=2$. The best-response correspondence maps the segment to itself with a fixed point at its midpoint.
 
 ## Counterexample
 
-Existence can fail when strategy sets are infinite and payoff functions lack continuity or compactness. Consider a game where each player chooses a positive integer and the player choosing the larger integer wins $1$ while the smaller loses $1$. Every candidate profile can be improved by choosing one more, so no pure or mixed equilibrium exists. Finiteness of the strategy sets in Nash's theorem is therefore not a cosmetic hypothesis.
+Existence can fail when strategy sets are infinite and payoff functions lack continuity or compactness. Consider a game where each player chooses a positive integer and the player choosing the larger integer wins 1 while the smaller loses 1. Every candidate profile can be improved by choosing one more, so no pure or mixed equilibrium exists. Finiteness of the strategy sets in Nash's theorem is therefore not a cosmetic hypothesis.
 
 ### Common mistake
 

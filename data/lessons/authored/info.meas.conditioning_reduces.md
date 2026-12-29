@@ -24,11 +24,11 @@ Gibbs' inequality gives $I(X;Y)=D(p_{XY}\Vert p_Xp_Y)\ge0$ with equality if and 
 
 Let $X$ be a fair bit and let $Y$ be $X$ passed through a binary symmetric channel with error probability $1/4$. Then $H(X)=1$ bit. Because $X$ is uniform the posterior given either output value is also Bernoulli with error probability $1/4$ toward the transmitted bit, so every conditional distribution has entropy $h_2(1/4)=0.811278$ bits. Hence $H(X\mid Y)=0.811278$ bits and the reduction is
 $$H(X)-H(X\mid Y)=1-0.811278=0.188722\text{ bits}=I(X;Y).$$
-For subadditivity test a $2\times 2$ joint law with counts $4,2,1,1$ out of $8$. Direct computation gives $H(X)+H(Y)-H(X,Y)>0$, matching the mutual information of the table.
+For subadditivity test a $2\times 2$ joint law with counts 4,2,1,1 out of 8. Direct computation gives $H(X)+H(Y)-H(X,Y)>0$, matching the mutual information of the table.
 
 ## Counterexample
 
-It is possible for a particular conditioning event to have conditional entropy larger than $H(X)$. Let $X$ take values $0,1,2$ with probabilities $0.8,0.1,0.1$, so $H(X)=0.921928$ bits. Let $Y=1$ exactly when $X\in\{1,2\}$. Then $H(X\mid Y=1)=1$ bit, which exceeds $H(X)$. Averaging over $Y$ gives $0.2\cdot 1+0.8\cdot 0=0.2\le H(X)$, so the inequality is about the expectation rather than every single event.
+It is possible for a particular conditioning event to have conditional entropy larger than $H(X)$. Let $X$ take values 0,1,2 with probabilities 0.8,0.1,0.1, so $H(X)=0.921928$ bits. Let $Y=1$ exactly when $X\in\{1,2\}$. Then $H(X\mid Y=1)=1$ bit, which exceeds $H(X)$. Averaging over $Y$ gives $0.2\cdot 1+0.8\cdot 0=0.2\le H(X)$, so the inequality is about the expectation rather than every single event.
 
 ### Common mistake
 

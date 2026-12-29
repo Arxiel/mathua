@@ -26,15 +26,15 @@ so $h(f)\le h(g)=\tfrac12\log_2(2\pi e\sigma^2)$ with equality only when $f=g$. 
 
 ## Worked example
 
-A Gaussian variable with variance $9$ has differential entropy
+A Gaussian variable with variance 9 has differential entropy
 $$h=\tfrac12\log_2(2\pi e\cdot9)=\tfrac12\log_2(18\pi e)=3.632058\text{ bits}.$$
-A Laplace variable with scale $b$ has variance $2b^2$, so matching variance $9$ requires $b=3/\sqrt2$ and gives entropy
+A Laplace variable with scale $b$ has variance $2b^2$, so matching variance 9 requires $b=3/\sqrt2$ and gives entropy
 $$h=\log_2(2eb)=\log_2(3\sqrt2\,e)=3.527658\text{ bits}.$$
-The Gaussian exceeds the Laplace value by $3.632058-3.527658=0.104400$ bits while having the same variance, confirming the maximum-entropy theorem. For the support constraint, a uniform variable on $[0,8]$ has $h=3$ bits, which is the maximum possible for any density supported on that interval of length $8$.
+The Gaussian exceeds the Laplace value by $3.632058-3.527658=0.104400$ bits while having the same variance, confirming the maximum-entropy theorem. For the support constraint, a uniform variable on $[0,8]$ has $h=3$ bits, which is the maximum possible for any density supported on that interval of length 8.
 
 ## Counterexample
 
-The Gaussian bound requires the variance constraint. Without any constraint on variance or support, differential entropy is unbounded: the uniform distribution on $[0,L]$ has entropy $\log_2 L$, which tends to infinity as $L\to\infty$. With a support constraint the Gaussian is not the maximizer either. On $[0,8]$ the uniform distribution achieves $3$ bits while a truncated Gaussian on the same interval has strictly fewer than $\log_2 8$ bits because its density is nonconstant.
+The Gaussian bound requires the variance constraint. Without any constraint on variance or support, differential entropy is unbounded: the uniform distribution on $[0,L]$ has entropy $\log_2 L$, which tends to infinity as $L\to\infty$. With a support constraint the Gaussian is not the maximizer either. On $[0,8]$ the uniform distribution achieves 3 bits while a truncated Gaussian on the same interval has strictly fewer than $\log_2 8$ bits because its density is nonconstant.
 
 ### Common mistake
 

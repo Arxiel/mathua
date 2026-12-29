@@ -26,7 +26,7 @@ A cut is **principal** when it is of the form $\{x:x\le a\}$ for some element $a
 
 ## Worked example
 
-In the Boolean lattice on a $3$-element set, the completion has $2^3=8$ elements. The product $B_2\times C_3$ has $2^2\cdot3=12$ elements and is its own MacNeille completion. In $B_3$ there are $8-2=6$ nonempty proper cuts, all principal, given by the six nonempty proper subsets of the $3$-element set.
+In the Boolean lattice on a 3-element set, the completion has $2^3=8$ elements. The product $B_2\times C_3$ has $2^2\cdot3=12$ elements and is its own MacNeille completion. In $B_3$ there are $8-2=6$ nonempty proper cuts, all principal, given by the six nonempty proper subsets of the 3-element set.
 
 ## Counterexample and common mistake
 

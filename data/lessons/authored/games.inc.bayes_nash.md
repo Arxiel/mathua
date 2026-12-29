@@ -34,7 +34,7 @@ For each player and each type, expected payoff of an action is linear in beliefs
 
 ## Worked example
 
-A player with two actions faces an opponent who is high with probability $40$ percent. Payoffs are $A_X=140$ and $A_Y=20$ for action $A$, versus $B_X=80$ and $B_Y=60$ for action $B$. At $p=40$, action $A$ yields $0.4(140)+0.6(20)=68$ and action $B$ yields $0.4(80)+0.6(60)=68$, so the player is exactly indifferent. The indifference threshold is $40$ percent because both actions yield $68$. If the belief rose to $50$ percent, action $A$ would yield $80$ while $B$ would yield $70$, so $A$ would be the unique best response.
+A player with two actions faces an opponent who is high with probability 40 percent. Payoffs are $A_X=140$ and $A_Y=20$ for action $A$, versus $B_X=80$ and $B_Y=60$ for action $B$. At $p=40$, action $A$ yields $0.4(140)+0.6(20)=68$ and action $B$ yields $0.4(80)+0.6(60)=68$, so the player is exactly indifferent. The indifference threshold is 40 percent because both actions yield 68. If the belief rose to 50 percent, action $A$ would yield 80 while $B$ would yield 70, so $A$ would be the unique best response.
 
 ## Counterexample
 

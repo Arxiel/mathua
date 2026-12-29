@@ -4,7 +4,7 @@ Constant force of mortality and the Balducci assumption provide two alternative 
 
 ## Constant force implied by annual mortality
 
-Under constant force within a year, a life aged $x$ has hazard $\mu$ constant for $0\le s\le1$, so ${}_s p_x=e^{-\mu s}$. At $s=1$ this gives $p_x=e^{-\mu}$ and thus $\mu=-\ln p_x=-\ln(1-q_x)$. The approximation $\mu\approx q_x+q_x^2/2+\cdots$ shows why the constant force is slightly larger than the annual death probability $q_x$ for moderate mortality. For example with $q_x=0.10$, $\mu=-\ln 0.90=0.105361$ per year, whereas the UDD initial force would be only $0.10$.
+Under constant force within a year, a life aged $x$ has hazard $\mu$ constant for $0\le s\le1$, so ${}_s p_x=e^{-\mu s}$. At $s=1$ this gives $p_x=e^{-\mu}$ and thus $\mu=-\ln p_x=-\ln(1-q_x)$. The approximation $\mu\approx q_x+q_x^2/2+\cdots$ shows why the constant force is slightly larger than the annual death probability $q_x$ for moderate mortality. For example with $q_x=0.10$, $\mu=-\ln 0.90=0.105361$ per year, whereas the UDD initial force would be only 0.10.
 
 ## Survival over t years under constant force
 
@@ -12,7 +12,7 @@ Under constant force over multiple years, survival from age $x$ for $t$ years is
 
 ## Balducci fractional survival
 
-The Balducci assumption specifies the other endpoint of the year by assuming $q_{x+s}=(1-s)q_x$: the probability of dying before age $x+1$ for a life alive at $x+s$ declines linearly as $s$ increases. Substituting $q_{x+s}=1-p_{x+s}$ gives $p_{x+s}=1-(1-s)q_x=s+(1-s)p_x$. Multiplying the two pieces of survival, ${}_s p_x\,p_{x+s}=p_x$, yields the explicit formula ${}_s p_x=\frac{p_x}{1-(1-s)q_x}=\frac{p_x}{s+(1-s)p_x}$ for $0\le s\le1$. At $s=0$ this equals $p_x/p_x=1$, and at $s=1$ it equals $p_x$. For $q_x=0.10$ and $s=0.5$, Balducci gives $0.90/(0.5+0.45)=0.90/0.95=0.947368$, compared with UDD $0.95$ and constant force $0.948683$.
+The Balducci assumption specifies the other endpoint of the year by assuming $q_{x+s}=(1-s)q_x$: the probability of dying before age $x+1$ for a life alive at $x+s$ declines linearly as $s$ increases. Substituting $q_{x+s}=1-p_{x+s}$ gives $p_{x+s}=1-(1-s)q_x=s+(1-s)p_x$. Multiplying the two pieces of survival, ${}_s p_x\,p_{x+s}=p_x$, yields the explicit formula ${}_s p_x=\frac{p_x}{1-(1-s)q_x}=\frac{p_x}{s+(1-s)p_x}$ for $0\le s\le1$. At $s=0$ this equals $p_x/p_x=1$, and at $s=1$ it equals $p_x$. For $q_x=0.10$ and $s=0.5$, Balducci gives $0.90/(0.5+0.45)=0.90/0.95=0.947368$, compared with UDD 0.95 and constant force 0.948683.
 
 ## Definition and notation
 
@@ -31,11 +31,11 @@ For constant force, the hazard relation $S'(t)/S(t)=-\mu$ integrates to $S(t)=e^
 
 ## Worked example
 
-Let $q_x=0.10$ and consider fractional survival to $s=0.5$. Under constant force, $\mu=-\ln(0.90)=0.105361$ and ${}_{0.5}p_x=0.90^{0.5}=0.948683$. Under Balducci, ${}_{0.5}p_x=0.90/(1-0.5(0.10))=0.90/0.95=0.947368$. Under UDD, ${}_{0.5}p_x=1-0.5(0.10)=0.95$. For a one-year $q_x=0.10$, constant force also gives $\mu=0.105361$ per year, while UDD implies initial force $\mu_x=q_x=0.10$ and end-of-year force $q_x/(1-q_x)=0.111111$. The three assumptions therefore disagree by about $0.0013$ to $0.0026$ in half-year survival at this mortality level.
+Let $q_x=0.10$ and consider fractional survival to $s=0.5$. Under constant force, $\mu=-\ln(0.90)=0.105361$ and ${}_{0.5}p_x=0.90^{0.5}=0.948683$. Under Balducci, ${}_{0.5}p_x=0.90/(1-0.5(0.10))=0.90/0.95=0.947368$. Under UDD, ${}_{0.5}p_x=1-0.5(0.10)=0.95$. For a one-year $q_x=0.10$, constant force also gives $\mu=0.105361$ per year, while UDD implies initial force $\mu_x=q_x=0.10$ and end-of-year force $q_x/(1-q_x)=0.111111$. The three assumptions therefore disagree by about 0.0013 to 0.0026 in half-year survival at this mortality level.
 
 ## Counterexample
 
-If $q_x$ is close to one, Balducci can produce extreme fractional survival. Take $q_x=0.90$ and $s=0.5$: Balducci gives ${}_{0.5}p_x=0.10/(1-0.5(0.90))=0.10/0.55=0.181818$, whereas constant force gives $\sqrt{0.10}=0.316228$ and UDD gives $0.55$. The Balducci formula is still algebraically defined for $q_x<1$, but it implies an extremely low survival to midyear followed by a very high conditional survival in the second half because $q_{x+0.5}=0.5(0.90)=0.45$ is applied to the small survivor group. At $q_x=1$, constant force has $\mu=\infty$ and Balducci has division by zero at $s=0$, so both formulas fail at the boundary.
+If $q_x$ is close to one, Balducci can produce extreme fractional survival. Take $q_x=0.90$ and $s=0.5$: Balducci gives ${}_{0.5}p_x=0.10/(1-0.5(0.90))=0.10/0.55=0.181818$, whereas constant force gives $\sqrt{0.10}=0.316228$ and UDD gives 0.55. The Balducci formula is still algebraically defined for $q_x<1$, but it implies an extremely low survival to midyear followed by a very high conditional survival in the second half because $q_{x+0.5}=0.5(0.90)=0.45$ is applied to the small survivor group. At $q_x=1$, constant force has $\mu=\infty$ and Balducci has division by zero at $s=0$, so both formulas fail at the boundary.
 
 ## Common mistake
 

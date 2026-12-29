@@ -41,11 +41,11 @@ Dimensional check: $(\text{m}^3/\text{kg})/(\text{m}^3/\text{kg}) = 1$, giving $
 
 ## Limiting cases and validity
 
-When $v \to v_L$, the lever rule gives $f_V \to 0$ (all liquid); when $v \to v_V$, $f_V \to 1$ (all vapor). When pressure is fixed externally (condensed-phase diagrams at $P = 1\text{ atm}$), one degree of freedom is spent, yielding the condensed phase rule $F' = C - \Phi + 1$. If additional external fields such as magnetic field $B$ or electric field $E$ affect phase stability, the constant $2$ increases by the number of extra intensive fields.
+When $v \to v_L$, the lever rule gives $f_V \to 0$ (all liquid); when $v \to v_V$, $f_V \to 1$ (all vapor). When pressure is fixed externally (condensed-phase diagrams at $P = 1\text{ atm}$), one degree of freedom is spent, yielding the condensed phase rule $F' = C - \Phi + 1$. If additional external fields such as magnetic field $B$ or electric field $E$ affect phase stability, the constant 2 increases by the number of extra intensive fields.
 
 ### Common mistake
 
-Using the *total* number of chemical species instead of *independent* components when reactions occur gives the wrong variance $F$. For $\text{CaCO}_3(s) \rightleftharpoons \text{CaO}(s) + \text{CO}_2(g)$, there are $3$ species minus $1$ equilibrium reaction so $C = 2$ and $\Phi = 3$, yielding $F = 2 - 3 + 2 = 1$ (a unique $\text{CO}_2$ equilibrium pressure at each $T$).
+Using the *total* number of chemical species instead of *independent* components when reactions occur gives the wrong variance $F$. For $\text{CaCO}_3(s) \rightleftharpoons \text{CaO}(s) + \text{CO}_2(g)$, there are 3 species minus 1 equilibrium reaction so $C = 2$ and $\Phi = 3$, yielding $F = 2 - 3 + 2 = 1$ (a unique $\text{CO}_2$ equilibrium pressure at each $T$).
 
 ## Related concepts
 

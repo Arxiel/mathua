@@ -28,7 +28,7 @@ For $S=100$, $K=100$, $r=5$ percent, $\sigma=20$ percent and $T=1$ year we compu
 $$\Delta_{\text{call}}=N(0.35)=0.6368,\qquad \Delta_{\text{put}}=N(0.35)-1=-0.3632.$$
 The gamma is
 $$\Gamma=\frac{\phi(0.35)}{100\times 0.20\times\sqrt{1}}=0.0188.$$
-Thus a one-dollar rise in the stock increases the call value by about $0.6368$ dollars, and the call delta itself rises by about $0.0188$ for each dollar of stock price increase. At the boundary where $S$ is far above $K$, $N(d_1)\to 1$ and gamma approaches zero; when $S$ is far below $K$, $N(d_1)\to 0$ and gamma also approaches zero. Gamma reaches its maximum near at-the-money and grows as maturity approaches, which is why hedging near expiry is sensitive to small stock moves.
+Thus a one-dollar rise in the stock increases the call value by about 0.6368 dollars, and the call delta itself rises by about 0.0188 for each dollar of stock price increase. At the boundary where $S$ is far above $K$, $N(d_1)\to 1$ and gamma approaches zero; when $S$ is far below $K$, $N(d_1)\to 0$ and gamma also approaches zero. Gamma reaches its maximum near at-the-money and grows as maturity approaches, which is why hedging near expiry is sensitive to small stock moves.
 
 ## Counterexample and common pitfalls
 

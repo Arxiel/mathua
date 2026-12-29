@@ -45,7 +45,7 @@ $$R_{\mu\nu} = \frac{n\Lambda - \kappa T - (n-2)\Lambda}{n - 2}g_{\mu\nu} + \kap
 
 ## Worked example
 
-Consider a $4$-dimensional cosmological perfect fluid ($c = 1$, $8\pi G = 1$, $\Lambda = 0$) with energy density $\rho = 12$ and pressure $p = 2$ (equation of state $p = w\rho$ with $w = 1/6$). Compute the stress-energy trace $T$, the Ricci scalar $R$ and the rest-frame component $R_{00}$ (where $u^\mu = (1, 0, 0, 0)$ and $g_{00} = -1$):
+Consider a 4-dimensional cosmological perfect fluid ($c = 1$, $8\pi G = 1$, $\Lambda = 0$) with energy density $\rho = 12$ and pressure $p = 2$ (equation of state $p = w\rho$ with $w = 1/6$). Compute the stress-energy trace $T$, the Ricci scalar $R$ and the rest-frame component $R_{00}$ (where $u^\mu = (1, 0, 0, 0)$ and $g_{00} = -1$):
 - $T = -\rho + 3p = -12 + 6 = -6$.
 - In $n = 4$ with $\Lambda = 0$ and $\kappa = 1$, $R = -T = +6$.
 - Since $T_{00} = (\rho + p)(-1)^2 + p(-1) = \rho = 12$, the trace-reversed equation gives

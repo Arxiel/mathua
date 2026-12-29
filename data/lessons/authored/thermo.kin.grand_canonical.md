@@ -11,7 +11,7 @@ $$\Xi(T, V, \mu) = \sum_{N=0}^\infty \sum_i e^{-\beta(E_i - \mu N)} = \sum_{N=0}
 
 The **grand potential** (Landau potential) is $\Omega_G = -k_B T \ln \Xi = F - \mu\langle N \rangle = -PV$, with differential $d\Omega_G = -S\,dT - P\,dV - \langle N \rangle\,d\mu$. Hence
 $$\langle N \rangle = -\left(\frac{\partial \Omega_G}{\partial \mu}\right)_{T,V} = k_B T\left(\frac{\partial \ln \Xi}{\partial \mu}\right)_{T,V} = z\left(\frac{\partial \ln \Xi}{\partial z}\right)_{T,V}.$$
-For a single adsorption site holding $0$ or $1$ molecule of energy $\varepsilon$, $\Xi_1 = 1 + e^{-\beta(\varepsilon - \mu)}$ gives the **Langmuir isotherm** $\langle n \rangle = [e^{\beta(\varepsilon - \mu)} + 1]^{-1}$.
+For a single adsorption site holding 0 or 1 molecule of energy $\varepsilon$, $\Xi_1 = 1 + e^{-\beta(\varepsilon - \mu)}$ gives the **Langmuir isotherm** $\langle n \rangle = [e^{\beta(\varepsilon - \mu)} + 1]^{-1}$.
 
 ## Particle number fluctuations and isothermal compressibility
 
@@ -31,7 +31,7 @@ and a second derivative gives $\langle N^2 \rangle - \langle N \rangle^2 = k_B T
 
 ## Worked example
 
-A single binding site on a protein can hold $0$ oxygen molecules ($E = 0$) or $1$ oxygen molecule ($E = \varepsilon$). If $\beta(\varepsilon - \mu) = -\ln 4$, compute $\Xi_1$, the mean site occupancy $\langle n \rangle$ and the variance $\sigma_n^2$.
+A single binding site on a protein can hold 0 oxygen molecules ($E = 0$) or 1 oxygen molecule ($E = \varepsilon$). If $\beta(\varepsilon - \mu) = -\ln 4$, compute $\Xi_1$, the mean site occupancy $\langle n \rangle$ and the variance $\sigma_n^2$.
 
 Here $e^{-\beta(\varepsilon - \mu)} = e^{\ln 4} = 4$, so
 $$\Xi_1 = 1 + 4 = 5, \qquad \langle n \rangle = \frac{4}{1 + 4} = 0.80.$$

@@ -32,7 +32,7 @@ Let $V=\sum_{t=0}^{\infty}\delta^t u$. Multiply by $\delta$ to get $\delta V=\su
 
 ## Worked example
 
-A repeated game pays $50$ per period under cooperation and has discount factor $\delta=3/4$. Cooperation forever is worth $50/(1-3/4)=200$. If a player deviates today for $80$ and then receives $20$ in every later period, the deviation value is $80+\delta\cdot20/(1-\delta)=80+(3/4)(80)=140$. Cooperation is better because $200>140$. The one-period delayed continuation of $50$ is $(3/4)(200)=150$, which shows how patience scales future rewards.
+A repeated game pays 50 per period under cooperation and has discount factor $\delta=3/4$. Cooperation forever is worth $50/(1-3/4)=200$. If a player deviates today for 80 and then receives 20 in every later period, the deviation value is $80+\delta\cdot20/(1-\delta)=80+(3/4)(80)=140$. Cooperation is better because $200>140$. The one-period delayed continuation of 50 is $(3/4)(200)=150$, which shows how patience scales future rewards.
 
 ## Counterexample
 

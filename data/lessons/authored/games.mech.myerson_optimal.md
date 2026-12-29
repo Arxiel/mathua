@@ -12,7 +12,7 @@ For example with $V=100$ and value $v=70$, the virtual valuation is $2(70)-100=4
 
 The optimal auction allocates only when the highest virtual valuation is positive. For uniform values on $[0,V]$ the virtual valuation $2v-V$ is zero at
 $$r^*=\frac{V}{2}.$$
-For example with $V=200$ the optimal reserve is $100$. For a regular distribution, the optimal reserve does not depend on the number of bidders; increasing the number of bidders raises expected revenue through competition but leaves the constant reserve threshold unchanged for uniform values. Any bidder with virtual valuation below zero is excluded to avoid paying information rent.
+For example with $V=200$ the optimal reserve is 100. For a regular distribution, the optimal reserve does not depend on the number of bidders; increasing the number of bidders raises expected revenue through competition but leaves the constant reserve threshold unchanged for uniform values. Any bidder with virtual valuation below zero is excluded to avoid paying information rent.
 
 ## Virtual valuation at values above reserve
 
@@ -34,7 +34,7 @@ For uniform values on $[0,V]$, $F(v)=v/V$ and $f(v)=1/V$, so $(1-F)/f=V-v$ and $
 
 ## Worked example
 
-A seller faces $n$ bidders whose values are uniform on $[0,120]$. The virtual valuation is $2v-120$ and the optimal reserve is $r^*=60$. If a bidder has value $v=75$, its virtual valuation is $2(75)-120=30>0$, so selling to this bidder is profitable in virtual terms; if its value is $v=45$, the virtual valuation is $-30$ and the optimal mechanism would prefer to withhold the object rather than sell below the reserve. With competing bidders the object goes to the highest-value bidder provided that value exceeds $60$.
+A seller faces $n$ bidders whose values are uniform on $[0,120]$. The virtual valuation is $2v-120$ and the optimal reserve is $r^*=60$. If a bidder has value $v=75$, its virtual valuation is $2(75)-120=30>0$, so selling to this bidder is profitable in virtual terms; if its value is $v=45$, the virtual valuation is $-30$ and the optimal mechanism would prefer to withhold the object rather than sell below the reserve. With competing bidders the object goes to the highest-value bidder provided that value exceeds 60.
 
 ## Counterexample
 

@@ -12,11 +12,11 @@ Sending a character $\varphi$ to its kernel defines a bijection between $\Delta(
 
 ### Proof sketch
 
-**Proof sketch:** the kernel of a nonzero homomorphism to the field $\mathbb{C}$ is a maximal ideal. Conversely, if $M$ is a maximal ideal, then $M$ is closed: any proper ideal avoids the open unit ball around $1$ because elements of norm $<1$ are invertible, so its closure is a proper ideal; maximality then forces the closure to equal $M$. The quotient $\mathbb{A}/M$ is then a unital complex Banach algebra that is a field, because maximality makes it have no nonzero proper ideals. By Gelfand-Mazur every unital complex Banach division algebra is isomorphic to $\mathbb{C}$ via $\lambda1\leftrightarrow\lambda$. Composing the quotient map with this isomorphism gives a character with kernel $M$.
+**Proof sketch:** the kernel of a nonzero homomorphism to the field $\mathbb{C}$ is a maximal ideal. Conversely, if $M$ is a maximal ideal, then $M$ is closed: any proper ideal avoids the open unit ball around 1 because elements of norm $<1$ are invertible, so its closure is a proper ideal; maximality then forces the closure to equal $M$. The quotient $\mathbb{A}/M$ is then a unital complex Banach algebra that is a field, because maximality makes it have no nonzero proper ideals. By Gelfand-Mazur every unital complex Banach division algebra is isomorphic to $\mathbb{C}$ via $\lambda1\leftrightarrow\lambda$. Composing the quotient map with this isomorphism gives a character with kernel $M$.
 
 ## Worked example
 
-For $C(X)$ with compact Hausdorff $X$, characters are exactly point evaluations at points $x\in X$; if $X$ has $n=12$ points there are $12$ characters. In particular the evaluation map $x\mapsto\operatorname{ev}_x$ is a bijection when $X$ is compact Hausdorff.
+For $C(X)$ with compact Hausdorff $X$, characters are exactly point evaluations at points $x\in X$; if $X$ has $n=12$ points there are 12 characters. In particular the evaluation map $x\mapsto\operatorname{ev}_x$ is a bijection when $X$ is compact Hausdorff.
 
 ## Spectrum values and character gaps
 

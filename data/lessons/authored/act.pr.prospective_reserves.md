@@ -8,7 +8,7 @@ The prospective net premium reserve at duration $t$ for a whole-life policy is $
 
 ## Prospective reserve for term insurance
 
-For term insurance the prospective reserve uses the remaining term factors: ${}_tV^1=B A^1_{x+t:\overline{n-t}|}-P\ddot a_{x+t:\overline{n-t}|}$. If at duration $t$ the remaining term insurance value is $0.10$ per unit on $B=50{,}000$, the remaining annuity-due is $7$ and the annual premium is $P=500$, then the reserve is $50{,}000(0.10)-500(7)=5{,}000-3{,}500=1{,}500$. Notice that both the mortality factor and the annuity factor are for the remaining term $n-t$, not the original term $n$; using original factors mixes past and future coverage.
+For term insurance the prospective reserve uses the remaining term factors: ${}_tV^1=B A^1_{x+t:\overline{n-t}|}-P\ddot a_{x+t:\overline{n-t}|}$. If at duration $t$ the remaining term insurance value is 0.10 per unit on $B=50{,}000$, the remaining annuity-due is 7 and the annual premium is $P=500$, then the reserve is $50{,}000(0.10)-500(7)=5{,}000-3{,}500=1{,}500$. Notice that both the mortality factor and the annuity factor are for the remaining term $n-t$, not the original term $n$; using original factors mixes past and future coverage.
 
 ## Prospective reserve from issue equivalence
 
@@ -31,11 +31,11 @@ Condition on survival to time $t$. At that date the present value of future bene
 
 ## Worked example
 
-Take a whole-life policy with $B=100{,}000$, issue factors $A_0=0.30$ and $\ddot a_0=12$, so the net premium is $P=100{,}000(0.30)/12=2{,}500$. At duration $t=10$, suppose future factors are $A_{10}=0.35$ and $\ddot a_{10}=9$. The prospective reserve is ${}_{10}V=100{,}000(0.35)-2{,}500(9)=35{,}000-22{,}500=12{,}500$. For a term policy with remaining insurance value $0.10$ per unit, remaining annuity-due $7$, face $50{,}000$ and premium $P=500$, the reserve is $50{,}000(0.10)-500(7)=1{,}500$. As a check, if the future annuity-due were zero the reserve would equal the full future benefit value.
+Take a whole-life policy with $B=100{,}000$, issue factors $A_0=0.30$ and $\ddot a_0=12$, so the net premium is $P=100{,}000(0.30)/12=2{,}500$. At duration $t=10$, suppose future factors are $A_{10}=0.35$ and $\ddot a_{10}=9$. The prospective reserve is ${}_{10}V=100{,}000(0.35)-2{,}500(9)=35{,}000-22{,}500=12{,}500$. For a term policy with remaining insurance value 0.10 per unit, remaining annuity-due 7, face $50{,}000$ and premium $P=500$, the reserve is $50{,}000(0.10)-500(7)=1{,}500$. As a check, if the future annuity-due were zero the reserve would equal the full future benefit value.
 
 ## Counterexample
 
-Using issue-age factors at duration $t$ instead of attained-age factors overstates or understates the reserve. For the whole-life example, using $A_0=0.30$ and $\ddot a_0=12$ at duration $10$ gives $30{,}000-2{,}500(12)=0$, whereas the correct attained-age reserve is $12{,}500$; the issue factors describe a policy just issued, not one already in force. Another failure is to insert a gross premium $G$ into the prospective net premium reserve while also using net benefit values; the resulting reserve mixes incompatible funding assumptions and is neither a net premium reserve nor a gross premium policy value.
+Using issue-age factors at duration $t$ instead of attained-age factors overstates or understates the reserve. For the whole-life example, using $A_0=0.30$ and $\ddot a_0=12$ at duration 10 gives $30{,}000-2{,}500(12)=0$, whereas the correct attained-age reserve is $12{,}500$; the issue factors describe a policy just issued, not one already in force. Another failure is to insert a gross premium $G$ into the prospective net premium reserve while also using net benefit values; the resulting reserve mixes incompatible funding assumptions and is neither a net premium reserve nor a gross premium policy value.
 
 ## Common mistake
 

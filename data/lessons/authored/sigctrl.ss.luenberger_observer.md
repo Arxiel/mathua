@@ -24,7 +24,7 @@ The observer error dynamics follow by linearity: $\dot{e}=(A-LC)e$ with no input
 
 ## Worked example
 
-For the scalar plant $\dot{x}=-3x+bu$ with measurement $y=2x$, placing the observer error pole at $s=-9$ requires $3+2l=9$, so $l=(9-3)/2=3.00$. If the initial estimation error has magnitude $20$ and decay rate $2$ per second, then at $T=2$ s the error magnitude is $20e^{-4}\approx0.37$. For the companion plant with $a_0=2$, $a_1=1$ and desired observer poles at $-3$ and $-5$, $l_1=3+5-1=7$ and $l_2=3\times5-2-7\times1=15-2-7=6$.
+For the scalar plant $\dot{x}=-3x+bu$ with measurement $y=2x$, placing the observer error pole at $s=-9$ requires $3+2l=9$, so $l=(9-3)/2=3.00$. If the initial estimation error has magnitude 20 and decay rate 2 per second, then at $T=2$ s the error magnitude is $20e^{-4}\approx0.37$. For the companion plant with $a_0=2$, $a_1=1$ and desired observer poles at $-3$ and $-5$, $l_1=3+5-1=7$ and $l_2=3\times5-2-7\times1=15-2-7=6$.
 
 ## Counterexample
 

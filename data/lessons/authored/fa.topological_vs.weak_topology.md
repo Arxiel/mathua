@@ -20,15 +20,15 @@ If $\{e_1,\dots,e_n\}$ is a basis and $f_i$ are the coordinate functionals, then
 
 ## Weak versus norm convergence
 
-For $x\in\mathbb{R}^n$ with all $n$ coordinates equal to $a$, the squared $\ell^1$ norm is $(na)^2$ and the squared $\ell^2$ norm is $na^2$, so the ratio is $n$ for every $a\ne0$; with $n=19$ and $a=8$ the ratio is $19$.
+For $x\in\mathbb{R}^n$ with all $n$ coordinates equal to $a$, the squared $\ell^1$ norm is $(na)^2$ and the squared $\ell^2$ norm is $na^2$, so the ratio is $n$ for every $a\ne0$; with $n=19$ and $a=8$ the ratio is 19.
 
 ## Worked example
 
-In the sequence space $\ell^2$, the standard basis $e_n$ converges weakly to $0$ because for fixed $f=(f_k)\in\ell^2$ we have $|\langle e_n,f\rangle|=|f_n|\to0$ since $\sum|f_k|^2<\infty$. For the fixed vector $f=(7,1,-3,5)$ the pairing at $n=2$ is $1$. With two coordinate functionals $f_1(x,y)=ax+by$ and $f_2(x,y)=cx+dy$, the weak seminorm is $\max(|f_1(x)|,|f_2(x)|)$; for $a=-4$, $b=-2$, $c=-4$, $d=2$ and $x=(5,7)$ it equals $\max(|-34|,|-6|)=34$.
+In the sequence space $\ell^2$, the standard basis $e_n$ converges weakly to 0 because for fixed $f=(f_k)\in\ell^2$ we have $|\langle e_n,f\rangle|=|f_n|\to0$ since $\sum|f_k|^2<\infty$. For the fixed vector $f=(7,1,-3,5)$ the pairing at $n=2$ is 1. With two coordinate functionals $f_1(x,y)=ax+by$ and $f_2(x,y)=cx+dy$, the weak seminorm is $\max(|f_1(x)|,|f_2(x)|)$; for $a=-4$, $b=-2$, $c=-4$, $d=2$ and $x=(5,7)$ it equals $\max(|-34|,|-6|)=34$.
 
 ## Counterexample
 
-The sequence $e_n$ in $\ell^2$ satisfies $\langle e_n,f\rangle\to0$ for every $f\in\ell^2$, so it converges weakly to $0$. Its norm is $\|e_n\|_2=1$ for all $n$, so it does not converge in norm. This is the standard counterexample to the claim that weak convergence and norm convergence coincide in infinite dimensions.
+The sequence $e_n$ in $\ell^2$ satisfies $\langle e_n,f\rangle\to0$ for every $f\in\ell^2$, so it converges weakly to 0. Its norm is $\|e_n\|_2=1$ for all $n$, so it does not converge in norm. This is the standard counterexample to the claim that weak convergence and norm convergence coincide in infinite dimensions.
 
 ### Common mistake
 

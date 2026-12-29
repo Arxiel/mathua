@@ -49,7 +49,7 @@ The theory **ZFC** in the language $\{\in\}$ consists of: Extensionality; Pairin
 
 ## Worked example
 
-Build the first few von Neumann ordinals: $0 = \emptyset$, $1 = \{0\} = \{\emptyset\}$, $2 = \{0, 1\} = \{\emptyset, \{\emptyset\}\}$, $3 = \{0, 1, 2\}$. Each ordinal $n$ has exactly $n$ elements, and its power set satisfies $|\mathcal{P}(n)| = 2^n$; for $n = 4$ the power set has $2^4 = 16$ elements. If $a$ has $12$ elements and $b$ has $9$ elements with $|a \cap b| = 4$, then $|a \cup b| = 12 + 9 - 4 = 17$. The Cartesian product $a \times b$ has $12 \cdot 9 = 108$ ordered pairs. For an ordinal stage count, the von Neumann ordinals $0, 1, 2, \dots, n$ are $n + 1$ distinct ordinals and their union $\bigcup (n+1) = n$. These counts illustrate why Pairing, Union and Power Set produce finite sets with the expected sizes without invoking Choice.
+Build the first few von Neumann ordinals: $0 = \emptyset$, $1 = \{0\} = \{\emptyset\}$, $2 = \{0, 1\} = \{\emptyset, \{\emptyset\}\}$, $3 = \{0, 1, 2\}$. Each ordinal $n$ has exactly $n$ elements, and its power set satisfies $|\mathcal{P}(n)| = 2^n$; for $n = 4$ the power set has $2^4 = 16$ elements. If $a$ has 12 elements and $b$ has 9 elements with $|a \cap b| = 4$, then $|a \cup b| = 12 + 9 - 4 = 17$. The Cartesian product $a \times b$ has $12 \cdot 9 = 108$ ordered pairs. For an ordinal stage count, the von Neumann ordinals $0, 1, 2, \dots, n$ are $n + 1$ distinct ordinals and their union $\bigcup (n+1) = n$. These counts illustrate why Pairing, Union and Power Set produce finite sets with the expected sizes without invoking Choice.
 
 ## Counterexample
 

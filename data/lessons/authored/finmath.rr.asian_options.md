@@ -22,18 +22,18 @@ whose mean is $\ln S_0+(r-q-\frac{1}{2}\sigma^2)T(n+1)/(2n)$ and whose variance 
 
 ## Asian arithmetic and geometric average options: worked example and boundary cases
 
-Suppose a stock is observed at four dates at prices $100$, $110$, $90$ and $120$ dollars. The arithmetic average is
+Suppose a stock is observed at four dates at prices 100, 110, 90 and 120 dollars. The arithmetic average is
 $$A=\frac{100+110+90+120}{4}=105.00\text{ dollars},$$
 while the geometric average is
 $$G=(100\times 110\times 90\times 120)^{1/4}=104.40\text{ dollars}.$$
-The arithmetic average exceeds the geometric average as guaranteed by the arithmetic-geometric mean inequality, with a gap of about $0.17$ dollars. For a geometric Asian option with $\sigma=20$ percent, horizon $T=1$ year and $n=4$ equally spaced observations, the standard deviation of the average log price is
+The arithmetic average exceeds the geometric average as guaranteed by the arithmetic-geometric mean inequality, with a gap of about 0.17 dollars. For a geometric Asian option with $\sigma=20$ percent, horizon $T=1$ year and $n=4$ equally spaced observations, the standard deviation of the average log price is
 $$\sigma\sqrt{T}\sqrt{\frac{(4+1)(2\cdot4+1)}{6\cdot4^2}}
 =20(1)\sqrt{\frac{45}{96}}=13.69\text{ percent}.$$
-As the number of observations grows without bound this approaches $20/\sqrt{3}\approx 11.55$ percent, the continuous-average limit; when $n=1$ it returns $20$ percent, the vanilla terminal volatility. If all four observations were equal to $105$ dollars, both averages would equal $105$ dollars and the gap would be zero.
+As the number of observations grows without bound this approaches $20/\sqrt{3}\approx 11.55$ percent, the continuous-average limit; when $n=1$ it returns 20 percent, the vanilla terminal volatility. If all four observations were equal to 105 dollars, both averages would equal 105 dollars and the gap would be zero.
 
 ## Counterexample and common pitfalls
 
-The claim that the arithmetic and geometric averages of the same price path are interchangeable in option pricing is false. For the observations $100$, $110$, $90$ and $120$, the arithmetic average is $105.00$ dollars and the geometric average is $104.40$ dollars; for a strike of $105$ dollars the arithmetic Asian call pays $\max(105-105,0)=0$ while the geometric Asian call also pays zero, but for a strike of $104$ dollars the arithmetic call pays about $1.00$ dollar while the geometric call pays about $0.82$ dollars. More generally, because $A\ge G$ on every path, an arithmetic Asian call payoff is at least the geometric Asian call payoff for the same strike, and they are equal only when all observations are identical. The example uses positive prices and the standard equal-weight averaging convention, so it isolates the strict AM-GM inequality rather than an issue with path construction.
+The claim that the arithmetic and geometric averages of the same price path are interchangeable in option pricing is false. For the observations 100, 110, 90 and 120, the arithmetic average is 105.00 dollars and the geometric average is 104.40 dollars; for a strike of 105 dollars the arithmetic Asian call pays $\max(105-105,0)=0$ while the geometric Asian call also pays zero, but for a strike of 104 dollars the arithmetic call pays about 1.00 dollar while the geometric call pays about 0.82 dollars. More generally, because $A\ge G$ on every path, an arithmetic Asian call payoff is at least the geometric Asian call payoff for the same strike, and they are equal only when all observations are identical. The example uses positive prices and the standard equal-weight averaging convention, so it isolates the strict AM-GM inequality rather than an issue with path construction.
 
 ### Common mistake
 

@@ -4,7 +4,7 @@ A material body deforms so that nearby points move relative to one another. The 
 
 ## Material line stretch under a deformation gradient
 
-An infinitesimal material line $d\mathbf{X}$ becomes $d\mathbf{x} = \mathbf{F}\,d\mathbf{X}$. For a unit initial direction $\mathbf{n}$, the stretch is $\lambda = |\mathbf{F}\mathbf{n}|$. With $\mathbf{F} = [[2, 0.5], [0, 1.5]]$ and a direction at $30^\circ$ to the x axis, $\mathbf{F}\mathbf{n}$ has components $2\cos 30^\circ + 0.5\sin 30^\circ$ and $1.5\sin 30^\circ$, giving a stretch of $2.119$. Stretch is a ratio of lengths and is dimensionless and positive.
+An infinitesimal material line $d\mathbf{X}$ becomes $d\mathbf{x} = \mathbf{F}\,d\mathbf{X}$. For a unit initial direction $\mathbf{n}$, the stretch is $\lambda = |\mathbf{F}\mathbf{n}|$. With $\mathbf{F} = [[2, 0.5], [0, 1.5]]$ and a direction at $30^\circ$ to the x axis, $\mathbf{F}\mathbf{n}$ has components $2\cos 30^\circ + 0.5\sin 30^\circ$ and $1.5\sin 30^\circ$, giving a stretch of 2.119. Stretch is a ratio of lengths and is dimensionless and positive.
 
 ## Jacobian determinant and volume ratio
 

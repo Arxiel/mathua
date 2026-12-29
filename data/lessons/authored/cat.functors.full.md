@@ -12,7 +12,7 @@ In a thin category every hom-set has at most one morphism, so a functor between 
 
 ## Fully faithful functors between chains
 
-A functor between thin categories is fully faithful exactly when it is order-reflecting: $F(x)\le F(y)$ implies $x\le y$. In chains this forces the map to be strictly increasing, hence injective on objects. A strictly increasing map from an $m$-element chain into an $n$-element chain is determined by choosing $m$ of the $n$ target elements, so the number is $\binom{n}{m}$ when $n\ge m$ and $0$ otherwise.
+A functor between thin categories is fully faithful exactly when it is order-reflecting: $F(x)\le F(y)$ implies $x\le y$. In chains this forces the map to be strictly increasing, hence injective on objects. A strictly increasing map from an $m$-element chain into an $n$-element chain is determined by choosing $m$ of the $n$ target elements, so the number is $\binom{n}{m}$ when $n\ge m$ and 0 otherwise.
 
 ## Fullness on discrete categories
 
@@ -26,11 +26,11 @@ If the source category is discrete, every hom-set between distinct objects is em
 
 ## Worked example
 
-A monotone surjection from a $5$-element chain onto a $3$-element chain is determined by choosing two cut points among the $4$ gaps, giving $\binom{4}{2}=6$. A fully faithful functor from a $3$-element chain to a $5$-element chain is determined by choosing $3$ of the $5$ elements in increasing order, giving $\binom{5}{3}=10$. A functor from a discrete category on $4$ objects to a discrete category on $3$ objects has $3^4=81$ choices and all are full.
+A monotone surjection from a 5-element chain onto a 3-element chain is determined by choosing two cut points among the 4 gaps, giving $\binom{4}{2}=6$. A fully faithful functor from a 3-element chain to a 5-element chain is determined by choosing 3 of the 5 elements in increasing order, giving $\binom{5}{3}=10$. A functor from a discrete category on 4 objects to a discrete category on 3 objects has $3^4=81$ choices and all are full.
 
 ## Counterexample and common mistake
 
-A full functor need not be faithful and need not be injective on objects. The functor from the one-object category of the cyclic group of order $2$ to the one-object trivial group sends both group elements to the identity; it is full because the target endomorphism set is a singleton and it hits it, but it is not faithful since the two source elements collapse. This shows fullness alone is weak.
+A full functor need not be faithful and need not be injective on objects. The functor from the one-object category of the cyclic group of order 2 to the one-object trivial group sends both group elements to the identity; it is full because the target endomorphism set is a singleton and it hits it, but it is not faithful since the two source elements collapse. This shows fullness alone is weak.
 
 ### Common mistake
 

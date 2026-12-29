@@ -26,7 +26,7 @@ The inequality $g\ge0$ follows because $H^0(C,\Omega^1_C)$ is a vector space, an
 
 **Worked example.** A smooth plane quartic $C=V_h(F)\subset\mathbb{P}^2_k$ of degree $d=4$ has genus
 $$g=\frac{(4-1)(4-2)}{2}=\frac{3\cdot2}{2}=3.$$
-Its canonical divisor has degree $2g-2=4$, which matches the adjunction value $d(d-3)=4\cdot1=4$. On the other hand, the projective line $\mathbb{P}^1$ has genus $0$ and canonical degree $-2$. A smooth double cover of $\mathbb{P}^1$ branched at $6$ points has, by Riemann-Hurwitz, $2g-2=2(-2)+6=2$, so $g=2$.
+Its canonical divisor has degree $2g-2=4$, which matches the adjunction value $d(d-3)=4\cdot1=4$. On the other hand, the projective line $\mathbb{P}^1$ has genus 0 and canonical degree $-2$. A smooth double cover of $\mathbb{P}^1$ branched at 6 points has, by Riemann-Hurwitz, $2g-2=2(-2)+6=2$, so $g=2$.
 
 **Counterexample.** The plane cubic $V_h(y^2z-x^2(x+z))$ is irreducible with a node at $[0:0:1]$. Its arithmetic genus from the degree formula is $(3-1)(3-2)/2=1$, but its normalization is $\mathbb{P}^1$ of genus zero. The drop equals the delta invariant $\delta=1$ of the node. Thus the plane degree formula does not compute the geometric genus of a singular curve without subtracting delta.
 

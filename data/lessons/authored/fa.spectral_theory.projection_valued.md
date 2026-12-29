@@ -20,7 +20,7 @@ Since $\Omega$ is the disjoint union of $B$ and $\Omega\setminus B$, the PVM ide
 
 ## Worked example
 
-In a finite-dimensional space $\mathbb{C}^n$, if $\operatorname{rank}E(B)=r$ then $\operatorname{rank}E(\Omega\setminus B)=n-r$; with $n=26$ and $r=25$ the complement has rank $1$. The ranges of $E(B)$ and $E(\Omega\setminus B)$ are orthogonal and span $H$. For a self-adjoint operator $A$ with spectral measure $E$, the projection $E(B)$ is the projection onto the spectral subspace associated with the Borel set $B$, and $A$ commutes with every $E(B)$. If $E$ is a PVM and $f$ is a bounded Borel function, the integral $\int f\,dE$ is defined by approximating $f$ with simple functions and taking strong limits; this recovers the Borel functional calculus.
+In a finite-dimensional space $\mathbb{C}^n$, if $\operatorname{rank}E(B)=r$ then $\operatorname{rank}E(\Omega\setminus B)=n-r$; with $n=26$ and $r=25$ the complement has rank 1. The ranges of $E(B)$ and $E(\Omega\setminus B)$ are orthogonal and span $H$. For a self-adjoint operator $A$ with spectral measure $E$, the projection $E(B)$ is the projection onto the spectral subspace associated with the Borel set $B$, and $A$ commutes with every $E(B)$. If $E$ is a PVM and $f$ is a bounded Borel function, the integral $\int f\,dE$ is defined by approximating $f$ with simple functions and taking strong limits; this recovers the Borel functional calculus.
 
 ## Inclusion-exclusion for ranks and intersections
 
@@ -28,7 +28,7 @@ For two Borel sets $B$ and $C$ the identity $E(B\cup C)=E(B)+E(C)-E(B\cap C)$ im
 
 ## Counterexample
 
-Let $P_1$ and $P_2$ be the same orthogonal projection onto the $x$-axis in $\mathbb{R}^2$, and assign $P_1$ to a Borel set $B_1$ and $P_2$ to a disjoint Borel set $B_2$. This assignment is not a projection-valued measure: disjoint sets must receive orthogonal projections, but $P_1P_2=P_1\ne0$, and additivity would require a rank-$2$ projection $P_1+P_2$ to satisfy $(P_1+P_2)^2=P_1+P_2$, which fails. The choice of projections on disjoint sets is therefore constrained by orthogonality and additivity, not arbitrary.
+Let $P_1$ and $P_2$ be the same orthogonal projection onto the $x$-axis in $\mathbb{R}^2$, and assign $P_1$ to a Borel set $B_1$ and $P_2$ to a disjoint Borel set $B_2$. This assignment is not a projection-valued measure: disjoint sets must receive orthogonal projections, but $P_1P_2=P_1\ne0$, and additivity would require a rank-2 projection $P_1+P_2$ to satisfy $(P_1+P_2)^2=P_1+P_2$, which fails. The choice of projections on disjoint sets is therefore constrained by orthogonality and additivity, not arbitrary.
 
 ### Common mistake
 

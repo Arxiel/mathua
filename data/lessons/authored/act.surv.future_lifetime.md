@@ -31,7 +31,7 @@ By the definition of conditional probability, $\Pr(T_x>t)=\Pr(T_0>x+t\mid T_0>x)
 
 ## Worked example
 
-Take the De Moivre law with limiting age $\omega=100$ and a life aged $x=40$, so $S(y)=1-y/100$. The conditional survival probability for $25$ years is ${}_{25}p_{40}=S(65)/S(40)=0.35/0.60=0.583333$. The probability of surviving $10$ years and dying in the following $15$ years is ${}_{10|15}q_{40}={}_{10}p_{40}-{}_{25}p_{40}=S(50)/S(40)-S(65)/S(40)=(0.50-0.35)/0.60=0.25$. The complete expectation is $e_{40}=(100-40)/2=30$ years. As a check, the deferred probability plus $\Pr(T_{40}\le10)$ plus survival beyond $25$ years is $0.25+0.166667+0.583333=1$.
+Take the De Moivre law with limiting age $\omega=100$ and a life aged $x=40$, so $S(y)=1-y/100$. The conditional survival probability for 25 years is ${}_{25}p_{40}=S(65)/S(40)=0.35/0.60=0.583333$. The probability of surviving 10 years and dying in the following 15 years is ${}_{10|15}q_{40}={}_{10}p_{40}-{}_{25}p_{40}=S(50)/S(40)-S(65)/S(40)=(0.50-0.35)/0.60=0.25$. The complete expectation is $e_{40}=(100-40)/2=30$ years. As a check, the deferred probability plus $\Pr(T_{40}\le10)$ plus survival beyond 25 years is $0.25+0.166667+0.583333=1$.
 
 ## Counterexample
 
@@ -39,7 +39,7 @@ Consider a survival function that jumps downward or is not right-continuous, suc
 
 ## Common mistake
 
-A common error is to write ${}_t q_x=1-S(x+t)$ instead of $1-S(x+t)/S(x)$, forgetting to condition on survival to age $x$. With $S(40)=0.60$ and $S(65)=0.35$, the incorrect expression gives $0.65$ whereas the correct conditional probability is $0.583333$. Another frequent mistake is to treat $T_x$ as memoryless in $x$ without checking whether the survival law actually has constant force; a decreasing force such as Gompertz mortality makes surviving from age $40$ to $50$ quite different from surviving from age $80$ to $90$.
+A common error is to write ${}_t q_x=1-S(x+t)$ instead of $1-S(x+t)/S(x)$, forgetting to condition on survival to age $x$. With $S(40)=0.60$ and $S(65)=0.35$, the incorrect expression gives 0.65 whereas the correct conditional probability is 0.583333. Another frequent mistake is to treat $T_x$ as memoryless in $x$ without checking whether the survival law actually has constant force; a decreasing force such as Gompertz mortality makes surviving from age 40 to 50 quite different from surviving from age 80 to 90.
 
 ## Related concepts
 

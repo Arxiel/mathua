@@ -11,7 +11,7 @@ $$I_1\dot{\omega}_1 - (I_2 - I_3)\omega_2\omega_3 = \tau_1, \qquad I_2\dot{\omeg
 
 For a torque-free ($\boldsymbol{\tau} = \mathbf{0}$) symmetric top with $I_1 = I_2 \neq I_3$, the third Euler equation gives $I_3\dot{\omega}_3 = 0$, so $\omega_3$ is constant. The remaining two equations reduce to a harmonic oscillator for $(\omega_1, \omega_2)$: $\boldsymbol{\omega}$ precesses smoothly around the symmetry axis $\hat{\mathbf{e}}_3$ at the body-frame precession frequency
 $$\Omega_p = \frac{I_3 - I_1}{I_1}\omega_3 \quad (\text{rad/s}).$$
-Earth's slight equatorial bulge gives $(I_3 - I_1)/I_1 \approx 1/305$, predicting a rigid-Earth free precession period of roughly $305$ days (extended to $\sim 433$ days—the Chandler wobble—by mantle elasticity and oceans).
+Earth's slight equatorial bulge gives $(I_3 - I_1)/I_1 \approx 1/305$, predicting a rigid-Earth free precession period of roughly 305 days (extended to $\sim 433$ days—the Chandler wobble—by mantle elasticity and oceans).
 
 ## Intermediate-axis instability (tennis-racket theorem)
 

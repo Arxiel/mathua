@@ -26,7 +26,7 @@ A functor from a chain with $m\ge2$ objects to a discrete category on $n$ object
 
 ## Worked example
 
-A functor from the discrete category on $3$ objects to the discrete category on $5$ objects has $5^3=125$ choices and all are faithful. The number of faithful functors from a $3$-element chain to a $5$-element chain is $\binom{3+5-1}{3}=\binom{7}{3}=35$. The number of functors from a chain of $4$ objects to a discrete category on $6$ objects is $6$, namely the constant functors and all $6$ are faithful.
+A functor from the discrete category on 3 objects to the discrete category on 5 objects has $5^3=125$ choices and all are faithful. The number of faithful functors from a 3-element chain to a 5-element chain is $\binom{3+5-1}{3}=\binom{7}{3}=35$. The number of functors from a chain of 4 objects to a discrete category on 6 objects is 6, namely the constant functors and all 6 are faithful.
 
 ## Counterexample and common mistake
 

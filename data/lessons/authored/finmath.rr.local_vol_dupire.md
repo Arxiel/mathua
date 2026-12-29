@@ -28,7 +28,7 @@ Suppose a zero-rate, zero-dividend call surface has strike $K=100$ dollars, time
 $$\sigma_{\text{loc}}^2=\frac{2(2)}{100^2(0.02)}=0.02,$$
 so local volatility is $\sigma_{\text{loc}}=\sqrt{0.02}=14.14$ percent. If the total implied variance smile is parameterized as $w(k)=a+0.50k^2$, then at log-moneyness $k=0.20$ the slope is
 $$\frac{dw}{dk}=2(0.50)(0.20)=0.20.$$
-For the density relation, if $r=5$ percent, $T=1$ and the second strike derivative is $0.01$ per dollar, Breeden-Litzenberger gives
+For the density relation, if $r=5$ percent, $T=1$ and the second strike derivative is 0.01 per dollar, Breeden-Litzenberger gives
 $$\rho_1(K)=e^{0.05}(0.01)=0.01,$$
 a positive risk-neutral density. At the boundary of a flat implied-volatility surface with constant $\sigma$, Dupire returns $\sigma_{\text{loc}}=\sigma$; as strike convexity tends to zero the local variance formula becomes singular because the implied density vanishes, so the surface must be handled with care in the wings.
 

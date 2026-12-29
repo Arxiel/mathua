@@ -19,13 +19,13 @@ $$X_{\mathrm{sing}}=V(I(X)+J_X)=\{P\in X:\operatorname{rank}J(P)<r\}.$$
 
 ## Worked example and failure modes
 
-**Worked example.** For the cusp $C=V(y^2-x^3)\subset\mathbb{A}^2_k$ over an algebraically closed field of characteristic not equal to $2$ or $3$, the Jacobian matrix is the row $(-3x^2,2y)$. The $1\times1$ minors generate the ideal $(x^2,y)$. Intersecting with $C$ gives
+**Worked example.** For the cusp $C=V(y^2-x^3)\subset\mathbb{A}^2_k$ over an algebraically closed field of characteristic not equal to 2 or 3, the Jacobian matrix is the row $(-3x^2,2y)$. The $1\times1$ minors generate the ideal $(x^2,y)$. Intersecting with $C$ gives
 $$V(y^2-x^3,x^2,y)=\{(0,0)\},$$
 because $x=0$ and $y=0$ are forced. Thus $C_{\mathrm{sing}}=\{(0,0)\}$ and $C_{\mathrm{sm}}=C\setminus\{(0,0)\}$ is dense open in the curve. Notice that the Jacobian ideal alone defines a thickening $V(x^2,y)$ of the origin, so one intersects it with $C$ to obtain the reduced singular locus.
 
 **Counterexample.** The singular locus need not be finite. For the surface $S=V(x^2-y^2z)\subset\mathbb{A}^3_k$, the gradient is $(2x,-2yz,-y^2)$. Setting all three partial derivatives to zero together with the equation gives the entire line $\{x=0,\ y=0\}\subset S$, because $x=0$ and $y=0$ force every derivative to vanish while $z$ is arbitrary. Thus a reduced irreducible surface can have a one-dimensional singular locus.
 
-**Common mistake.** Students often compute singular points from the gradient of a non-squarefree polynomial without replacing the equation by its squarefree part. For $g=x^2$ in $\mathbb{A}^1_k$, the gradient $2x$ vanishes only at $0$, while the reduced variety $V(x)$ is smooth everywhere. Similarly the Jacobian test assumes one has chosen equations generating the radical ideal of the reduced variety, not an arbitrary nonreduced presentation.
+**Common mistake.** Students often compute singular points from the gradient of a non-squarefree polynomial without replacing the equation by its squarefree part. For $g=x^2$ in $\mathbb{A}^1_k$, the gradient $2x$ vanishes only at 0, while the reduced variety $V(x)$ is smooth everywhere. Similarly the Jacobian test assumes one has chosen equations generating the radical ideal of the reduced variety, not an arbitrary nonreduced presentation.
 
 ## Related concepts
 

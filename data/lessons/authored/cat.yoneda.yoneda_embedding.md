@@ -26,7 +26,7 @@ Representable presheaves $y(A)$ and $y(B)$ are naturally isomorphic exactly when
 
 ## Worked example
 
-Let a finite category have $6$ objects in isomorphism classes of size $2$ each, so it has $3$ representable presheaves up to isomorphism. If the category has $4$ objects, $2$ endomorphisms at each object and $3$ morphisms from each other object into a fixed object $A$, the category of elements of $y(A)$ has $2+3\cdot3=11$ objects. In the presheaf category on finite sets, the number of natural transformations $y(A)\Rightarrow y(B)$ is $5^3=125$ when $|A|=3$ and $|B|=5$.
+Let a finite category have 6 objects in isomorphism classes of size 2 each, so it has 3 representable presheaves up to isomorphism. If the category has 4 objects, 2 endomorphisms at each object and 3 morphisms from each other object into a fixed object $A$, the category of elements of $y(A)$ has $2+3\cdot3=11$ objects. In the presheaf category on finite sets, the number of natural transformations $y(A)\Rightarrow y(B)$ is $5^3=125$ when $|A|=3$ and $|B|=5$.
 
 ## Counterexample and common mistake
 

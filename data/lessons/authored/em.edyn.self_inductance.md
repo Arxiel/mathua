@@ -10,7 +10,7 @@ Notice $L$ scales quadratically with the number of turns $N^2$ and depends purel
 
 ## Stored magnetic energy in an inductor and RL time constant
 
-Ramping current through an inductor $L$ from $0$ to $I$ stores total magnetic energy
+Ramping current through an inductor $L$ from 0 to $I$ stores total magnetic energy
 $$U_B = \frac{1}{2} L I^2.$$
 When an inductor $L$ is wired in series with resistance $R$ and a DC supply $\mathcal{E}$, current approaches steady state $\mathcal{E}/R$ exponentially with inductive **RL time constant**
 $$\tau_L = \frac{L}{R}, \qquad I(t) = \frac{\mathcal{E}}{R}\bigl(1 - e^{-t/\tau_L}\bigr).$$

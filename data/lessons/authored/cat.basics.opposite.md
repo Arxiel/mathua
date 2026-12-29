@@ -26,7 +26,7 @@ Composable pairs in the opposite category correspond bijectively to composable p
 
 ## Worked example
 
-In $\mathbf{Set}^{\mathrm{op}}$ take an object $A$ with $4$ elements and an object $B$ with $2$ elements. An epimorphism from $A$ to $B$ in $\mathbf{Set}^{\mathrm{op}}$ is an injection from the $2$-element set $B$ into the $4$-element set $A$. The number is $4\cdot 3=12$. In the opposite of a finite category with $5$ objects and $2$ morphisms in each hom-set between distinct objects, a composable pair on three distinct objects can be chosen in $5\cdot 4\cdot 3\cdot 2\cdot 2=240$ ways.
+In $\mathbf{Set}^{\mathrm{op}}$ take an object $A$ with 4 elements and an object $B$ with 2 elements. An epimorphism from $A$ to $B$ in $\mathbf{Set}^{\mathrm{op}}$ is an injection from the 2-element set $B$ into the 4-element set $A$. The number is $4\cdot 3=12$. In the opposite of a finite category with 5 objects and 2 morphisms in each hom-set between distinct objects, a composable pair on three distinct objects can be chosen in $5\cdot 4\cdot 3\cdot 2\cdot 2=240$ ways.
 
 ## Counterexample and common mistake
 

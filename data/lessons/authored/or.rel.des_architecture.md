@@ -26,7 +26,7 @@ Worked example. A deterministic arrival stream generates an arrival every $d = 5
 $$\left\lfloor \frac{60}{5} \right\rfloor = 12,$$
 occurring at times $5, 10, \dots, 60$.
 
-If two independent Poisson streams have rates $r_1 = 7$ and $r_2 = 4$ events per hour over $H = 6$ hours, the merged stream has rate $11$ per hour, so expected total events are
+If two independent Poisson streams have rates $r_1 = 7$ and $r_2 = 4$ events per hour over $H = 6$ hours, the merged stream has rate 11 per hour, so expected total events are
 $$(7 + 4) \times 6 = 66 \text{ events}.$$
 
 For a single-server FCFS queue, customer 1 arrives at $a_1 = 2$, customer 2 arrives at $a_2 = 5$ and each service takes $s = 4$ time units. Customer 1 finishes at $2 + 4 = 6$. Customer 2 starts at $\max(5, 6) = 6$ and completes at
@@ -34,7 +34,7 @@ $$6 + 4 = 10.$$
 
 ## Counterexample
 
-Fixed-time-step simulation with increment $\Delta t$ can miss or misorder events that occur within a step. If two arrivals occur at times $1.2$ and $1.7$ and a step advances from time $0$ to time $2$, a naive time-step model records both at time $2$, distorting queue admission order and waiting times. Event-driven simulation schedules both exactly and processes them in causal order. Even next-event simulation can fail if event ties are mishandled; for example processing a departure before an arrival at the same timestamp in a capacity-limited system can change blocking counts unless the tie rule matches the intended model.
+Fixed-time-step simulation with increment $\Delta t$ can miss or misorder events that occur within a step. If two arrivals occur at times 1.2 and 1.7 and a step advances from time 0 to time 2, a naive time-step model records both at time 2, distorting queue admission order and waiting times. Event-driven simulation schedules both exactly and processes them in causal order. Even next-event simulation can fail if event ties are mishandled; for example processing a departure before an arrival at the same timestamp in a capacity-limited system can change blocking counts unless the tie rule matches the intended model.
 
 A second counterexample is applying the deterministic floor arrival formula to random arrivals. In a Poisson process with rate $\lambda$, number of arrivals by time $T$ is random with mean $\lambda T$ and variance $\lambda T$, not deterministic $\lfloor T/d \rfloor$. Using floor spacing would remove arrival variability and understate queueing delays.
 

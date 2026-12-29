@@ -35,11 +35,11 @@ Suppose a whole-life annuity-due on a life aged $x$ has value $\ddot a_x=12$ and
 
 ## Counterexample
 
-Using $A_x=1-i\ddot a_x$ instead of $1-d\ddot a_x$ is a classic error. With $i=0.06$ instead of $d=0.056604$ and $\ddot a_x=12$, the wrong calculation gives $A_x=0.28$ rather than $0.320755$, a material understatement of the insurance value. Another failure is mixing conventions: applying the continuous identity with $i$ in place of $\delta$ gives $1-0.06(12)=0.28$ again. Finally, the identity does not hold for term insurance unless the annuity is also truncated to the term and the benefit is appropriately adjusted, because $1-v^{K+1}\mathbf{1}_{K<n}$ includes the pure endowment component for survivors beyond $n$.
+Using $A_x=1-i\ddot a_x$ instead of $1-d\ddot a_x$ is a classic error. With $i=0.06$ instead of $d=0.056604$ and $\ddot a_x=12$, the wrong calculation gives $A_x=0.28$ rather than 0.320755, a material understatement of the insurance value. Another failure is mixing conventions: applying the continuous identity with $i$ in place of $\delta$ gives $1-0.06(12)=0.28$ again. Finally, the identity does not hold for term insurance unless the annuity is also truncated to the term and the benefit is appropriately adjusted, because $1-v^{K+1}\mathbf{1}_{K<n}$ includes the pure endowment component for survivors beyond $n$.
 
 ## Common mistake
 
-Students frequently substitute the nominal interest rate $i$ for the discount rate $d=i/(1+i)$ or for the force $\delta=\ln(1+i)$. At $i=0.06$ the three values are $0.06$, $0.056604$ and $0.058269$, and using the wrong one changes the implied insurance value by several percent. Another common slip is to treat $A_x$ and $\ddot a_x$ as applicable to any term length; for temporary contracts the correct relation involves $\ddot a_{x:\overline{n}|}$ and both term insurance and pure endowment, not the whole-life identity alone.
+Students frequently substitute the nominal interest rate $i$ for the discount rate $d=i/(1+i)$ or for the force $\delta=\ln(1+i)$. At $i=0.06$ the three values are 0.06, 0.056604 and 0.058269, and using the wrong one changes the implied insurance value by several percent. Another common slip is to treat $A_x$ and $\ddot a_x$ as applicable to any term length; for temporary contracts the correct relation involves $\ddot a_{x:\overline{n}|}$ and both term insurance and pure endowment, not the whole-life identity alone.
 
 ## Related concepts
 

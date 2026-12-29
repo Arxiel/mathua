@@ -33,7 +33,7 @@ Furthermore, by the Maxwell relation $(\partial V/\partial T)_P = -(\partial S/\
 
 At cryogenic temperatures below $10\text{ K}$, a dielectric crystal has molar heat capacity $C_V(T) = a T^3$ with $a = 2.40 \times 10^{-4}\text{ J/(mol}\cdot\text{K}^4)$. Find the molar entropy at $T = 5.0\text{ K}$. Also calculate the molar residual entropy of a crystal with $g = 2$ frozen orientations per molecule ($R = 8.314\text{ J/(mol}\cdot\text{K)}$).
 
-Integrating $C_V(T)/T$ from $0$ to $5.0\text{ K}$:
+Integrating $C_V(T)/T$ from 0 to $5.0\text{ K}$:
 $$S(5.0\text{ K}) = \frac{1}{3}a T^3 = \frac{1}{3}(2.40 \times 10^{-4})(5.0)^3 = (8.0 \times 10^{-5})(125) = 0.0100\text{ J/(mol}\cdot\text{K)}.$$
 Dimensional check: $[\text{J/(mol}\cdot\text{K}^4)]\cdot\text{K}^3 = \text{J/(mol}\cdot\text{K)}$. For a two-fold frozen orientational degeneracy,
 $$S_0 = R \ln 2 = 8.314 \times 0.69315 = 5.76\text{ J/(mol}\cdot\text{K)}.$$

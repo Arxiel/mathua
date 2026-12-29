@@ -26,7 +26,7 @@ Take a bandlimited channel with bandwidth $B=1000$ Hz and signal-to-noise ratio 
 $$C=1000\log_2(1+15)=1000\cdot 4=4000\text{ bits per second}.$$
 The spectral efficiency is $C/B=4$ bits per second per hertz. If the requirement is $R=8000$ bits per second at SNR $S/N=3$, then $\log_2(1+3)=2$ and the required bandwidth is
 $$B=\frac{8000}{2}=4000\text{ Hz}.$$
-Doubling bandwidth from $1000$ Hz to $2000$ Hz at fixed signal power and constant noise spectral density changes the ratio $S/N$ because $N=N_0B$ doubles, so capacity does not simply double.
+Doubling bandwidth from 1000 Hz to 2000 Hz at fixed signal power and constant noise spectral density changes the ratio $S/N$ because $N=N_0B$ doubles, so capacity does not simply double.
 
 ## Counterexample
 

@@ -18,7 +18,7 @@ Backward induction starts at step $n$ where the option value equals its payoff $
 
 ## Multi-step binomial trees and backward induction: worked example and boundary cases
 
-Take $S_0=100$, $u=1.2$, $d=0.9$, $r=5$ percent, $K=100$ and two steps with per-step discount $1.05$. The risk-neutral probability remains $q=(1.05-0.9)/(1.2-0.9)=0.5$. Terminal stock prices are $S_0u^2=144$, $S_0ud=108$ and $S_0d^2=81$, giving call payoffs $44.00$, $8.00$ and $0$ dollars. Backward induction at the up node gives $24.76$ dollars and at the down node gives $3.81$ dollars, so the root value is
+Take $S_0=100$, $u=1.2$, $d=0.9$, $r=5$ percent, $K=100$ and two steps with per-step discount 1.05. The risk-neutral probability remains $q=(1.05-0.9)/(1.2-0.9)=0.5$. Terminal stock prices are $S_0u^2=144$, $S_0ud=108$ and $S_0d^2=81$, giving call payoffs 44.00, 8.00 and 0 dollars. Backward induction at the up node gives 24.76 dollars and at the down node gives 3.81 dollars, so the root value is
 $$C_0=\frac{0.524.76+0.53.81}{1.05}=13.61\text{ dollars}.$$
 The direct binomial formula gives the same result: $(0.25\times 44+0.5\times 8+0.25\times 0)/1.05^2=13.61$. At the boundary $n=1$ the sum collapses to the one-step formula, and when the option is far out of the money all terminal payoffs are zero and the tree returns zero.
 
@@ -28,7 +28,7 @@ Choosing parameters that violate the no-arbitrage bounds breaks the interpretati
 
 ### Common mistake
 
-A common mistake is to discount every terminal payoff by $(1+r)^n$ without multiplying by the binomial probability weights, or to use the same probability for up and down moves when $q$ is not $0.5$. Another error is to forget that the CRR tree recombines, which drastically reduces computation and produces the binomial sum, or to change volatility across steps without recalibrating $u$ and $d$ and $q$ consistently. For American options, backward induction must also compare continuation value with immediate exercise at every node, not only at the root.
+A common mistake is to discount every terminal payoff by $(1+r)^n$ without multiplying by the binomial probability weights, or to use the same probability for up and down moves when $q$ is not 0.5. Another error is to forget that the CRR tree recombines, which drastically reduces computation and produces the binomial sum, or to change volatility across steps without recalibrating $u$ and $d$ and $q$ consistently. For American options, backward induction must also compare continuation value with immediate exercise at every node, not only at the root.
 
 ## Related concepts
 

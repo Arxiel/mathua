@@ -18,7 +18,7 @@ Thus $c_1=\sum_i x_i$, $c_2=\sum_{i<j}x_ix_j$ and the top class $c_r=x_1\cdots x
 
 ## Worked example
 
-Let a rank-three complex vector bundle have Chern roots $2,3,5$. Then
+Let a rank-three complex vector bundle have Chern roots 2,3,5. Then
 $$c_1=2+3+5=10,$$
 $$c_2=2\cdot3+2\cdot5+3\cdot5=6+10+15=31,$$
 and
@@ -27,7 +27,7 @@ Thus the total class is the product $(1+x_1)(1+x_2)(1+x_3)$ with coefficients $1
 
 ## Counterexample
 
-For a complex line bundle $L$, $c_1(L^*)=-c_1(L)$, so the first Chern class is not invariant under duality. For example on $S^2$ the tautological line bundle $O(1)$ has $c_1$ evaluating to $1$ while its dual $O(-1)$ evaluates to $-1$. Also, for a real bundle there are no Chern classes in $H^{2i}(M;\mathbb Z)$ until one complexifies the bundle or uses Pontryagin and Stiefel-Whitney classes.
+For a complex line bundle $L$, $c_1(L^*)=-c_1(L)$, so the first Chern class is not invariant under duality. For example on $S^2$ the tautological line bundle $O(1)$ has $c_1$ evaluating to 1 while its dual $O(-1)$ evaluates to $-1$. Also, for a real bundle there are no Chern classes in $H^{2i}(M;\mathbb Z)$ until one complexifies the bundle or uses Pontryagin and Stiefel-Whitney classes.
 
 ## Common misconceptions
 

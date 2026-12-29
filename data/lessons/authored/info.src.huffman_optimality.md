@@ -24,11 +24,11 @@ Among all binary prefix codes for probabilities $p_1,\dots,p_M$, Huffman coding 
 
 Take probabilities $(0.4,0.2,0.2,0.2)$. Merge the two smallest weights $0.2+0.2=0.4$, then merge $0.2+0.4=0.6$, then merge $0.4+0.6=1$. The sum of merge weights is $0.4+0.6+1=2$, which is the weighted path length, so $L_H=2$ bits. The entropy is
 $$H=-0.4\log_2 0.4-3(0.2\log_2 0.2)=0.528771+1.393157=1.921928\text{ bits}.$$
-Hence the redundancy is $L_H-H=0.078072$ bits, which lies between zero and one. One resulting code has lengths $1$ for the first symbol and $2,3,3$ for the others, giving $0.4\cdot 1+0.2\cdot 2+0.2\cdot 3+0.2\cdot 3=2$ bits.
+Hence the redundancy is $L_H-H=0.078072$ bits, which lies between zero and one. One resulting code has lengths 1 for the first symbol and 2,3,3 for the others, giving $0.4\cdot 1+0.2\cdot 2+0.2\cdot 3+0.2\cdot 3=2$ bits.
 
 ## Counterexample
 
-For three equiprobable symbols, optimal binary codeword lengths are $(1,2,2)$ with expected length $5/3=1.666667$ bits, while all-equal length-two codes give $2$ bits. The equal-probability source therefore has no optimal code with equal lengths because a binary tree cannot have exactly three leaves at the same depth. Choosing the equal-length code is suboptimal and refutes the intuition that equal probabilities should always receive equal lengths.
+For three equiprobable symbols, optimal binary codeword lengths are $(1,2,2)$ with expected length $5/3=1.666667$ bits, while all-equal length-two codes give 2 bits. The equal-probability source therefore has no optimal code with equal lengths because a binary tree cannot have exactly three leaves at the same depth. Choosing the equal-length code is suboptimal and refutes the intuition that equal probabilities should always receive equal lengths.
 
 ### Common mistake
 

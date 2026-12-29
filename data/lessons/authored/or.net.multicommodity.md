@@ -22,14 +22,14 @@ A simple capacity bound follows directly from the shared constraint. If two comm
 
 For a small number of commodities, column generation or a path-based LP formulation writes one variable per candidate path. The master problem selects path flows subject to demand equalities and shared arc capacities. Pricing finds a negative reduced-cost path for each commodity using shortest paths with arc lengths equal to $c_{ij}^k$ plus dual capacity prices. Dantzig-Wolfe decomposition and Lagrangian relaxation decouple the commodities by assigning temporary prices to shared capacities.
 
-Worked example. Two commodities have demands $d_1 = 14$ and $d_2 = 11$ units and both must cross a shared arc of capacity $C = 20$. The independent demands sum to $25$, which exceeds capacity $20$. In the LP relaxation the maximum total flow across the shared arc is
+Worked example. Two commodities have demands $d_1 = 14$ and $d_2 = 11$ units and both must cross a shared arc of capacity $C = 20$. The independent demands sum to 25, which exceeds capacity 20. In the LP relaxation the maximum total flow across the shared arc is
 $$\min(14 + 11, 20) = 20 \text{ units}.$$
-At node balance, suppose a commodity arrives with $18$ units, receives $9$ units of node supply and withdraws $7$ units of local demand. Its required outflow is $18 + 9 - 7 = 20$ units. A two-commodity routing of $9$ units of commodity 1 at cost $4$ per unit and $6$ units of commodity 2 at cost $7$ per unit has total variable cost
+At node balance, suppose a commodity arrives with 18 units, receives 9 units of node supply and withdraws 7 units of local demand. Its required outflow is $18 + 9 - 7 = 20$ units. A two-commodity routing of 9 units of commodity 1 at cost 4 per unit and 6 units of commodity 2 at cost 7 per unit has total variable cost
 $$9 \times 4 + 6 \times 7 = 36 + 42 = 78.$$
 
 ## Counterexample
 
-Solving each commodity separately and then summing the routes ignores the shared capacity rows. With two commodities each demanding $8$ units across a shared arc of capacity $10$, each independent min-cost flow may route $8$ units through that arc, suggesting a combined flow of $16$. The combined routing is infeasible because $16 > 10$, so separate shortest-path routing is not a feasible multi-commodity solution.
+Solving each commodity separately and then summing the routes ignores the shared capacity rows. With two commodities each demanding 8 units across a shared arc of capacity 10, each independent min-cost flow may route 8 units through that arc, suggesting a combined flow of 16. The combined routing is infeasible because $16 > 10$, so separate shortest-path routing is not a feasible multi-commodity solution.
 
 A second counterexample to integrality is the loss of total unimodularity once two commodities share an arc. A fractional LP optimum can split a unit of flow across two paths even when every demand and capacity is an integer. Rounding each commodity independently can then violate shared capacity or miss a demand.
 

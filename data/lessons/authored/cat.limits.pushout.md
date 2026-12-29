@@ -26,7 +26,7 @@ Let $f:Z\to X$ be a surjection with $|Z|=z$ and $|X|=x$ and let $g:Z\to Y$ be an
 
 ## Worked example
 
-In $\mathbf{Set}$ let two $5$-element sets overlap in $2$ elements. Their pushout has $5+5-2=8$ elements. In a chain with $7$ objects, the number of ordered pairs whose pushout is the $4$-th object is $2\cdot4-1=7$. For a surjection $Z\to X$ with $|Z|=5$ and $|X|=2$ and an injection $Z\to Y$ with $|Y|=8$, the pushout has $2+8-5=5$ elements.
+In $\mathbf{Set}$ let two 5-element sets overlap in 2 elements. Their pushout has $5+5-2=8$ elements. In a chain with 7 objects, the number of ordered pairs whose pushout is the 4-th object is $2\cdot4-1=7$. For a surjection $Z\to X$ with $|Z|=5$ and $|X|=2$ and an injection $Z\to Y$ with $|Y|=8$, the pushout has $2+8-5=5$ elements.
 
 ## Counterexample and common mistake
 

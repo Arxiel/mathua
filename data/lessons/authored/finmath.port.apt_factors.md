@@ -16,11 +16,11 @@ Construct $K$ factor-mimicking portfolios that each have exposure one to one fac
 
 ## Arbitrage pricing theory and factor models: worked example and boundary cases
 
-Suppose the risk-free rate is $2$ percent and two factor risk premiums are $4$ percent and $3$ percent. An asset with exposures $\beta_1=1.2$ and $\beta_2=0.5$ has APT expected return
+Suppose the risk-free rate is 2 percent and two factor risk premiums are 4 percent and 3 percent. An asset with exposures $\beta_1=1.2$ and $\beta_2=0.5$ has APT expected return
 $$E[R]=2+1.2(4)+0.5(3)=8.30\text{ percent}.$$
-For a factor-neutral portfolio using two assets with betas $1.5$ and $0.5$,
+For a factor-neutral portfolio using two assets with betas 1.5 and 0.5,
 $$w_A(1.5)+(1-w_A)(0.5)=0,$$
-so $w_A=-0.5/1.0=-0.50$. The investor shorts $50$ percent of the portfolio in asset A and holds $150$ percent in asset B, giving zero net factor exposure. As boundary checks, an asset with zero beta on all factors earns the risk-free rate, and a single-factor APT with the market as the only factor reduces to the CAPM expected return equation.
+so $w_A=-0.5/1.0=-0.50$. The investor shorts 50 percent of the portfolio in asset A and holds 150 percent in asset B, giving zero net factor exposure. As boundary checks, an asset with zero beta on all factors earns the risk-free rate, and a single-factor APT with the market as the only factor reduces to the CAPM expected return equation.
 
 ## Counterexample and common pitfalls
 

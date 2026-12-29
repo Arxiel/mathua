@@ -18,7 +18,7 @@ For $\lambda = 100\text{ GPa}$ and $\mu = 80\text{ GPa}$, $3\lambda + 2\mu = 300
 
 The bulk modulus is the resistance to hydrostatic compression,
 $$K = \lambda + \frac{2}{3}\mu = \frac{E}{3(1-2\nu)}.$$
-For $E = 200\text{ GPa}$ and $\nu = 0.30$, $K = 200/[3(0.40)] = 166.67\text{ GPa}$. As $\nu$ approaches $0.50$, the denominator tends to zero and $K$ diverges while shear modulus $G$ remains finite for fixed $E$. Rubber has $\nu$ close to $0.5$ and a large bulk modulus relative to its shear modulus, which is why rubber is easy to shear but very difficult to compress.
+For $E = 200\text{ GPa}$ and $\nu = 0.30$, $K = 200/[3(0.40)] = 166.67\text{ GPa}$. As $\nu$ approaches 0.50, the denominator tends to zero and $K$ diverges while shear modulus $G$ remains finite for fixed $E$. Rubber has $\nu$ close to 0.5 and a large bulk modulus relative to its shear modulus, which is why rubber is easy to shear but very difficult to compress.
 
 ## Definitions and governing equations
 

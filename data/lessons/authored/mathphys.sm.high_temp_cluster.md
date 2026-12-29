@@ -6,7 +6,7 @@ While Peierls contours control lattice models at low temperature ($\beta \gg 1$)
 
 Consider the zero-field Ising model on a finite graph $G = (\Lambda, E)$ with coupling $J$. Since $\sigma_x\sigma_y \in \{-1, +1\}$, every bond Boltzmann factor expands exactly as
 $$e^{\beta J \sigma_x \sigma_y} = \cosh(\beta J)\bigl(1 + t\,\sigma_x\sigma_y\bigr), \qquad t = \tanh(\beta J).$$
-Multiplying over all edges $e \in E$ and expanding the product over edge subsets $A \subset E$ gives $Z_\Lambda = (\cosh\beta J)^{|E|}\sum_{A \subset E} t^{|A|} \sum_{\sigma \in \{\pm 1\}^\Lambda} \prod_{\{x, y\} \in A} \sigma_x\sigma_y$. Summing over $\sigma_x = \pm 1$ produces $2$ if the degree $\deg_A(x)$ is **even** and $0$ if $\deg_A(x)$ is **odd**! Thus only **Eulerian subgraphs** (collections of closed edge-disjoint loops where every vertex has even degree) survive:
+Multiplying over all edges $e \in E$ and expanding the product over edge subsets $A \subset E$ gives $Z_\Lambda = (\cosh\beta J)^{|E|}\sum_{A \subset E} t^{|A|} \sum_{\sigma \in \{\pm 1\}^\Lambda} \prod_{\{x, y\} \in A} \sigma_x\sigma_y$. Summing over $\sigma_x = \pm 1$ produces 2 if the degree $\deg_A(x)$ is **even** and 0 if $\deg_A(x)$ is **odd**! Thus only **Eulerian subgraphs** (collections of closed edge-disjoint loops where every vertex has even degree) survive:
 $$Z_\Lambda = 2^{|\Lambda|}(\cosh\beta J)^{|E|}\sum_{A \subset E \text{ even}} t^{|A|}.$$
 Similarly, the numerator of $\langle \sigma_u \sigma_v \rangle_\Lambda$ sums over subgraphs whose ONLY odd-degree vertices are $u$ and $v$ — immediately showing $\langle \sigma_u \sigma_v \rangle_\Lambda = O(t^{\operatorname{dist}(u, v)})$!
 
@@ -24,7 +24,7 @@ Kotecky and Preiss (1986) established a clean sufficient condition for absolute 
 
 A **polymer model** consists of a countable set of polymers $\mathcal{P}$, complex weights $w \colon \mathcal{P} \to \mathbb{C}$ and a reflexive symmetric **incompatibility relation** $\gamma \not\sim \gamma'$. For finite $\Lambda \subset \mathcal{P}$, the **polymer partition function** is
 $$\Xi_\Lambda = 1 + \sum_{k=1}^{\infty}\frac{1}{k!}\sum_{\substack{(\gamma_1, \dots, \gamma_k) \in \Lambda^k \\ \gamma_i \sim \gamma_j\,(i \neq j)}} \prod_{i=1}^{k} w(\gamma_i).$$
-The **Ursell function** of an $n$-tuple $(\gamma_1, \dots, \gamma_n)$ with incompatibility graph $G$ is $\phi^T(\gamma_1, \dots, \gamma_n) = \sum_{H \subset G \text{ spanning connected}} (-1)^{|E(H)|}$ (with $\phi^T(\gamma_1) = 1$ and $0$ if $G$ is disconnected).
+The **Ursell function** of an $n$-tuple $(\gamma_1, \dots, \gamma_n)$ with incompatibility graph $G$ is $\phi^T(\gamma_1, \dots, \gamma_n) = \sum_{H \subset G \text{ spanning connected}} (-1)^{|E(H)|}$ (with $\phi^T(\gamma_1) = 1$ and 0 if $G$ is disconnected).
 
 ## Theorem
 
@@ -48,7 +48,7 @@ By induction on the truncated series order $M$ (starting from $S^{(0)} = 0 \le e
 
 Consider the high-temperature expansion of the zero-field Ising model on a single $2 \times 2$ plaquette (a 4-cycle with $|\Lambda| = 4$ sites and $|E| = 4$ edges) with $t = \tanh(\beta J) = 0.5$. The only even-degree edge subsets of a 4-cycle are the empty set ($|A| = 0$, 1 subgraph) and the full 4-cycle ($|A| = 4$, 1 subgraph). Thus
 $$Z_{\text{plaq}} = 2^4 (\cosh\beta J)^4 (1 + t^4) = 16(\cosh\beta J)^4 (1 + 0.0625) = 17(\cosh\beta J)^4.$$
-For two opposite vertices $u, v$ on the 4-cycle (distance $2$), the subgraphs with odd degree ONLY at $\{u, v\}$ are the two length-2 paths around the square, so the exact two-point correlation is
+For two opposite vertices $u, v$ on the 4-cycle (distance 2), the subgraphs with odd degree ONLY at $\{u, v\}$ are the two length-2 paths around the square, so the exact two-point correlation is
 $$\langle \sigma_u \sigma_v \rangle = \frac{2t^2}{1 + t^4} = \frac{2(0.25)}{1.0625} = \frac{0.5}{1.0625} = \frac{8}{17} \approx 0.4706.$$
 Checking the Kotecky-Preiss condition for hard-core monomer gas on $\mathbb{Z}^d$ (coordination $z = 2d$, each monomer incompatible with itself and $2d$ neighbors, total $2d+1$ conflicts) with fugacity $|w|$: choosing $a(\gamma) = a > 0$ requires $(2d+1)|w|e^a \le a$; optimizing at $a = 1$ yields the classic Dobrushin-Kotecky-Preiss analyticity radius $|w| \le \frac{1}{(2d+1)e}$.
 

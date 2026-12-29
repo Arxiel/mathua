@@ -32,7 +32,7 @@ Given an indirect mechanism $M$ and an equilibrium strategy profile $s_i(\theta_
 
 ## Worked example
 
-A seller runs an indirect auction in which bidders submit bids and the highest bidder wins and pays a price determined by the rule. Suppose bidding truthfully is an equilibrium. The revelation principle constructs a direct mechanism where each bidder simply reports its value, and the allocation and payment equal those of the auction at the equilibrium bid profile. With $n=3$ bidders and $T=4$ possible types there are $4^3=64$ type profiles and $3\cdot4\cdot3=36$ incentive constraints. If truthful reporting yields $120$ in the high state (probability $40$ percent) and $70$ in the low state, expected utility is $0.4(120)+0.6(70)=90$.
+A seller runs an indirect auction in which bidders submit bids and the highest bidder wins and pays a price determined by the rule. Suppose bidding truthfully is an equilibrium. The revelation principle constructs a direct mechanism where each bidder simply reports its value, and the allocation and payment equal those of the auction at the equilibrium bid profile. With $n=3$ bidders and $T=4$ possible types there are $4^3=64$ type profiles and $3\cdot4\cdot3=36$ incentive constraints. If truthful reporting yields 120 in the high state (probability 40 percent) and 70 in the low state, expected utility is $0.4(120)+0.6(70)=90$.
 
 ## Counterexample
 

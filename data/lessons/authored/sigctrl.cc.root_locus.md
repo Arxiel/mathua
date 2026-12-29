@@ -8,7 +8,7 @@ For a unity-feedback system with open-loop transfer function $K L(s)$ where $L(s
 
 ## Centroid of asymptotes
 
-The sum of open-loop poles minus the sum of open-loop zeros divided by the difference in their counts locates the common intersection point of all asymptotes. For poles at $0$, $-p$ and $-q$ with one zero at $-z$, the centroid is $\sigma_a=(0-p-q+z)/(3-1)$. Moving the zero farther left reduces the numerator and shifts the centroid left; adding a pole shifts it left by the pole whenever the difference in counts changes accordingly.
+The sum of open-loop poles minus the sum of open-loop zeros divided by the difference in their counts locates the common intersection point of all asymptotes. For poles at 0, $-p$ and $-q$ with one zero at $-z$, the centroid is $\sigma_a=(0-p-q+z)/(3-1)$. Moving the zero farther left reduces the numerator and shifts the centroid left; adding a pole shifts it left by the pole whenever the difference in counts changes accordingly.
 
 ## Asymptote angles and branch count
 
@@ -24,11 +24,11 @@ Substitute $L(s)=N(s)/D(s)$ into $1+KL(s)=0$ to get $D(s)+KN(s)=0$. At $K=0$ the
 
 ## Worked example
 
-For open-loop poles at $0$, $-2$ and $-6$ with one zero at $-4$, the centroid is $(0-2-6+4)/(3-1)=(-4)/2=-2.00$. With $n=4$ and $m=1$, there are $3$ asymptotes and branch $k=1$ has angle $(2\times1+1)180^\circ/3=180.00^\circ$. For $L(s)=1/[(s+2)(s+5)]$ at the real point $s=-8$, the magnitude condition gives $K=(8-2)(8-5)=6\times3=18$.
+For open-loop poles at 0, $-2$ and $-6$ with one zero at $-4$, the centroid is $(0-2-6+4)/(3-1)=(-4)/2=-2.00$. With $n=4$ and $m=1$, there are 3 asymptotes and branch $k=1$ has angle $(2\times1+1)180^\circ/3=180.00^\circ$. For $L(s)=1/[(s+2)(s+5)]$ at the real point $s=-8$, the magnitude condition gives $K=(8-2)(8-5)=6\times3=18$.
 
 ## Counterexample
 
-One might assume the asymptotes always radiate from the origin. For open-loop poles at $0$, $-2$ and $-4$ with no zeros, the centroid is $(0-2-4)/3=-2.00$, not zero, so the three asymptotes meet at $s=-2$. Similarly, if zeros are present the centroid shifts toward the zeros; ignoring zeros gives the wrong intersection point and misplaces the asymptotic branches.
+One might assume the asymptotes always radiate from the origin. For open-loop poles at 0, $-2$ and $-4$ with no zeros, the centroid is $(0-2-4)/3=-2.00$, not zero, so the three asymptotes meet at $s=-2$. Similarly, if zeros are present the centroid shifts toward the zeros; ignoring zeros gives the wrong intersection point and misplaces the asymptotic branches.
 
 ### Common mistake
 

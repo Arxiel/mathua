@@ -4,7 +4,7 @@ The economic order quantity balances two competing inventory costs: every order 
 
 ## Definition and notation
 
-Consider a single product with deterministic annual demand $D > 0$ units per year, fixed ordering cost $K > 0$ per order and holding cost $h > 0$ per unit per year. Let $Q > 0$ be the order quantity in units. Under the economic order quantity model, orders arrive instantaneously when inventory reaches zero, so the inventory level cycles linearly between $Q$ and $0$. Average inventory is $Q/2$ and the number of orders per year is $D/Q$.
+Consider a single product with deterministic annual demand $D > 0$ units per year, fixed ordering cost $K > 0$ per order and holding cost $h > 0$ per unit per year. Let $Q > 0$ be the order quantity in units. Under the economic order quantity model, orders arrive instantaneously when inventory reaches zero, so the inventory level cycles linearly between $Q$ and 0. Average inventory is $Q/2$ and the number of orders per year is $D/Q$.
 
 Total annual variable cost, excluding purchase cost, is
 $$TC(Q) = K \frac{D}{Q} + h \frac{Q}{2}.$$
@@ -32,12 +32,12 @@ Worked example. A distributor has annual demand $D = 1000$ units, ordering cost 
 $$Q^* = \sqrt{\frac{2 \times 1000 \times 20}{2}} = \sqrt{20000} \approx 141.42 \text{ units}.$$
 The minimum annual ordering plus holding cost is
 $$\sqrt{2 \times 1000 \times 20 \times 2} = \sqrt{80000} \approx 282.84.$$
-At $Q^*$, ordering cost and holding cost each equal about $141.42$. The optimal order frequency is
+At $Q^*$, ordering cost and holding cost each equal about 141.42. The optimal order frequency is
 $$\frac{D}{Q^*} = \frac{1000}{141.42} \approx 7.07 \text{ orders per year}.$$
 
 ## Counterexample
 
-The EOQ formula assumes the cost function is smooth and convex with constant per-order cost. Suppose a supplier offers a large quantity discount with a price break at $Q = 500$ and the discount reduces unit price enough to matter. The all-units purchase cost is no longer constant, so minimizing $KD/Q + hQ/2$ alone compares costs at the wrong price. The true optimum may lie at the breakpoint $500$ even though $Q^*$ is far smaller.
+The EOQ formula assumes the cost function is smooth and convex with constant per-order cost. Suppose a supplier offers a large quantity discount with a price break at $Q = 500$ and the discount reduces unit price enough to matter. The all-units purchase cost is no longer constant, so minimizing $KD/Q + hQ/2$ alone compares costs at the wrong price. The true optimum may lie at the breakpoint 500 even though $Q^*$ is far smaller.
 
 A second failure occurs with lumpy or finite-horizon demand. If a firm needs exactly one machine this year and none next year, ordering the square-root quantity creates leftover inventory with no future demand. EOQ assumes a stationary infinite-horizon demand stream, so finite-horizon lot sizing requires dynamic programming instead.
 

@@ -26,7 +26,7 @@ A one-object category is a monoid and a covariant functor between one-object cat
 
 ## Worked example
 
-A covariant functor from the discrete category on $3$ objects to the discrete category on $4$ objects has $4^3=64$ choices. The number of covariant functors from a chain of $3$ elements to a chain of $4$ elements is $\binom{3+4-1}{3}=\binom{6}{3}=20$. The number of functors from the cyclic group $C_6$ to the cyclic group $C_9$ viewed as one-object categories is $\gcd(6,9)=3$.
+A covariant functor from the discrete category on 3 objects to the discrete category on 4 objects has $4^3=64$ choices. The number of covariant functors from a chain of 3 elements to a chain of 4 elements is $\binom{3+4-1}{3}=\binom{6}{3}=20$. The number of functors from the cyclic group $C_6$ to the cyclic group $C_9$ viewed as one-object categories is $\gcd(6,9)=3$.
 
 ## Counterexample and common mistake
 

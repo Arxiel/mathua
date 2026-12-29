@@ -12,7 +12,7 @@ Connecting across two smooth turning points $x_1, x_2$ adds $\pi/4$ phase per tu
 
 ## WKB tunneling through smooth barriers (Gamow factor)
 
-Across a smooth barrier $V(x) > E$ on $[x_1, x_2]$ with $\kappa(x) = \sqrt{2m(V(x) - E)}/\hbar$, WKB transmission obeys $T_{\text{WKB}} \approx \exp(-2\gamma)$ where $\gamma = \int_{x_1}^{x_2}\kappa(x)\,\mathrm{d}x$. This explains nuclear alpha half-lives spanning $24$ orders of magnitude.
+Across a smooth barrier $V(x) > E$ on $[x_1, x_2]$ with $\kappa(x) = \sqrt{2m(V(x) - E)}/\hbar$, WKB transmission obeys $T_{\text{WKB}} \approx \exp(-2\gamma)$ where $\gamma = \int_{x_1}^{x_2}\kappa(x)\,\mathrm{d}x$. This explains nuclear alpha half-lives spanning 24 orders of magnitude.
 
 ## Definition
 
@@ -36,7 +36,7 @@ Unit check: $\mathrm{kg^{1/2}\cdot J^{3/2}/(J/m)} = \mathrm{J\cdot s}$ (action).
 
 ## Limiting cases and validity
 
-WKB reproduces the EXACT spectrum for both the infinite square well and the harmonic oscillator. For general potentials, WKB grows asymptotically exact as $n \to \infty$ ($\hbar \to 0$). Tunneling formula $e^{-2\gamma}$ requires opaque barriers ($\gamma \gg 1$); right at a parabolic barrier peak ($\gamma = 0$), exact transmission is $\frac{1}{2}$ rather than $1$.
+WKB reproduces the EXACT spectrum for both the infinite square well and the harmonic oscillator. For general potentials, WKB grows asymptotically exact as $n \to \infty$ ($\hbar \to 0$). Tunneling formula $e^{-2\gamma}$ requires opaque barriers ($\gamma \gg 1$); right at a parabolic barrier peak ($\gamma = 0$), exact transmission is $\frac{1}{2}$ rather than 1.
 
 ### Common mistake
 

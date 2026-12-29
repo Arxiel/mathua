@@ -6,13 +6,13 @@ Global games perturb a coordination game with slight private noise about an unde
 
 In a coordination game with state $\theta$, attacking pays $\theta-c$ while staying out pays an outside payoff $o$. Attacking is strictly better when
 $$\theta-c>o\quad\Longleftrightarrow\quad \theta>c+o.$$
-The smallest integer state at which attacking is strictly preferred is therefore $c+o+1$. For example with cost $c=12$ and outside payoff $o=5$, the threshold is $18$. States above $18$ support attack while states at or below $18$ support staying out in a pure threshold strategy.
+The smallest integer state at which attacking is strictly preferred is therefore $c+o+1$. For example with cost $c=12$ and outside payoff $o=5$, the threshold is 18. States above 18 support attack while states at or below 18 support staying out in a pure threshold strategy.
 
 ## Posterior beliefs about fundamentals
 
 A player's belief about the fundamental state is a distribution over $\theta$. If the posterior is uniform on $[a,b]$, its mean is
 $$\mathbb{E}[\theta]=\frac{a+b}{2}.$$
-For example a uniform posterior on $[20,60]$ has mean $40$. In global games with uniform noise, best-response thresholds depend on expectations of the state and on probabilities that opponents receive particular signals. The mean is a sufficient statistic for deciding whether the expected state exceeds a cost threshold.
+For example a uniform posterior on $[20,60]$ has mean 40. In global games with uniform noise, best-response thresholds depend on expectations of the state and on probabilities that opponents receive particular signals. The mean is a sufficient statistic for deciding whether the expected state exceeds a cost threshold.
 
 ## Weighted signal and prior means
 
@@ -32,7 +32,7 @@ Under the noise assumptions the cutoff solves the indifference equation and is u
 
 ## Worked example
 
-In a coordination game a player attacks at payoff $\theta-c$ and stays out for $o$, with $c=9$ and $o=4$. The threshold is solved by $\theta-c=o$, giving $\theta=13$, so the smallest integer state for strict attack is $14$. If the player's posterior for $\theta$ is uniform on $[10,20]$, its mean is $15$, which exceeds $13$, so attacking is preferred in expectation. If the posterior uniform interval were $[8,16]$, its mean would be $12<13$ and staying out would be preferred under this mean comparison.
+In a coordination game a player attacks at payoff $\theta-c$ and stays out for $o$, with $c=9$ and $o=4$. The threshold is solved by $\theta-c=o$, giving $\theta=13$, so the smallest integer state for strict attack is 14. If the player's posterior for $\theta$ is uniform on $[10,20]$, its mean is 15, which exceeds 13, so attacking is preferred in expectation. If the posterior uniform interval were $[8,16]$, its mean would be $12<13$ and staying out would be preferred under this mean comparison.
 
 ## Counterexample
 

@@ -16,11 +16,11 @@ Because a call payoff equals zero below $K$ and $S_T-K$ above $K$, it can be wri
 
 ## Call and put option payoffs: worked example and boundary cases
 
-Suppose at expiry the stock trades at $110$ dollars and the option strike is $100$ dollars. The call payoff is $\max(110-100,0)=10.00$ dollars and the put payoff is $\max(100-110,0)=0$ dollars. A long straddle with this strike therefore pays $10.00+0=10.00$ dollars. If the call premium was $4$ dollars, the call buyer's profit is $10.00-4=6.00$ dollars, while the payoff excludes the premium. In the boundary case $S_T=K$, both option payoffs are zero and a long straddle expires worthless; when $S_T=90$, the call pays zero and the put pays $10$ dollars, so the straddle still pays $10$ dollars.
+Suppose at expiry the stock trades at 110 dollars and the option strike is 100 dollars. The call payoff is $\max(110-100,0)=10.00$ dollars and the put payoff is $\max(100-110,0)=0$ dollars. A long straddle with this strike therefore pays $10.00+0=10.00$ dollars. If the call premium was 4 dollars, the call buyer's profit is $10.00-4=6.00$ dollars, while the payoff excludes the premium. In the boundary case $S_T=K$, both option payoffs are zero and a long straddle expires worthless; when $S_T=90$, the call pays zero and the put pays 10 dollars, so the straddle still pays 10 dollars.
 
 ## Counterexample and common pitfalls
 
-The claim that the payoff of a long call can be negative is false. Since the payoff is $\max(S_T-K,0)$, it is never below zero for any $S_T$; what can be negative is profit after subtracting a positive premium, as when $S_T=100$, $K=100$ and the premium was $4$ dollars, giving payoff $0$ and profit $-4$ dollars. The distinction between payoff and profit resolves the confusion without violating the nonnegative limited-liability feature of a long option position.
+The claim that the payoff of a long call can be negative is false. Since the payoff is $\max(S_T-K,0)$, it is never below zero for any $S_T$; what can be negative is profit after subtracting a positive premium, as when $S_T=100$, $K=100$ and the premium was 4 dollars, giving payoff 0 and profit $-4$ dollars. The distinction between payoff and profit resolves the confusion without violating the nonnegative limited-liability feature of a long option position.
 
 ### Common mistake
 

@@ -20,11 +20,11 @@ where the infimum runs over piecewise smooth curves. If $M$ is disconnected, the
 
 In the Euclidean plane the segment from $(0,0)$ to $(3,4)$ has
 $$L=\int_0^1\sqrt{3^2+4^2}\,dt=5.$$
-The triangle inequality shows no shorter curve joins these endpoints. On a circle of circumference $10$, if one oriented arc between two points has length $7$, the other has length $3$, so the Riemannian distance is $\min(7,3)=3$.
+The triangle inequality shows no shorter curve joins these endpoints. On a circle of circumference 10, if one oriented arc between two points has length 7, the other has length 3, so the Riemannian distance is $\min(7,3)=3$.
 
 ## Counterexample
 
-In the punctured plane $\mathbb R^2\setminus\{0\}$ the points $(-1,0)$ and $(1,0)$ have distance $2$, because curves avoiding the origin have lengths approaching $2$ from above. No curve in the punctured plane attains length $2$, so a shortest curve need not exist. Also the closed ball around $(1,0)$ of radius $2$ is bounded and closed but not compact because the Cauchy sequence $(1/n,0)$ has no limit in the punctured plane.
+In the punctured plane $\mathbb R^2\setminus\{0\}$ the points $(-1,0)$ and $(1,0)$ have distance 2, because curves avoiding the origin have lengths approaching 2 from above. No curve in the punctured plane attains length 2, so a shortest curve need not exist. Also the closed ball around $(1,0)$ of radius 2 is bounded and closed but not compact because the Cauchy sequence $(1/n,0)$ has no limit in the punctured plane.
 
 ## Common misconceptions
 

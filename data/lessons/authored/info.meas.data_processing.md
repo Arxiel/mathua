@@ -30,7 +30,7 @@ Both conditional mutual informations are nonnegative, so dropping them yields $I
 
 Cascade two binary symmetric channels each with crossover $1/4$. The effective crossover is
 $$e_{\mathrm{eff}}=\tfrac14+\tfrac14-2\cdot\tfrac14\cdot\tfrac14=\tfrac12-\tfrac18=\tfrac38.$$
-The input is uniform so before the second channel $I(X;Y)=1-h_2(1/4)=0.188722$ bits. After both channels $I(X;Z)=1-h_2(3/8)=1-0.954434=0.045566$ bits. The inequality $0.045566\le 0.188722$ holds with a strict loss of $0.143156$ bits. A direct check of the effective crossover comes from enumerating whether an odd number of the two independent bit flips occurs.
+The input is uniform so before the second channel $I(X;Y)=1-h_2(1/4)=0.188722$ bits. After both channels $I(X;Z)=1-h_2(3/8)=1-0.954434=0.045566$ bits. The inequality $0.045566\le 0.188722$ holds with a strict loss of 0.143156 bits. A direct check of the effective crossover comes from enumerating whether an odd number of the two independent bit flips occurs.
 
 ## Counterexample
 

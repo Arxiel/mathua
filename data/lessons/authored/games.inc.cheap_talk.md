@@ -30,7 +30,7 @@ If a message is sent on an interval $I$ of states, the receiver updates by Bayes
 
 ## Worked example
 
-A sender reports one of two messages about a state uniformly distributed on $\{1,2,3,4,5,6\}$. A partition into low and high intervals could be $\{1,2,3\}$ and $\{4,5,6\}$. If the receiver uses the interval mean, the implied actions are $2$ and $5$. For the partition to be an equilibrium, the sender must prefer the action $2$ over $5$ on states $1,2,3$ and prefer $5$ over $2$ on states $4,5,6$, which depends on the sender's bias. With no bias the sender prefers the action closer to the true state, so at state $3$ the action $2$ is closer than $5$ and at state $4$ the action $5$ is closer than $2$; the cut between $3$ and $4$ is consistent.
+A sender reports one of two messages about a state uniformly distributed on $\{1,2,3,4,5,6\}$. A partition into low and high intervals could be $\{1,2,3\}$ and $\{4,5,6\}$. If the receiver uses the interval mean, the implied actions are 2 and 5. For the partition to be an equilibrium, the sender must prefer the action 2 over 5 on states 1,2,3 and prefer 5 over 2 on states 4,5,6, which depends on the sender's bias. With no bias the sender prefers the action closer to the true state, so at state 3 the action 2 is closer than 5 and at state 4 the action 5 is closer than 2; the cut between 3 and 4 is consistent.
 
 ## Counterexample
 

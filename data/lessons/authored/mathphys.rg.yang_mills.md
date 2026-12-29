@@ -33,7 +33,7 @@ A connection $A$ is a **Yang-Mills connection** if it is a critical point of $S_
 
 ## Proof
 
-For (1), compute $dF = d(dA + A \wedge A) = 0 + dA \wedge A - A \wedge dA$ (since $A$ is a one-form). Meanwhile $[A \wedge F] = A \wedge F - F \wedge A$ (for Lie-algebra-valued forms of degrees $1$ and $2$). Substitute $F = dA + A \wedge A$:
+For (1), compute $dF = d(dA + A \wedge A) = 0 + dA \wedge A - A \wedge dA$ (since $A$ is a one-form). Meanwhile $[A \wedge F] = A \wedge F - F \wedge A$ (for Lie-algebra-valued forms of degrees 1 and 2). Substitute $F = dA + A \wedge A$:
 $$d_A F = (dA \wedge A - A \wedge dA) + A \wedge (dA + A \wedge A) - (dA + A \wedge A)\wedge A = A \wedge A \wedge A - A \wedge A \wedge A = 0.$$
 Hence $d_A F = 0$ identically!
 
@@ -59,7 +59,7 @@ In any dimension $d \neq 4$, the Yang-Mills functional is **NOT conformally inva
 
 ### Common mistake
 
-Students often forget the factor of $2$ between summing over all ordered index pairs $\sum_{\mu, \nu} F_{\mu\nu}^a F^{a\mu\nu}$ and unordered pairs $\sum_{\mu < \nu} (F_{\mu\nu}^a)^2$, writing $\frac{1}{4g^2}\sum_{\mu < \nu} (F_{\mu\nu}^a)^2$ instead of $\frac{1}{2g^2}\sum_{\mu < \nu}(F_{\mu\nu}^a)^2$. Because $F_{\mu\nu} = -F_{\nu\mu}$, each independent field component ($\mathbf{E}^a$ and $\mathbf{B}^a$) appears twice in $\frac{1}{4}F_{\mu\nu}^a F^{a\mu\nu} = \frac{1}{2}(|\mathbf{B}^a|^2 - |\mathbf{E}^a|^2)$ in Minkowski space (or $+\frac{1}{2}(|\mathbf{B}^a|^2 + |\mathbf{E}^a|^2)$ in Euclidean space).
+Students often forget the factor of 2 between summing over all ordered index pairs $\sum_{\mu, \nu} F_{\mu\nu}^a F^{a\mu\nu}$ and unordered pairs $\sum_{\mu < \nu} (F_{\mu\nu}^a)^2$, writing $\frac{1}{4g^2}\sum_{\mu < \nu} (F_{\mu\nu}^a)^2$ instead of $\frac{1}{2g^2}\sum_{\mu < \nu}(F_{\mu\nu}^a)^2$. Because $F_{\mu\nu} = -F_{\nu\mu}$, each independent field component ($\mathbf{E}^a$ and $\mathbf{B}^a$) appears twice in $\frac{1}{4}F_{\mu\nu}^a F^{a\mu\nu} = \frac{1}{2}(|\mathbf{B}^a|^2 - |\mathbf{E}^a|^2)$ in Minkowski space (or $+\frac{1}{2}(|\mathbf{B}^a|^2 + |\mathbf{E}^a|^2)$ in Euclidean space).
 
 ## Related concepts
 

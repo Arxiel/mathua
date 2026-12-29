@@ -6,7 +6,7 @@ Even at absolute zero, conduction electrons in a metal or neutrons in a neutron 
 
 The probability that a single-particle orbital of energy $\varepsilon$ is occupied at temperature $T$ and chemical potential $\mu$ is
 $$f(\varepsilon) = \frac{1}{e^{(\varepsilon - \mu)/(k_B T)} + 1}.$$
-At $\varepsilon = \mu$, $f(\mu) = 1/2$ for every $T > 0$. As $T \to 0$, $f(\varepsilon)$ sharpens into a step function: $1$ for $\varepsilon < \varepsilon_F$ and $0$ for $\varepsilon > \varepsilon_F$, where $\varepsilon_F = \mu(0)$.
+At $\varepsilon = \mu$, $f(\mu) = 1/2$ for every $T > 0$. As $T \to 0$, $f(\varepsilon)$ sharpens into a step function: 1 for $\varepsilon < \varepsilon_F$ and 0 for $\varepsilon > \varepsilon_F$, where $\varepsilon_F = \mu(0)$.
 
 ## Zero-temperature Fermi wavevector and Fermi energy
 
@@ -33,11 +33,11 @@ $$f(\mu + \Delta) + f(\mu - \Delta) = \frac{1}{e^{\beta\Delta} + 1} + \frac{1}{e
 
 ## Worked example
 
-An electron gas has chemical potential $\mu = 5.00\text{ eV}$ at temperature $T$ where $k_B T = 0.025\text{ eV}$. Find $f(\varepsilon)$ at $\varepsilon = 5.00\text{ eV} + (0.025\text{ eV})\ln 9$, and find the Fermi energy if density $n$ increases by a factor of $8$ from an initial $\varepsilon_{F,1} = 3.0\text{ eV}$.
+An electron gas has chemical potential $\mu = 5.00\text{ eV}$ at temperature $T$ where $k_B T = 0.025\text{ eV}$. Find $f(\varepsilon)$ at $\varepsilon = 5.00\text{ eV} + (0.025\text{ eV})\ln 9$, and find the Fermi energy if density $n$ increases by a factor of 8 from an initial $\varepsilon_{F,1} = 3.0\text{ eV}$.
 
 At $\varepsilon - \mu = k_B T \ln 9$, $e^{\beta(\varepsilon - \mu)} = 9$, so
 $$f(\varepsilon) = \frac{1}{9 + 1} = 0.10, \qquad f(\mu - \Delta) = 1 - 0.10 = 0.90.$$
-Since $\varepsilon_F \propto n^{2/3}$, increasing density by a factor of $8$ gives
+Since $\varepsilon_F \propto n^{2/3}$, increasing density by a factor of 8 gives
 $$\varepsilon_{F,2} = \varepsilon_{F,1} \cdot 8^{2/3} = 3.0\text{ eV} \times 4 = 12.0\text{ eV}.$$
 Dimensional check: $n_2/n_1$ and $f(\varepsilon)$ are dimensionless, preserving $\text{eV}$.
 

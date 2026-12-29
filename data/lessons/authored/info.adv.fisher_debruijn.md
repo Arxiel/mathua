@@ -28,11 +28,11 @@ in natural logarithms. For a Gaussian of variance $v$, $h(X_t)=\tfrac12\ln(2\pi 
 
 Take a Gaussian variable with variance $v=4$ and add independent Gaussian noise of variance $t=5$. The smoothed variable $X_t$ has variance $4+5=9$, so its Fisher information is $J(X_t)=1/9\approx 0.111111$. By de Bruijn's identity the derivative of its differential entropy in nats is
 $$\frac{d}{dt}h(X_t)=\frac12 J(X_t)=\frac12\cdot\frac19=\frac1{18}\approx 0.055556\text{ nats per unit variance}.$$
-For a Laplace variable with scale $b=3$ the Fisher information is $J=1/b^2=1/9$, the same numerical value as the Gaussian of variance $9$, illustrating that Fisher information can coincide across families. The corresponding Cramér-Rao variance lower bound for location estimation is $1/J=9$.
+For a Laplace variable with scale $b=3$ the Fisher information is $J=1/b^2=1/9$, the same numerical value as the Gaussian of variance 9, illustrating that Fisher information can coincide across families. The corresponding Cramér-Rao variance lower bound for location estimation is $1/J=9$.
 
 ## Counterexample
 
-Fisher information is not a function of variance alone. Compare a Gaussian with variance $4$ and a Laplace variable with the same variance $4$. The Gaussian has $J=1/4=0.25$. The Laplace variance is $2b^2$, so matching variance $4$ requires $b=\sqrt2$ and gives $J=1/b^2=1/2$. The Laplace has twice the Fisher information of the Gaussian at the same variance, so an estimator of location for the Laplace family can achieve a lower Cramér-Rao variance bound than for the Gaussian family.
+Fisher information is not a function of variance alone. Compare a Gaussian with variance 4 and a Laplace variable with the same variance 4. The Gaussian has $J=1/4=0.25$. The Laplace variance is $2b^2$, so matching variance 4 requires $b=\sqrt2$ and gives $J=1/b^2=1/2$. The Laplace has twice the Fisher information of the Gaussian at the same variance, so an estimator of location for the Laplace family can achieve a lower Cramér-Rao variance bound than for the Gaussian family.
 
 ### Common mistake
 

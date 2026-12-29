@@ -34,11 +34,11 @@ For a capacitated instance with demand $d = 58$, identical capacity $U = 15$ and
 $$\left\lceil \frac{58}{15} \right\rceil = 4,$$
 with minimum fixed cost $4 \times 90 = 360$.
 
-For two candidate sites with demand $d = 40$, site A has fixed cost $100$ and unit transport cost $2$, while site B has fixed cost $50$ and unit transport cost $5$. Site A costs $100 + 2(40) = 180$ and site B costs $50 + 5(40) = 250$, so the better choice is site A at total cost $180$.
+For two candidate sites with demand $d = 40$, site A has fixed cost 100 and unit transport cost 2, while site B has fixed cost 50 and unit transport cost 5. Site A costs $100 + 2(40) = 180$ and site B costs $50 + 5(40) = 250$, so the better choice is site A at total cost 180.
 
 ## Counterexample
 
-Ignoring capacity can choose an infeasible open set. Suppose two customers each demand $10$ units. Site A has the lowest unit transport cost and capacity $10$, while site B is more expensive with capacity $20$. Assigning both customers to A minimizes the uncapacitated objective but violates A's capacity because $10 + 10 = 20 > 10$. A feasible solution must route at least part of the demand to B.
+Ignoring capacity can choose an infeasible open set. Suppose two customers each demand 10 units. Site A has the lowest unit transport cost and capacity 10, while site B is more expensive with capacity 20. Assigning both customers to A minimizes the uncapacitated objective but violates A's capacity because $10 + 10 = 20 > 10$. A feasible solution must route at least part of the demand to B.
 
 A second counterexample is opening a site with no assigned demand. The fixed cost $f_i > 0$ is pure waste, so an optimal solution never opens an unused facility. In a proposed plan with an open site serving zero customers, closing it strictly reduces cost without affecting feasibility.
 

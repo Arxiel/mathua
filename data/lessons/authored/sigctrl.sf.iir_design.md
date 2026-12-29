@@ -20,7 +20,7 @@ The bilinear transform compresses the entire analog frequency axis onto the fini
 
 ## Derivation
 
-Butterworth poles are obtained by choosing $|H(j\omega)|^2$ with maximally flat derivatives at the origin and placing $2N$ poles on a circle of radius $\omega_c$ in the left half-plane. Substituting into the squared magnitude gives the attenuation formula. Chebyshev polynomials satisfy $T_N(\cos\theta)=\cos(N\theta)$, so in the passband $|H|$ oscillates between $1$ and $1/\sqrt{1+\varepsilon^2}$; setting the peak-to-valley ratio to the specified ripple yields $\varepsilon^2=10^{R/10}-1$. The bilinear substitution maps $z=e^{j2\pi f_d/f_s}$ to $s=j\frac{2}{T}\tan(\pi f_d/f_s)$, and dividing by $2\pi$ converts angular to cyclic frequency, producing $f_a=(f_s/\pi)\tan(\pi f_d/f_s)$.
+Butterworth poles are obtained by choosing $|H(j\omega)|^2$ with maximally flat derivatives at the origin and placing $2N$ poles on a circle of radius $\omega_c$ in the left half-plane. Substituting into the squared magnitude gives the attenuation formula. Chebyshev polynomials satisfy $T_N(\cos\theta)=\cos(N\theta)$, so in the passband $|H|$ oscillates between 1 and $1/\sqrt{1+\varepsilon^2}$; setting the peak-to-valley ratio to the specified ripple yields $\varepsilon^2=10^{R/10}-1$. The bilinear substitution maps $z=e^{j2\pi f_d/f_s}$ to $s=j\frac{2}{T}\tan(\pi f_d/f_s)$, and dividing by $2\pi$ converts angular to cyclic frequency, producing $f_a=(f_s/\pi)\tan(\pi f_d/f_s)$.
 
 ## Worked example
 
@@ -28,7 +28,7 @@ A second-order Butterworth filter at $\omega=2\omega_c$ has attenuation $10\log_
 
 ## Counterexample
 
-If a designer takes the desired digital cutoff $250$ Hz at $f_s=1000$ Hz and sets the analog prototype cutoff directly to $250$ Hz without prewarping, the bilinear map places the final digital cutoff where $\tan(\pi f_d/f_s)=\pi/4$, which gives $f_d/f_s=\arctan(\pi/4)/\pi\approx0.2119$ and $f_d\approx211.9$ Hz rather than $250$ Hz. The omission shifts the cutoff down by about thirty-eight hertz, showing why prewarping is necessary whenever cutoff accuracy matters.
+If a designer takes the desired digital cutoff 250 Hz at $f_s=1000$ Hz and sets the analog prototype cutoff directly to 250 Hz without prewarping, the bilinear map places the final digital cutoff where $\tan(\pi f_d/f_s)=\pi/4$, which gives $f_d/f_s=\arctan(\pi/4)/\pi\approx0.2119$ and $f_d\approx211.9$ Hz rather than 250 Hz. The omission shifts the cutoff down by about thirty-eight hertz, showing why prewarping is necessary whenever cutoff accuracy matters.
 
 ### Common mistake
 

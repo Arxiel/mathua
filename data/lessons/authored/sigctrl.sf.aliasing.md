@@ -8,15 +8,15 @@ Let a continuous tone have frequency $f_0\ge0$ and be sampled at rate $f_s>0$. W
 
 ## Folding a single tone
 
-Reduce the input frequency modulo $f_s$ to obtain $r$. If $r$ lies below the Nyquist frequency $f_s/2$, it is already the alias. If $r>f_s/2$, reflect it across $f_s/2$ to $f_s-r$. For $f_0=1700$ Hz and $f_s=1000$ Hz, $r=700$ Hz exceeds $500$ Hz, so the alias is $1000-700=300$ Hz.
+Reduce the input frequency modulo $f_s$ to obtain $r$. If $r$ lies below the Nyquist frequency $f_s/2$, it is already the alias. If $r>f_s/2$, reflect it across $f_s/2$ to $f_s-r$. For $f_0=1700$ Hz and $f_s=1000$ Hz, $r=700$ Hz exceeds 500 Hz, so the alias is $1000-700=300$ Hz.
 
 ## Odd sample rates and half-bin folding
 
-When $f_s$ is odd the Nyquist frequency is a half-integer and an alias can be a non-integer such as $3.00$ Hz or $5.50$ Hz. The same modulo-and-reflect rule applies without rounding: for $f_s=11$ Hz and $f_0=30$ Hz, $r=8$ Hz, which folds to $11-8=3.00$ Hz. The fold boundary is a half-integer, and a remainder equal to $f_s/2$ would sit exactly on it.
+When $f_s$ is odd the Nyquist frequency is a half-integer and an alias can be a non-integer such as 3.00 Hz or 5.50 Hz. The same modulo-and-reflect rule applies without rounding: for $f_s=11$ Hz and $f_0=30$ Hz, $r=8$ Hz, which folds to $11-8=3.00$ Hz. The fold boundary is a half-integer, and a remainder equal to $f_s/2$ would sit exactly on it.
 
 ## Guard band and anti-alias cutoff
 
-An ideal sampler would require an infinite-order low-pass filter with cutoff at $f_s/2$ and zero transition width. Real filters need a transition band between the highest passband frequency $f_{\max}$ and the stopband at $f_s-f_{\max}$. Reserving a guard band $g$ below $f_s/2$ limits the passband edge to $f_s/2-g$, so a $48$ kHz sampler with a $4$ kHz guard band can pass content only up to $20$ kHz.
+An ideal sampler would require an infinite-order low-pass filter with cutoff at $f_s/2$ and zero transition width. Real filters need a transition band between the highest passband frequency $f_{\max}$ and the stopband at $f_s-f_{\max}$. Reserving a guard band $g$ below $f_s/2$ limits the passband edge to $f_s/2-g$, so a 48 kHz sampler with a 4 kHz guard band can pass content only up to 20 kHz.
 
 ## Derivation
 
@@ -24,15 +24,15 @@ A sampled real tone satisfies $\cos(2\pi f_0(n/f_s))=\cos(2\pi r n/f_s)$ because
 
 ## Worked example
 
-A $1700$ Hz tone sampled at $1000$ Hz has remainder $700$ Hz and folds to $1000-700=300$ Hz. For $f_s=11$ Hz and $f_0=30$ Hz, the remainder is $30\bmod11=8$ Hz, which folds to $11-8=3.00$ Hz. A $48$ kHz sampler with a $4$ kHz guard band below the $24$ kHz Nyquist frequency passes frequencies only up to $24-4=20$ kHz.
+A 1700 Hz tone sampled at 1000 Hz has remainder 700 Hz and folds to $1000-700=300$ Hz. For $f_s=11$ Hz and $f_0=30$ Hz, the remainder is $30\bmod11=8$ Hz, which folds to $11-8=3.00$ Hz. A 48 kHz sampler with a 4 kHz guard band below the 24 kHz Nyquist frequency passes frequencies only up to $24-4=20$ kHz.
 
 ## Counterexample
 
-Sampling a $1000$ Hz tone at $f_s=1000$ Hz gives $r=0$ and alias frequency $0$ Hz. The sampled sequence is the constant $\cos(2\pi n)=1$ at every sample, so the digital record looks like a DC signal and the oscillation disappears. This demonstrates that aliasing can collapse a nonzero tone onto zero frequency when the tone is an integer multiple of the sample rate.
+Sampling a 1000 Hz tone at $f_s=1000$ Hz gives $r=0$ and alias frequency 0 Hz. The sampled sequence is the constant $\cos(2\pi n)=1$ at every sample, so the digital record looks like a DC signal and the oscillation disappears. This demonstrates that aliasing can collapse a nonzero tone onto zero frequency when the tone is an integer multiple of the sample rate.
 
 ### Common mistake
 
-The most common error is to stop after taking $f_0\bmod f_s$ and forget to reflect values above $f_s/2$. For $1700$ Hz with $1000$ Hz sampling this would report $700$ Hz rather than the true $300$ Hz alias. Another mistake is trying to remove aliasing with a digital low-pass filter after sampling; the folded components already coincide with valid low-frequency bins, so filtering before the sampler is required.
+The most common error is to stop after taking $f_0\bmod f_s$ and forget to reflect values above $f_s/2$. For 1700 Hz with 1000 Hz sampling this would report 700 Hz rather than the true 300 Hz alias. Another mistake is trying to remove aliasing with a digital low-pass filter after sampling; the folded components already coincide with valid low-frequency bins, so filtering before the sampler is required.
 
 ## Related concepts
 

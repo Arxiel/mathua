@@ -24,7 +24,7 @@ For symmetry, substitute $n'=L-1-n$ in the frequency-response sum and combine th
 
 ## Worked example
 
-A symmetric FIR of length $9$ has group delay $(9-1)/2=4.00$ samples. An ideal low-pass with normalized cutoff $f_c=0.3$ cycles per sample has center tap $2\times0.3=0.60$. A $5$-tap moving average sampled at $20$ kHz has its first positive spectral null at $20/5=4.00$ kHz.
+A symmetric FIR of length 9 has group delay $(9-1)/2=4.00$ samples. An ideal low-pass with normalized cutoff $f_c=0.3$ cycles per sample has center tap $2\times0.3=0.60$. A 5-tap moving average sampled at 20 kHz has its first positive spectral null at $20/5=4.00$ kHz.
 
 ## Counterexample
 

@@ -26,7 +26,7 @@ The functor $F(X)=X\times X$ on sets is the diagonal product functor and preserv
 
 ## Worked example
 
-If a limit-preserving functor $F$ sends a $3$-element set to a $5$-element set and a $4$-element set to a $2$-element set, then $F(A\times B)$ has $5\cdot2=10$ elements. A functor preserving products that sends a $2$-element set to a set of $3$ elements sends the product of $4$ copies of a $2$-element set to a set of $3^4=81$ elements. Applying $F(X)=X\times X$ to a pullback of cardinality $2\cdot3\cdot4=24$ gives a set of cardinality $24^2=576$.
+If a limit-preserving functor $F$ sends a 3-element set to a 5-element set and a 4-element set to a 2-element set, then $F(A\times B)$ has $5\cdot2=10$ elements. A functor preserving products that sends a 2-element set to a set of 3 elements sends the product of 4 copies of a 2-element set to a set of $3^4=81$ elements. Applying $F(X)=X\times X$ to a pullback of cardinality $2\cdot3\cdot4=24$ gives a set of cardinality $24^2=576$.
 
 ## Counterexample and common mistake
 
@@ -34,7 +34,7 @@ A left adjoint does not generally preserve limits. The free group functor from s
 
 ### Common mistake
 
-A common mistake is to assume that every functor preserves limits because it preserves identities and composition. Preservation of limits is an extra exactness condition. For example the functor $A\mapsto A\otimes\mathbb{Z}/2$ on abelian groups preserves finite direct sums and finite direct sums are finite products in abelian groups, but it does not preserve equalizers: the kernel of multiplication by $2$ on $\mathbb{Z}$ is $0$, while the kernel of multiplication by $2$ on $\mathbb{Z}/2$ is $\mathbb{Z}/2$. Thus preserving products alone does not imply preserving all limits.
+A common mistake is to assume that every functor preserves limits because it preserves identities and composition. Preservation of limits is an extra exactness condition. For example the functor $A\mapsto A\otimes\mathbb{Z}/2$ on abelian groups preserves finite direct sums and finite direct sums are finite products in abelian groups, but it does not preserve equalizers: the kernel of multiplication by 2 on $\mathbb{Z}$ is 0, while the kernel of multiplication by 2 on $\mathbb{Z}/2$ is $\mathbb{Z}/2$. Thus preserving products alone does not imply preserving all limits.
 
 ## Related concepts
 

@@ -4,11 +4,11 @@ The Schatten classes interpolate between the trace-class operators at p=1 and th
 
 ## Schatten p-norms and singular values
 
-For $1\le p<\infty$ define the Schatten $p$-class $S_p(H)=\{T\in B(H):\sum_{n=1}^{\infty}s_n(T)^p<\infty\}$ with norm $\|T\|_p=(\sum_{n=1}^{\infty}s_n(T)^p)^{1/p}$. The case $p=1$ is the trace class with the trace norm, $p=2$ is the Hilbert-Schmidt class, and $p=\infty$ is $B(H)$ with the operator norm $\|T\|_\infty=\sup_n s_n(T)$. Each $S_p$ is a two-sided ideal in $B(H)$ for $1\le p<\infty$, and $S_p\subseteq S_q$ whenever $1\le p\le q\le\infty$. For a diagonal operator with singular values $a=4$, $b=9$ and $c=7$ the operator norm is $\max(4,9,7)=9$. For singular values $sp$ and $sq$ with scale $s=7$ and Pythagorean legs $(p,q)=(9,40)$ with hypotenuse $41$, the Schatten $2$-norm is $\sqrt{(7\cdot9)^2+(7\cdot40)^2}=7\sqrt{81+1600}=7\cdot41=287$. The singular values are the nonnegative square roots of the eigenvalues of $T^*T$.
+For $1\le p<\infty$ define the Schatten $p$-class $S_p(H)=\{T\in B(H):\sum_{n=1}^{\infty}s_n(T)^p<\infty\}$ with norm $\|T\|_p=(\sum_{n=1}^{\infty}s_n(T)^p)^{1/p}$. The case $p=1$ is the trace class with the trace norm, $p=2$ is the Hilbert-Schmidt class, and $p=\infty$ is $B(H)$ with the operator norm $\|T\|_\infty=\sup_n s_n(T)$. Each $S_p$ is a two-sided ideal in $B(H)$ for $1\le p<\infty$, and $S_p\subseteq S_q$ whenever $1\le p\le q\le\infty$. For a diagonal operator with singular values $a=4$, $b=9$ and $c=7$ the operator norm is $\max(4,9,7)=9$. For singular values $sp$ and $sq$ with scale $s=7$ and Pythagorean legs $(p,q)=(9,40)$ with hypotenuse 41, the Schatten 2-norm is $\sqrt{(7\cdot9)^2+(7\cdot40)^2}=7\sqrt{81+1600}=7\cdot41=287$. The singular values are the nonnegative square roots of the eigenvalues of $T^*T$.
 
 ## Theorem
 
-Schatten classes satisfy a Holder inequality: for $1<p<\infty$ with conjugate exponent $q=p/(p-1)$, any $T\in S_p$ and $S\in S_q$ have trace-class product $TS$ and $|\operatorname{tr}(TS)|\le\|T\|_p\|S\|_q$. Under this pairing the dual of $S_p$ is isometrically $S_q$ for $1<p<\infty$, the dual of $S_1$ is $B(H)$ under the trace pairing, and the dual of the compact operators is $S_1$. For $p=3$ the conjugate exponent is $q=3/2=1.50$; multiplying by $m=8$ gives $12.00$.
+Schatten classes satisfy a Holder inequality: for $1<p<\infty$ with conjugate exponent $q=p/(p-1)$, any $T\in S_p$ and $S\in S_q$ have trace-class product $TS$ and $|\operatorname{tr}(TS)|\le\|T\|_p\|S\|_q$. Under this pairing the dual of $S_p$ is isometrically $S_q$ for $1<p<\infty$, the dual of $S_1$ is $B(H)$ under the trace pairing, and the dual of the compact operators is $S_1$. For $p=3$ the conjugate exponent is $q=3/2=1.50$; multiplying by $m=8$ gives 12.00.
 
 ## Duality and conjugate exponents
 
@@ -26,7 +26,7 @@ On an infinite-dimensional Hilbert space inclusion is strict: the diagonal opera
 
 ## Counterexample
 
-The operator $T=\operatorname{diag}(1,1)$ on $\mathbb{C}^2$ is self-adjoint with operator norm $\|T\|_\infty=1$, but its Schatten $2$-norm is $\sqrt{1^2+1^2}=\sqrt2>1$ and its trace norm is $2$. Thus different Schatten norms do not coincide and the operator norm is not equal to the Hilbert-Schmidt or trace norm. On infinite-dimensional $\ell^2$ the identity has $\|I\|_\infty=1$ but $\|I\|_p=\infty$ for every finite $p$, so it belongs to $S_\infty$ but to no finite Schatten class.
+The operator $T=\operatorname{diag}(1,1)$ on $\mathbb{C}^2$ is self-adjoint with operator norm $\|T\|_\infty=1$, but its Schatten 2-norm is $\sqrt{1^2+1^2}=\sqrt2>1$ and its trace norm is 2. Thus different Schatten norms do not coincide and the operator norm is not equal to the Hilbert-Schmidt or trace norm. On infinite-dimensional $\ell^2$ the identity has $\|I\|_\infty=1$ but $\|I\|_p=\infty$ for every finite $p$, so it belongs to $S_\infty$ but to no finite Schatten class.
 
 ### Common mistake
 

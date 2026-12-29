@@ -12,7 +12,7 @@ For term insurance the same principle gives $P^1_{x:\overline{n}|}=B A^1_{x:\ove
 
 ## Net premium with limited premium payment period
 
-Limited-premium policies decouple the benefit period from the premium payment period. If a whole-life benefit of $B$ is paid for premiums over only $h$ years, equivalence is $P\ddot a_{x:\overline{h}|}=B A_x$, so $P=B A_x/\ddot a_{x:\overline{h}|}$. With $B=100{,}000$, $A_x=0.30$ and a ten-year limited annuity-due of $7.5$, the limited annual premium is $4{,}000$. The premium is higher than the whole-life level premium because the same benefit value is spread over fewer expected premium payments. If the premium-paying period exceeds the benefit period, the formula must be adjusted or else the policy overfunds.
+Limited-premium policies decouple the benefit period from the premium payment period. If a whole-life benefit of $B$ is paid for premiums over only $h$ years, equivalence is $P\ddot a_{x:\overline{h}|}=B A_x$, so $P=B A_x/\ddot a_{x:\overline{h}|}$. With $B=100{,}000$, $A_x=0.30$ and a ten-year limited annuity-due of 7.5, the limited annual premium is $4{,}000$. The premium is higher than the whole-life level premium because the same benefit value is spread over fewer expected premium payments. If the premium-paying period exceeds the benefit period, the formula must be adjusted or else the policy overfunds.
 
 ## Definition and notation
 
@@ -35,7 +35,7 @@ Consider a whole-life policy on a life aged $x$ with $B=100{,}000$, whole-life i
 
 ## Counterexample
 
-Using the whole-life annuity-due to price a term policy violates equivalence over the actual policy period. If a ten-year term policy with benefit value $8{,}000$ is priced with a whole-life annuity-due of $12$ instead of the ten-year value $8$, the proposed premium is $8{,}000/12=666.67$, but the present value of ten years of premiums is only $666.67(8)=5{,}333.33$, leaving a $2{,}666.67$ shortfall. Another failure is to divide by an annuity-due that includes years after the premium period; that understates the premium and creates a policy that cannot fund its benefits on an expected basis.
+Using the whole-life annuity-due to price a term policy violates equivalence over the actual policy period. If a ten-year term policy with benefit value $8{,}000$ is priced with a whole-life annuity-due of 12 instead of the ten-year value 8, the proposed premium is $8{,}000/12=666.67$, but the present value of ten years of premiums is only $666.67(8)=5{,}333.33$, leaving a $2{,}666.67$ shortfall. Another failure is to divide by an annuity-due that includes years after the premium period; that understates the premium and creates a policy that cannot fund its benefits on an expected basis.
 
 ## Common mistake
 

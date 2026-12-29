@@ -16,7 +16,7 @@ For $E > V_0$ with interior wavenumber $k_2 = \sqrt{2m(E - V_0)}/\hbar$, $T = [1
 
 ## Definition
 
-For $V(x) = V_0 > 0$ on $[0, a]$ ($a > 0$, unit $\mathrm{m}$) and $0$ elsewhere, with $\kappa = \sqrt{2m(V_0 - E)}/\hbar$ ($E < V_0$) and $k_2 = \sqrt{2m(E - V_0)}/\hbar$ ($E > V_0$) in $\mathrm{m^{-1}}$, the dimensionless transmission probability $T \in (0, 1]$ is
+For $V(x) = V_0 > 0$ on $[0, a]$ ($a > 0$, unit $\mathrm{m}$) and 0 elsewhere, with $\kappa = \sqrt{2m(V_0 - E)}/\hbar$ ($E < V_0$) and $k_2 = \sqrt{2m(E - V_0)}/\hbar$ ($E > V_0$) in $\mathrm{m^{-1}}$, the dimensionless transmission probability $T \in (0, 1]$ is
 $$T = \left[1 + \frac{V_0^2}{4 E(V_0 - E)}\sinh^2(\kappa a)\right]^{-1} \quad (E < V_0),$$
 $$T = \left[1 + \frac{V_0^2}{4 E(E - V_0)}\sin^2(k_2 a)\right]^{-1} \quad (E > V_0),$$
 with $R = 1 - T$ and thick-barrier limit $T \approx [16 E(V_0 - E)/V_0^2]e^{-2\kappa a}$.
@@ -41,7 +41,7 @@ As $a \to 0$ or $V_0 \to 0$, $T \to 1$. At exact threshold $E \to V_0$, $\sinh(\
 
 ### Common mistake
 
-Students often drop the factor of $2$ in the exponent and write $T \propto e^{-\kappa a}$. Because wavefunction amplitude decays as $e^{-\kappa a}$, probability flux proportional to $|\psi|^2$ decays as $e^{-2\kappa a}$.
+Students often drop the factor of 2 in the exponent and write $T \propto e^{-\kappa a}$. Because wavefunction amplitude decays as $e^{-\kappa a}$, probability flux proportional to $|\psi|^2$ decays as $e^{-2\kappa a}$.
 
 ## Related concepts
 

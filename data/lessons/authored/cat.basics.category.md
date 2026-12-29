@@ -26,11 +26,11 @@ The category $\mathbf{Set}$ has sets as objects and functions as morphisms, with
 
 ## Worked example
 
-A finite category has $4$ objects. Each object has $2$ endomorphisms including its identity and each ordered pair of distinct objects has $3$ morphisms. The endomorphisms number $4\cdot 2=8$. The distinct ordered pairs number $4\cdot 3=12$ and they contribute $12\cdot 3=36$ morphisms. The category therefore has $8+36=44$ morphisms in total.
+A finite category has 4 objects. Each object has 2 endomorphisms including its identity and each ordered pair of distinct objects has 3 morphisms. The endomorphisms number $4\cdot 2=8$. The distinct ordered pairs number $4\cdot 3=12$ and they contribute $12\cdot 3=36$ morphisms. The category therefore has $8+36=44$ morphisms in total.
 
 ## Counterexample and common mistake
 
-A directed graph with objects $1,2$ and one arrow $f:1\to 2$ is not a category. There is no identity $1_1$ at object $1$, so the identity axiom fails. Adding $1_1,1_2$ but still omitting a composite for any composable pair also fails the closure requirement, because a category requires every composite to exist.
+A directed graph with objects 1,2 and one arrow $f:1\to 2$ is not a category. There is no identity $1_1$ at object 1, so the identity axiom fails. Adding $1_1,1_2$ but still omitting a composite for any composable pair also fails the closure requirement, because a category requires every composite to exist.
 
 ### Common mistake
 

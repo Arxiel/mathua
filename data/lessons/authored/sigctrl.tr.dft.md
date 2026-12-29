@@ -16,7 +16,7 @@ For a four-point sequence with only $x[0]=A$ and $x[1]=B$ nonzero, the bin $k=1$
 
 ## Circular convolution and wraparound
 
-Circular convolution folds indices modulo $N$. For two length-two sequences $x=[a,b]$ and $h=[c,d]$ with $N=2$, the first output is $y[0]=x[0]h[0]+x[1]h[1]=ac+bd$ because the index $-1$ wraps to $1$. Linear convolution would begin with $ac$ only and place $bd$ at index two. Zero padding to length three separates the wrapped term and recovers linear convolution.
+Circular convolution folds indices modulo $N$. For two length-two sequences $x=[a,b]$ and $h=[c,d]$ with $N=2$, the first output is $y[0]=x[0]h[0]+x[1]h[1]=ac+bd$ because the index $-1$ wraps to 1. Linear convolution would begin with $ac$ only and place $bd$ at index two. Zero padding to length three separates the wrapped term and recovers linear convolution.
 
 ## Derivation
 
@@ -28,7 +28,7 @@ For an $N=5$ sequence $x[n]=3+2n$ on $0\le n\le4$, the DC bin is $X[0]=5\times3+
 
 ## Counterexample
 
-The length-two linear convolution of $x=[2,1]$ and $h=[3,-4]$ is $y_{\mathrm{lin}}=[6,-5,-4]$. Its length-two circular convolution is $y_{\mathrm{circ}}=[2,-5]$, because the last term $-4$ wraps onto index zero. Using a two-point DFT product to compute the linear output would therefore return $6$ only for the first sample if wraparound is ignored; the actual circular first sample is $2$.
+The length-two linear convolution of $x=[2,1]$ and $h=[3,-4]$ is $y_{\mathrm{lin}}=[6,-5,-4]$. Its length-two circular convolution is $y_{\mathrm{circ}}=[2,-5]$, because the last term $-4$ wraps onto index zero. Using a two-point DFT product to compute the linear output would therefore return 6 only for the first sample if wraparound is ignored; the actual circular first sample is 2.
 
 ### Common mistake
 

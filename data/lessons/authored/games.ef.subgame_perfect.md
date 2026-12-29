@@ -6,17 +6,17 @@ Subgame perfection strengthens Nash equilibrium by requiring optimality after ev
 
 A subgame rooted at a node consists of that node together with all its successors, provided the node is a singleton information set so that no information set is cut. Every decision node except the root roots a proper subgame in a perfect-information tree. In a complete $b$-ary tree of depth $d$ the number of decision nodes is $(b^d-1)/(b-1)$, so the number of proper subgames is
 $$\frac{b^d-1}{b-1}-1.$$
-For $b=2$ and $d=3$ there are $7$ decision nodes and $6$ proper subgames.
+For $b=2$ and $d=3$ there are 7 decision nodes and 6 proper subgames.
 
 ## Subgame-perfect equilibrium via backward induction
 
 A strategy profile is a subgame-perfect Nash equilibrium if its restriction to every subgame is a Nash equilibrium of that subgame. In a finite perfect-information game backward induction produces exactly such a profile. At a root with two branches each controlled by a minimizer, the value is
 $$\max\bigl(\min(a,b),\min(c,d)\bigr),$$
-where $a,b$ are the payoffs on the first branch and $c,d$ on the second. For $a=9$, $b=4$, $c=7$, $d=8$, the branch values are $4$ and $7$, so the root chooser selects the second branch and receives $7$.
+where $a,b$ are the payoffs on the first branch and $c,d$ on the second. For $a=9$, $b=4$, $c=7$, $d=8$, the branch values are 4 and 7, so the root chooser selects the second branch and receives 7.
 
 ## Entry games and off-path rationality
 
-In an entry game, credibility depends on payoffs at the post-entry node. Let the incumbent earn $f$ from fighting and $a$ from accommodating, and let the entrant earn $o$ from staying out, $e$ from entering when accommodated and negative payoff when fought. If $f\ge a$ the incumbent credibly fights, so the entrant stays out and earns $o$. If $f<a$ the incumbent accommodates, so the entrant enters and earns $e$ (assuming $e>o$). For example with $f=6$, $a=9$, $o=2$, $e=5$ the incumbent accommodates and the subgame-perfect entrant payoff is $5$.
+In an entry game, credibility depends on payoffs at the post-entry node. Let the incumbent earn $f$ from fighting and $a$ from accommodating, and let the entrant earn $o$ from staying out, $e$ from entering when accommodated and negative payoff when fought. If $f\ge a$ the incumbent credibly fights, so the entrant stays out and earns $o$. If $f<a$ the incumbent accommodates, so the entrant enters and earns $e$ (assuming $e>o$). For example with $f=6$, $a=9$, $o=2$, $e=5$ the incumbent accommodates and the subgame-perfect entrant payoff is 5.
 
 ## Definition
 
@@ -28,11 +28,11 @@ In a finite game of perfect information, backward induction constructs a strateg
 
 ## Worked example
 
-Consider a tree where player 1 at the root chooses branch Left or Right. On Left player 2 chooses between payoffs $5$ and $3$ for player 1, so player 2's choice yields $3$ to player 1. On Right player 2 chooses between payoffs $7$ and $2$, yielding $2$ to player 1. Proper subgames are the two nodes of player 2; neither is omitted. Backward induction gives branch values $3$ and $2$, so player 1 chooses Left and receives $3$. The subgame-perfect profile also specifies player 2's optimal action at the unreached Right node.
+Consider a tree where player 1 at the root chooses branch Left or Right. On Left player 2 chooses between payoffs 5 and 3 for player 1, so player 2's choice yields 3 to player 1. On Right player 2 chooses between payoffs 7 and 2, yielding 2 to player 1. Proper subgames are the two nodes of player 2; neither is omitted. Backward induction gives branch values 3 and 2, so player 1 chooses Left and receives 3. The subgame-perfect profile also specifies player 2's optimal action at the unreached Right node.
 
 ## Counterexample
 
-In the entry game with entrant payoff $o=2$ from staying out, $e=5$ from entering if accommodated, and negative payoff if fought, suppose the incumbent's fight payoff is $6$ and accommodate payoff is $9$. The profile in which the entrant stays out and the incumbent fights after entry can be a Nash equilibrium if the entrant fears the fight, but it is not subgame perfect because at the post-entry node the incumbent strictly prefers $9$ to $6$. Subgame perfection forces the accommodation continuation and hence entry.
+In the entry game with entrant payoff $o=2$ from staying out, $e=5$ from entering if accommodated, and negative payoff if fought, suppose the incumbent's fight payoff is 6 and accommodate payoff is 9. The profile in which the entrant stays out and the incumbent fights after entry can be a Nash equilibrium if the entrant fears the fight, but it is not subgame perfect because at the post-entry node the incumbent strictly prefers 9 to 6. Subgame perfection forces the accommodation continuation and hence entry.
 
 ### Common mistake
 

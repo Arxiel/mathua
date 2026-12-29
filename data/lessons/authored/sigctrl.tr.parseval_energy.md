@@ -24,11 +24,11 @@ Expand $\sum_n|x[n]|^2$ using the inverse DFT $x[n]=\frac{1}{N}\sum_k X[k]e^{j2\
 
 ## Worked example
 
-Take an $N=4$ DFT whose magnitude is $3$ in exactly two bins and zero elsewhere. Parseval gives time energy $2\times3^2/4=18/4=4.5$. For $x(t)=5e^{-2|t|}$, the time-domain energy is $5^2/2=12.5$. For $x[n]=3\cos(\Omega n)+4\sin(\Omega n)$, the average power is $(3^2+4^2)/2=25/2=12.5$.
+Take an $N=4$ DFT whose magnitude is 3 in exactly two bins and zero elsewhere. Parseval gives time energy $2\times3^2/4=18/4=4.5$. For $x(t)=5e^{-2|t|}$, the time-domain energy is $5^2/2=12.5$. For $x[n]=3\cos(\Omega n)+4\sin(\Omega n)$, the average power is $(3^2+4^2)/2=25/2=12.5$.
 
 ## Counterexample
 
-If one omits the $1/N$ factor in the DFT identity for the first example, the computed energy becomes $2\times9=18$ instead of $4.5$, off by a factor of four. The missing factor is not optional bookkeeping: the four-point DFT basis vectors have norm squared four, so the frequency-domain sum measures energy times $N$ before normalization.
+If one omits the $1/N$ factor in the DFT identity for the first example, the computed energy becomes $2\times9=18$ instead of 4.5, off by a factor of four. The missing factor is not optional bookkeeping: the four-point DFT basis vectors have norm squared four, so the frequency-domain sum measures energy times $N$ before normalization.
 
 ### Common mistake
 

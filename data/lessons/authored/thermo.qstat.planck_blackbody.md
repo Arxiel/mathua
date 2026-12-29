@@ -1,6 +1,6 @@
 # Photon gas and Planck blackbody radiation
 
-Electromagnetic waves trapped inside a heated cavity equilibrate with the walls into a gas of massless spin-$1$ photons with chemical potential $\mu = 0$ (since walls freely emit and absorb photons). Classical equipartition assigned $k_B T$ to infinitely many short-wavelength modes — the ultraviolet catastrophe — until Max Planck quantized mode energy in steps of $\hbar\omega$, deriving the exact blackbody spectrum, Stefan-Boltzmann $T^4$ radiation law and Wien's displacement law in one stroke.
+Electromagnetic waves trapped inside a heated cavity equilibrate with the walls into a gas of massless spin-1 photons with chemical potential $\mu = 0$ (since walls freely emit and absorb photons). Classical equipartition assigned $k_B T$ to infinitely many short-wavelength modes — the ultraviolet catastrophe — until Max Planck quantized mode energy in steps of $\hbar\omega$, deriving the exact blackbody spectrum, Stefan-Boltzmann $T^4$ radiation law and Wien's displacement law in one stroke.
 
 ## Stefan-Boltzmann radiative power and energy density
 
@@ -25,7 +25,7 @@ $$P = \frac{1}{3}a T^4, \qquad S = \frac{4}{3}a V T^3, \qquad V T^3 = \text{cons
 
 ## Derivation
 
-A 3D cavity of volume $V$ has $2$ photon polarizations ($g_s = 2$) with dispersion $\varepsilon = \hbar\omega = \hbar c k$, giving density of states $g(\omega) = V \omega^2 / (\pi^2 c^3)$. Multiplying by energy $\hbar\omega$ and the $\mu = 0$ Bose-Einstein occupation $[e^{\beta\hbar\omega} - 1]^{-1}$ yields Planck's law:
+A 3D cavity of volume $V$ has 2 photon polarizations ($g_s = 2$) with dispersion $\varepsilon = \hbar\omega = \hbar c k$, giving density of states $g(\omega) = V \omega^2 / (\pi^2 c^3)$. Multiplying by energy $\hbar\omega$ and the $\mu = 0$ Bose-Einstein occupation $[e^{\beta\hbar\omega} - 1]^{-1}$ yields Planck's law:
 $$u = \frac{U}{V} = \frac{\hbar}{\pi^2 c^3}\int_0^\infty \frac{\omega^3\,d\omega}{e^{\beta\hbar\omega} - 1} = \frac{(k_B T)^4}{\pi^2 \hbar^3 c^3}\int_0^\infty \frac{x^3\,dx}{e^x - 1} = \frac{\pi^2 k_B^4}{15 \hbar^3 c^3}T^4 = \frac{4\sigma}{c}T^4,$$
 using $\int_0^\infty \frac{x^3\,dx}{e^x - 1} = \frac{\pi^4}{15}$. Flux escaping a small aperture is $I = \frac{c}{4}u = \sigma T^4$. Integrating $dS = (dU + P\,dV)/T$ at fixed $V$ gives $S = \int_0^T (4a V T'^3 / T')\,dT' = \frac{4}{3}a V T^3$.
 

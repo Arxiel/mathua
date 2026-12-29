@@ -41,7 +41,7 @@ $$R = \left(\frac{1.00 - 1.50}{1.00 + 1.50}\right)^2 = \left(\frac{-0.50}{2.50}\
 2. Normal transmittance: $T = 1 - R = 0.960$ ($96.0\%$).
 3. Brewster's angle: $\theta_B = \arctan(1.50/1.00) = \arctan(1.50) \approx 56.31^\circ$.
 4. Critical angle (glass to air): $\theta_c = \arcsin(1.00/1.50) = \arcsin(0.6667) \approx 41.81^\circ$.
-Unit check: $R$ and $T$ are dimensionless fractions in $[0, 1]$ summing to $1.000$; $\theta_B$ and $\theta_c$ are angles in degrees.
+Unit check: $R$ and $T$ are dimensionless fractions in $[0, 1]$ summing to 1.000; $\theta_B$ and $\theta_c$ are angles in degrees.
 
 ## Limiting cases and validity
 

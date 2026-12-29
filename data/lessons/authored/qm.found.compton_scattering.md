@@ -39,7 +39,7 @@ For visible light ($E \ll m_e c^2$, $\lambda \gg \lambda_C$), $\Delta\lambda/\la
 
 ### Common mistake
 
-Students sometimes use nonrelativistic kinetic energy $p_e^2/(2m_e)$ in the derivation or set $1 - \cos 180^\circ = 1$ instead of $2$. Maximum shift occurs at $\theta = 180^\circ$ with $\Delta\lambda_{\max} = 2\lambda_C$.
+Students sometimes use nonrelativistic kinetic energy $p_e^2/(2m_e)$ in the derivation or set $1 - \cos 180^\circ = 1$ instead of 2. Maximum shift occurs at $\theta = 180^\circ$ with $\Delta\lambda_{\max} = 2\lambda_C$.
 
 ## Related concepts
 

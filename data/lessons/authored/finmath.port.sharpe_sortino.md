@@ -18,13 +18,13 @@ For the Sharpe ratio, consider the line from the risk-free point $(0,R_f)$ to th
 
 ## Sharpe, Sortino and information ratios: worked example and boundary cases
 
-Suppose a portfolio earned $12$ percent with volatility $15$ percent, the risk-free rate was $3$ percent, downside deviation was $8$ percent and the benchmark returned $9$ percent with tracking error $4$ percent. Then
+Suppose a portfolio earned 12 percent with volatility 15 percent, the risk-free rate was 3 percent, downside deviation was 8 percent and the benchmark returned 9 percent with tracking error 4 percent. Then
 $$SR=\frac{12-3}{15}=0.60,\qquad Sortino=\frac{12-3}{8}=1.12,\qquad IR=\frac{12-9}{4}=0.75.$$
 Each ratio uses the same excess return concept but a different risk denominator. If the portfolio returned exactly the risk-free rate, all three numerators would be appropriate to check: Sharpe and Sortino would be zero, while the information ratio would be zero only if the benchmark also returned the risk-free rate. At zero tracking error with nonzero active return the information ratio diverges in the limit, which signals an undefined ratio rather than an infinite skill measure.
 
 ## Counterexample and common pitfalls
 
-The claim that a higher Sharpe ratio always means better performance for every investor is false when return distributions are skewed. Consider two strategies with risk-free rate $2$ percent. Strategy A has return $10$ percent, volatility $10$ percent and downside deviation $9$ percent, so its Sharpe ratio is $0.80$ and its Sortino ratio is $8/9\approx 0.89$. Strategy B has return $8$ percent, volatility $8$ percent and downside deviation $3$ percent, so its Sharpe ratio is $0.75$ but its Sortino ratio is $6/3=2.00$. Sharpe ranks A first while Sortino ranks B first, and both sets of denominators are positive. The ranking depends on which risk dimension the investor cares about.
+The claim that a higher Sharpe ratio always means better performance for every investor is false when return distributions are skewed. Consider two strategies with risk-free rate 2 percent. Strategy A has return 10 percent, volatility 10 percent and downside deviation 9 percent, so its Sharpe ratio is 0.80 and its Sortino ratio is $8/9\approx 0.89$. Strategy B has return 8 percent, volatility 8 percent and downside deviation 3 percent, so its Sharpe ratio is 0.75 but its Sortino ratio is $6/3=2.00$. Sharpe ranks A first while Sortino ranks B first, and both sets of denominators are positive. The ranking depends on which risk dimension the investor cares about.
 
 ### Common mistake
 

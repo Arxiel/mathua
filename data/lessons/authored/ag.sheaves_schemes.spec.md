@@ -4,7 +4,7 @@ The spectrum of a commutative ring is the space of prime ideals equipped with th
 
 ## Definitions and hypotheses
 
-Let $R$ be a commutative ring with $1$. The spectrum of $R$ is the set
+Let $R$ be a commutative ring with 1. The spectrum of $R$ is the set
 $$\operatorname{Spec}R=\{\mathfrak{p}\subset R:\mathfrak{p}\text{ is a prime ideal}\}.$$
 The Zariski topology on $\operatorname{Spec}R$ has closed sets
 $$V(I)=\{\mathfrak{p}\in\operatorname{Spec}R:I\subset\mathfrak{p}\}$$

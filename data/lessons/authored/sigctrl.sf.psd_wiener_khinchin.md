@@ -24,7 +24,7 @@ Substitute the autocorrelation definition into the Fourier transform and average
 
 ## Worked example
 
-For $R(\tau)=6e^{-3|\tau|}$, the zero-frequency PSD is $S(0)=2\times6/3=4.00$. White noise with two-sided PSD $N_0/2$ where $N_0=20$ mV$^2$/Hz passed over $[-50,50]$ Hz has power $N_0B=20\times50=1000$ mV$^2$. Two independent random-phase sinusoids with amplitudes $3$ and $4$ have total power $(3^2+4^2)/2=12.5$.
+For $R(\tau)=6e^{-3|\tau|}$, the zero-frequency PSD is $S(0)=2\times6/3=4.00$. White noise with two-sided PSD $N_0/2$ where $N_0=20$ mV$^2$/Hz passed over $[-50,50]$ Hz has power $N_0B=20\times50=1000$ mV$^2$. Two independent random-phase sinusoids with amplitudes 3 and 4 have total power $(3^2+4^2)/2=12.5$.
 
 ## Counterexample
 

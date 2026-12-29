@@ -8,7 +8,7 @@ For a whole-life policy with face amount $B$, annual net premium $P$ payable at 
 
 ## Expected loss at issue and premium adequacy
 
-The expected loss at issue is $\mathrm{E}[L_0]=B A_x-P\ddot a_x$, where $A_x$ is the whole-life insurance value and $\ddot a_x$ the whole-life annuity-due for the same mortality and interest. Under the equivalence principle $P=B A_x/\ddot a_x$, so $\mathrm{E}[L_0]=0$. If the actual premium differs from the net premium, the expectation is a premium deficiency or surplus. For example with $B=100{,}000$, $A_x=0.30$, $\ddot a_x=12$ and $P=2{,}000$, $\mathrm{E}[L_0]=30{,}000-24{,}000=6{,}000$, meaning the premium is below the net level premium by $500$ per year and creates an expected loss of $6{,}000$ at issue.
+The expected loss at issue is $\mathrm{E}[L_0]=B A_x-P\ddot a_x$, where $A_x$ is the whole-life insurance value and $\ddot a_x$ the whole-life annuity-due for the same mortality and interest. Under the equivalence principle $P=B A_x/\ddot a_x$, so $\mathrm{E}[L_0]=0$. If the actual premium differs from the net premium, the expectation is a premium deficiency or surplus. For example with $B=100{,}000$, $A_x=0.30$, $\ddot a_x=12$ and $P=2{,}000$, $\mathrm{E}[L_0]=30{,}000-24{,}000=6{,}000$, meaning the premium is below the net level premium by 500 per year and creates an expected loss of $6{,}000$ at issue.
 
 ## Variance of loss at issue for whole life
 

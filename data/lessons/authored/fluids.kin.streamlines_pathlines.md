@@ -20,7 +20,7 @@ Let $\mathbf{u}(\mathbf{x},t)$ be a differentiable Eulerian velocity field. A st
 
 ## Derivation
 
-For a planar steady field $u = U$ and $v = ax + b$, the streamline slope is $dy/dx = (ax+b)/U$. Separating variables and integrating from $x = 0$, $y = y_0$ yields $y = y_0 + ax^2/(2U) + bx/U$. For unsteady $v = V\cos(\omega t)$, integration over time from $0$ to $t$ gives $y = (V/\omega)\sin(\omega t)$ while $x = Ut$; eliminating time gives a wavy pathline, not the instantaneous streamline $v/u = (V/U)\cos(\omega t)$. For a steady flow with release time $\tau$, the parcel position is $\mathbf{u}(t-\tau)$, so the streakline is the ray of length $|\mathbf{u}|t$ and a parcel released at $\tau$ sits at $|\mathbf{u}|(t-\tau)$ from the injector.
+For a planar steady field $u = U$ and $v = ax + b$, the streamline slope is $dy/dx = (ax+b)/U$. Separating variables and integrating from $x = 0$, $y = y_0$ yields $y = y_0 + ax^2/(2U) + bx/U$. For unsteady $v = V\cos(\omega t)$, integration over time from 0 to $t$ gives $y = (V/\omega)\sin(\omega t)$ while $x = Ut$; eliminating time gives a wavy pathline, not the instantaneous streamline $v/u = (V/U)\cos(\omega t)$. For a steady flow with release time $\tau$, the parcel position is $\mathbf{u}(t-\tau)$, so the streakline is the ray of length $|\mathbf{u}|t$ and a parcel released at $\tau$ sits at $|\mathbf{u}|(t-\tau)$ from the injector.
 
 ## Worked example
 

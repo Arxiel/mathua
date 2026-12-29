@@ -16,7 +16,7 @@ When $\beta(\varepsilon - \mu) \ll 1$, expanding $e^x - 1 \approx x$ gives $n_{\
 
 Integrating $g(\varepsilon) n_{\text{BE}}(\varepsilon)$ over all excited states in 3D ($g_s = 1$) gives
 $$n_{\text{exc}}\,\lambda_T^3 = g_{3/2}(z) = \sum_{k=1}^\infty \frac{z^k}{k^{3/2}}, \qquad g_{3/2}(1) = \zeta(3/2) \approx 2.612.$$
-For $n\lambda_T^3 \ll 1$, $z \approx n\lambda_T^3 \ll 1$ and the gas is classical; once $n\lambda_T^3$ reaches $2.612$, excited states saturate.
+For $n\lambda_T^3 \ll 1$, $z \approx n\lambda_T^3 \ll 1$ and the gas is classical; once $n\lambda_T^3$ reaches 2.612, excited states saturate.
 
 ## Definition
 
@@ -39,7 +39,7 @@ Dimensional check: $n_{\text{BE}}$, $z$ and $-\mu/(k_B T)$ are dimensionless and
 
 ## Limiting cases and validity
 
-As $z \to 0$ ($T \to \infty$ or $n \to 0$), $g_{3/2}(z) \approx z$, recovering $z = n\lambda_T^3$ and the classical ideal gas. As $z \to 1^-$ in 3D, $g_{3/2}(z)$ stays finite at $2.612$, whereas in 1D and 2D the integral diverges as $z \to 1^-$, so an ideal uniform Bose gas exhibits no finite-temperature BEC in 1D or 2D.
+As $z \to 0$ ($T \to \infty$ or $n \to 0$), $g_{3/2}(z) \approx z$, recovering $z = n\lambda_T^3$ and the classical ideal gas. As $z \to 1^-$ in 3D, $g_{3/2}(z)$ stays finite at 2.612, whereas in 1D and 2D the integral diverges as $z \to 1^-$, so an ideal uniform Bose gas exhibits no finite-temperature BEC in 1D or 2D.
 
 ### Common mistake
 

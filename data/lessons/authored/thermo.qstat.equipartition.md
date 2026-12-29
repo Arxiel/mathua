@@ -11,7 +11,7 @@ $$\langle E \rangle = \frac{f}{2} k_B T, \qquad U = \frac{f}{2} nRT.$$
 
 Differentiating $U = \frac{f}{2}nRT$ gives the classical molar heat capacities and adiabatic index:
 $$C_V = \frac{f}{2}R, \qquad C_P = \left(\frac{f}{2} + 1\right)R, \qquad \gamma = 1 + \frac{2}{f}.$$
-Monatomic gases have $f = 3$ ($C_V = \frac{3}{2}R$, $\gamma = 5/3$); rigid linear diatomic gases add two rotational axes giving $f = 5$ ($C_V = \frac{5}{2}R$, $\gamma = 7/5$); a 3D crystal of $N$ atoms has $3$ kinetic plus $3$ elastic quadratic terms per atom ($f = 6$), yielding the **Dulong-Petit law** $C_V = 3R \approx 24.94\text{ J/(mol}\cdot\text{K)}$.
+Monatomic gases have $f = 3$ ($C_V = \frac{3}{2}R$, $\gamma = 5/3$); rigid linear diatomic gases add two rotational axes giving $f = 5$ ($C_V = \frac{5}{2}R$, $\gamma = 7/5$); a 3D crystal of $N$ atoms has 3 kinetic plus 3 elastic quadratic terms per atom ($f = 6$), yielding the **Dulong-Petit law** $C_V = 3R \approx 24.94\text{ J/(mol}\cdot\text{K)}$.
 
 ## Quantum freeze-out of rotational and vibrational modes
 
@@ -29,7 +29,7 @@ Summing over $f$ independent quadratic terms gives $U = \frac{f}{2}Nk_B T$ and $
 
 ## Worked example
 
-A nonlinear triatomic ideal gas molecule (like $\text{H}_2\text{O}$) at moderate temperature has $3$ translational modes, $3$ rotational modes and $1$ active vibrational mode ($2$ quadratic terms: kinetic plus potential). Find $f$, $C_V$, $C_P$ and $\gamma$ using $R = 8.314\text{ J/(mol}\cdot\text{K)}$.
+A nonlinear triatomic ideal gas molecule (like $\text{H}_2\text{O}$) at moderate temperature has 3 translational modes, 3 rotational modes and 1 active vibrational mode (2 quadratic terms: kinetic plus potential). Find $f$, $C_V$, $C_P$ and $\gamma$ using $R = 8.314\text{ J/(mol}\cdot\text{K)}$.
 
 Counting quadratic terms gives $f = 3 + 3 + 2 = 8$. Therefore:
 $$C_V = \frac{8}{2}R = 4R = 33.26\text{ J/(mol}\cdot\text{K)}, \qquad C_P = 5R = 41.57\text{ J/(mol}\cdot\text{K)}, \qquad \gamma = \frac{5}{4} = 1.25.$$

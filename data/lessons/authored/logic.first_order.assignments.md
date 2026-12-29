@@ -36,7 +36,7 @@ Part (1) follows by the same three-case induction, since $\mathrm{Var}(f(t_1, \d
 
 ## Worked example
 
-Work in the modular structure $\mathcal{M} = (\mathbb{Z}/7\mathbb{Z}, +, \cdot, 0, 1)$ with assignment $s(x) = 3$, $s(y) = 5$ and $s(z) = 2$. Consider the term $t = x \cdot (y + 1)$ and the substituted term $u = y + z$. Under $s$, $\bar{s}(u) = (5 + 2) \bmod 7 = 0$. Updating $s$ at $x$ gives $s' = s[x \mapsto 0]$, under which $\bar{s'}(t) = 0 \cdot (5 + 1) \equiv 0 \pmod{7}$. Directly forming $t[u/x] = (y + z) \cdot (y + 1)$ and evaluating under $s$ yields $(5 + 2)(5 + 1) = 42 \equiv 0 \pmod{7}$, verifying the Term Substitution Lemma. On this domain of size 7, a formula with 3 free variables has $7^3 = 343$ distinct restricted assignments, and updating one variable visits $7$ variants.
+Work in the modular structure $\mathcal{M} = (\mathbb{Z}/7\mathbb{Z}, +, \cdot, 0, 1)$ with assignment $s(x) = 3$, $s(y) = 5$ and $s(z) = 2$. Consider the term $t = x \cdot (y + 1)$ and the substituted term $u = y + z$. Under $s$, $\bar{s}(u) = (5 + 2) \bmod 7 = 0$. Updating $s$ at $x$ gives $s' = s[x \mapsto 0]$, under which $\bar{s'}(t) = 0 \cdot (5 + 1) \equiv 0 \pmod{7}$. Directly forming $t[u/x] = (y + z) \cdot (y + 1)$ and evaluating under $s$ yields $(5 + 2)(5 + 1) = 42 \equiv 0 \pmod{7}$, verifying the Term Substitution Lemma. On this domain of size 7, a formula with 3 free variables has $7^3 = 343$ distinct restricted assignments, and updating one variable visits 7 variants.
 
 ## Counterexample
 

@@ -28,10 +28,10 @@ For a cycle, the long-run fraction of time spent in each state is $1/L$, so aver
 
 Set an initial relative value $h_0$, for example all zeros. Compute the Bellman backup $T h_k$. Estimate gain $g_k = (T h_k)(s_0) - h_k(s_0)$ at a reference state, set $h_{k+1}(s) = (T h_k)(s) - (T h_k)(s_0)$ to keep $h_{k+1}(s_0) = 0$ and monitor span $\max h_k - \min h_k$ until the span and gain estimates are stable. Then extract greedy actions from $h$ and $g$.
 
-Worked example. A deterministic policy cycles through three states with rewards $r_1 = 30$, $r_2 = 60$ and $r_3 = 30$. Over one cycle total reward is $30 + 60 + 30 = 120$ across $3$ periods, so the long-run average reward is
+Worked example. A deterministic policy cycles through three states with rewards $r_1 = 30$, $r_2 = 60$ and $r_3 = 30$. Over one cycle total reward is $30 + 60 + 30 = 120$ across 3 periods, so the long-run average reward is
 $$g = \frac{120}{3} = 40.00 \text{ per period}.$$
 
-Suppose a relative value vector is $(h_1, h_2, h_3) = (20, 55, 10)$. Its maximum is $55$ and its minimum is $10$, so the span used to assess convergence is
+Suppose a relative value vector is $(h_1, h_2, h_3) = (20, 55, 10)$. Its maximum is 55 and its minimum is 10, so the span used to assess convergence is
 $$\operatorname{span}(h) = 55 - 10 = 45.$$
 
 For a two-state stationary chain, suppose state 1 has stationary probability $p = 60$ percent and state rewards are $r_1 = 25$ and $r_2 = 10$. Then the average reward is

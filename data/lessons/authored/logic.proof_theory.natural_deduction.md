@@ -51,7 +51,7 @@ Apply the rules to derive $\vdash ((\varphi \to \psi) \land (\psi \to \chi)) \to
 5. Apply $(\to I)$ discharging $\varphi$ to obtain $\varphi \to \chi$.
 6. Apply $(\to I)$ discharging the conjunction to obtain the stated formula.
 
-As a numerical check of tree bookkeeping, a full binary proof tree with $12$ assumption leaves and $11$ internal rule nodes has $12 + 11 = 23$ nodes in total, and if $7$ of the leaves are discharged by $(\to I)$ then $5$ assumptions remain open. Each internal node in a binary tree has exactly two children, so the count satisfies $L = I + 1$; thus $L = 12$ forces $I = 11$ and total nodes $2L - 1 = 23$.
+As a numerical check of tree bookkeeping, a full binary proof tree with 12 assumption leaves and 11 internal rule nodes has $12 + 11 = 23$ nodes in total, and if 7 of the leaves are discharged by $(\to I)$ then 5 assumptions remain open. Each internal node in a binary tree has exactly two children, so the count satisfies $L = I + 1$; thus $L = 12$ forces $I = 11$ and total nodes $2L - 1 = 23$.
 
 ## Counterexample
 

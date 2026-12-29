@@ -26,7 +26,7 @@ The triangle identities express that applying $F$ to the unit and then the couni
 
 ## Worked example
 
-In $\mathbf{Set}$ with $|A|=2$, $|X|=3$ and $|Y|=4$, the target of the unit component has $(2\cdot3)^2=6^2=36$ elements. The source of the counit component has $2\cdot4^2=2\cdot16=32$ elements. Between discrete categories on $4$ objects, there are $4!=24$ adjoint functor pairs, each with identity unit and counit.
+In $\mathbf{Set}$ with $|A|=2$, $|X|=3$ and $|Y|=4$, the target of the unit component has $(2\cdot3)^2=6^2=36$ elements. The source of the counit component has $2\cdot4^2=2\cdot16=32$ elements. Between discrete categories on 4 objects, there are $4!=24$ adjoint functor pairs, each with identity unit and counit.
 
 ## Counterexample and common mistake
 

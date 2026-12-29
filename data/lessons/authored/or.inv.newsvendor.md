@@ -28,16 +28,16 @@ Compute underage profit $C_u = p-c$ and overage loss $C_o = c-s$, form the criti
 
 Worked example. A retailer buys at cost $c = 8$, sells at price $p = 15$ and salvages unsold units at $s = 3$. Then $C_u = 15 - 8 = 7$ and $C_o = 8 - 3 = 5$, so the critical fractile is
 $$\frac{C_u}{C_u + C_o} = \frac{7}{7 + 5} = \frac{7}{12} \approx 0.5833.$$
-If demand is equally likely on integers $1$ through $60$, the optimal quantity is the smallest $Q$ with $Q/60 \ge 7/12$, namely
+If demand is equally likely on integers 1 through 60, the optimal quantity is the smallest $Q$ with $Q/60 \ge 7/12$, namely
 $$Q^* = \left\lceil 60 \times \frac{7}{12} \right\rceil = \left\lceil 35 \right\rceil = 35.$$
 
-If demand is uniform on $1$ through $50$, order quantity is $20$ and overage cost is $c_o = 4$ per unsold unit, then expected leftover units are $20 \times 19/(2 \times 50) = 3.8$ and expected overage cost is $4 \times 3.8 = 15.20$.
+If demand is uniform on 1 through 50, order quantity is 20 and overage cost is $c_o = 4$ per unsold unit, then expected leftover units are $20 \times 19/(2 \times 50) = 3.8$ and expected overage cost is $4 \times 3.8 = 15.20$.
 
 ## Counterexample
 
 If the salvage value exceeds the purchase cost, the overage "loss" $c-s$ becomes negative, so ordering an extra unit earns money even when demand is low. The critical ratio $(p-c)/(p-s)$ can exceed one and the standard formula no longer yields a finite interior order; the optimal order covers the maximum possible demand. Similarly, if price is below cost ($p \le c$), underage profit is nonpositive and the optimal order is zero rather than the fractile solution.
 
-Another counterexample is using expected demand as the order quantity when costs are asymmetric. With $c=8$, $p=15$, $s=3$ and mean demand $30$, the fractile is $0.5833$, so a symmetric demand distribution with median near $30$ may justify a quantity above the mean. Ordering exactly the mean ignores the asymmetric marginal tradeoff between underage and overage.
+Another counterexample is using expected demand as the order quantity when costs are asymmetric. With $c=8$, $p=15$, $s=3$ and mean demand 30, the fractile is 0.5833, so a symmetric demand distribution with median near 30 may justify a quantity above the mean. Ordering exactly the mean ignores the asymmetric marginal tradeoff between underage and overage.
 
 ## Common mistakes
 

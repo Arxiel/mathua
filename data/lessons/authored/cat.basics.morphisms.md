@@ -26,7 +26,7 @@ In $\mathbf{Set}$ the bimorphisms are exactly the bijections. A map that is both
 
 ## Worked example
 
-In $\mathbf{Set}$, take $a=3$ and $b=5$. The number of monomorphisms from a $3$-element set to a $5$-element set is $5\cdot 4\cdot 3=60$. The number of epimorphisms from a $5$-element set to a $3$-element set is counted by inclusion-exclusion: $3^5-3\cdot 2^5+3\cdot 1^5=243-96+3=150$.
+In $\mathbf{Set}$, take $a=3$ and $b=5$. The number of monomorphisms from a 3-element set to a 5-element set is $5\cdot 4\cdot 3=60$. The number of epimorphisms from a 5-element set to a 3-element set is counted by inclusion-exclusion: $3^5-3\cdot 2^5+3\cdot 1^5=243-96+3=150$.
 
 ## Counterexample and common mistake
 

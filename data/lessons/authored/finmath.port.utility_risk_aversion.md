@@ -22,13 +22,13 @@ For CRRA utility, differentiate $U'(w)=w^{-\gamma}$ to get $U''(w)=-\gamma w^{-\
 
 ## Expected utility and risk aversion: worked example and boundary cases
 
-Suppose an investor with log utility faces a fair gamble paying $150$ dollars or $50$ dollars with equal probabilities. Expected utility is
+Suppose an investor with log utility faces a fair gamble paying 150 dollars or 50 dollars with equal probabilities. Expected utility is
 $$E[\ln W]=0.5\ln 150+0.5\ln 50=\ln\sqrt{7500}\approx 4.46.$$
-The certainty equivalent is $\sqrt{150\times 50}=86.60$ dollars, while the expected value is $100$ dollars, so the risk premium is $100-86.60=13.40$ dollars. For a CRRA investor with $\gamma=2$ and wealth $100$ dollars, absolute risk aversion is $A=2/100=0.02$. A small gamble with standard deviation $10$ dollars therefore has risk premium $\pi\approx 0.5\times 0.02\times 100=1.00$ dollars, while doubling the standard deviation to $20$ dollars raises the approximate premium to $4.00$ dollars.
+The certainty equivalent is $\sqrt{150\times 50}=86.60$ dollars, while the expected value is 100 dollars, so the risk premium is $100-86.60=13.40$ dollars. For a CRRA investor with $\gamma=2$ and wealth 100 dollars, absolute risk aversion is $A=2/100=0.02$. A small gamble with standard deviation 10 dollars therefore has risk premium $\pi\approx 0.5\times 0.02\times 100=1.00$ dollars, while doubling the standard deviation to 20 dollars raises the approximate premium to 4.00 dollars.
 
 ## Counterexample and common pitfalls
 
-The claim that risk premium scales linearly with standard deviation is false in the Arrow-Pratt approximation. For the same CRRA investor with $A=0.02$, a gamble with standard deviation $10$ dollars has approximate premium $1.00$ dollar, while a gamble with standard deviation $20$ dollars has approximate premium $4.00$ dollars rather than $2.00$ dollars, because $\pi\approx\frac{1}{2}A\sigma^2$ is quadratic in volatility. The approximation satisfies all smooth-utility hypotheses and shows why doubling risk quadruples the second-order compensation.
+The claim that risk premium scales linearly with standard deviation is false in the Arrow-Pratt approximation. For the same CRRA investor with $A=0.02$, a gamble with standard deviation 10 dollars has approximate premium 1.00 dollar, while a gamble with standard deviation 20 dollars has approximate premium 4.00 dollars rather than 2.00 dollars, because $\pi\approx\frac{1}{2}A\sigma^2$ is quadratic in volatility. The approximation satisfies all smooth-utility hypotheses and shows why doubling risk quadruples the second-order compensation.
 
 ### Common mistake
 

@@ -26,7 +26,7 @@ Viewing cyclic groups $C_m$ and $C_n$ as one-object categories, a contravariant 
 
 ## Worked example
 
-A contravariant functor from a chain of $3$ elements to a chain of $4$ elements is an order-reversing map. Its number is $\binom{3+4-1}{3}=\binom{6}{3}=20$. A contravariant functor from the discrete category on $4$ objects to the discrete category on $3$ objects has $3^4=81$ choices. A contravariant functor between cyclic groups $C_6$ and $C_9$ as one-object categories has $\gcd(6,9)=3$ choices.
+A contravariant functor from a chain of 3 elements to a chain of 4 elements is an order-reversing map. Its number is $\binom{3+4-1}{3}=\binom{6}{3}=20$. A contravariant functor from the discrete category on 4 objects to the discrete category on 3 objects has $3^4=81$ choices. A contravariant functor between cyclic groups $C_6$ and $C_9$ as one-object categories has $\gcd(6,9)=3$ choices.
 
 ## Counterexample and common mistake
 

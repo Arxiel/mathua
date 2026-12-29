@@ -26,7 +26,7 @@ Suppose a physical law connects a target quantity $Q$ to parameters $A_1, \dots,
 
 ## Worked example
 
-Consider a simple pendulum whose period $\tau$ depends on string length $\ell$, bob mass $m$ and gravitational acceleration $g$: $\tau = C\,\ell^p m^q g^r$. Determine the exponents $(p, q, r)$ and find the new period if an initial pendulum of period $\tau_1 = 2\text{ s}$ has its length multiplied by $9$ on the same planet.
+Consider a simple pendulum whose period $\tau$ depends on string length $\ell$, bob mass $m$ and gravitational acceleration $g$: $\tau = C\,\ell^p m^q g^r$. Determine the exponents $(p, q, r)$ and find the new period if an initial pendulum of period $\tau_1 = 2\text{ s}$ has its length multiplied by 9 on the same planet.
 
 Write base dimensions: $[\tau] = T^1$, $[\ell] = L$, $[m] = M$ and $[g] = LT^{-2}$. Equating dimensions gives
 $$M^0 L^0 T^1 = L^p M^q (LT^{-2})^r = M^q L^{p+r} T^{-2r}.$$

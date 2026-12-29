@@ -42,7 +42,7 @@ Taking $\limsup_{L \to \infty}$ on the right-hand side yields $\liminf_{N \to \i
 
 Consider a $d = 2$ square box $B_L = \{1, \dots, L\}^2$ with $L = 20$, $J = 1$ and $\beta = 0.5$. The box has $|B_L| = 20^2 = 400$ sites and exact edge boundary count $|\partial_{\mathrm{edge}} B_L| = 4L = 80$ edges leaving $B_L$ into $B_L^c$. Switching from all-plus ($\eta \equiv +1$) to free boundary conditions changes the Hamiltonian by at most $|J|\,|\partial_{\mathrm{edge}} B_L| = 80$, so the pressure difference is rigorously bounded by
 $$\bigl|\psi_{B_{20}}^{+} - \psi_{B_{20}}^{\mathrm{free}}\bigr| \le \frac{\beta |J|\cdot 4L}{L^2} = \frac{0.5 \cdot 80}{400} = 0.10.$$
-Doubling the box side to $L = 200$ reduces this rigorous boundary error bound tenfold to $0.01$, and as $L \to \infty$ the error vanishes as $O(1/L)$.
+Doubling the box side to $L = 200$ reduces this rigorous boundary error bound tenfold to 0.01, and as $L \to \infty$ the error vanishes as $O(1/L)$.
 
 ## Counterexample
 

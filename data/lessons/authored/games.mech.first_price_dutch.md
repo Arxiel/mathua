@@ -12,13 +12,13 @@ For example with $n=4$ bidders, value $v=800$ and $M=1000$, the equilibrium bid 
 
 In a first-price auction the winner pays its own bid $b$ and values the object at $v$, so surplus is
 $$v-b.$$
-For example a bidder with value $250$ who bids $190$ wins and earns $60$; if it had bid $250$ and won, surplus would be zero. Bidding lower increases surplus conditional on winning but reduces the probability of winning. The equilibrium bid balances these two effects so that expected payoff is maximized at the symmetric equilibrium.
+For example a bidder with value 250 who bids 190 wins and earns 60; if it had bid 250 and won, surplus would be zero. Bidding lower increases surplus conditional on winning but reduces the probability of winning. The equilibrium bid balances these two effects so that expected payoff is maximized at the symmetric equilibrium.
 
 ## Dutch auction price path
 
 A Dutch auction starts at a high announced price $P$ and lowers the price continuously or in discrete steps. If the price falls by $d$ per second, then after $t$ seconds the clock price is
 $$P-dt.$$
-For example a clock starting at $500$ and falling by $15$ per second shows $500-15(8)=380$ after $8$ seconds. A bidder decides how long to wait before claiming the object; the stopping price is the actual payment. Strategically the decision of when to stop is equivalent to choosing a bid in a sealed-bid first-price auction.
+For example a clock starting at 500 and falling by 15 per second shows $500-15(8)=380$ after 8 seconds. A bidder decides how long to wait before claiming the object; the stopping price is the actual payment. Strategically the decision of when to stop is equivalent to choosing a bid in a sealed-bid first-price auction.
 
 ## Definition
 
@@ -30,7 +30,7 @@ Suppose all rivals use the same increasing bidding function $b$. If a bidder wit
 
 ## Worked example
 
-Five bidders have independent values uniform on $[0,1000]$ and one bidder has value $700$. The symmetric equilibrium bid is $(5-1)/5\cdot700=560$. If the bidder wins at $560$, its surplus is $700-560=140$. In a Dutch auction clock starting at $1000$ and falling by $20$ per second, the bidder plans to accept when the clock reaches $560$, which occurs after $(1000-560)/20=22$ seconds. If the clock reaches $620$ after $19$ seconds, the bidder waits rather than accepting because $620>560$.
+Five bidders have independent values uniform on $[0,1000]$ and one bidder has value 700. The symmetric equilibrium bid is $(5-1)/5\cdot700=560$. If the bidder wins at 560, its surplus is $700-560=140$. In a Dutch auction clock starting at 1000 and falling by 20 per second, the bidder plans to accept when the clock reaches 560, which occurs after $(1000-560)/20=22$ seconds. If the clock reaches 620 after 19 seconds, the bidder waits rather than accepting because $620>560$.
 
 ## Counterexample
 

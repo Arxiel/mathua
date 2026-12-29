@@ -40,7 +40,7 @@ For (3), cyclicity of trace gives $\operatorname{Tr}(\gamma^\mu \gamma^\nu) = \f
 $$\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma = 2\eta^{\mu\nu}\gamma^\rho\gamma^\sigma - 2\eta^{\mu\rho}\gamma^\nu\gamma^\sigma + 2\eta^{\mu\sigma}\gamma^\nu\gamma^\rho - \gamma^\nu\gamma^\rho\gamma^\sigma\gamma^\mu.$$
 Taking the trace and using cyclicity $\operatorname{Tr}(\gamma^\nu\gamma^\rho\gamma^\sigma\gamma^\mu) = \operatorname{Tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)$ yields
 $$2\operatorname{Tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma) = 2N\bigl(\eta^{\mu\nu}\eta^{\rho\sigma} - \eta^{\mu\rho}\eta^{\nu\sigma} + \eta^{\mu\sigma}\eta^{\nu\rho}\bigr),$$
-and dividing by $2$ completes the proof.
+and dividing by 2 completes the proof.
 
 ## Worked example
 
@@ -55,7 +55,7 @@ In **odd** dimensions $d = 2m + 1$, statement (2) of the theorem fails: the trac
 
 ### Common mistake
 
-Students often confuse the dimension of the **Clifford algebra** $\dim \mathrm{Cl}(d) = 2^d$ with the dimension of its **irreducible spinor space** $2^{\lfloor d/2 \rfloor}$. In $d = 4$ spacetime dimensions, the Dirac spinor has $2^{4/2} = 4$ components while the Clifford algebra itself has $2^4 = 16$ linearly independent basis matrices ($1$ scalar, $4$ vectors, $6$ bivectors, $4$ axial vectors and $1$ pseudoscalar).
+Students often confuse the dimension of the **Clifford algebra** $\dim \mathrm{Cl}(d) = 2^d$ with the dimension of its **irreducible spinor space** $2^{\lfloor d/2 \rfloor}$. In $d = 4$ spacetime dimensions, the Dirac spinor has $2^{4/2} = 4$ components while the Clifford algebra itself has $2^4 = 16$ linearly independent basis matrices (1 scalar, 4 vectors, 6 bivectors, 4 axial vectors and 1 pseudoscalar).
 
 ## Related concepts
 

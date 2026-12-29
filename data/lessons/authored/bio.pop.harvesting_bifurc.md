@@ -8,7 +8,7 @@ Use the logistic stock $dN/dt = rN(1-N/K)$ with $r>0$ and $K>0$. Constant-yield 
 
 ## Constant-yield harvest and equilibrium equation
 
-With constant harvest the model is $dN/dt = rN(1-N/K)-H$. Equilibria satisfy $\frac{r}{K}N^2 - rN + H = 0$ after multiplying by $-K$. The discriminant is $r^2 - 4rH/K = r^2(1-4H/(rK))$. Positive equilibria exist when $0 \le H < rK/4$. The larger root is $N_+ = \frac{K}{2}\left(1+\sqrt{1-\frac{4H}{rK}}\right)$ and the smaller root is $N_- = \frac{K}{2}\left(1-\sqrt{1-\frac{4H}{rK}}\right)$. At $H=0$ the roots are $K$ and $0$. The upper equilibrium is stable and the lower one is unstable because the quadratic opens downward in the growth direction.
+With constant harvest the model is $dN/dt = rN(1-N/K)-H$. Equilibria satisfy $\frac{r}{K}N^2 - rN + H = 0$ after multiplying by $-K$. The discriminant is $r^2 - 4rH/K = r^2(1-4H/(rK))$. Positive equilibria exist when $0 \le H < rK/4$. The larger root is $N_+ = \frac{K}{2}\left(1+\sqrt{1-\frac{4H}{rK}}\right)$ and the smaller root is $N_- = \frac{K}{2}\left(1-\sqrt{1-\frac{4H}{rK}}\right)$. At $H=0$ the roots are $K$ and 0. The upper equilibrium is stable and the lower one is unstable because the quadratic opens downward in the growth direction.
 
 ## Derivation
 

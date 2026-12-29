@@ -4,7 +4,7 @@ Reserve recursions link consecutive policy years through a one-year survival-dea
 
 ## Forward reserve recursion to next year
 
-The forward net premium reserve recursion is $({}_tV+P)(1+i)=q_{x+t}B+p_{x+t}{}_{t+1}V$, where ${}_tV$ is the reserve at duration $t$ before the premium is paid, $P$ is the annual net premium, $q_{x+t}$ is the one-year death probability, $p_{x+t}=1-q_{x+t}$ and $B$ is the death benefit. Solving for the next reserve gives ${}_{t+1}V=(({}_tV+P)(1+i)-q_{x+t}B)/p_{x+t}$. With ${}_tV=1{,}000$, $P=500$, $i=0.05$, $q=0.01$ and $B=50{,}000$, the fund after interest is $1{,}500(1.05)=1{,}575$, death claims consume $0.01(50{,}000)=500$, and dividing the remaining $1{,}075$ by $0.99$ gives ${}_{t+1}V=1{,}085.86$.
+The forward net premium reserve recursion is $({}_tV+P)(1+i)=q_{x+t}B+p_{x+t}{}_{t+1}V$, where ${}_tV$ is the reserve at duration $t$ before the premium is paid, $P$ is the annual net premium, $q_{x+t}$ is the one-year death probability, $p_{x+t}=1-q_{x+t}$ and $B$ is the death benefit. Solving for the next reserve gives ${}_{t+1}V=(({}_tV+P)(1+i)-q_{x+t}B)/p_{x+t}$. With ${}_tV=1{,}000$, $P=500$, $i=0.05$, $q=0.01$ and $B=50{,}000$, the fund after interest is $1{,}500(1.05)=1{,}575$, death claims consume $0.01(50{,}000)=500$, and dividing the remaining $1{,}075$ by 0.99 gives ${}_{t+1}V=1{,}085.86$.
 
 ## Backward reserve recursion to prior year
 
@@ -31,7 +31,7 @@ At the start of the year the insurer holds ${}_tV$ and receives premium $P$. Inv
 
 ## Worked example
 
-Take ${}_tV=1{,}000$, $P=500$, $i=0.05$, $q=0.01$ and $B=50{,}000$. The available fund at year end is $(1{,}000+500)(1.05)=1{,}575$. The death claim contribution is $0.01(50{,}000)=500$, leaving $1{,}075$ to fund survivors. Dividing by $p=0.99$ gives ${}_{t+1}V=1{,}085.86$. Reversing from ${}_{t+1}V=1{,}200$ with $P=500$, $q=0.02$ and $B=50{,}000$, the expected year-end obligation is $0.02(50{,}000)+0.98(1{,}200)=2{,}176$; discounted to $2{,}072.38$ and reduced by the premium $500$ gives ${}_tV=1{,}572.38$. For $B=100{,}000$, ${}_{t+1}V=5{,}000$, $q=0.02$ and $i=0.05$, the net amount at risk is $95{,}000$ and its mortality charge present value is $0.02(95{,}000)/1.05=1{,}809.52$.
+Take ${}_tV=1{,}000$, $P=500$, $i=0.05$, $q=0.01$ and $B=50{,}000$. The available fund at year end is $(1{,}000+500)(1.05)=1{,}575$. The death claim contribution is $0.01(50{,}000)=500$, leaving $1{,}075$ to fund survivors. Dividing by $p=0.99$ gives ${}_{t+1}V=1{,}085.86$. Reversing from ${}_{t+1}V=1{,}200$ with $P=500$, $q=0.02$ and $B=50{,}000$, the expected year-end obligation is $0.02(50{,}000)+0.98(1{,}200)=2{,}176$; discounted to $2{,}072.38$ and reduced by the premium 500 gives ${}_tV=1{,}572.38$. For $B=100{,}000$, ${}_{t+1}V=5{,}000$, $q=0.02$ and $i=0.05$, the net amount at risk is $95{,}000$ and its mortality charge present value is $0.02(95{,}000)/1.05=1{,}809.52$.
 
 ## Counterexample
 

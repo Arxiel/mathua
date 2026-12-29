@@ -6,7 +6,7 @@ When a 3D gas of non-interacting conserved bosons is cooled below a sharp critic
 
 Setting the saturated excited-state density equal to the total number density $n = N/V$ at $z = 1$ gives $n \lambda_T(T_c)^3 = \zeta(3/2) \approx 2.612$, solving to
 $$T_c = \frac{2\pi \hbar^2}{m k_B}\left(\frac{n}{\zeta(3/2)}\right)^{2/3} \propto \frac{n^{2/3}}{m}.$$
-Increasing density by a factor of $8$ multiplies $T_c$ by $8^{2/3} = 4$; lighter atoms condense at higher temperatures.
+Increasing density by a factor of 8 multiplies $T_c$ by $8^{2/3} = 4$; lighter atoms condense at higher temperatures.
 
 ## Condensate fraction N_0 / N below T_c
 
@@ -30,11 +30,11 @@ Because $g_{3/2}(z)$ increases monotonically on $(0, 1]$ to its maximum $\zeta(3
 
 ## Worked example
 
-An ultracold Bose gas in a uniform box has critical temperature $T_c = 400\text{ nK}$ and total atom count $N = 8.0 \times 10^5$. Find the condensate fraction and condensed atom count $N_0$ at $T = 100\text{ nK}$, and find the new $T_c$ if the density $n$ increases by a factor of $27$.
+An ultracold Bose gas in a uniform box has critical temperature $T_c = 400\text{ nK}$ and total atom count $N = 8.0 \times 10^5$. Find the condensate fraction and condensed atom count $N_0$ at $T = 100\text{ nK}$, and find the new $T_c$ if the density $n$ increases by a factor of 27.
 
 At $T/T_c = 100/400 = 1/4$, $(T/T_c)^{3/2} = (1/4)^{3/2} = 1/8 = 0.125$:
 $$\frac{N_0}{N} = 1 - 0.125 = 0.875, \qquad N_0 = 0.875 \times 8.0 \times 10^5 = 7.0 \times 10^5\text{ atoms}.$$
-Increasing density by a factor of $27$ scales $T_c$ by $27^{2/3} = 9$:
+Increasing density by a factor of 27 scales $T_c$ by $27^{2/3} = 9$:
 $$T_c' = 9 \times 400\text{ nK} = 3600\text{ nK}.$$
 Dimensional check: $(T/T_c)^{3/2}$ and $27^{2/3}$ are dimensionless, preserving $\text{nK}$ and atom counts.
 
@@ -44,7 +44,7 @@ As $T \to 0$, $N_0/N \to 1$ and $C_V \propto T^{3/2} \to 0$ in agreement with th
 
 ### Common mistake
 
-Applying $N_0/N = 1 - (T/T_c)^{3/2}$ to a 3D *harmonic trap* instead of a uniform box uses the wrong exponent ($3/2$ vs $3$), or applying it at $T > T_c$ produces a negative condensate fraction. Always check both the confining potential and $T \le T_c$.
+Applying $N_0/N = 1 - (T/T_c)^{3/2}$ to a 3D *harmonic trap* instead of a uniform box uses the wrong exponent ($3/2$ vs 3), or applying it at $T > T_c$ produces a negative condensate fraction. Always check both the confining potential and $T \le T_c$.
 
 ## Related concepts
 

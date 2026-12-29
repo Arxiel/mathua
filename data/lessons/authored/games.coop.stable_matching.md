@@ -6,7 +6,7 @@ Two-sided matching models allocate partners such as students to schools or men t
 
 In a one-to-one market with $n$ men and $m$ women and $m\ge n$, a matching that pairs every man with a distinct woman is an injection from the set of men to the set of women. The number of such matchings is the falling factorial
 $$P(m,n)=m(m-1)\cdots(m-n+1)=\frac{m!}{(m-n)!}.$$
-For example with $n=3$ men and $m=5$ women, the first man has $5$ choices, the second has $4$ and the third has $3$, giving $5\cdot4\cdot3=60$ matchings. If $m=n$, the count reduces to $n!$ perfect matchings.
+For example with $n=3$ men and $m=5$ women, the first man has 5 choices, the second has 4 and the third has 3, giving $5\cdot4\cdot3=60$ matchings. If $m=n$, the count reduces to $n!$ perfect matchings.
 
 ## Blocking pairs and stability
 
@@ -16,7 +16,7 @@ Given a matching that pairs all $n$ men with $n$ women, there are $n^2$ ordered 
 
 In Gale-Shapley deferred acceptance each man proposes to women in order of preference. Once a man is rejected he never proposes to the same woman again, so each man can make at most $n$ proposals in an $n\times n$ market. Across all $n$ men the total number of proposals is therefore at most
 $$n\cdot n=n^2.$$
-For example with $n=5$ there can be at most $25$ proposals across the whole market. This finite-proposal property guarantees termination because each round either matches a new pair permanently or eliminates a previously unmatched proposal.
+For example with $n=5$ there can be at most 25 proposals across the whole market. This finite-proposal property guarantees termination because each round either matches a new pair permanently or eliminates a previously unmatched proposal.
 
 ## Definition
 
@@ -24,7 +24,7 @@ A one-to-one two-sided matching market consists of two finite sets $M$ and $W$ w
 
 ## Derivation
 
-Counting injections: choose a distinct partner for man $1$ in $m$ ways, for man $2$ in $m-1$ ways, and so on until man $n$ has $m-n+1$ remaining choices. The product is $m!/(m-n)!$. For the unmatched pair count in a perfect matching, the total $n^2$ man-woman pairs split into $n$ matched pairs and $n^2-n$ unmatched pairs; an unmatched pair is the only kind that can block because matched pairs are already together. For deferred acceptance, at each proposal step a man proposes to a woman he has not approached before; if rejected he removes her from his list. Since there are at most $n^2$ distinct proposals and each step either terminates or removes a pair, the algorithm terminates in finite time and produces a stable matching because any blocking pair would have proposed before final assignment.
+Counting injections: choose a distinct partner for man 1 in $m$ ways, for man 2 in $m-1$ ways, and so on until man $n$ has $m-n+1$ remaining choices. The product is $m!/(m-n)!$. For the unmatched pair count in a perfect matching, the total $n^2$ man-woman pairs split into $n$ matched pairs and $n^2-n$ unmatched pairs; an unmatched pair is the only kind that can block because matched pairs are already together. For deferred acceptance, at each proposal step a man proposes to a woman he has not approached before; if rejected he removes her from his list. Since there are at most $n^2$ distinct proposals and each step either terminates or removes a pair, the algorithm terminates in finite time and produces a stable matching because any blocking pair would have proposed before final assignment.
 
 ## Worked example
 

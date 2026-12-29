@@ -16,13 +16,13 @@ The inner bracket tends to $e^r$ as $m\to\infty$, because the Euler limit is $\l
 
 ## Discrete and continuous compounding: worked example and boundary cases
 
-Take $P=1000$ dollars, nominal rate $6$ percent, semiannual compounding ($m=2$) and $t=3$ years. The periodic rate is $0.03$ and there are $6$ periods, so
+Take $P=1000$ dollars, nominal rate 6 percent, semiannual compounding ($m=2$) and $t=3$ years. The periodic rate is 0.03 and there are 6 periods, so
 $$FV=1000(1.03)^6=1194.05\text{ dollars}.$$
-The effective annual rate is $EAR=(1.03)^2-1=0.0609$, or $6.09$ percent. By comparison, continuous compounding at the same nominal rate gives $1000e^{0.18}=1197.22$ dollars. The boundary cases confirm the formula: at $t=0$ all three conventions return $1000$, and increasing $m$ raises the future value monotonically toward the continuous limit.
+The effective annual rate is $EAR=(1.03)^2-1=0.0609$, or 6.09 percent. By comparison, continuous compounding at the same nominal rate gives $1000e^{0.18}=1197.22$ dollars. The boundary cases confirm the formula: at $t=0$ all three conventions return 1000, and increasing $m$ raises the future value monotonically toward the continuous limit.
 
 ## Counterexample and common pitfalls
 
-The statement that two accounts quoting the same nominal rate must grow identically is false. Compare $12$ percent compounded once per year with $12$ percent compounded monthly on $1000$ dollars for one year. Annual compounding yields $1000(1.12)=1120$ dollars, while monthly compounding yields $1000(1.01)^{12}\approx 1126.83$ dollars. Both quotes are $12$ percent nominal, yet the effective annual rates are $12.00$ percent and approximately $12.68$ percent. The counterexample satisfies all hypotheses of the discrete formula and isolates why the compounding frequency belongs in the quote.
+The statement that two accounts quoting the same nominal rate must grow identically is false. Compare 12 percent compounded once per year with 12 percent compounded monthly on 1000 dollars for one year. Annual compounding yields $1000(1.12)=1120$ dollars, while monthly compounding yields $1000(1.01)^{12}\approx 1126.83$ dollars. Both quotes are 12 percent nominal, yet the effective annual rates are 12.00 percent and approximately 12.68 percent. The counterexample satisfies all hypotheses of the discrete formula and isolates why the compounding frequency belongs in the quote.
 
 ### Common mistake
 

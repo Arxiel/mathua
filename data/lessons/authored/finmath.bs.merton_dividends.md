@@ -24,13 +24,13 @@ Using $N(0.25)\approx 0.5987$ and $N(0.05)\approx 0.5199$, the call price is
 $$C=100e^{-0.02}(0.5987)-100e^{-0.05}(0.5199)=9.23\text{ dollars},$$
 and the put price is
 $$P=100e^{-0.05}N(-0.05)-100e^{-0.02}N(-0.25)=6.33\text{ dollars}.$$
-For comparison, with zero dividend yield the same inputs give call $10.45$ dollars and put $5.57$ dollars, so the $2$ percent dividend yield lowers the call and raises the put by about $1.22$ dollars and $0.76$ dollars respectively, preserving the adjusted parity $C-P=Se^{-qT}-Ke^{-rT}$. For a Garman-Kohlhagen example with spot $S=1.20$, strike $K=1.20$, domestic rate $4$ percent, foreign rate $2$ percent, volatility $10$ percent and one year to expiry, $d_1=(0.04-0.02+0.005)/0.10=0.25$ and $d_2=0.15$, giving a call price of
+For comparison, with zero dividend yield the same inputs give call 10.45 dollars and put 5.57 dollars, so the 2 percent dividend yield lowers the call and raises the put by about 1.22 dollars and 0.76 dollars respectively, preserving the adjusted parity $C-P=Se^{-qT}-Ke^{-rT}$. For a Garman-Kohlhagen example with spot $S=1.20$, strike $K=1.20$, domestic rate 4 percent, foreign rate 2 percent, volatility 10 percent and one year to expiry, $d_1=(0.04-0.02+0.005)/0.10=0.25$ and $d_2=0.15$, giving a call price of
 $$C_{\text{FX}}=1.20e^{-0.02}N(0.25)-1.20e^{-0.04}N(0.15)=0.0590$$
-in domestic currency per unit of foreign currency. At the boundary $q=0$ the Merton call equals the standard Black-Scholes call $10.45$; when $q=r$ the forward price equals spot and the call becomes a call on an asset with zero drift.
+in domestic currency per unit of foreign currency. At the boundary $q=0$ the Merton call equals the standard Black-Scholes call 10.45; when $q=r$ the forward price equals spot and the call becomes a call on an asset with zero drift.
 
 ## Counterexample and common pitfalls
 
-The claim that a continuous dividend yield affects calls and puts in the same direction is false. Raising $q$ from $0$ to $2$ percent lowers the European call from $10.45$ to $9.23$ dollars because the stock term $Se^{-qT}$ shrinks while the strike discount is unchanged, but it raises the put from $5.57$ to $6.33$ dollars because the put benefits from the lower ex-dividend stock value underneath its fixed strike. Put-call parity with the term $Se^{-qT}$ reflects both movements consistently. The example uses positive strike and maturity, constant rates and a valid dividend yield, so it isolates the asymmetric effect of dividends on calls and puts.
+The claim that a continuous dividend yield affects calls and puts in the same direction is false. Raising $q$ from 0 to 2 percent lowers the European call from 10.45 to 9.23 dollars because the stock term $Se^{-qT}$ shrinks while the strike discount is unchanged, but it raises the put from 5.57 to 6.33 dollars because the put benefits from the lower ex-dividend stock value underneath its fixed strike. Put-call parity with the term $Se^{-qT}$ reflects both movements consistently. The example uses positive strike and maturity, constant rates and a valid dividend yield, so it isolates the asymmetric effect of dividends on calls and puts.
 
 ### Common mistake
 

@@ -27,17 +27,17 @@ By the PASTA property (Poisson arrivals see time averages), the stationary proba
 
 Check $a < c$, compute $P_0$ by summing the finite terms $a^n/n!$ for $n=0,\dots,c-1$ and adding the tail term $a^c/[c!(1-\rho)]$, invert to obtain $P_0$, then multiply the tail term by $P_0$ to obtain Erlang C. From Erlang C, compute queue length and waiting time if needed.
 
-Worked example. An $M/M/2$ queue has arrival rate $\lambda = 9$ customers per hour and each of its $2$ servers works at rate $\mu = 6$ customers per hour. Then $a = 9/6 = 1.5$ and
+Worked example. An $M/M/2$ queue has arrival rate $\lambda = 9$ customers per hour and each of its 2 servers works at rate $\mu = 6$ customers per hour. Then $a = 9/6 = 1.5$ and
 $$\rho = \frac{9}{2 \times 6} = 0.75.$$
 The sum for $P_0$ is
 $$\sum_{n=0}^{1} \frac{1.5^n}{n!} + \frac{1.5^2}{2!(1-0.75)} = 1 + 1.5 + \frac{2.25}{0.50} = 1 + 1.5 + 4.5 = 7.$$
 Thus $P_0 = 1/7 \approx 0.1429$. The Erlang C waiting probability is
 $$C(2,1.5) = \frac{4.5}{7} = 0.6429.$$
-So about $64.29$ percent of arrivals must wait. With $C \approx 0.6429$, mean queue length is $L_q = C \rho/(1-\rho) = 0.6429 \times 0.75/0.25 \approx 1.93$ customers.
+So about 64.29 percent of arrivals must wait. With $C \approx 0.6429$, mean queue length is $L_q = C \rho/(1-\rho) = 0.6429 \times 0.75/0.25 \approx 1.93$ customers.
 
 ## Counterexample
 
-If $\lambda \ge c\mu$, the system is unstable and no stationary distribution exists. For $\lambda = 15$, $\mu = 6$ and $c = 2$, offered load is $2.5 > 2$ and utilization would be $1.25$. The term $1-\rho$ is negative, so the normalization formula has a negative tail and the Erlang C expression is meaningless. Queues grow without bound.
+If $\lambda \ge c\mu$, the system is unstable and no stationary distribution exists. For $\lambda = 15$, $\mu = 6$ and $c = 2$, offered load is $2.5 > 2$ and utilization would be 1.25. The term $1-\rho$ is negative, so the normalization formula has a negative tail and the Erlang C expression is meaningless. Queues grow without bound.
 
 A second failure is using Erlang C for a loss system with no waiting room. When blocked arrivals are lost rather than queued, the relevant blocking probability is Erlang B, not Erlang C. The normalizations differ because Erlang B truncates the state space at $c$ instead of summing a geometric tail.
 

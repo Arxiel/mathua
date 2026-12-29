@@ -10,9 +10,9 @@ for all $v$ for which $\gamma_v$ is defined on $[0,1]$. Its domain is an open st
 
 ## Theorem and proof
 
-**Theorem.** The exponential map $\exp_p$ is smooth on its domain, maps $t\mapsto\exp_p(tv)$ to the geodesic with initial velocity $v$, and is a diffeomorphism from a small ball around $0$ onto a neighborhood of $p$. Its inverse on that neighborhood defines normal coordinates. On a complete manifold $\exp_p$ is defined on all $T_pM$, and the injectivity radius at $p$ is the supremum of radii on which $\exp_p$ is a diffeomorphism.
+**Theorem.** The exponential map $\exp_p$ is smooth on its domain, maps $t\mapsto\exp_p(tv)$ to the geodesic with initial velocity $v$, and is a diffeomorphism from a small ball around 0 onto a neighborhood of $p$. Its inverse on that neighborhood defines normal coordinates. On a complete manifold $\exp_p$ is defined on all $T_pM$, and the injectivity radius at $p$ is the supremum of radii on which $\exp_p$ is a diffeomorphism.
 
-**Proof sketch.** Smooth dependence of geodesics on their initial data follows from the ODE theorem applied to the geodesic equation. The curve $t\mapsto\exp_p(tv)=\gamma_v(t)$ is the geodesic with initial velocity $v$. For $v=0$ the geodesic is constant, and the derivative of $\exp_p$ at $0$ in direction $v$ is the derivative of $\gamma_{tv}$ at $t=0$, which is $v$; hence $d(\exp_p)_0=id$. The inverse function theorem then makes $\exp_p$ a local diffeomorphism near $0$. On a complete manifold geodesics exist for all time by Hopf-Rinow, so the domain is all of $T_pM$.
+**Proof sketch.** Smooth dependence of geodesics on their initial data follows from the ODE theorem applied to the geodesic equation. The curve $t\mapsto\exp_p(tv)=\gamma_v(t)$ is the geodesic with initial velocity $v$. For $v=0$ the geodesic is constant, and the derivative of $\exp_p$ at 0 in direction $v$ is the derivative of $\gamma_{tv}$ at $t=0$, which is $v$; hence $d(\exp_p)_0=id$. The inverse function theorem then makes $\exp_p$ a local diffeomorphism near 0. On a complete manifold geodesics exist for all time by Hopf-Rinow, so the domain is all of $T_pM$.
 
 ## Worked example
 
@@ -24,7 +24,7 @@ On $S^2$ the map $\exp_p$ is not injective globally: $\exp_p(v)=\exp_p(v')$ when
 
 ## Common misconceptions
 
-The exponential map is only a local diffeomorphism near $0$; it need not be global or injective. Also, it is distinct from the Lie group exponential map in general: they coincide for bi-invariant metrics on Lie groups but not for arbitrary left-invariant metrics.
+The exponential map is only a local diffeomorphism near 0; it need not be global or injective. Also, it is distinct from the Lie group exponential map in general: they coincide for bi-invariant metrics on Lie groups but not for arbitrary left-invariant metrics.
 
 ## Related concepts
 

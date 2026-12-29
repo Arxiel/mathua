@@ -8,7 +8,7 @@ Let $X$ be a Banach space and let $K:X\to X$ be compact.
 
 ## Theorem
 
-Then $T=I-K$ is Fredholm of index $0$: $\dim\ker(I-K)=\dim\operatorname{coker}(I-K)<\infty$. The **Fredholm alternative** says that for $y\in X$ the equation $(I-K)x=y$ is solvable iff every $f\in X^*$ with $(I-K)^*f=0$ vanishes on $y$; equivalently either $I-K$ is invertible or $1$ is an eigenvalue of $K$ with a nonzero finite-dimensional eigenspace. The nonzero spectrum of $K$ consists of isolated eigenvalues of finite multiplicity, and the only possible accumulation point is $0$.
+Then $T=I-K$ is Fredholm of index 0: $\dim\ker(I-K)=\dim\operatorname{coker}(I-K)<\infty$. The **Fredholm alternative** says that for $y\in X$ the equation $(I-K)x=y$ is solvable iff every $f\in X^*$ with $(I-K)^*f=0$ vanishes on $y$; equivalently either $I-K$ is invertible or 1 is an eigenvalue of $K$ with a nonzero finite-dimensional eigenspace. The nonzero spectrum of $K$ consists of isolated eigenvalues of finite multiplicity, and the only possible accumulation point is 0.
 
 ### Proof sketch
 
@@ -28,7 +28,7 @@ Nonzero eigenvalues of a compact operator have finite multiplicity. In the model
 
 ## Counterexample
 
-The identity operator $K=I$ on an infinite-dimensional Hilbert space has eigenvalue $1$ with infinite multiplicity, so it violates the finite-multiplicity conclusion of Riesz-Schauder. The identity is bounded but not compact. Similarly the unilateral shift has spectrum the whole closed unit disk rather than a discrete set accumulating only at zero, and it is not compact either.
+The identity operator $K=I$ on an infinite-dimensional Hilbert space has eigenvalue 1 with infinite multiplicity, so it violates the finite-multiplicity conclusion of Riesz-Schauder. The identity is bounded but not compact. Similarly the unilateral shift has spectrum the whole closed unit disk rather than a discrete set accumulating only at zero, and it is not compact either.
 
 ### Common mistake
 

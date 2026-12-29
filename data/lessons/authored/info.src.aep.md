@@ -24,11 +24,11 @@ For an iid source the sequence self-information is a sum of iid terms, $\iota(x^
 
 Take a binary sequence of length $n=8$ with $k=2$ ones. Its empirical fraction is $1/4$, so the empirical entropy is
 $$h_2(1/4)=-\tfrac14\log_2\tfrac14-\tfrac34\log_2\tfrac34=0.811278\text{ bits}.$$
-Multiplying by the block length gives the typical-set exponent $n h_2(k/n)=8\cdot 0.811278=6.490225$ bits. For comparison, the number of such sequences is $\binom{8}{2}=28$ and $\log_2 28=4.807355$ bits, while the full type-class exponent times a polynomial factor is larger. For an iid source uniformly distributed on $4$ symbols with $H=2$ bits, a typical sequence of length $5$ carries about $5\cdot 2=10$ bits of self-information.
+Multiplying by the block length gives the typical-set exponent $n h_2(k/n)=8\cdot 0.811278=6.490225$ bits. For comparison, the number of such sequences is $\binom{8}{2}=28$ and $\log_2 28=4.807355$ bits, while the full type-class exponent times a polynomial factor is larger. For an iid source uniformly distributed on 4 symbols with $H=2$ bits, a typical sequence of length 5 carries about $5\cdot 2=10$ bits of self-information.
 
 ## Counterexample
 
-The AEP requires stationarity and ergodicity in the general stationary case. Consider a non-ergodic source that with probability $1/2$ emits the constant sequence $000\dots$ and with probability $1/2$ emits $111\dots$. The single-symbol entropy is $H(X)=1$ bit, but a realized long sequence has probability $1/2$ and self-information $1$ bit, so $(1/n)\log_2 p(X^n)\to 0$ rather than $-1$. The empirical entropy concentrates on $0$, not on $H(X)=1$.
+The AEP requires stationarity and ergodicity in the general stationary case. Consider a non-ergodic source that with probability $1/2$ emits the constant sequence $000\dots$ and with probability $1/2$ emits $111\dots$. The single-symbol entropy is $H(X)=1$ bit, but a realized long sequence has probability $1/2$ and self-information 1 bit, so $(1/n)\log_2 p(X^n)\to 0$ rather than $-1$. The empirical entropy concentrates on 0, not on $H(X)=1$.
 
 ### Common mistake
 

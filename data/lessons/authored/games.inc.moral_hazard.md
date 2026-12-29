@@ -32,7 +32,7 @@ Expected utility of the agent under success probability $p_e$ and bonus $B$ is $
 
 ## Worked example
 
-A principal wants an agent to work hard. High effort succeeds with probability $60$ percent at cost $c_H=8$, while low effort succeeds with probability $20$ percent at cost $c_L=2$. Incentive compatibility requires $(0.6-0.2)B\ge6$, so $0.4B\ge6$ and $B\ge15$. If the project pays $V=100$ on success and the principal sets $B=15$, the agent's expected utility is $0.6(15)-8=1$, leaving a small rent, while the principal's expected profit is $0.6(100-15)=51$.
+A principal wants an agent to work hard. High effort succeeds with probability 60 percent at cost $c_H=8$, while low effort succeeds with probability 20 percent at cost $c_L=2$. Incentive compatibility requires $(0.6-0.2)B\ge6$, so $0.4B\ge6$ and $B\ge15$. If the project pays $V=100$ on success and the principal sets $B=15$, the agent's expected utility is $0.6(15)-8=1$, leaving a small rent, while the principal's expected profit is $0.6(100-15)=51$.
 
 ## Counterexample
 

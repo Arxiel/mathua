@@ -10,7 +10,7 @@ A constraint is scleronomic if $\partial f_j/\partial t = 0$ (time-independent) 
 
 ## Holonomic constraints and degree-of-freedom counting
 
-For $N$ particles in 3D joined by $m$ rigid massless rods of fixed lengths, each independent distance relation $\|\mathbf{r}_a - \mathbf{r}_b\|^2 = \ell_{ab}^2$ subtracts one degree of freedom. A rigid body of $N \ge 3$ non-collinear particles in 3D has exactly $n = 6$ degrees of freedom (three translational coordinates of one point plus three orientation angles), because fixing the mutual distances of three non-collinear points already fixes the entire body's rigid frame ($3(3) - 3 = 6$ and each additional particle adds $3$ coordinates and $3$ distance constraints).
+For $N$ particles in 3D joined by $m$ rigid massless rods of fixed lengths, each independent distance relation $\|\mathbf{r}_a - \mathbf{r}_b\|^2 = \ell_{ab}^2$ subtracts one degree of freedom. A rigid body of $N \ge 3$ non-collinear particles in 3D has exactly $n = 6$ degrees of freedom (three translational coordinates of one point plus three orientation angles), because fixing the mutual distances of three non-collinear points already fixes the entire body's rigid frame ($3(3) - 3 = 6$ and each additional particle adds 3 coordinates and 3 distance constraints).
 
 ## Differentiating constraints for velocity and acceleration links
 
@@ -20,19 +20,19 @@ immediately yields $c_1 v_1 + c_2 v_2 + \dots + c_k v_k = 0$ and $c_1 a_1 + c_2 
 
 ## Rolling and velocity-level constraints
 
-A wheel of radius $R$ rolling without slipping along a straight line has zero velocity at the instantaneous contact point, yielding the velocity constraint $v_{\text{cm}} = R\omega$ (and $a_{\text{cm}} = R\alpha$). In one dimension this integrates to the holonomic relation $x_{\text{cm}} - R\theta = \text{const}$, reducing a two-coordinate disk $(x, \theta)$ to $n = 1$ degree of freedom. By contrast, a sphere rolling without slipping on a flat plane has $5$ configuration coordinates $(x, y, \text{three angles})$ and $2$ non-integrable no-slip velocity constraints, giving a classic nonholonomic system.
+A wheel of radius $R$ rolling without slipping along a straight line has zero velocity at the instantaneous contact point, yielding the velocity constraint $v_{\text{cm}} = R\omega$ (and $a_{\text{cm}} = R\alpha$). In one dimension this integrates to the holonomic relation $x_{\text{cm}} - R\theta = \text{const}$, reducing a two-coordinate disk $(x, \theta)$ to $n = 1$ degree of freedom. By contrast, a sphere rolling without slipping on a flat plane has 5 configuration coordinates $(x, y, \text{three angles})$ and 2 non-integrable no-slip velocity constraints, giving a classic nonholonomic system.
 
 ## Derivation
 
 Consider a double-pulley hoist where a fixed-length rope of total length $L$ starts at a ceiling anchor, runs down around a movable pulley holding mass $B$ at depth $y_B$, goes up over a fixed pulley and connects to mass $A$ at depth $y_A$ (positive $y$ downward from the ceiling). Ignoring constant wrap lengths around pulley rims, the rope length satisfies
 $$y_A + 2y_B = L_{\text{eff}}.$$
-Because the rope is inextensible ($dL_{\text{eff}}/dt = 0$), differentiating once gives $\dot{y}_A + 2\dot{y}_B = 0 \implies v_A = -2v_B$. Differentiating a second time gives $\ddot{y}_A + 2\ddot{y}_B = 0 \implies a_A = -2a_B$. The kinematic mechanical advantage of $2$ emerges purely from geometry, independent of masses or friction.
+Because the rope is inextensible ($dL_{\text{eff}}/dt = 0$), differentiating once gives $\dot{y}_A + 2\dot{y}_B = 0 \implies v_A = -2v_B$. Differentiating a second time gives $\ddot{y}_A + 2\ddot{y}_B = 0 \implies a_A = -2a_B$. The kinematic mechanical advantage of 2 emerges purely from geometry, independent of masses or friction.
 
 ## Worked example
 
 Consider $N = 4$ beads in 3D space, where bead 1 is pinned to a fixed sphere of radius $R$, beads 1 and 2 are joined by a rigid rod, beads 2 and 3 are joined by a rigid rod and beads 3 and 4 are joined by a rigid rod (an open chain with no closed triangles). Count the degrees of freedom. In addition, for a pulley system obeying $2y_1 + 3y_2 = L_{\text{eff}}$, find the acceleration $a_1$ when $a_2 = 4\text{ m/s}^2$.
 
-For the beads, unconstrained 3D space provides $3N = 3(4) = 12$ coordinates. The sphere surface adds $1$ independent constraint and the $3$ non-redundant rods add $3$ more, giving $m = 4$ independent holonomic constraints and $n = 12 - 4 = 8$ degrees of freedom. For the pulley rope, differentiating $2y_1 + 3y_2 = L_{\text{eff}}$ twice yields $2a_1 + 3a_2 = 0$, so
+For the beads, unconstrained 3D space provides $3N = 3(4) = 12$ coordinates. The sphere surface adds 1 independent constraint and the 3 non-redundant rods add 3 more, giving $m = 4$ independent holonomic constraints and $n = 12 - 4 = 8$ degrees of freedom. For the pulley rope, differentiating $2y_1 + 3y_2 = L_{\text{eff}}$ twice yields $2a_1 + 3a_2 = 0$, so
 $$a_1 = -\frac{3}{2}a_2 = -\frac{3}{2}(4\text{ m/s}^2) = -6\text{ m/s}^2.$$
 The negative sign means mass 1 accelerates upward at $6\text{ m/s}^2$ while mass 2 accelerates downward at $4\text{ m/s}^2$.
 
@@ -42,7 +42,7 @@ When $m = 0$ (no constraints), $n = dN$ recovers free particles. If a redundant 
 
 ### Common mistake
 
-Students often subtract the raw number of constraint equations without checking whether the equations are independent, or they count a collinear rod of three beads as having $6$ degrees of freedom like a 3D rigid body. Three collinear particles have only $5$ degrees of freedom because rotation around the rod axis does not move any point mass.
+Students often subtract the raw number of constraint equations without checking whether the equations are independent, or they count a collinear rod of three beads as having 6 degrees of freedom like a 3D rigid body. Three collinear particles have only 5 degrees of freedom because rotation around the rod axis does not move any point mass.
 
 ## Related concepts
 

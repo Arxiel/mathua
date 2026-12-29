@@ -8,11 +8,11 @@ A reversionary annuity-due of one unit per year is payable to a life aged $y$ on
 
 ## Contingent insurance while y survives
 
-A contingent insurance pays one unit at the end of the year in which life $x$ dies provided life $y$ is alive at that time. For independent lives with death probabilities per year, condition on $x$ dying in year $k+1$ while $y$ survives through the end of that year: $\Pr(K_x=k,K_y\ge k+1)={}_k p_x q_{x+k}\,{}_{k+1}p_y$. If both annual survival probabilities are constant, $p_x$ and $p_y$, this is $p_x^k q_x p_y^{k+1}$. Discounting and summing gives $q_x p_y v/(1-p_xp_yv)$. With $p_x=0.9$, $p_y=0.8$, $i=0.05$, $q_x=0.1$, $v=20/21$, the numerator is $0.1(0.8)(20/21)=0.076190$ and the denominator is $1-0.72(20/21)=0.314286$, giving $0.242424$.
+A contingent insurance pays one unit at the end of the year in which life $x$ dies provided life $y$ is alive at that time. For independent lives with death probabilities per year, condition on $x$ dying in year $k+1$ while $y$ survives through the end of that year: $\Pr(K_x=k,K_y\ge k+1)={}_k p_x q_{x+k}\,{}_{k+1}p_y$. If both annual survival probabilities are constant, $p_x$ and $p_y$, this is $p_x^k q_x p_y^{k+1}$. Discounting and summing gives $q_x p_y v/(1-p_xp_yv)$. With $p_x=0.9$, $p_y=0.8$, $i=0.05$, $q_x=0.1$, $v=20/21$, the numerator is $0.1(0.8)(20/21)=0.076190$ and the denominator is $1-0.72(20/21)=0.314286$, giving 0.242424.
 
 ## Contingent event probability before discounting
 
-Removing the discount factor gives the probability of the underlying contingent event. The probability that $x$ dies during a policy year and $y$ survives to the end of that year is $\sum_{k\ge0}p_x^k q_x p_y^{k+1}=q_x p_y/(1-p_xp_y)$. With $p_x=0.9$, $p_y=0.8$, this is $0.08/(1-0.72)=0.285714$. This probability is larger than the discounted contingent insurance value $0.242424$ because the death can occur in future years; the ratio is not simply $v$. The formula also highlights that the event requires $x$ to die first with $y$ still alive, so ties are resolved by the convention that $y$ must survive to the end of the year of $x$'s death.
+Removing the discount factor gives the probability of the underlying contingent event. The probability that $x$ dies during a policy year and $y$ survives to the end of that year is $\sum_{k\ge0}p_x^k q_x p_y^{k+1}=q_x p_y/(1-p_xp_y)$. With $p_x=0.9$, $p_y=0.8$, this is $0.08/(1-0.72)=0.285714$. This probability is larger than the discounted contingent insurance value 0.242424 because the death can occur in future years; the ratio is not simply $v$. The formula also highlights that the event requires $x$ to die first with $y$ still alive, so ties are resolved by the convention that $y$ must survive to the end of the year of $x$'s death.
 
 ## Definition and notation
 
@@ -31,7 +31,7 @@ Let $Y_y$ be the present value of a unit annuity-due to $y$ for life and $Y_{xy}
 
 ## Worked example
 
-Use $p_x=0.9$, $p_y=0.8$ and $i=0.05$ so $v=20/21=0.952381$. Then $\ddot a_y=1/(1-0.8v)=1/(1-16/21)=21/5=4.2$ and $\ddot a_{xy}=1/(1-0.72v)=1/(1-0.685714)=3.181818$. The reversionary annuity-due is $4.2-3.181818=1.018182$. For the contingent insurance on $x$'s death while $y$ is alive, $q_xp_yv=(0.1)(0.8)(0.952381)=0.076190$ and $1-p_xp_yv=0.314286$, giving $0.242424$. The undiscounted contingent event probability is $q_xp_y/(1-p_xp_y)=0.08/0.28=0.285714$. The ratio $0.242424/0.285714=0.848485$ is the present value factor implicit in the timing distribution.
+Use $p_x=0.9$, $p_y=0.8$ and $i=0.05$ so $v=20/21=0.952381$. Then $\ddot a_y=1/(1-0.8v)=1/(1-16/21)=21/5=4.2$ and $\ddot a_{xy}=1/(1-0.72v)=1/(1-0.685714)=3.181818$. The reversionary annuity-due is $4.2-3.181818=1.018182$. For the contingent insurance on $x$'s death while $y$ is alive, $q_xp_yv=(0.1)(0.8)(0.952381)=0.076190$ and $1-p_xp_yv=0.314286$, giving 0.242424. The undiscounted contingent event probability is $q_xp_y/(1-p_xp_y)=0.08/0.28=0.285714$. The ratio $0.242424/0.285714=0.848485$ is the present value factor implicit in the timing distribution.
 
 ## Counterexample
 

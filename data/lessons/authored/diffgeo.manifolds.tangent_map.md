@@ -10,7 +10,7 @@ For a smooth map $f:M^m\to N^n$ and $p\in M$, the differential $df_p:T_pM\to T_{
 
 **Theorem.** If $f$ and $g$ are smooth then $d(g\circ f)_p=dg_{f(p)}\circ df_p$. A diffeomorphism has invertible differential at every point, with inverse $d(f^{-1})_{f(p)}$. The map $f$ is an immersion at $p$ exactly when $df_p$ is injective and a submersion at $p$ exactly when $df_p$ is surjective.
 
-**Proof sketch.** For a curve $\gamma$ with $\gamma(0)=p$ and $\gamma'(0)=v$, differentiate $g\circ f\circ\gamma$ at $0$ by the chain rule to obtain $dg_{f(p)}(df_p(v))$. Coordinate differentiation gives the Jacobian formula. Applying the chain rule to $f^{-1}\circ f=\mathrm{id}$ proves the inverse statement.
+**Proof sketch.** For a curve $\gamma$ with $\gamma(0)=p$ and $\gamma'(0)=v$, differentiate $g\circ f\circ\gamma$ at 0 by the chain rule to obtain $dg_{f(p)}(df_p(v))$. Coordinate differentiation gives the Jacobian formula. Applying the chain rule to $f^{-1}\circ f=\mathrm{id}$ proves the inverse statement.
 
 ## Worked example
 
@@ -18,11 +18,11 @@ Let $f:\mathbb R^2\to\mathbb R^3$ be $f(x,y)=(x,y,x^2+y^2)$. The Jacobian at $(x
 $$df_{(x,y)}=\begin{pmatrix}1&0\\0&1\\2x&2y\end{pmatrix}.$$
 At $(1,2)$ applying $df$ to $v=(3,-1)$ gives
 $$df_{(1,2)}(3,-1)=(3,-1,2\cdot3+4\cdot(-1))=(3,-1,2).$$
-The first two rows show rank $2$ everywhere, so $f$ is an immersion.
+The first two rows show rank 2 everywhere, so $f$ is an immersion.
 
 ## Counterexample
 
-For $f(x)=x^2$ at $p=0$ the differential is multiplication by $f'(0)=0$, hence not injective. The map is smooth but is not an immersion at $0$.
+For $f(x)=x^2$ at $p=0$ the differential is multiplication by $f'(0)=0$, hence not injective. The map is smooth but is not an immersion at 0.
 
 ## Common misconceptions
 

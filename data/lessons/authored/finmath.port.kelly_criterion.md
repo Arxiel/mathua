@@ -18,15 +18,15 @@ Setting $g'(f)=0$ gives $pb(1-f)=(1-p)(1+bf)$, so $pb-pbf=1-p+bpf-pbf$, hence $p
 
 ## Log-optimal growth and Kelly betting: worked example and boundary cases
 
-Take a bet with win probability $p=0.55$ and net odds $2$ to $1$. The Kelly fraction is
+Take a bet with win probability $p=0.55$ and net odds 2 to 1. The Kelly fraction is
 $$f^*=\frac{2(0.55)-0.45}{2}=\frac{0.65}{2}=0.325,$$
-so the growth-optimal stake is $32.50$ percent of bankroll. The expected log growth rate at this stake is
+so the growth-optimal stake is 32.50 percent of bankroll. The expected log growth rate at this stake is
 $$g(f^*)=0.55\ln(1+2\times 0.325)+0.45\ln(1-0.325)=0.0986,$$
-or $9.86$ percent per bet. Half Kelly stakes $0.5f^*=16.25$ percent of bankroll and retains a positive growth rate with lower volatility. As a boundary check, if $p=0.5$ at odds $2$ to $1$, then $f^*=(1-0.5)/2=0.25$; if the edge falls to the break-even probability $p=1/(1+b)=1/3$, the formula returns $f^*=0$.
+or 9.86 percent per bet. Half Kelly stakes $0.5f^*=16.25$ percent of bankroll and retains a positive growth rate with lower volatility. As a boundary check, if $p=0.5$ at odds 2 to 1, then $f^*=(1-0.5)/2=0.25$; if the edge falls to the break-even probability $p=1/(1+b)=1/3$, the formula returns $f^*=0$.
 
 ## Counterexample and common pitfalls
 
-The claim that betting the full bankroll maximizes long-run wealth growth is false, and even the claim that it maximizes expected wealth conflates two objectives. In the same bet with $p=0.55$ and $b=2$, staking $f=1$ gives an expected wealth multiplier $1+0.65=1.65$, which exceeds the expected multiplier at full Kelly $1+0.325(0.65)=1.21$. Yet $f=1$ loses the entire bankroll with probability $0.45$, so log wealth is $-\infty$ on that event and the expected log growth rate is $-\infty$. Full Kelly at $f^*=0.325$ avoids ruin and maximizes expected log growth among all stakes below one.
+The claim that betting the full bankroll maximizes long-run wealth growth is false, and even the claim that it maximizes expected wealth conflates two objectives. In the same bet with $p=0.55$ and $b=2$, staking $f=1$ gives an expected wealth multiplier $1+0.65=1.65$, which exceeds the expected multiplier at full Kelly $1+0.325(0.65)=1.21$. Yet $f=1$ loses the entire bankroll with probability 0.45, so log wealth is $-\infty$ on that event and the expected log growth rate is $-\infty$. Full Kelly at $f^*=0.325$ avoids ruin and maximizes expected log growth among all stakes below one.
 
 ### Common mistake
 

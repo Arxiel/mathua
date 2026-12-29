@@ -4,7 +4,7 @@ A pure-strategy Nash equilibrium is a strategy profile in which no player can in
 
 ## Nash equilibrium as mutual best response
 
-At a profile $(s_i,s_{-i})$, player $i$ has a profitable unilateral deviation exactly when some $s_i'\ne s_i$ satisfies $u_i(s_i',s_{-i})>u_i(s_i,s_{-i})$. In a two-by-two game the row player has at most one alternative row and the column player at most one alternative column, so the count of profitable deviations at a cell is $0$, $1$ or $2$. The profile is a pure Nash equilibrium precisely when this count is zero.
+At a profile $(s_i,s_{-i})$, player $i$ has a profitable unilateral deviation exactly when some $s_i'\ne s_i$ satisfies $u_i(s_i',s_{-i})>u_i(s_i,s_{-i})$. In a two-by-two game the row player has at most one alternative row and the column player at most one alternative column, so the count of profitable deviations at a cell is 0, 1 or 2. The profile is a pure Nash equilibrium precisely when this count is zero.
 
 ## Counting pure Nash equilibria
 
@@ -30,7 +30,7 @@ For each column of a two-player matrix, identify the row-player best response an
 
 In the game
 $$\begin{pmatrix}(3,3)&(0,4)\\(4,0)&(1,1)\end{pmatrix}$$
-check the top-left cell $(3,3)$: row 1 gives $3$ against column 1 while row 2 gives $4$, so the row player would deviate and top-left is not an equilibrium. At bottom-left $(4,0)$, row 2 is best against column 1 since $4>3$, but the column player prefers column 2 since $1>0$, so it is not an equilibrium either. At bottom-right $(1,1)$, row 2 is best since $1>0$ and column 2 is best since $1>0$, so bottom-right is the unique pure Nash equilibrium, with payoff $1$ for each player.
+check the top-left cell $(3,3)$: row 1 gives 3 against column 1 while row 2 gives 4, so the row player would deviate and top-left is not an equilibrium. At bottom-left $(4,0)$, row 2 is best against column 1 since $4>3$, but the column player prefers column 2 since $1>0$, so it is not an equilibrium either. At bottom-right $(1,1)$, row 2 is best since $1>0$ and column 2 is best since $1>0$, so bottom-right is the unique pure Nash equilibrium, with payoff 1 for each player.
 
 ## Counterexample
 

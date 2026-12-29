@@ -31,7 +31,7 @@ For the mean and variance, condition on the Poisson count: $\mathrm{E}[S]=\lambd
 
 ## Worked example
 
-Take two independent compound Poisson models: component 1 has rate $\lambda_1=2$ and exponential severity mean $\theta_1=1{,}000$; component 2 has rate $\lambda_2=3$ and exponential severity mean $\theta_2=1{,}500$. Combined expected loss is $2(1{,}000)+3(1{,}500)=2{,}000+4{,}500=6{,}500$. Combined variance is $2(2)(1{,}000)^2+2(3)(1{,}500)^2=4{,}000{,}000+13{,}500{,}000=17{,}500{,}000$, giving standard deviation about $4{,}183.30$. For thinning with $\lambda=10$, $p=0.30$ and $\mu=2{,}000$, the type A rate is $3$ and its expected aggregate loss is $3(2{,}000)=6{,}000$. The type B part has rate $7$ and expected loss $14{,}000$.
+Take two independent compound Poisson models: component 1 has rate $\lambda_1=2$ and exponential severity mean $\theta_1=1{,}000$; component 2 has rate $\lambda_2=3$ and exponential severity mean $\theta_2=1{,}500$. Combined expected loss is $2(1{,}000)+3(1{,}500)=2{,}000+4{,}500=6{,}500$. Combined variance is $2(2)(1{,}000)^2+2(3)(1{,}500)^2=4{,}000{,}000+13{,}500{,}000=17{,}500{,}000$, giving standard deviation about $4{,}183.30$. For thinning with $\lambda=10$, $p=0.30$ and $\mu=2{,}000$, the type A rate is 3 and its expected aggregate loss is $3(2{,}000)=6{,}000$. The type B part has rate 7 and expected loss $14{,}000$.
 
 ## Counterexample
 

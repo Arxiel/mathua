@@ -20,11 +20,11 @@ The degree of the homogenized equations and the saturation do not change the aff
 
 ## Worked example and failure modes
 
-**Worked example.** Let $f(x,y)=x^2-y$ in $\mathbb{A}^2_k$. Its total degree is $2$, so
+**Worked example.** Let $f(x,y)=x^2-y$ in $\mathbb{A}^2_k$. Its total degree is 2, so
 $$f^h(x_0,x,y)=x^2-yx_0.$$
 Setting $x_0=1$ returns $x^2-y$ as expected. Setting $x_0=0$ gives $x^2=0$, so the only point at infinity is $[0:0:1]$. Near that point the projective curve has a single branch and the affine parabola closes up by adding one point at infinity. The degree is two, so the projective closure is a smooth conic.
 
-**Counterexample.** The affine hyperbola $xy=1$ has the same degree $2$ and homogenizes to $xy-z^2=0$ in coordinates $[z:x:y]$. Setting $z=0$ gives $xy=0$, so there are two distinct points at infinity $[0:1:0]$ and $[0:0:1]$. An affine picture alone hides both points, and the projective closure is a smooth conic with two rational points at infinity rather than a curve with no infinity behavior.
+**Counterexample.** The affine hyperbola $xy=1$ has the same degree 2 and homogenizes to $xy-z^2=0$ in coordinates $[z:x:y]$. Setting $z=0$ gives $xy=0$, so there are two distinct points at infinity $[0:1:0]$ and $[0:0:1]$. An affine picture alone hides both points, and the projective closure is a smooth conic with two rational points at infinity rather than a curve with no infinity behavior.
 
 **Common mistake.** A frequent mistake is to homogenize only the highest-degree terms or to omit the necessary powers of $x_0$ on lower-degree terms. For $f=x^2-y$ the correct degree is two and the term $-y$ must become $-yx_0$, not $-y$. Forgetting the factor leaves a nonhomogeneous polynomial that has no well-defined zero set in projective space because scaling changes its values.
 

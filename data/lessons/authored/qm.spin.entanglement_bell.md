@@ -4,7 +4,7 @@ In 1935 Einstein, Podolsky and Rosen argued that quantum mechanics must be incom
 
 ## Separable product states versus entangled Bell states
 
-A normalized two-qubit pure state $|\Psi\rangle = \sum_{i,j \in \{0,1\}} c_{ij}|ij\rangle$ is separable ($|\alpha\rangle_A\otimes|\beta\rangle_B$) iff $c_{00}c_{11} - c_{01}c_{10} = 0$. Concurrence $C = 2|c_{00}c_{11} - c_{01}c_{10}| \in [0, 1]$ reaches $1$ for the four maximally entangled Bell states $|\Phi^\pm\rangle = \frac{1}{\sqrt{2}}(|00\rangle \pm |11\rangle)$ and $|\Psi^\pm\rangle = \frac{1}{\sqrt{2}}(|01\rangle \pm |10\rangle)$.
+A normalized two-qubit pure state $|\Psi\rangle = \sum_{i,j \in \{0,1\}} c_{ij}|ij\rangle$ is separable ($|\alpha\rangle_A\otimes|\beta\rangle_B$) iff $c_{00}c_{11} - c_{01}c_{10} = 0$. Concurrence $C = 2|c_{00}c_{11} - c_{01}c_{10}| \in [0, 1]$ reaches 1 for the four maximally entangled Bell states $|\Phi^\pm\rangle = \frac{1}{\sqrt{2}}(|00\rangle \pm |11\rangle)$ and $|\Psi^\pm\rangle = \frac{1}{\sqrt{2}}(|01\rangle \pm |10\rangle)$.
 
 ## Singlet spin correlations and reduced density matrices
 

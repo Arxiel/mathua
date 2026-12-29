@@ -22,11 +22,11 @@ In an abelian category pullbacks exist and are computed using kernels. Let $f:V\
 
 **Theorem (rank-nullity for abelian categories in vector spaces).** For a linear map $f:V\to W$ over a finite field with $q$ elements, $|\ker f|=q^{\dim V-\operatorname{rank} f}$ and the sequence $0\to\ker f\to V\to\operatorname{im}f\to0$ is an exact sequence in an abelian category.
 
-- Proof. The first isomorphism theorem identifies $V/\ker f$ with the image of $f$, which has dimension $r=\operatorname{rank} f$. Hence $\dim V=\dim\ker f+r$, so $\dim\ker f=n-r$. An $m$-dimensional vector space over a field with $q$ elements has $q^m$ elements because a vector is a choice of $m$ coordinates in $\mathbb{F}_q$, so $|\ker f|=q^{n-r}$. The equalizer of $f$ and $0$ is precisely the kernel and the quotient by the kernel is the coequalizer of $f$ and $0$, so the sequence of a kernel followed by the coimage is exact in the abelian category sense.
+- Proof. The first isomorphism theorem identifies $V/\ker f$ with the image of $f$, which has dimension $r=\operatorname{rank} f$. Hence $\dim V=\dim\ker f+r$, so $\dim\ker f=n-r$. An $m$-dimensional vector space over a field with $q$ elements has $q^m$ elements because a vector is a choice of $m$ coordinates in $\mathbb{F}_q$, so $|\ker f|=q^{n-r}$. The equalizer of $f$ and 0 is precisely the kernel and the quotient by the kernel is the coequalizer of $f$ and 0, so the sequence of a kernel followed by the coimage is exact in the abelian category sense.
 
 ## Worked example
 
-Over $\mathbb{F}_2$, let $V$ have dimension $5$, $W$ have dimension $4$ and let $f:V\to W$ have rank $3$. Then $\dim\ker f=5-3=2$ and $|\ker f|=2^2=4$. The direct sum of $3$ copies of a $2$-dimensional space over $\mathbb{F}_3$ has dimension $6$ and cardinality $3^6=729$. For a surjection $f:V\to W$ with $\dim V=4$, $\dim W=2$ over $\mathbb{F}_2$ and $g:U\to W$ with $\dim U=3$, the pullback has dimension $3+4-2=5$ and cardinality $2^5=32$.
+Over $\mathbb{F}_2$, let $V$ have dimension 5, $W$ have dimension 4 and let $f:V\to W$ have rank 3. Then $\dim\ker f=5-3=2$ and $|\ker f|=2^2=4$. The direct sum of 3 copies of a 2-dimensional space over $\mathbb{F}_3$ has dimension 6 and cardinality $3^6=729$. For a surjection $f:V\to W$ with $\dim V=4$, $\dim W=2$ over $\mathbb{F}_2$ and $g:U\to W$ with $\dim U=3$, the pullback has dimension $3+4-2=5$ and cardinality $2^5=32$.
 
 ## Counterexample and common mistake
 

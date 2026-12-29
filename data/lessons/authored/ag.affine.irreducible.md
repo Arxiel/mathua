@@ -16,7 +16,7 @@ A nonempty topological space $X$ is irreducible when $X\neq F_1\cup F_2$ for any
 
 ## Worked example and failure modes
 
-**Worked example.** Over an algebraically closed field $k$ consider $X=V(x^2-1)\subset\mathbb{A}^1_k$ with characteristic not equal to $2$. The polynomial factors as $(x-1)(x+1)$, so
+**Worked example.** Over an algebraically closed field $k$ consider $X=V(x^2-1)\subset\mathbb{A}^1_k$ with characteristic not equal to 2. The polynomial factors as $(x-1)(x+1)$, so
 $$X=V(x-1)\cup V(x+1)=\{1\}\cup\{-1\}.$$
 Each singleton is closed and irreducible, and neither contains the other, so $X$ has two irreducible components and $I(X)=(x^2-1)=(x-1)\cap(x+1)$. The coordinate ring $k[x]/(x^2-1)\cong k\times k$ is not a domain.
 

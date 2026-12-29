@@ -24,11 +24,11 @@ For series connection, feed the output of the first block into the second: $Y_1=
 
 ## Worked example
 
-Series blocks with gains $H_1=3$ and $H_2=-4$ driven by input $5$ give output $5\times3\times(-4)=-60$. Parallel blocks with gains $H_1=7$ and $H_2=-2$ driven by input $4$ give $4(7-2)=20$. A negative-feedback loop with $G=20$ and $H=3$ has closed-loop gain $20/(1+60)=20/61\approx0.33$.
+Series blocks with gains $H_1=3$ and $H_2=-4$ driven by input 5 give output $5\times3\times(-4)=-60$. Parallel blocks with gains $H_1=7$ and $H_2=-2$ driven by input 4 give $4(7-2)=20$. A negative-feedback loop with $G=20$ and $H=3$ has closed-loop gain $20/(1+60)=20/61\approx0.33$.
 
 ## Counterexample
 
-It is tempting to apply the series rule to a feedback loop by multiplying $G$ and $H$. For $G=20$ and $H=3$ the product is $60$, whereas the actual closed-loop gain is $20/61\approx0.328$. Feedback does not place the blocks in series; the return path subtracts a fraction of the output from the input and changes the denominator.
+It is tempting to apply the series rule to a feedback loop by multiplying $G$ and $H$. For $G=20$ and $H=3$ the product is 60, whereas the actual closed-loop gain is $20/61\approx0.328$. Feedback does not place the blocks in series; the return path subtracts a fraction of the output from the input and changes the denominator.
 
 ### Common mistake
 

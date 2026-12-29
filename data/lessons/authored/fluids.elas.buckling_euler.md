@@ -12,7 +12,7 @@ The load is inversely proportional to the square of length, so doubling the colu
 
 ## Effective length and end conditions
 
-Real columns have end conditions that change the buckled shape and effective length $KL$. Fixed-free, pinned-pinned, fixed-pinned and fixed-fixed columns have effective length factors $K = 2.0$, $1.0$, $0.70$ and $0.50$ respectively in ideal Euler theory. The critical load scales as
+Real columns have end conditions that change the buckled shape and effective length $KL$. Fixed-free, pinned-pinned, fixed-pinned and fixed-fixed columns have effective length factors $K = 2.0$, 1.0, 0.70 and 0.50 respectively in ideal Euler theory. The critical load scales as
 $$P_{\mathrm{cr}} = \frac{\pi^2 EI}{(KL)^2}.$$
 For the same steel column with $E = 200\text{ GPa}$, $I = 100\text{ cm}^4$ and $L = 2\text{ m}$, a fixed-free column has $K = 2.0$ and carries $493.48/4 = 123.37\text{ kN}$, while a fixed-fixed column with $K = 0.5$ carries four times the pinned value, $1973.9\text{ kN}$. Support rotational restraint therefore strongly increases buckling capacity.
 

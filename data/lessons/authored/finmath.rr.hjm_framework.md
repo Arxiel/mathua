@@ -22,15 +22,15 @@ when the drift is zero in the risk-neutral bond dynamics. More generally, writin
 
 Suppose a single-factor HJM model has constant forward-rate volatility $\sigma=10$ percent per year and initial forward curve arbitrary. At time zero, for maturity $T=5$ years, the no-arbitrage drift is
 $$\alpha(0,5)=\sigma^2 T=(0.10)^2(5)=0.05,$$
-or $5.00$ percent per year. The log volatility of the five-year zero-coupon bond is
+or 5.00 percent per year. The log volatility of the five-year zero-coupon bond is
 $$\int_0^5\sigma\,ds=\sigma T=0.50,$$
-or $50.00$ percent. If instead the volatility is linear, $\sigma(t,T)=a(T-t)$ with $a=10$ percent per year, then for $T=2$ years
+or 50.00 percent. If instead the volatility is linear, $\sigma(t,T)=a(T-t)$ with $a=10$ percent per year, then for $T=2$ years
 $$\alpha(0,2)=\frac{a^2T^3}{2}=\frac{(0.10)^2(2)^3}{2}=0.04,$$
-or $4.00$ percent per year. At the boundary $\sigma=0$ the no-arbitrage drift is zero and the forward curve is deterministic, equal to its initial value; as $T\to0$ the drift with constant volatility vanishes because the integral interval shrinks to zero. For linear volatility the drift vanishes cubically as $T\to0$, reflecting the even faster decay of the volatility near maturity.
+or 4.00 percent per year. At the boundary $\sigma=0$ the no-arbitrage drift is zero and the forward curve is deterministic, equal to its initial value; as $T\to0$ the drift with constant volatility vanishes because the integral interval shrinks to zero. For linear volatility the drift vanishes cubically as $T\to0$, reflecting the even faster decay of the volatility near maturity.
 
 ## Counterexample and common pitfalls
 
-The claim that arbitrary choices of forward-rate volatility and forward-rate drift produce an arbitrage-free interest-rate model is false. Set the forward-rate volatility to $\sigma=10$ percent and maturity $T=5$ so that no-arbitrage drift is $5.00$ percent per year, but choose drift $\alpha=0$ instead. Then long-maturity bond prices carry a risk exposure $\sigma T$ to Brownian shocks while their drift is lower than required by the no-arbitrage condition; by taking long and short positions across maturities an investor can construct a portfolio with positive expected excess return and no initial cost or risk, an arbitrage. The counterexample satisfies the diffusion form and an initial forward curve, and it isolates why HJM imposes the drift integral condition rather than allowing drift to be chosen independently.
+The claim that arbitrary choices of forward-rate volatility and forward-rate drift produce an arbitrage-free interest-rate model is false. Set the forward-rate volatility to $\sigma=10$ percent and maturity $T=5$ so that no-arbitrage drift is 5.00 percent per year, but choose drift $\alpha=0$ instead. Then long-maturity bond prices carry a risk exposure $\sigma T$ to Brownian shocks while their drift is lower than required by the no-arbitrage condition; by taking long and short positions across maturities an investor can construct a portfolio with positive expected excess return and no initial cost or risk, an arbitrage. The counterexample satisfies the diffusion form and an initial forward curve, and it isolates why HJM imposes the drift integral condition rather than allowing drift to be chosen independently.
 
 ### Common mistake
 

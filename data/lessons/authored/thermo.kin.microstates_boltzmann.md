@@ -30,7 +30,7 @@ We seek a smooth function $S(\Omega)$ that is strictly increasing and additive a
 
 ## Worked example
 
-An Einstein solid has $N = 4$ oscillators sharing $q = 3$ quanta of energy. Find its multiplicity $\Omega(4, 3)$ and Boltzmann entropy $S/k_B$. Also compute $\Omega(8, 4)$ for an $8$-spin paramagnet with $4$ spins up.
+An Einstein solid has $N = 4$ oscillators sharing $q = 3$ quanta of energy. Find its multiplicity $\Omega(4, 3)$ and Boltzmann entropy $S/k_B$. Also compute $\Omega(8, 4)$ for an 8-spin paramagnet with 4 spins up.
 
 For the Einstein solid:
 $$\Omega(4, 3) = \binom{3 + 4 - 1}{3} = \binom{6}{3} = \frac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20, \qquad \frac{S}{k_B} = \ln 20 \approx 2.996.$$

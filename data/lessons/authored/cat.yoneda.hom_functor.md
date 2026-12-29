@@ -26,7 +26,7 @@ In the thin category of a chain with $n$ objects numbered $1<\dots<n$, the hom-s
 
 ## Worked example
 
-In a finite category with $4$ objects, $2$ endomorphisms at each object and $3$ morphisms from a fixed object $c$ to each other object, the covariant hom functor at $c$ has $2+3\cdot3=11$ elements across all objects. For the contravariant hom functor into a fixed $c$ with the same data, the count is also $2+3\cdot3=11$. In the chain category with $6$ objects, the covariant hom functor at the $2$-nd object has $6-2+1=5$ elements across all objects.
+In a finite category with 4 objects, 2 endomorphisms at each object and 3 morphisms from a fixed object $c$ to each other object, the covariant hom functor at $c$ has $2+3\cdot3=11$ elements across all objects. For the contravariant hom functor into a fixed $c$ with the same data, the count is also $2+3\cdot3=11$. In the chain category with 6 objects, the covariant hom functor at the 2-nd object has $6-2+1=5$ elements across all objects.
 
 ## Counterexample and common mistake
 

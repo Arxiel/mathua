@@ -18,13 +18,13 @@ Collecting diagonal terms $w_i^2\sigma_i^2$ and twice each off-diagonal covarian
 
 ## Portfolio return and risk: worked example and boundary cases
 
-Let asset 1 have expected return $8$ percent and volatility $20$ percent, and asset 2 have expected return $4$ percent and volatility $10$ percent, with correlation $25$ percent. With $60$ percent in asset 1 and $40$ percent in asset 2,
+Let asset 1 have expected return 8 percent and volatility 20 percent, and asset 2 have expected return 4 percent and volatility 10 percent, with correlation 25 percent. With 60 percent in asset 1 and 40 percent in asset 2,
 $$E[R_p]=0.6(8)+0.4(4)=6.40\text{ percent}.$$
-In decimal units, $\sigma_p^2=0.36(0.04)+0.16(0.01)+2(0.6)(0.4)(0.25)(0.2)(0.1)=0.02$, so $\sigma_p=\sqrt{0.02}=13.56$ percent. The covariance in percentage-squared units is $\rho\sigma_1\sigma_2=0.25\times 20\times 10=50.00$ percent squared. If correlation were $100$ percent instead, the cross term would rise and portfolio volatility would equal $0.6(20)+0.4(10)=16$ percent, the weighted average of volatilities.
+In decimal units, $\sigma_p^2=0.36(0.04)+0.16(0.01)+2(0.6)(0.4)(0.25)(0.2)(0.1)=0.02$, so $\sigma_p=\sqrt{0.02}=13.56$ percent. The covariance in percentage-squared units is $\rho\sigma_1\sigma_2=0.25\times 20\times 10=50.00$ percent squared. If correlation were 100 percent instead, the cross term would rise and portfolio volatility would equal $0.6(20)+0.4(10)=16$ percent, the weighted average of volatilities.
 
 ## Counterexample and common pitfalls
 
-The claim that adding a second asset always makes a portfolio safer than its safest asset is false when correlation is high. Take weights $50$ percent each, volatilities $20$ percent and $30$ percent and correlation $100$ percent. Portfolio volatility is $0.5(20)+0.5(30)=25$ percent, which is higher than the $20$ percent volatility of asset 1 alone. The two-asset variance formula applies with $\rho=1$ and confirms that diversification lowers risk relative to the weighted average, not necessarily below every individual component.
+The claim that adding a second asset always makes a portfolio safer than its safest asset is false when correlation is high. Take weights 50 percent each, volatilities 20 percent and 30 percent and correlation 100 percent. Portfolio volatility is $0.5(20)+0.5(30)=25$ percent, which is higher than the 20 percent volatility of asset 1 alone. The two-asset variance formula applies with $\rho=1$ and confirms that diversification lowers risk relative to the weighted average, not necessarily below every individual component.
 
 ### Common mistake
 

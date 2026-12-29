@@ -24,7 +24,7 @@ Write the DFT as $X[k]=E[k]+e^{-j2\pi k/N}O[k]$ where $E$ and $O$ are the length
 
 ## Worked example
 
-For $N=8$, we have $m=\log_2 8=3$. The butterfly count is $3\times(8/2)=12$ per transform. The direct DFT uses $8^2=64$ complex multiplications and the FFT uses $12$, so $52$ multiplications are saved per transform. The complex addition count is $N\log_2 N=8\times3=24$. For two frames the totals double to $24$ butterflies, $104$ saved multiplications and $48$ additions.
+For $N=8$, we have $m=\log_2 8=3$. The butterfly count is $3\times(8/2)=12$ per transform. The direct DFT uses $8^2=64$ complex multiplications and the FFT uses 12, so 52 multiplications are saved per transform. The complex addition count is $N\log_2 N=8\times3=24$. For two frames the totals double to 24 butterflies, 104 saved multiplications and 48 additions.
 
 ## Counterexample
 

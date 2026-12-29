@@ -20,7 +20,7 @@ Changing the logarithm base multiplies the rate function by a constant. In bits 
 
 Let the true source be Bernoulli with parameter $p=1/4$ and consider the empirical type $q=1/2$. In bits the Sanov rate is
 $$D(q\Vert p)=\tfrac12\log_2\frac{1/2}{1/4}+\tfrac12\log_2\frac{1/2}{3/4}=\tfrac12(1)+\tfrac12\log_2\frac23.$$
-Since $\log_2(2/3)=-0.584963$, this equals $0.5-0.292481=0.207519$ bits. For a sample of length $n=10$ the exponent is $10\cdot0.207519=2.07519$ bits. As an exact boundary check, the event that all $10$ draws are ones has empirical distribution $q=1$ and rate $D(1\Vert1/4)=\log_2 4=2$ bits, giving exponent $20$ bits and exact probability $(1/4)^{10}=2^{-20}$.
+Since $\log_2(2/3)=-0.584963$, this equals $0.5-0.292481=0.207519$ bits. For a sample of length $n=10$ the exponent is $10\cdot0.207519=2.07519$ bits. As an exact boundary check, the event that all 10 draws are ones has empirical distribution $q=1$ and rate $D(1\Vert1/4)=\log_2 4=2$ bits, giving exponent 20 bits and exact probability $(1/4)^{10}=2^{-20}$.
 
 ## Counterexample
 

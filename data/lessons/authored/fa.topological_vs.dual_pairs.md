@@ -12,11 +12,11 @@ For a subset $A\subseteq X$ its polar in $Y$ is $A^\circ=\{y\in Y:\sup_{x\in A}|
 
 ## Theorem
 
-The **bipolar theorem** states that $A^{\circ\circ}=\overline{\operatorname{conv}}(A\cup\{0\})$ where the closure is taken in $\sigma(X,Y)$, provided the pairing is a dual pair and the convex hull includes $0$.
+The **bipolar theorem** states that $A^{\circ\circ}=\overline{\operatorname{conv}}(A\cup\{0\})$ where the closure is taken in $\sigma(X,Y)$, provided the pairing is a dual pair and the convex hull includes 0.
 
 ### Proof sketch
 
-**Proof sketch:** every element of $\operatorname{conv}(A\cup\{0\})$ has nonnegative convex coefficients summing to $1$, so it satisfies every inequality defining $A^{\circ\circ}$. Conversely, if $x_0$ is outside the closed convex set, Hahn-Banach separation in the locally convex space $(X,\sigma(X,Y))$ gives $y\in Y$ with $\sup_{a\in A}\langle a,y\rangle<\langle x_0,y\rangle$ and after rescaling $y\in A^\circ$ with $\langle x_0,y\rangle>1$. Thus $x_0\notin A^{\circ\circ}$.
+**Proof sketch:** every element of $\operatorname{conv}(A\cup\{0\})$ has nonnegative convex coefficients summing to 1, so it satisfies every inequality defining $A^{\circ\circ}$. Conversely, if $x_0$ is outside the closed convex set, Hahn-Banach separation in the locally convex space $(X,\sigma(X,Y))$ gives $y\in Y$ with $\sup_{a\in A}\langle a,y\rangle<\langle x_0,y\rangle$ and after rescaling $y\in A^\circ$ with $\langle x_0,y\rangle>1$. Thus $x_0\notin A^{\circ\circ}$.
 
 ## Holder conjugation and pairing bounds
 
@@ -24,7 +24,7 @@ In the dual pair $(\ell^p,\ell^q)$ the pairing is $\sum x_n y_n$, where $1<p<\in
 
 ## Worked example
 
-For $p=3$ the conjugate exponent is $q=3/2=1.50$; multiplying by $m=8$ gives $12.00$. On $\mathbb{R}^3$ with the usual dot pairing, $x=(-2,4,1)$ and $f=(3,-1,5)$ pair to $(-2)(3)+4(-1)+1(5)=-5$. For the box $A=\{|x_1|\le a,\ |x_2|\le b\}$ its support function is $h_A(f)=a|f_1|+b|f_2|$; with $a=3$, $b=2$ and $f=(4,-5)$ this is $12+10=22$.
+For $p=3$ the conjugate exponent is $q=3/2=1.50$; multiplying by $m=8$ gives 12.00. On $\mathbb{R}^3$ with the usual dot pairing, $x=(-2,4,1)$ and $f=(3,-1,5)$ pair to $(-2)(3)+4(-1)+1(5)=-5$. For the box $A=\{|x_1|\le a,\ |x_2|\le b\}$ its support function is $h_A(f)=a|f_1|+b|f_2|$; with $a=3$, $b=2$ and $f=(4,-5)$ this is $12+10=22$.
 
 ## Counterexample
 

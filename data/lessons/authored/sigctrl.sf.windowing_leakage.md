@@ -16,7 +16,7 @@ The Hann window is a raised cosine with taper to zero at both ends. In the frequ
 
 ## Equivalent noise bandwidth
 
-Equivalent noise bandwidth measures the width of an ideal rectangular noise window passing the same total noise power as the chosen window. For Hann it equals $1.5$ DFT bins, so in hertz $\mathrm{ENBW}=1.5f_s/N$. The rectangular window has ENBW equal to one bin. When estimating broadband noise power spectral density, the coherent gain of the window must also be accounted for.
+Equivalent noise bandwidth measures the width of an ideal rectangular noise window passing the same total noise power as the chosen window. For Hann it equals 1.5 DFT bins, so in hertz $\mathrm{ENBW}=1.5f_s/N$. The rectangular window has ENBW equal to one bin. When estimating broadband noise power spectral density, the coherent gain of the window must also be accounted for.
 
 ## Derivation
 
@@ -24,11 +24,11 @@ Multiply the infinite-duration signal by a finite window in time, which convolve
 
 ## Worked example
 
-Take $f_s=1000$ Hz and $N=100$ samples. The bin spacing is $1000/100=10$ Hz. The rectangular first null lies $10$ Hz from the tone center. A Hann window of the same length has null-to-null width $4\times1000/100=40$ Hz and ENBW $1.5\times1000/100=15$ Hz.
+Take $f_s=1000$ Hz and $N=100$ samples. The bin spacing is $1000/100=10$ Hz. The rectangular first null lies 10 Hz from the tone center. A Hann window of the same length has null-to-null width $4\times1000/100=40$ Hz and ENBW $1.5\times1000/100=15$ Hz.
 
 ## Counterexample
 
-Suppose $f_s=100$ Hz and $N=100$ so bins are spaced by $1$ Hz. A pure $5.5$ Hz tone does not fall on a bin center. Its rectangular-window DFT spreads energy across many bins instead of appearing in one bin, and increasing $N$ narrows the leakage pattern but never confines an off-bin tone to a single bin. A single-bin spectrum occurs only when the tone frequency is an exact bin multiple and the observation has an integer number of periods.
+Suppose $f_s=100$ Hz and $N=100$ so bins are spaced by 1 Hz. A pure 5.5 Hz tone does not fall on a bin center. Its rectangular-window DFT spreads energy across many bins instead of appearing in one bin, and increasing $N$ narrows the leakage pattern but never confines an off-bin tone to a single bin. A single-bin spectrum occurs only when the tone frequency is an exact bin multiple and the observation has an integer number of periods.
 
 ### Common mistake
 

@@ -12,7 +12,7 @@ Rayleigh's criterion fixes the minimum resolvable small-angle separation at $\th
 
 ## Microscope numerical aperture and Abbe limit
 
-For a microscope objective collecting light over half-angle $\alpha$ in refractive index $n$, numerical aperture is $\mathrm{NA} = n\sin\alpha$ and lateral resolution is $d_{\min} = 0.61\,\lambda/\mathrm{NA}$. Oil immersion boosts $n$ from $1.0$ to $\approx 1.5$, shrinking $d_{\min}$ proportionally.
+For a microscope objective collecting light over half-angle $\alpha$ in refractive index $n$, numerical aperture is $\mathrm{NA} = n\sin\alpha$ and lateral resolution is $d_{\min} = 0.61\,\lambda/\mathrm{NA}$. Oil immersion boosts $n$ from 1.0 to $\approx 1.5$, shrinking $d_{\min}$ proportionally.
 
 ## Definition
 
@@ -38,7 +38,7 @@ As $\lambda/D \to 0$, $\theta_{\min} \to 0$ recovers ideal geometric-optics poin
 
 ### Common mistake
 
-Students frequently omit the circular Bessel factor $1.22$ (using rectangular slit formula $\lambda/D$) or treat $\theta_{\min} = 1.22\,\lambda/D$ as degrees rather than radians when multiplying by target distance $L$.
+Students frequently omit the circular Bessel factor 1.22 (using rectangular slit formula $\lambda/D$) or treat $\theta_{\min} = 1.22\,\lambda/D$ as degrees rather than radians when multiplying by target distance $L$.
 
 ## Related concepts
 

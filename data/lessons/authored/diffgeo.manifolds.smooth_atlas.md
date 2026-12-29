@@ -20,7 +20,7 @@ On $S^1$ use stereographic projection from the north pole $N=(0,1)$ with coordin
 
 ## Counterexample
 
-Give $\mathbb R$ the charts $\varphi_1(x)=x$ and $\varphi_2(x)=x^{1/3}$. Both are homeomorphisms onto $\mathbb R$, but the transition $\varphi_2\circ\varphi_1^{-1}(x)=x^{1/3}$ is not differentiable at $0$. The pair is a topological atlas but not a smooth atlas.
+Give $\mathbb R$ the charts $\varphi_1(x)=x$ and $\varphi_2(x)=x^{1/3}$. Both are homeomorphisms onto $\mathbb R$, but the transition $\varphi_2\circ\varphi_1^{-1}(x)=x^{1/3}$ is not differentiable at 0. The pair is a topological atlas but not a smooth atlas.
 
 ## Common misconceptions
 

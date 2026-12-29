@@ -30,7 +30,7 @@ Take a gas in equilibrium at temperature $T$ and pressure $p$. The ideal-gas num
 
 ## Worked example
 
-A microchannel carries nitrogen at $T = 300\text{ K}$ and $p = 100\text{ kPa}$, with molecular diameter $d = 0.30\text{ nm}$, through a section of width $L = 10\,\mu\text{m}$. Compute $\lambda$, $Kn$ and the pressure at which $Kn$ reaches $0.01$.
+A microchannel carries nitrogen at $T = 300\text{ K}$ and $p = 100\text{ kPa}$, with molecular diameter $d = 0.30\text{ nm}$, through a section of width $L = 10\,\mu\text{m}$. Compute $\lambda$, $Kn$ and the pressure at which $Kn$ reaches 0.01.
 1. Mean free path: $\lambda = k_B T/(\sqrt{2}\pi d^2 p) = 103.59\text{ nm}$.
 2. Knudsen number: $Kn = \lambda/L = (103.59\times 10^{-9})/(10\times 10^{-6}) = 0.0104$.
 3. Breakdown pressure at $Kn = 0.01$: $p = k_B T/(\sqrt{2}\pi d^2 Kn L) = 1035.9\text{ Pa}$.

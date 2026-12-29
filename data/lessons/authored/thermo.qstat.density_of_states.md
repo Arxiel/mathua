@@ -41,7 +41,7 @@ In the macroscopic limit $L \to \infty$, level spacing $\Delta E \propto L^{-2} 
 
 ### Common mistake
 
-Forgetting to divide by $8$ when using hard-wall $k_i = \pi n_i / L$ (counting all eight octants instead of only $n_i > 0$) overcounts $N(k)$ and $g(E)$ by a factor of $8$. Periodic boundary conditions avoid this sign pitfall automatically.
+Forgetting to divide by 8 when using hard-wall $k_i = \pi n_i / L$ (counting all eight octants instead of only $n_i > 0$) overcounts $N(k)$ and $g(E)$ by a factor of 8. Periodic boundary conditions avoid this sign pitfall automatically.
 
 ## Related concepts
 

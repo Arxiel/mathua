@@ -20,7 +20,7 @@ For a normal operator the identity $\|f(T)\|=\sup_{\lambda\in\sigma(T)}|f(\lambd
 
 ## Worked example
 
-For a real-eigenvalue example with eigenvalues $a=5$ and $b=3$ and $p(z)=d z^2+c$ with $d=5$ and $c=9$, the values are $p(5)=5\cdot25+9=134$ and $p(3)=5\cdot9+9=54$, so the norm is $134$. Over $\mathbb{C}$ the same formula uses the modulus $|p(\lambda)|$ at complex spectral points. Normality is necessary for this isometric functional calculus: a non-normal Jordan block can have a large off-diagonal entry that is invisible to eigenvalues. For bounded Borel functions the functional calculus extends from continuous functions by strong-operator limits.
+For a real-eigenvalue example with eigenvalues $a=5$ and $b=3$ and $p(z)=d z^2+c$ with $d=5$ and $c=9$, the values are $p(5)=5\cdot25+9=134$ and $p(3)=5\cdot9+9=54$, so the norm is 134. Over $\mathbb{C}$ the same formula uses the modulus $|p(\lambda)|$ at complex spectral points. Normality is necessary for this isometric functional calculus: a non-normal Jordan block can have a large off-diagonal entry that is invisible to eigenvalues. For bounded Borel functions the functional calculus extends from continuous functions by strong-operator limits.
 
 ## Frobenius norms and spectral diagonalization
 
@@ -28,7 +28,7 @@ In finite dimensions a normal operator is unitarily diagonalizable: there is an 
 
 ## Counterexample
 
-Let $T=[[1,1],[0,1]]$ on $\mathbb{C}^2$. Its only eigenvalue is $1$, so its spectrum is $\{1\}$ and the spectral radius is $1$. However $T^*T=[[1,1],[1,2]]$ and $TT^*=[[2,1],[1,1]]$ differ, so $T$ is not normal, and $\|T\|=1$ but $T^2=[[1,2],[0,1]]$ has norm larger than $1$. Thus the normal spectral norm formula $\|T^k\|=\|T\|^k$ fails for a non-normal matrix even though all eigenvalues are real.
+Let $T=[[1,1],[0,1]]$ on $\mathbb{C}^2$. Its only eigenvalue is 1, so its spectrum is $\{1\}$ and the spectral radius is 1. However $T^*T=[[1,1],[1,2]]$ and $TT^*=[[2,1],[1,1]]$ differ, so $T$ is not normal, and $\|T\|=1$ but $T^2=[[1,2],[0,1]]$ has norm larger than 1. Thus the normal spectral norm formula $\|T^k\|=\|T\|^k$ fails for a non-normal matrix even though all eigenvalues are real.
 
 ### Common mistake
 

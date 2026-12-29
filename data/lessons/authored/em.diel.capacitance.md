@@ -30,7 +30,7 @@ Capacitance between two conductors carrying $+Q$ and $-Q$ at potential differenc
 
 Consider parallel plates of area $A$ with surface charge densities $+\sigma = +Q/A$ and $-\sigma = -Q/A$ separated by gap $d$ filled with a dielectric of permittivity $\varepsilon = \kappa\varepsilon_0$. By Gauss's law inside the dielectric gap (ignoring edge fringing), the electric field is uniform with magnitude $E = \sigma/\varepsilon = Q/(\kappa\varepsilon_0 A)$. Integrating from the negative plate to the positive plate gives the potential difference
 $$\Delta V = \int_0^d E\,dz = \frac{Q d}{\kappa\varepsilon_0 A}.$$
-Dividing $Q$ by $\Delta V$ eliminates $Q$ and yields $C = \kappa\varepsilon_0 A / d$. Integrating the incremental charging work $dW = (q/C)\,dq$ from $0$ to $Q$ gives $U = Q^2/(2C) = \frac{1}{2}C(\Delta V)^2$, which matches $\frac{1}{2}\varepsilon E^2 (Ad)$.
+Dividing $Q$ by $\Delta V$ eliminates $Q$ and yields $C = \kappa\varepsilon_0 A / d$. Integrating the incremental charging work $dW = (q/C)\,dq$ from 0 to $Q$ gives $U = Q^2/(2C) = \frac{1}{2}C(\Delta V)^2$, which matches $\frac{1}{2}\varepsilon E^2 (Ad)$.
 
 ## Worked example
 

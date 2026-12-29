@@ -41,7 +41,7 @@ $$\mathrm{SE} = \frac{20}{\sqrt{100}} = \frac{20}{10} = 2.000.$$
 
 ## Counterexample
 
-The curse of dimensionality can make a state table impossible even when the underlying model has very few decision variables. If each of $20$ binary variables defines a state coordinate, the full table has $2^{20} \approx 10^6$ states; with $40$ variables it has $2^{40} \approx 1.1 \times 10^{12}$ states and cannot be stored. Approximate dynamic programming is necessary, but a fixed low-dimensional linear basis cannot represent arbitrary value functions on such a space without potentially large approximation error; the number of features must grow or structure must be exploited.
+The curse of dimensionality can make a state table impossible even when the underlying model has very few decision variables. If each of 20 binary variables defines a state coordinate, the full table has $2^{20} \approx 10^6$ states; with 40 variables it has $2^{40} \approx 1.1 \times 10^{12}$ states and cannot be stored. Approximate dynamic programming is necessary, but a fixed low-dimensional linear basis cannot represent arbitrary value functions on such a space without potentially large approximation error; the number of features must grow or structure must be exploited.
 
 A second counterexample is treating a Monte Carlo average as exact or using correlated simulation samples as if they were independent. If samples are positively correlated due to using the same random stream or common queue warm-up, the naive standard error $s/\sqrt{M}$ underestimates true error and confidence intervals are too narrow. Similarly, if the sample standard deviation is infinite (heavy-tailed rewards with finite mean but infinite variance), the standard error formula does not hold.
 

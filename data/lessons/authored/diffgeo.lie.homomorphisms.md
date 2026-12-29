@@ -18,7 +18,7 @@ for all $X\in\mathfrak g$, and $\dim\ker F=\dim\ker dF_e=\dim G-\operatorname{ra
 
 ## Worked example
 
-The determinant homomorphism $\det:\mathrm{GL}(n,\mathbb R)\to\mathbb R^\times$ has differential at the identity $d(\det)_I(A)=\operatorname{tr}(A)$. For $n=3$ and $A=\operatorname{diag}(2,-1,4)$ the trace is $2+(-1)+4=5$. The kernel is $\mathrm{SL}(3,\mathbb R)$ of dimension $3^2-1=8$, and $d\det$ maps the $9$-dimensional Lie algebra $\mathfrak{gl}(3,\mathbb R)$ onto the $1$-dimensional Lie algebra $\mathbb R$ with kernel dimension $9-1=8$. The map $S^1\to S^1$ given by $z\mapsto z^k$ is a Lie homomorphism with differential multiplication by $k$ on $\mathbb R$ and kernel of order $k$.
+The determinant homomorphism $\det:\mathrm{GL}(n,\mathbb R)\to\mathbb R^\times$ has differential at the identity $d(\det)_I(A)=\operatorname{tr}(A)$. For $n=3$ and $A=\operatorname{diag}(2,-1,4)$ the trace is $2+(-1)+4=5$. The kernel is $\mathrm{SL}(3,\mathbb R)$ of dimension $3^2-1=8$, and $d\det$ maps the 9-dimensional Lie algebra $\mathfrak{gl}(3,\mathbb R)$ onto the 1-dimensional Lie algebra $\mathbb R$ with kernel dimension $9-1=8$. The map $S^1\to S^1$ given by $z\mapsto z^k$ is a Lie homomorphism with differential multiplication by $k$ on $\mathbb R$ and kernel of order $k$.
 
 ## Counterexample
 

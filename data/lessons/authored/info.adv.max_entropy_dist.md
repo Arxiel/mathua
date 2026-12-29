@@ -28,7 +28,7 @@ with multipliers chosen to meet the constraints. Setting the derivative of the L
 
 Take a geometric distribution with mean $\mu=3$. Its maximum entropy is
 $$H=(1+3)\log_2 4-3\log_2 3=4\cdot 2-3\cdot 1.584963=8-4.754889=3.245112\text{ bits}.$$
-The geometric probabilities are $p(k)=\tfrac14(\tfrac34)^k$ for $k=0,1,2,\dots$ with mean $\mu=(1-p)/p=3$. For comparison, a uniform distribution on five points has entropy $\log_2 5=2.321928$ bits but does not match a geometric tail constraint, while an exponential density with mean $4$ has differential entropy $\log_2(4e)=2+1.442695=3.442695$ bits. A Gaussian with variance $4$ has $h=\tfrac12\log_2(8\pi e)=3.047096$ bits.
+The geometric probabilities are $p(k)=\tfrac14(\tfrac34)^k$ for $k=0,1,2,\dots$ with mean $\mu=(1-p)/p=3$. For comparison, a uniform distribution on five points has entropy $\log_2 5=2.321928$ bits but does not match a geometric tail constraint, while an exponential density with mean 4 has differential entropy $\log_2(4e)=2+1.442695=3.442695$ bits. A Gaussian with variance 4 has $h=\tfrac12\log_2(8\pi e)=3.047096$ bits.
 
 ## Counterexample
 

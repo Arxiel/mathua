@@ -24,7 +24,7 @@ For a discrete memoryless channel $W(y\mid x)$, the information capacity $C=\max
 
 Consider the binary channel $W(1\mid 0)=1/8$ and $W(1\mid 1)=3/4$ with uniform input. The output one-probability is
 $$r(1)=\tfrac12\cdot\tfrac18+\tfrac12\cdot\tfrac34=\tfrac1{16}+\tfrac{6}{16}=\tfrac{7}{16}.$$
-The output entropy is $H(Y)=h_2(7/16)=0.988699$ bits. The conditional output entropy is $H(Y\mid X)=\tfrac12 h_2(1/8)+\tfrac12 h_2(3/4)=0.5(0.543564+0.811278)=0.677421$ bits. Hence at uniform input $I(X;Y)=0.988699-0.677421=0.311278$ bits. This is a lower bound on the capacity, which equals $0.311278$ bits if optimization confirms uniform input is optimal for this channel.
+The output entropy is $H(Y)=h_2(7/16)=0.988699$ bits. The conditional output entropy is $H(Y\mid X)=\tfrac12 h_2(1/8)+\tfrac12 h_2(3/4)=0.5(0.543564+0.811278)=0.677421$ bits. Hence at uniform input $I(X;Y)=0.988699-0.677421=0.311278$ bits. This is a lower bound on the capacity, which equals 0.311278 bits if optimization confirms uniform input is optimal for this channel.
 
 ## Counterexample
 

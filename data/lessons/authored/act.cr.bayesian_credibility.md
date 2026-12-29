@@ -8,7 +8,7 @@ Suppose claim frequency $\Lambda$ has a prior Gamma distribution with shape $\al
 
 ## Posterior standard deviation of claim frequency
 
-The posterior variance of a Gamma($\alpha'$, rate $\beta'$) distribution is $\alpha'/(\beta')^2$, so with $\alpha'=\alpha+X$ and $\beta'=\beta+E$ the posterior standard deviation is $\sqrt{\alpha+X}/(\beta+E)$. With $\alpha=2$, $\beta=5$, $X=10$ and $E=3$, this is $\sqrt{12}/8=3.464102/8=0.433013$. The posterior mean can also be written as $Z(X/E)+(1-Z)(\alpha/\beta)$ with credibility weight $Z=E/(\beta+E)$; here the weight is $3/8=0.375$, the observed frequency is $10/3=3.3333$, the prior mean is $0.4$, and $0.375(3.3333)+0.625(0.4)=1.5$.
+The posterior variance of a Gamma($\alpha'$, rate $\beta'$) distribution is $\alpha'/(\beta')^2$, so with $\alpha'=\alpha+X$ and $\beta'=\beta+E$ the posterior standard deviation is $\sqrt{\alpha+X}/(\beta+E)$. With $\alpha=2$, $\beta=5$, $X=10$ and $E=3$, this is $\sqrt{12}/8=3.464102/8=0.433013$. The posterior mean can also be written as $Z(X/E)+(1-Z)(\alpha/\beta)$ with credibility weight $Z=E/(\beta+E)$; here the weight is $3/8=0.375$, the observed frequency is $10/3=3.3333$, the prior mean is 0.4, and $0.375(3.3333)+0.625(0.4)=1.5$.
 
 ## Binomial-beta posterior mean
 
@@ -31,7 +31,7 @@ For Poisson-gamma, the prior density is proportional to $\lambda^{\alpha-1}e^{-\
 
 ## Worked example
 
-Let the prior claim frequency be Gamma with shape $\alpha=2$ and rate $\beta=5$, so prior mean is $2/5=0.4$. Over exposure $E=3$ years, $X=10$ claims are observed. The Poisson-gamma posterior is Gamma with shape $2+10=12$ and rate $5+3=8$, giving posterior mean $12/8=1.5$ claims per year and posterior standard deviation $\sqrt{12}/8=0.433013$. As a weighted-average check, the credibility weight is $E/(\beta+E)=3/8=0.375$, the observed frequency is $10/3=3.3333$, and $0.375(3.3333)+0.625(0.4)=1.5$. For binomial-beta with prior Beta($2,3$), $n=10$ trials and $X=4$ claims, the posterior mean is $(2+4)/(2+3+10)=6/15=0.4$.
+Let the prior claim frequency be Gamma with shape $\alpha=2$ and rate $\beta=5$, so prior mean is $2/5=0.4$. Over exposure $E=3$ years, $X=10$ claims are observed. The Poisson-gamma posterior is Gamma with shape $2+10=12$ and rate $5+3=8$, giving posterior mean $12/8=1.5$ claims per year and posterior standard deviation $\sqrt{12}/8=0.433013$. As a weighted-average check, the credibility weight is $E/(\beta+E)=3/8=0.375$, the observed frequency is $10/3=3.3333$, and $0.375(3.3333)+0.625(0.4)=1.5$. For binomial-beta with prior Beta(2,3), $n=10$ trials and $X=4$ claims, the posterior mean is $(2+4)/(2+3+10)=6/15=0.4$.
 
 ## Counterexample
 

@@ -20,9 +20,9 @@ is the geometric genus of $C$. For a plane curve of degree $d$, $p_a(C)=(d-1)(d-
 
 ## Worked example and failure modes
 
-**Worked example.** Let $C=V(y^2-x^3)\subset\mathbb{A}^2_k$ over an algebraically closed field of characteristic not equal to $2$ or $3$. The coordinate ring $A=k[x,y]/(y^2-x^3)$ sits inside $K=k(t)$ via $x=t^2$ and $y=t^3$. The element $t=y/x\in K$ satisfies the monic equation $t^2-x=0$ with $x\in A$, so $t$ is integral over $A$. Hence $\overline{A}=k[t]$ and the normalization map is
+**Worked example.** Let $C=V(y^2-x^3)\subset\mathbb{A}^2_k$ over an algebraically closed field of characteristic not equal to 2 or 3. The coordinate ring $A=k[x,y]/(y^2-x^3)$ sits inside $K=k(t)$ via $x=t^2$ and $y=t^3$. The element $t=y/x\in K$ satisfies the monic equation $t^2-x=0$ with $x\in A$, so $t$ is integral over $A$. Hence $\overline{A}=k[t]$ and the normalization map is
 $$\nu:\mathbb{A}^1_k\to C,\qquad t\mapsto(t^2,t^3).$$
-It is finite because $k[t]$ is generated as an $A$-module by $1$ and $t$: every power $t^n$ with $n\ge2$ lies in $A=k[t^2,t^3]$, so $A+tA=k[t]$. The map is bijective on points yet not an isomorphism.
+It is finite because $k[t]$ is generated as an $A$-module by 1 and $t$: every power $t^n$ with $n\ge2$ lies in $A=k[t^2,t^3]$, so $A+tA=k[t]$. The map is bijective on points yet not an isomorphism.
 
 **Counterexample.** The normalization map need not be an isomorphism. For the cusp above, $A=k[t^2,t^3]$ is a proper subring of $\overline{A}=k[t]$, and the inverse expression $t=y/x$ is not a regular function on $C$ at the origin. Another example is the node $V(y^2-x^2(x+1))$: its normalization has two distinct preimages over the singular origin, separating the two analytic branches, so normalization is not injective on points at singularities.
 

@@ -18,15 +18,15 @@ which solves to $f=\left[\frac{1+s_2 d_2/360}{1+s_1 d_1/360}-1\right]\frac{360}{
 
 ## Forward rate agreements and Eurodollar conventions: worked example and boundary cases
 
-Take a forward rate agreement on $1{,}000{,}000$ dollars with contract rate $4$ percent, market reference rate $5$ percent and $180$ days on actual/360. The un-discounted gain to the long is
+Take a forward rate agreement on $1{,}000{,}000$ dollars with contract rate 4 percent, market reference rate 5 percent and 180 days on actual/360. The un-discounted gain to the long is
 $$1{,}000{,}000(0.05-0.04)\frac{180}{360}=5000.00\text{ dollars}.$$
 Discounting to settlement at the market rate gives
 $$S=\frac{5000.00}{1+0.05\times 180/360}=4878.05\text{ dollars}.$$
-For a Eurodollar futures contract quoted at $95$ with notional $1{,}000{,}000$ dollars, the implied rate is $5$ percent and the implied 90-day interest is $1{,}000{,}000\times 0.05\times 90/360=12500.00$ dollars. At the boundary where the futures quote equals $100$, the implied rate and interest are zero; when the market rate equals the contract rate in the FRA, settlement is zero regardless of the day count.
+For a Eurodollar futures contract quoted at 95 with notional $1{,}000{,}000$ dollars, the implied rate is 5 percent and the implied 90-day interest is $1{,}000{,}000\times 0.05\times 90/360=12500.00$ dollars. At the boundary where the futures quote equals 100, the implied rate and interest are zero; when the market rate equals the contract rate in the FRA, settlement is zero regardless of the day count.
 
 ## Counterexample and common pitfalls
 
-The claim that the long position in a forward rate agreement loses money when market rates rise reverses the cash-flow direction. With contract rate $4$ percent and market rate $5$ percent, the long receives floating and pays fixed, so the settlement is $4878.05$ dollars in its favor. Similarly, failing to discount the settlement from period end to period start overstates the amount by the factor $1+r_m d/360$. Both examples satisfy the accrual conventions and isolate a sign or timing error rather than a violation of the no-arbitrage formula.
+The claim that the long position in a forward rate agreement loses money when market rates rise reverses the cash-flow direction. With contract rate 4 percent and market rate 5 percent, the long receives floating and pays fixed, so the settlement is 4878.05 dollars in its favor. Similarly, failing to discount the settlement from period end to period start overstates the amount by the factor $1+r_m d/360$. Both examples satisfy the accrual conventions and isolate a sign or timing error rather than a violation of the no-arbitrage formula.
 
 ### Common mistake
 

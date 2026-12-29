@@ -22,7 +22,7 @@ The sodium current is $I_{Na}=\bar g_{Na}m^3(V-E_{Na})$ when inactivation is hel
 
 ## Worked example
 
-Take $\bar g_{Na}=120$ mS/cm$^2$, $m=0.5$, $V=-20$ mV and $E_{Na}=60$ mV. Then $I_{Na}=120\cdot(0.5)^3\cdot(-20-60)=120\cdot 0.125\cdot(-80)=-1200$ $\mu$A/cm$^2$, an inward negative current. With $\alpha=0.4$ per ms and $\beta=0.6$ per ms, $m_\infty=0.4/(0.4+0.6)=0.4$ and $\tau_m=1/(0.4+0.6)=1$ ms. Starting from $m=0$, after one time constant $m(1\text{ ms})=0.4(1-e^{-1})\approx 0.4\cdot 0.632=0.2528$. At $m=0.8$, the cubic term is $0.512$, so the same driving force produces much larger current than at $m=0.5$.
+Take $\bar g_{Na}=120$ mS/cm$^2$, $m=0.5$, $V=-20$ mV and $E_{Na}=60$ mV. Then $I_{Na}=120\cdot(0.5)^3\cdot(-20-60)=120\cdot 0.125\cdot(-80)=-1200$ $\mu$A/cm$^2$, an inward negative current. With $\alpha=0.4$ per ms and $\beta=0.6$ per ms, $m_\infty=0.4/(0.4+0.6)=0.4$ and $\tau_m=1/(0.4+0.6)=1$ ms. Starting from $m=0$, after one time constant $m(1\text{ ms})=0.4(1-e^{-1})\approx 0.4\cdot 0.632=0.2528$. At $m=0.8$, the cubic term is 0.512, so the same driving force produces much larger current than at $m=0.5$.
 
 ## Counterexample and limitations
 

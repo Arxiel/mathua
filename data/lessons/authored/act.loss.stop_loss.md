@@ -12,7 +12,7 @@ The stop-loss identity relates the premium to the limited expected value: $\math
 
 ## Stop-loss recovery on a two-point aggregate loss
 
-For a two-point aggregate loss that equals $0$ with probability $p_0$ and $L$ with probability $1-p_0$, and an attachment $A$ with $0<A<L$, the stop-loss payment is zero in the first state and $L-A$ in the second state. Hence $\mathrm{E}[(S-A)_+]=(1-p_0)(L-A)$. With $p_0=0.30$, $L=100{,}000$ and $A=20{,}000$, the expected recovery is $0.70(80{,}000)=56{,}000$. This simple discrete example shows how stop-loss depends on the upper tail probability and the amount of loss above attachment.
+For a two-point aggregate loss that equals 0 with probability $p_0$ and $L$ with probability $1-p_0$, and an attachment $A$ with $0<A<L$, the stop-loss payment is zero in the first state and $L-A$ in the second state. Hence $\mathrm{E}[(S-A)_+]=(1-p_0)(L-A)$. With $p_0=0.30$, $L=100{,}000$ and $A=20{,}000$, the expected recovery is $0.70(80{,}000)=56{,}000$. This simple discrete example shows how stop-loss depends on the upper tail probability and the amount of loss above attachment.
 
 ## Definition and notation
 

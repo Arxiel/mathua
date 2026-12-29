@@ -33,7 +33,7 @@ Combine Faraday's law $\nabla\times\mathbf{E} = -\partial\mathbf{B}/\partial t$ 
 $$\nabla^2\mathbf{E} = \mu\sigma\frac{\partial\mathbf{E}}{\partial t} + \mu\varepsilon\frac{\partial^2\mathbf{E}}{\partial t^2}.$$
 Substituting a harmonic plane wave $\mathbf{E}(z, t) = \mathbf{E}_0 e^{i(\tilde{k}z - \omega t)}$ yields the complex dispersion relation
 $$\tilde{k}^2 = \mu\varepsilon\omega^2 + i\mu\sigma\omega = \mu\varepsilon\omega^2\left(1 + i\frac{\sigma}{\omega\varepsilon}\right).$$
-In the good-conductor limit ($\sigma/(\omega\varepsilon) \gg 1$), drop the $1$ to get $\tilde{k}^2 \approx i\mu\sigma\omega$. Using $\sqrt{i} = (1 + i)/\sqrt{2}$ gives $\tilde{k} = \sqrt{\frac{\omega\mu\sigma}{2}}(1 + i) = \frac{1}{\delta} + \frac{i}{\delta}$, so $e^{i\tilde{k}z} = e^{-z/\delta} e^{iz/\delta}$ and $\delta = \sqrt{2/(\omega\mu\sigma)}$.
+In the good-conductor limit ($\sigma/(\omega\varepsilon) \gg 1$), drop the 1 to get $\tilde{k}^2 \approx i\mu\sigma\omega$. Using $\sqrt{i} = (1 + i)/\sqrt{2}$ gives $\tilde{k} = \sqrt{\frac{\omega\mu\sigma}{2}}(1 + i) = \frac{1}{\delta} + \frac{i}{\delta}$, so $e^{i\tilde{k}z} = e^{-z/\delta} e^{iz/\delta}$ and $\delta = \sqrt{2/(\omega\mu\sigma)}$.
 
 ## Worked example
 

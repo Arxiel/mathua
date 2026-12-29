@@ -8,7 +8,7 @@ Consider a model with states active, disabled and dead. Let $p_{aa},p_{ad}$ be o
 
 ## Expected duration until leaving a state
 
-The expected time spent in a transient state before leaving follows a geometric series. If the one-year probability of remaining disabled is $p_{dd}<1$ and otherwise the life leaves the disabled state, the number of years spent disabled has mean $1/(1-p_{dd})$. With $p_{dd}=0.80$, the expected duration is $5$ years. More generally, the matrix geometric series $\sum_{k\ge0}Q^k=(I-Q)^{-1}$ gives expected occupancy times for a transient-state matrix $Q$; each entry counts the expected number of visits or years spent in a state starting from another.
+The expected time spent in a transient state before leaving follows a geometric series. If the one-year probability of remaining disabled is $p_{dd}<1$ and otherwise the life leaves the disabled state, the number of years spent disabled has mean $1/(1-p_{dd})$. With $p_{dd}=0.80$, the expected duration is 5 years. More generally, the matrix geometric series $\sum_{k\ge0}Q^k=(I-Q)^{-1}$ gives expected occupancy times for a transient-state matrix $Q$; each entry counts the expected number of visits or years spent in a state starting from another.
 
 ## Multi-state disability benefit present value
 
@@ -31,7 +31,7 @@ By the Markov property and the law of total probability, the two-step transition
 
 ## Worked example
 
-Take $p_{ad}=0.05$, $p_{da}=0.20$ and absorbing death with $p_{aa}=0.95$, $p_{dd}=0.80$ (ignoring direct death to isolate the example). The two-step active-to-disabled probability is $0.95(0.05)+0.05(0.80)=0.0475+0.0400=0.0875$. If a disabled life remains disabled with probability $0.80$ each year, the expected number of years spent disabled before leaving is $1/(1-0.80)=5$. A one-year disability benefit of $B=100{,}000$ paid at year end on active-to-disabled transition with $i=0.05$ has present value $100{,}000(20/21)(0.05)=4{,}761.90$. If the transition probability doubles to $0.10$, the benefit value doubles to $9{,}523.81$.
+Take $p_{ad}=0.05$, $p_{da}=0.20$ and absorbing death with $p_{aa}=0.95$, $p_{dd}=0.80$ (ignoring direct death to isolate the example). The two-step active-to-disabled probability is $0.95(0.05)+0.05(0.80)=0.0475+0.0400=0.0875$. If a disabled life remains disabled with probability 0.80 each year, the expected number of years spent disabled before leaving is $1/(1-0.80)=5$. A one-year disability benefit of $B=100{,}000$ paid at year end on active-to-disabled transition with $i=0.05$ has present value $100{,}000(20/21)(0.05)=4{,}761.90$. If the transition probability doubles to 0.10, the benefit value doubles to $9{,}523.81$.
 
 ## Counterexample
 
@@ -39,7 +39,7 @@ The Markov assumption fails if transition probabilities depend on duration in a 
 
 ## Common mistake
 
-A common error is to add transition probabilities across paths incorrectly or to use one-step probabilities for multi-year events. The active-to-disabled probability over two years is not $2p_{ad}$; the correct expression accounts for staying active then transitioning and for transitions from disabled status, giving $0.0875$ rather than $0.10$ in the example. Another mistake is to pay a death or disability benefit on any path without weighting by the probability that the life is in the starting state at the beginning of the year; state occupancy probabilities must multiply transition probabilities in multi-year calculations.
+A common error is to add transition probabilities across paths incorrectly or to use one-step probabilities for multi-year events. The active-to-disabled probability over two years is not $2p_{ad}$; the correct expression accounts for staying active then transitioning and for transitions from disabled status, giving 0.0875 rather than 0.10 in the example. Another mistake is to pay a death or disability benefit on any path without weighting by the probability that the life is in the starting state at the beginning of the year; state occupancy probabilities must multiply transition probabilities in multi-year calculations.
 
 ## Related concepts
 

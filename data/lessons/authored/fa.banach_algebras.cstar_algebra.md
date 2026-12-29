@@ -14,7 +14,7 @@ The involution is isometric: $\|a^*\|=\|a\|$ for every $a\in\mathbb{A}$.
 
 From the C-star identity and submultiplicativity, $\|a\|^2=\|a^*a\|\le\|a^*\|\|a\|$, so $\|a\|\le\|a^*\|$ for $a\ne0$. Replacing $a$ by $a^*$ gives the reverse inequality, hence $\|a^*\|=\|a\|$ for every $a$.
 
-A unital C-star algebra has identity $1$ with $1^*=1$ and $\|1\|=1$ unless it is the zero algebra. The C-star identity is strictly stronger than submultiplicativity: it controls the involution.
+A unital C-star algebra has identity 1 with $1^*=1$ and $\|1\|=1$ unless it is the zero algebra. The C-star identity is strictly stronger than submultiplicativity: it controls the involution.
 
 ## Worked example
 
@@ -22,7 +22,7 @@ For any element of norm $\|a\|=r=17$, the identity gives $\|a^*a\|=17^2=289$ wit
 
 ## Sup norms on commutative examples and matrix algebras
 
-For a compact Hausdorff space $X$ the algebra $C(X)$ of complex-valued continuous functions with the supremum norm and pointwise conjugation $f^*(x)=\overline{f(x)}$ is a commutative unital C-star algebra. Indeed $\|f^*f\|_\infty=\sup_x|\overline{f(x)}f(x)|=(\sup_x|f(x)|)^2=\|f\|_\infty^2$. For a finite set of $n$ points this algebra has complex dimension $n$. For each $n\ge1$ the algebra $M_n(\mathbb{C})$ with the operator norm and conjugate-transpose involution $A^*=\overline{A}^{\,T}$ is a unital C-star algebra of complex dimension $n^2$; for $n=38$ the dimension is $38^2=1444$. A less trivial scalar example is the norm of $f(t)=at-bt^2$ on $[0,1]$ in $C([0,1])$. If $a>0$, $b>0$ and $a<2b$, the vertex $t=a/(2b)$ lies in $(0,1)$, and the maximum value is $a^2/(4b)$. With $a=2$ and $b=9$ the supremum norm is $4/36=0.111\ldots$, which rounds to $0.11$.
+For a compact Hausdorff space $X$ the algebra $C(X)$ of complex-valued continuous functions with the supremum norm and pointwise conjugation $f^*(x)=\overline{f(x)}$ is a commutative unital C-star algebra. Indeed $\|f^*f\|_\infty=\sup_x|\overline{f(x)}f(x)|=(\sup_x|f(x)|)^2=\|f\|_\infty^2$. For a finite set of $n$ points this algebra has complex dimension $n$. For each $n\ge1$ the algebra $M_n(\mathbb{C})$ with the operator norm and conjugate-transpose involution $A^*=\overline{A}^{\,T}$ is a unital C-star algebra of complex dimension $n^2$; for $n=38$ the dimension is $38^2=1444$. A less trivial scalar example is the norm of $f(t)=at-bt^2$ on $[0,1]$ in $C([0,1])$. If $a>0$, $b>0$ and $a<2b$, the vertex $t=a/(2b)$ lies in $(0,1)$, and the maximum value is $a^2/(4b)$. With $a=2$ and $b=9$ the supremum norm is $4/36=0.111\ldots$, which rounds to 0.11.
 
 ## Positive elements and spectrum
 

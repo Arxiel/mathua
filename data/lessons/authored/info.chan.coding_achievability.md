@@ -26,7 +26,7 @@ which tends to zero when $R<I(X;Y)$. Maximizing over input laws recovers every r
 
 Suppose a code carries $M=16$ messages in blocks of $n=8$ channel uses. Its rate is
 $$R=\frac{\log_2 M}{n}=\frac{4}{8}=0.5\text{ bits per channel use}.$$
-If the channel is a BSC with crossover $\epsilon=1/4$, capacity is $C=1-h_2(1/4)=0.188722$ bits per use, so $R=0.5>C$ is above capacity and no vanishing-error code exists at that rate. For a noiseless binary channel capacity is $1$ bit per use, so $R=0.5<C$ is achievable. To send $k=6$ bits at rate $R=1.5$ bits per use the minimum block length is $n=\lceil 6/1.5\rceil=4$ uses.
+If the channel is a BSC with crossover $\epsilon=1/4$, capacity is $C=1-h_2(1/4)=0.188722$ bits per use, so $R=0.5>C$ is above capacity and no vanishing-error code exists at that rate. For a noiseless binary channel capacity is 1 bit per use, so $R=0.5<C$ is achievable. To send $k=6$ bits at rate $R=1.5$ bits per use the minimum block length is $n=\lceil 6/1.5\rceil=4$ uses.
 
 ## Counterexample
 

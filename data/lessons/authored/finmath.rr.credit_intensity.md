@@ -6,7 +6,7 @@ Reduced-form credit models treat default as an unpredictable stopping time with 
 
 Let $\tau>0$ be the random default time of a credit issuer and let $\lambda_t\ge0$ be its adapted default intensity or hazard rate. Conditional on survival to time $t$, the instantaneous probability of default over a small interval $[t,t+dt]$ is
 $$\mathbb{P}(\tau\in(t,t+dt]\mid\tau>t)=\lambda_t\,dt.$$
-The survival probability from $0$ to $t$ is therefore $S(t)=\exp(-\int_0^t\lambda_s\,ds)$, and for constant intensity $\lambda>0$ this becomes $S(t)=e^{-\lambda t}$ with default density $f(t)=\lambda e^{-\lambda t}$. In a credit default swap, the protection buyer pays a periodic spread $s$ on notional $N$ until default or maturity $T$, and the protection seller pays $N(1-R)$ at default, where $R\in[0,1]$ is the recovery rate. Ignoring discounting and accrual approximations, equating expected premium and protection payments gives the approximate par spread
+The survival probability from 0 to $t$ is therefore $S(t)=\exp(-\int_0^t\lambda_s\,ds)$, and for constant intensity $\lambda>0$ this becomes $S(t)=e^{-\lambda t}$ with default density $f(t)=\lambda e^{-\lambda t}$. In a credit default swap, the protection buyer pays a periodic spread $s$ on notional $N$ until default or maturity $T$, and the protection seller pays $N(1-R)$ at default, where $R\in[0,1]$ is the recovery rate. Ignoring discounting and accrual approximations, equating expected premium and protection payments gives the approximate par spread
 $$s\approx\lambda(1-R)$$
 for constant intensity and small hazard. With continuous discounting at risk-free rate $r$ and constant $\lambda,R$, the present value of expected credit losses on notional $N$ over $[0,T]$ is
 $$\int_0^T e^{-rt}N(1-R)\lambda e^{-\lambda t}\,dt
@@ -26,15 +26,15 @@ Suppose a credit issuer has constant default intensity $\lambda=5$ percent per y
 $$S(5)=e^{-0.05\times 5}=e^{-0.25}=77.88\text{ percent}.$$
 With recovery rate $R=40$ percent, the approximate par CDS spread is
 $$s\approx\lambda(1-R)=0.05(1-0.40)=0.03,$$
-or $3.00$ percent per year. For a bond with notional $N=1000$ dollars, recovery $40$ percent, intensity $5$ percent, risk-free discount rate $3$ percent and horizon $T=3$ years, the expected present value of credit losses is
+or 3.00 percent per year. For a bond with notional $N=1000$ dollars, recovery 40 percent, intensity 5 percent, risk-free discount rate 3 percent and horizon $T=3$ years, the expected present value of credit losses is
 $$ELPV=1000(0.60)\frac{0.05}{0.03+0.05}\left(1-e^{-(0.03+0.05)3}\right)=80.01\text{ dollars}.$$
-At the boundary $t=0$ survival is $100$ percent; as $t\to\infty$ with $\lambda>0$ survival tends to zero; when $\lambda=0$ survival stays at $100$ percent and the spread and expected loss are zero. A larger recovery rate reduces the loss given default and lowers both the spread and expected loss in direct proportion.
+At the boundary $t=0$ survival is 100 percent; as $t\to\infty$ with $\lambda>0$ survival tends to zero; when $\lambda=0$ survival stays at 100 percent and the spread and expected loss are zero. A larger recovery rate reduces the loss given default and lowers both the spread and expected loss in direct proportion.
 
 ## Counterexample and common pitfalls
 
 The claim that the default probability over a horizon $t$ equals $\lambda t$ for large $t$ is false because $\lambda t$ can exceed one while a probability cannot. With constant intensity $\lambda=20$ percent per year and horizon $t=5$ years, the linear approximation gives $\lambda t=1.0$, which is impossible as a probability, whereas the exact exponential survival formula gives default probability
 $$1-S(5)=1-e^{-0.20\times 5}=1-e^{-1}\approx 0.6321,$$
-or about $63.21$ percent. The example uses a valid positive intensity and horizon, and it shows why survival must use the exponential of minus integrated intensity rather than a first-order linear shortcut once $\lambda t$ is not small.
+or about 63.21 percent. The example uses a valid positive intensity and horizon, and it shows why survival must use the exponential of minus integrated intensity rather than a first-order linear shortcut once $\lambda t$ is not small.
 
 ### Common mistake
 

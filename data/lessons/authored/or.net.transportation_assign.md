@@ -26,13 +26,13 @@ Worked example. A balanced transportation tableau has $m = 3$ sources and $n = 4
 
 For an assignment model placing $k = 4$ distinct inspectors into $n = 20$ distinct sites with at most one inspector per site, the number of injective assignments is
 $$20 \times 19 \times 18 \times 17 = 116{,}280.$$
-The first inspector has $20$ choices and the second has $19$. Continuing for four factors counts every ordered assignment without repetition.
+The first inspector has 20 choices and the second has 19. Continuing for four factors counts every ordered assignment without repetition.
 
 ## Counterexample
 
 A greedy assignment that processes workers in order and gives each the cheapest remaining job can fail. With two workers and two jobs, let the cost matrix be
 $$C = \begin{pmatrix} 1 & 2 \\ 2 & 100 \end{pmatrix}.$$
-Greedy gives worker 1 job 1 at cost $1$ and forces worker 2 into job 2 at cost $100$, for total $101$. The optimal assignment gives worker 1 job 2 at cost $2$ and worker 2 job 1 at cost $2$, for total $4$. The counterexample shows that local cheapest choices do not solve an assignment problem without dual prices or augmenting paths.
+Greedy gives worker 1 job 1 at cost 1 and forces worker 2 into job 2 at cost 100, for total 101. The optimal assignment gives worker 1 job 2 at cost 2 and worker 2 job 1 at cost 2, for total 4. The counterexample shows that local cheapest choices do not solve an assignment problem without dual prices or augmenting paths.
 
 For transportation, ignoring balance and solving an unbalanced tableau directly breaks the $m+n-1$ rank count. Without a dummy row or column, the row and column equations are inconsistent and no basic feasible solution exists.
 

@@ -22,7 +22,7 @@ For a decaying exponential with rate $r<0$ write $a=-r>0$. The half-life $t_{1/2
 
 ## Worked example
 
-In a bacterial culture with $N_0=200$ cells and net per-capita rate $r=0.05$ per hour, the population after $t=10$ hours is $N(10)=200e^{0.05\cdot 10}=200e^{0.5}\approx 329.74$ cells. The doubling time is $t_d=\ln 2/0.05\approx 13.86$ hours. In the discrete model with a 10 percent increase per generation, $N_0=200$ and $t=3$ generations give $N_3=200(1.10)^3=200(1.331)=266.2$ cells. Both models agree qualitatively on growth but differ quantitatively because $\ln(1.10)\approx 0.0953$ is not equal to $0.10$.
+In a bacterial culture with $N_0=200$ cells and net per-capita rate $r=0.05$ per hour, the population after $t=10$ hours is $N(10)=200e^{0.05\cdot 10}=200e^{0.5}\approx 329.74$ cells. The doubling time is $t_d=\ln 2/0.05\approx 13.86$ hours. In the discrete model with a 10 percent increase per generation, $N_0=200$ and $t=3$ generations give $N_3=200(1.10)^3=200(1.331)=266.2$ cells. Both models agree qualitatively on growth but differ quantitatively because $\ln(1.10)\approx 0.0953$ is not equal to 0.10.
 
 ## Counterexample and limitations
 

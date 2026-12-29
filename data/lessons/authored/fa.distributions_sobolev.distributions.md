@@ -8,7 +8,7 @@ Let $\Omega\subseteq\mathbb{R}^n$ be open. A **distribution** on $\Omega$ is a l
 
 ## Theorem
 
-The Dirac delta at a point $x_0\in\Omega$ is $\delta_{x_0}(\varphi)=\varphi(x_0)$, which is linear and continuous of order $0$.
+The Dirac delta at a point $x_0\in\Omega$ is $\delta_{x_0}(\varphi)=\varphi(x_0)$, which is linear and continuous of order 0.
 
 ### Proof sketch
 
@@ -28,11 +28,11 @@ Distributions form a vector space containing $C_c^\infty(\Omega)$ with the pairi
 
 ## Counterexample
 
-The function $f(x)=1/x$ on $\mathbb{R}$ is not locally integrable near $0$, since $\int_{-1}^1|1/x|\,dx=\infty$, so it does not define a regular distribution by a Lebesgue integral. One can define a principal value distribution $\operatorname{PV}(1/x)(\varphi)=\lim_{\varepsilon\to0}\int_{|x|>\varepsilon}\varphi(x)/x\,dx$ for test functions, but this requires a limit construction and is not a regular distribution coming from an $L^1_{\mathrm{loc}}$ function. This shows that the map $f\mapsto T_f$ from locally integrable functions is not surjective onto all distributions.
+The function $f(x)=1/x$ on $\mathbb{R}$ is not locally integrable near 0, since $\int_{-1}^1|1/x|\,dx=\infty$, so it does not define a regular distribution by a Lebesgue integral. One can define a principal value distribution $\operatorname{PV}(1/x)(\varphi)=\lim_{\varepsilon\to0}\int_{|x|>\varepsilon}\varphi(x)/x\,dx$ for test functions, but this requires a limit construction and is not a regular distribution coming from an $L^1_{\mathrm{loc}}$ function. This shows that the map $f\mapsto T_f$ from locally integrable functions is not surjective onto all distributions.
 
 ### Common mistake
 
-Treating a distribution as a pointwise function, for example writing $\delta(x)$ as infinity at $0$ and zero elsewhere, or multiplying two deltas. Pointwise products of singular distributions are not defined in distribution theory; one works through pairing with test functions instead.
+Treating a distribution as a pointwise function, for example writing $\delta(x)$ as infinity at 0 and zero elsewhere, or multiplying two deltas. Pointwise products of singular distributions are not defined in distribution theory; one works through pairing with test functions instead.
 
 ## Related concepts
 

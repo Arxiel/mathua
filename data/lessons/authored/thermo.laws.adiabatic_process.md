@@ -30,7 +30,7 @@ For a reversible adiabatic step of an ideal gas, $\delta Q = 0$, so the first la
 $$dU = -P\,dV \implies n C_V\,dT = -\frac{nRT}{V}\,dV.$$
 Separating variables and using $R/C_V = (C_P - C_V)/C_V = \gamma - 1$ gives
 $$\frac{dT}{T} = -(\gamma - 1)\frac{dV}{V}.$$
-Assuming constant $\gamma$, integrating from state $1$ to state $2$ yields $\ln(T_2/T_1) = -(\gamma - 1)\ln(V_2/V_1)$, so $T V^{\gamma - 1} = \text{const}$. Substituting $T = PV/(nR)$ produces $PV^\gamma = \text{const}$. Integrating $W = \int_{V_1}^{V_2} C V^{-\gamma}\,dV$ with $C = P_1 V_1^\gamma = P_2 V_2^\gamma$ directly yields $W = (P_1 V_1 - P_2 V_2)/(\gamma - 1)$.
+Assuming constant $\gamma$, integrating from state 1 to state 2 yields $\ln(T_2/T_1) = -(\gamma - 1)\ln(V_2/V_1)$, so $T V^{\gamma - 1} = \text{const}$. Substituting $T = PV/(nR)$ produces $PV^\gamma = \text{const}$. Integrating $W = \int_{V_1}^{V_2} C V^{-\gamma}\,dV$ with $C = P_1 V_1^\gamma = P_2 V_2^\gamma$ directly yields $W = (P_1 V_1 - P_2 V_2)/(\gamma - 1)$.
 
 ## Worked example
 

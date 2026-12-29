@@ -16,7 +16,7 @@ The equalizer morphism $e:E\to X$ is always a monomorphism. If $e\circ u=e\circ 
 
 ## Equalizers modulo integers
 
-A second modular family takes $f(x)=d x$ and $g(x)=0$ on $\mathbb{Z}/n\mathbb{Z}$. The equalizer is the set of solutions to $d x\equiv0\pmod n$, which again has $\gcd(d,n)$ elements. For $n=18$ and $d=4$, the count is $\gcd(4,18)=2$, the residues $0$ and $9$. The equalizer is the kernel of multiplication by $d$ when the category is abelian groups or modules.
+A second modular family takes $f(x)=d x$ and $g(x)=0$ on $\mathbb{Z}/n\mathbb{Z}$. The equalizer is the set of solutions to $d x\equiv0\pmod n$, which again has $\gcd(d,n)$ elements. For $n=18$ and $d=4$, the count is $\gcd(4,18)=2$, the residues 0 and 9. The equalizer is the kernel of multiplication by $d$ when the category is abelian groups or modules.
 
 ## Theorem and proof sketch
 
@@ -26,11 +26,11 @@ A second modular family takes $f(x)=d x$ and $g(x)=0$ on $\mathbb{Z}/n\mathbb{Z}
 
 ## Worked example
 
-On $\mathbb{Z}/12\mathbb{Z}$, let $f(x)=x$ and $g(x)=4x$. The equalizer consists of $x$ with $3x\equiv0\pmod{12}$, which are $0,4,8$, so it has $3$ elements. For $f(x)=6x$ and $g(x)=0$ on $\mathbb{Z}/15\mathbb{Z}$, the equalizer has $\gcd(6,15)=3$ elements. The equalizer inclusion is a monomorphism and the number of monomorphisms from a $2$-element set to a $5$-element set is $5\cdot4=20$.
+On $\mathbb{Z}/12\mathbb{Z}$, let $f(x)=x$ and $g(x)=4x$. The equalizer consists of $x$ with $3x\equiv0\pmod{12}$, which are 0,4,8, so it has 3 elements. For $f(x)=6x$ and $g(x)=0$ on $\mathbb{Z}/15\mathbb{Z}$, the equalizer has $\gcd(6,15)=3$ elements. The equalizer inclusion is a monomorphism and the number of monomorphisms from a 2-element set to a 5-element set is $5\cdot4=20$.
 
 ## Counterexample and common mistake
 
-Equalizers need not be epimorphisms. On the category of abelian groups, the equalizer of the identity map and the negation map on $\mathbb{Z}$ is the inclusion $\{0\}\to\mathbb{Z}$, which is not an epimorphism because the quotient map $\mathbb{Z}\to\mathbb{Z}/2\mathbb{Z}$ and the zero map $\mathbb{Z}\to\mathbb{Z}/2\mathbb{Z}$ agree on $\{0\}$ but differ on $1$. Thus an equalizer can be a proper monomorphism with nontrivial cokernel.
+Equalizers need not be epimorphisms. On the category of abelian groups, the equalizer of the identity map and the negation map on $\mathbb{Z}$ is the inclusion $\{0\}\to\mathbb{Z}$, which is not an epimorphism because the quotient map $\mathbb{Z}\to\mathbb{Z}/2\mathbb{Z}$ and the zero map $\mathbb{Z}\to\mathbb{Z}/2\mathbb{Z}$ agree on $\{0\}$ but differ on 1. Thus an equalizer can be a proper monomorphism with nontrivial cokernel.
 
 ### Common mistake
 

@@ -4,7 +4,7 @@ Life tables typically list mortality at integer ages, while claims and annuity p
 
 ## Survival to a fractional age under UDD
 
-Under the uniform distribution of deaths assumption, deaths are spread evenly through each year of age, so for integer $x$ and $0\le s\le1$ the survivorship count satisfies $l_{x+s}=l_x-s d_x=l_x(1-s q_x)$. Dividing by $l_x$ gives ${}_s p_x=1-s q_x$ and ${}_s q_x=s q_x$. The interpolation is linear in $s$ and joins the integer-age values at $s=0$ and $s=1$. For example if $q_{60}=0.02$, then half-year survival is ${}_{0.5}p_{60}=1-0.5(0.02)=0.99$ and half-year death probability is $0.01$.
+Under the uniform distribution of deaths assumption, deaths are spread evenly through each year of age, so for integer $x$ and $0\le s\le1$ the survivorship count satisfies $l_{x+s}=l_x-s d_x=l_x(1-s q_x)$. Dividing by $l_x$ gives ${}_s p_x=1-s q_x$ and ${}_s q_x=s q_x$. The interpolation is linear in $s$ and joins the integer-age values at $s=0$ and $s=1$. For example if $q_{60}=0.02$, then half-year survival is ${}_{0.5}p_{60}=1-0.5(0.02)=0.99$ and half-year death probability is 0.01.
 
 ## Fractional deaths within a policy year
 
@@ -31,11 +31,11 @@ Uniform deaths mean $d_x$ deaths occur at a constant density over the year, so t
 
 ## Worked example
 
-Take $q_{60}=0.02$. The probability of surviving to age $60.5$ is ${}_{0.5}p_{60}=1-0.5(0.02)=0.99$. The probability of dying between ages $60.25$ and $60.75$ is $(0.75-0.25)(0.02)=0.01$. Given survival to age $60.5$, the probability of dying before $60.75$ is the conditional ratio $0.01/0.99=0.010101$. The force of mortality at age $60.5$ is $\mu_{60.5}=0.02/(1-0.5(0.02))=0.02/0.99=0.020202$ per year. As a consistency check, note that $1-{}_{0.5}p_{60}=0.01$ and the unconditional probability of dying in the second half of the year equals $0.01$ as well, reflecting uniform deaths in count.
+Take $q_{60}=0.02$. The probability of surviving to age 60.5 is ${}_{0.5}p_{60}=1-0.5(0.02)=0.99$. The probability of dying between ages 60.25 and 60.75 is $(0.75-0.25)(0.02)=0.01$. Given survival to age 60.5, the probability of dying before 60.75 is the conditional ratio $0.01/0.99=0.010101$. The force of mortality at age 60.5 is $\mu_{60.5}=0.02/(1-0.5(0.02))=0.02/0.99=0.020202$ per year. As a consistency check, note that $1-{}_{0.5}p_{60}=0.01$ and the unconditional probability of dying in the second half of the year equals 0.01 as well, reflecting uniform deaths in count.
 
 ## Counterexample
 
-UDD is not appropriate when mortality is heavily concentrated at the start of a policy year, as in select mortality or immediate post-operative risk. Suppose $q_x=0.20$ but all deaths occur in the first quarter so that ${}_{0.5}p_x=0.90$. UDD would predict ${}_{0.5}p_x=1-0.5(0.20)=0.90$, which happens to agree here for half-year survival, but it would predict ${}_{0.25}p_x=0.95$ whereas if deaths are concentrated early the true quarter-year survival might be $0.91$. More directly, differentiating UDD predicts a continuous force $\mu_{x+s}=0.20/(1-0.20s)$ that is smooth and increasing, while a front-loaded pattern has a much higher hazard early in the year. Thus UDD fails for fractional hazards and fractional intervals when the uniform-count assumption is false.
+UDD is not appropriate when mortality is heavily concentrated at the start of a policy year, as in select mortality or immediate post-operative risk. Suppose $q_x=0.20$ but all deaths occur in the first quarter so that ${}_{0.5}p_x=0.90$. UDD would predict ${}_{0.5}p_x=1-0.5(0.20)=0.90$, which happens to agree here for half-year survival, but it would predict ${}_{0.25}p_x=0.95$ whereas if deaths are concentrated early the true quarter-year survival might be 0.91. More directly, differentiating UDD predicts a continuous force $\mu_{x+s}=0.20/(1-0.20s)$ that is smooth and increasing, while a front-loaded pattern has a much higher hazard early in the year. Thus UDD fails for fractional hazards and fractional intervals when the uniform-count assumption is false.
 
 ## Common mistake
 

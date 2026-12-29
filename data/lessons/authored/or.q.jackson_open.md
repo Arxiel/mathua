@@ -26,7 +26,7 @@ Worked example. An open network has two nodes. External arrivals are $r_1 = 10$ 
 $$\lambda_2 = r_2 + 0.25 \lambda_1 = 4 + 0.25 \times 10 = 6.50 \text{ per hour}.$$
 If node 2 has service rate $\mu_2 = 13$ per hour, its utilization is $\rho_2 = 6.5/13 = 0.50$.
 
-For a two-node network with single-server nodes, suppose node 1 has arrival rate $4$ and service rate $8$ and node 2 has arrival rate $6$ and service rate $10$. Then $\rho_1 = 0.5$ and $\rho_2 = 0.6$, so the stationary probability both nodes are empty is
+For a two-node network with single-server nodes, suppose node 1 has arrival rate 4 and service rate 8 and node 2 has arrival rate 6 and service rate 10. Then $\rho_1 = 0.5$ and $\rho_2 = 0.6$, so the stationary probability both nodes are empty is
 $$P(0,0) = (1-0.5)(1-0.6) = 0.5 \times 0.4 = 0.20.$$
 
 ## Counterexample

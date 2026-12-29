@@ -22,15 +22,15 @@ Since the Cayley image is a subgroup of $\operatorname{Sym}(G)$ of order $|G|$ a
 
 **Theorem (Cayley).** The map $g\mapsto L_g$ is an injective group homomorphism from $G$ into $\operatorname{Sym}(G)$.
 
-- Proof. For $g,h,k\in G$, $L_g(L_h(k))=g(hk)=(gh)k=L_{gh}(k)$ by associativity, so $L_g\circ L_h=L_{gh}$. The identity element acts as the identity permutation because $1\cdot k=k$. The inverse of $L_g$ is $L_{g^{-1}}$, so each $L_g$ is a permutation. If $L_g=L_h$, then evaluating at $1$ gives $g=h$, so the homomorphism is injective and its image has $|G|$ elements.
+- Proof. For $g,h,k\in G$, $L_g(L_h(k))=g(hk)=(gh)k=L_{gh}(k)$ by associativity, so $L_g\circ L_h=L_{gh}$. The identity element acts as the identity permutation because $1\cdot k=k$. The inverse of $L_g$ is $L_{g^{-1}}$, so each $L_g$ is a permutation. If $L_g=L_h$, then evaluating at 1 gives $g=h$, so the homomorphism is injective and its image has $|G|$ elements.
 
 ## Worked example
 
-Let $G$ be the direct product of cyclic groups of orders $2$ and $3$, so $|G|=6$. The Cayley image in $\operatorname{Sym}(G)$ has $6$ permutations, of which $5$ are nonidentity. The symmetric group has order $6!=720$, so the subgroup has index $720/6=120=(6-1)!$.
+Let $G$ be the direct product of cyclic groups of orders 2 and 3, so $|G|=6$. The Cayley image in $\operatorname{Sym}(G)$ has 6 permutations, of which 5 are nonidentity. The symmetric group has order $6!=720$, so the subgroup has index $720/6=120=(6-1)!$.
 
 ## Counterexample and common mistake
 
-The Cayley embedding uses left translations, not arbitrary permutations. Not every permutation of the underlying set of $G$ is a left translation: for the cyclic group $C_3=\{0,1,2\}$, the transposition swapping $1$ and $2$ while fixing $0$ is not any translation $x\mapsto x+g$. So the image is a proper subgroup of the symmetric group when $|G|\ge3$.
+The Cayley embedding uses left translations, not arbitrary permutations. Not every permutation of the underlying set of $G$ is a left translation: for the cyclic group $C_3=\{0,1,2\}$, the transposition swapping 1 and 2 while fixing 0 is not any translation $x\mapsto x+g$. So the image is a proper subgroup of the symmetric group when $|G|\ge3$.
 
 ### Common mistake
 

@@ -33,7 +33,7 @@ For (1), suppose $\Gamma \cup \{\psi\} \models \varphi$ and let $(\mathcal{M}, s
 
 ## Worked example
 
-Test whether $\exists x\,P(x) \land \exists x\,Q(x) \models \exists x\,(P(x) \land Q(x))$ on a fixed domain $M$ of size $d = 3$. An interpretation chooses subsets $P^{\mathcal{M}}, Q^{\mathcal{M}} \subseteq M$ ($2^3 = 8$ choices each, 64 structures total). To satisfy the premise, both $P^{\mathcal{M}}$ and $Q^{\mathcal{M}}$ must be nonempty; to falsify the conclusion, they must be disjoint ($P^{\mathcal{M}} \cap Q^{\mathcal{M}} = \emptyset$). Each element $a \in M$ can be placed in $P$ only, $Q$ only or neither ($3^d = 27$ disjoint pairs), and subtracting pairs where $P = \emptyset$ ($2^d$), $Q = \emptyset$ ($2^d$) and adding back $P = Q = \emptyset$ ($1$) gives $3^3 - 2 \cdot 2^3 + 1 = 27 - 16 + 1 = 12$ countermodels on $M$. Since a countermodel exists, the entailment fails.
+Test whether $\exists x\,P(x) \land \exists x\,Q(x) \models \exists x\,(P(x) \land Q(x))$ on a fixed domain $M$ of size $d = 3$. An interpretation chooses subsets $P^{\mathcal{M}}, Q^{\mathcal{M}} \subseteq M$ ($2^3 = 8$ choices each, 64 structures total). To satisfy the premise, both $P^{\mathcal{M}}$ and $Q^{\mathcal{M}}$ must be nonempty; to falsify the conclusion, they must be disjoint ($P^{\mathcal{M}} \cap Q^{\mathcal{M}} = \emptyset$). Each element $a \in M$ can be placed in $P$ only, $Q$ only or neither ($3^d = 27$ disjoint pairs), and subtracting pairs where $P = \emptyset$ ($2^d$), $Q = \emptyset$ ($2^d$) and adding back $P = Q = \emptyset$ (1) gives $3^3 - 2 \cdot 2^3 + 1 = 27 - 16 + 1 = 12$ countermodels on $M$. Since a countermodel exists, the entailment fails.
 
 ## Counterexample
 

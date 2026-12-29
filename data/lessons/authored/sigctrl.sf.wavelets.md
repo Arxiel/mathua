@@ -28,7 +28,7 @@ For the pair $[5,1]$, the approximation coefficient is $(5+1)/\sqrt2=6/\sqrt2\ap
 
 ## Counterexample
 
-Using unnormalized Haar sums and differences $[a+b,a-b]$ instead of the orthonormal coefficients changes the energy. For $[3,1]$ the unnormalized transform is $[4,2]$ with squared norm $20$, while the original squared norm is $10$. The factor of two error shows that the $1/\sqrt2$ normalization is necessary for the Parseval-like energy identity; without it, thresholds applied to detail coefficients do not correspond to energy at the original sample scale.
+Using unnormalized Haar sums and differences $[a+b,a-b]$ instead of the orthonormal coefficients changes the energy. For $[3,1]$ the unnormalized transform is $[4,2]$ with squared norm 20, while the original squared norm is 10. The factor of two error shows that the $1/\sqrt2$ normalization is necessary for the Parseval-like energy identity; without it, thresholds applied to detail coefficients do not correspond to energy at the original sample scale.
 
 ### Common mistake
 

@@ -8,7 +8,7 @@ Let $X$ be a vector space with a countable family of seminorms $\{p_k\}_{k\ge1}$
 
 ## Theorem
 
-A translation-invariant metric inducing it is $d(x,y)=\sum_{k=1}^{\infty}2^{-k}\min(1,p_k(x-y))$. The weights $2^{-k}$ make the series converge, and the minimum caps each term at $1$.
+A translation-invariant metric inducing it is $d(x,y)=\sum_{k=1}^{\infty}2^{-k}\min(1,p_k(x-y))$. The weights $2^{-k}$ make the series converge, and the minimum caps each term at 1.
 
 ### Proof sketch
 
@@ -24,7 +24,7 @@ On $C^\infty([0,1])$ the seminorms $p_k(f)=\sup_{t\in[0,1]}|f^{(k)}(t)|$ for $k\
 
 ## Worked example
 
-For $d=7$ and $k=2$ this is $7\cdot6=42$; for $d=12$ and $k=2$ it is $132$. On the sequence space $s$ with $p_k(x)=\sum_{i=1}^k|x_i|$, a vector $x=(4,-2,9)$ gives $p_3(x)=4+2+9=15$. These examples show how each $p_k$ measures a different finite stage of regularity or coordinate growth.
+For $d=7$ and $k=2$ this is $7\cdot6=42$; for $d=12$ and $k=2$ it is 132. On the sequence space $s$ with $p_k(x)=\sum_{i=1}^k|x_i|$, a vector $x=(4,-2,9)$ gives $p_3(x)=4+2+9=15$. These examples show how each $p_k$ measures a different finite stage of regularity or coordinate growth.
 
 ## Counterexample
 

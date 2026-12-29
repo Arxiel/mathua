@@ -24,7 +24,7 @@ Periodicity follows directly by substituting $\Omega+2\pi$ into the defining sum
 
 ## Worked example
 
-For a sequence equal to $4$ on $0\le n\le5$ and zero elsewhere, $X(e^{j0})=4\times6=24$. For $x[n]=8(0.6)^nu[n]$, the DTFT value at $\Omega=\pi$ is $8/(1+0.6)=5.00$. For $x[n]=3\delta[n-1]+4\delta[n-2]$, periodic reduction maps $5\pi/2$ to $\pi/2$, so $X=-4-3j$ and $|X|=\sqrt{16+9}=5.00$.
+For a sequence equal to 4 on $0\le n\le5$ and zero elsewhere, $X(e^{j0})=4\times6=24$. For $x[n]=8(0.6)^nu[n]$, the DTFT value at $\Omega=\pi$ is $8/(1+0.6)=5.00$. For $x[n]=3\delta[n-1]+4\delta[n-2]$, periodic reduction maps $5\pi/2$ to $\pi/2$, so $X=-4-3j$ and $|X|=\sqrt{16+9}=5.00$.
 
 ## Counterexample
 

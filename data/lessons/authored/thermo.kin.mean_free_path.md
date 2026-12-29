@@ -44,7 +44,7 @@ In the high-vacuum limit ($P \to 0$, $\text{Kn} = \lambda/L \gg 1$), molecules s
 
 ### Common mistake
 
-Using molecular *radius* $r = d/2$ in $\pi r^2$ instead of diameter $d$ in $\sigma = \pi d^2 = 4\pi r^2$ underestimates the collision cross section by a factor of $4$ and overestimates the mean free path by a factor of $4$.
+Using molecular *radius* $r = d/2$ in $\pi r^2$ instead of diameter $d$ in $\sigma = \pi d^2 = 4\pi r^2$ underestimates the collision cross section by a factor of 4 and overestimates the mean free path by a factor of 4.
 
 ## Related concepts
 

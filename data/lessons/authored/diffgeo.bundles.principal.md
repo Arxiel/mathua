@@ -14,7 +14,7 @@ Let $G$ be a Lie group and $M$ a smooth manifold. A principal $G$-bundle is a sm
 
 ## Worked example
 
-For the orthonormal frame bundle of a Riemannian $2$-manifold, the fiber $\mathrm{O}(2)$ has dimension $2\cdot1/2=1$, so the total bundle has dimension $2+1=3$. For the linear frame bundle of a smooth $3$-manifold, $\dim\mathrm{GL}(3,\mathbb R)=3^2=9$, and the total dimension is $3+9=12$. A nontrivial principal bundle over $S^2$ with structure group $U(1)$ is the Hopf fibration $S^3\to S^2$: its total dimension is $3$, base dimension $2$ and fiber dimension $1$; it admits no global section because $S^3$ is not diffeomorphic to $S^2\times S^1$.
+For the orthonormal frame bundle of a Riemannian 2-manifold, the fiber $\mathrm{O}(2)$ has dimension $2\cdot1/2=1$, so the total bundle has dimension $2+1=3$. For the linear frame bundle of a smooth 3-manifold, $\dim\mathrm{GL}(3,\mathbb R)=3^2=9$, and the total dimension is $3+9=12$. A nontrivial principal bundle over $S^2$ with structure group $U(1)$ is the Hopf fibration $S^3\to S^2$: its total dimension is 3, base dimension 2 and fiber dimension 1; it admits no global section because $S^3$ is not diffeomorphic to $S^2\times S^1$.
 
 ## Counterexample
 

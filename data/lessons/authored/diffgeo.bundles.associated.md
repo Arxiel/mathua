@@ -18,7 +18,7 @@ Its fiber over $p\in M$ is isomorphic to $V$ and its rank is $\dim V$. Examples 
 
 ## Worked example
 
-Take the oriented orthonormal frame bundle of an oriented Riemannian $3$-manifold, with structure group $\mathrm{SO}(3)$. The standard representation on $V=\mathbb R^3$ has dimension $3$, and the associated bundle is the tangent bundle $TM$, whose total dimension is $3+3=6$. The adjoint representation of $\mathrm{SO}(3)$ has dimension $3$, giving an associated bundle of rank $3$ and total dimension $6$. For a rank-two complex representation $\rho$ on $V=\mathbb C^2$ of real dimension $4$ over a base of dimension $3$, the associated real vector bundle has total dimension $3+4=7$.
+Take the oriented orthonormal frame bundle of an oriented Riemannian 3-manifold, with structure group $\mathrm{SO}(3)$. The standard representation on $V=\mathbb R^3$ has dimension 3, and the associated bundle is the tangent bundle $TM$, whose total dimension is $3+3=6$. The adjoint representation of $\mathrm{SO}(3)$ has dimension 3, giving an associated bundle of rank 3 and total dimension 6. For a rank-two complex representation $\rho$ on $V=\mathbb C^2$ of real dimension 4 over a base of dimension 3, the associated real vector bundle has total dimension $3+4=7$.
 
 ## Counterexample
 

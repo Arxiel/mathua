@@ -27,9 +27,9 @@ For steady cooling rate $\dot{Q}_C$ (in watts), the minimum mechanical power req
 
 For any reversed cycle operating between $T_C$ and $T_H$, the first law gives $W_{\text{in}} = Q_H - Q_C$. By the second law (Clausius inequality), the total entropy change of the reservoirs per cycle must satisfy
 $$\Delta S_{\text{tot}} = \frac{Q_H}{T_H} - \frac{Q_C}{T_C} \ge 0 \implies \frac{Q_H}{Q_C} \ge \frac{T_H}{T_C}.$$
-Subtracting $1$ from both sides gives $(Q_H - Q_C)/Q_C \ge (T_H - T_C)/T_C$, which inverts to
+Subtracting 1 from both sides gives $(Q_H - Q_C)/Q_C \ge (T_H - T_C)/T_C$, which inverts to
 $$\text{COP}_R = \frac{Q_C}{Q_H - Q_C} \le \frac{T_C}{T_H - T_C}.$$
-Adding $1$ to both sides immediately yields $\text{COP}_{\text{HP}} = \text{COP}_R + 1 \le T_H / (T_H - T_C)$, with equality precisely when $\Delta S_{\text{tot}} = 0$ (reversible Carnot operation).
+Adding 1 to both sides immediately yields $\text{COP}_{\text{HP}} = \text{COP}_R + 1 \le T_H / (T_H - T_C)$, with equality precisely when $\Delta S_{\text{tot}} = 0$ (reversible Carnot operation).
 
 ## Worked example
 

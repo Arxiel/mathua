@@ -23,7 +23,7 @@ where a family is locally represented when every point $x\in U$ has a neighborho
 
 ## Worked example and failure modes
 
-**Worked example.** On the two-point discrete space $X=\{p,q\}$, take the constant presheaf $\mathcal{F}(U)=A$ for every nonempty open $U$ with identity restrictions. Its stalks are $\mathcal{F}_p=A$ and $\mathcal{F}_q=A$. The sheafification $\mathcal{F}^\#$ is the constant sheaf of locally constant functions on $X$ with values in $A$, which is the product sheaf $A\times A$. If $A$ is a set with $k$ elements, then $|\mathcal{F}^\#(X)|=k^2$. For instance with $k=3$ the sheafified global sections number $9$, whereas the original presheaf had only $3$ global sections.
+**Worked example.** On the two-point discrete space $X=\{p,q\}$, take the constant presheaf $\mathcal{F}(U)=A$ for every nonempty open $U$ with identity restrictions. Its stalks are $\mathcal{F}_p=A$ and $\mathcal{F}_q=A$. The sheafification $\mathcal{F}^\#$ is the constant sheaf of locally constant functions on $X$ with values in $A$, which is the product sheaf $A\times A$. If $A$ is a set with $k$ elements, then $|\mathcal{F}^\#(X)|=k^2$. For instance with $k=3$ the sheafified global sections number 9, whereas the original presheaf had only 3 global sections.
 
 **Counterexample.** Sheafification does not generally preserve the number of global sections; it only preserves stalks. The constant presheaf $A$ on the discrete two-point space has $k$ global sections, while its sheafification has $k^2$ global sections. Thus a presheaf and its sheafification can differ on opens even though their stalks and local data agree. Similarly the map $\mathcal{F}(U)\to\mathcal{F}^\#(U)$ need not be onto every sheafified section; a sheafified section may only be locally represented.
 

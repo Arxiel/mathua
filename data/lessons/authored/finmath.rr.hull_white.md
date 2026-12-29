@@ -24,7 +24,7 @@ Evaluating at $t=0$ makes the last term vanish because $1-e^0=0$, yielding $\the
 
 Suppose the initial instantaneously compounded forward curve has level $f(0,0)=4$ percent and slope $f_t(0,0)=1$ percent per year, and Hull-White mean reversion is $a=0.5$ per year. The calibrated drift at time zero is
 $$\theta(0)=1+0.5\times 4=3.00\text{ percent per year}.$$
-If the current short rate is $4$ percent and the constant long-run target is $b=5$ percent, then after $t=2$ years the expected short rate is
+If the current short rate is 4 percent and the constant long-run target is $b=5$ percent, then after $t=2$ years the expected short rate is
 $$E[r_2]=5+(4-5)e^{-0.5\times 2}=5-e^{-1}=4.63\text{ percent}.$$
 At the boundary $a\to0$ the mean-reversion effect disappears and the expected rate grows linearly with the drift; when the forward slope is zero the calibrated theta at time zero equals $a$ times the initial forward rate. When $\sigma$ is small the deterministic part of the drift dominates and the model closely tracks the initial forward curve, while the convexity correction $\sigma^2/(2a)(1-e^{-2at})$ grows with maturity and volatility.
 

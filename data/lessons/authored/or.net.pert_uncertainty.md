@@ -24,13 +24,13 @@ and a normal CDF evaluates the probability of finishing by $T$.
 
 First compute $t_e$ and $\sigma^2$ for every activity. Second propagate expected durations through the network to identify the expected critical path and its mean $\mu_P$. Third sum variances of activities on that path, assuming they are independent, to obtain $\sigma_P$. Fourth compute $z$ for a target date or use a normal table to find the completion probability. Because the true project mean can differ from the deterministic longest path when paths have similar lengths, analysts also inspect near-critical paths.
 
-Worked example. An activity has optimistic time $2$, most likely time $5$ and pessimistic time $14$. Its expected duration is
+Worked example. An activity has optimistic time 2, most likely time 5 and pessimistic time 14. Its expected duration is
 $$t_e = \frac{2 + 4(5) + 14}{6} = \frac{36}{6} = 6,$$
 and its variance is $\left((14-2)/6\right)^2 = 2^2 = 4$.
 
-A path contains two independent activities with ranges $(2,14)$ and $(4,10)$. Their variances are $4$ and $\left((10-4)/6\right)^2 = 1$, so path variance is $4 + 1 = 5$. For the first activity with mean $6$ and standard deviation $2$, a target time $T = 10$ gives
+A path contains two independent activities with ranges $(2,14)$ and $(4,10)$. Their variances are 4 and $\left((10-4)/6\right)^2 = 1$, so path variance is $4 + 1 = 5$. For the first activity with mean 6 and standard deviation 2, a target time $T = 10$ gives
 $$z = \frac{10 - 6}{2} = 2.$$
-Under a normal approximation the probability of finishing within $10$ is the standard normal area to the left of $z = 2$, about $0.977$.
+Under a normal approximation the probability of finishing within 10 is the standard normal area to the left of $z = 2$, about 0.977.
 
 ## Counterexample
 

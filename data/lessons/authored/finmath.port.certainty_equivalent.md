@@ -16,15 +16,15 @@ For two outcomes under log utility, $E[\ln W]=p\ln w_1+(1-p)\ln w_2$. Exponentia
 
 ## Certainty equivalents and portfolio choice: worked example and boundary cases
 
-Consider the fair gamble paying $150$ dollars or $50$ dollars with probability $0.5$ each. Its expected value is $100$ dollars and its log-utility certainty equivalent is
+Consider the fair gamble paying 150 dollars or 50 dollars with probability 0.5 each. Its expected value is 100 dollars and its log-utility certainty equivalent is
 $$CE=150^{0.5}50^{0.5}=\sqrt{7500}=86.60\text{ dollars}.$$
-The risk premium is $100-86.60=13.40$ dollars. For a mean-variance investor with expected return $10$ percent, volatility $20$ percent and risk aversion $A=3$,
+The risk premium is $100-86.60=13.40$ dollars. For a mean-variance investor with expected return 10 percent, volatility 20 percent and risk aversion $A=3$,
 $$CE=10-\frac{1}{2}(3)(0.20)^2\times 100=10-6=4.00\text{ percent}.$$
-The risk penalty is $6$ percentage points, which leaves a positive certainty equivalent. At the boundary of a deterministic outcome, with $w_1=w_2=100$, the log formula returns $100$ and the risk premium is zero; as $A\to 0$ the mean-variance certainty equivalent approaches expected return.
+The risk penalty is 6 percentage points, which leaves a positive certainty equivalent. At the boundary of a deterministic outcome, with $w_1=w_2=100$, the log formula returns 100 and the risk premium is zero; as $A\to 0$ the mean-variance certainty equivalent approaches expected return.
 
 ## Counterexample and common pitfalls
 
-The claim that a higher expected value always implies a higher certainty equivalent for every risk-averse investor is false. Compare a certain $100$ dollars with a gamble paying $10$ dollars or $210$ dollars with equal probabilities. The gamble has expected value $110$ dollars, which is higher, but its log-utility certainty equivalent is $\sqrt{10\times 210}=45.83$ dollars, far below the certain $100$. Both options are positive and log utility is strictly concave, so the example satisfies the certainty-equivalent definition and shows that risk can dominate a higher mean.
+The claim that a higher expected value always implies a higher certainty equivalent for every risk-averse investor is false. Compare a certain 100 dollars with a gamble paying 10 dollars or 210 dollars with equal probabilities. The gamble has expected value 110 dollars, which is higher, but its log-utility certainty equivalent is $\sqrt{10\times 210}=45.83$ dollars, far below the certain 100. Both options are positive and log utility is strictly concave, so the example satisfies the certainty-equivalent definition and shows that risk can dominate a higher mean.
 
 ### Common mistake
 

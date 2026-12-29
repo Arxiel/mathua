@@ -24,11 +24,11 @@ By induction along any path, the forward pass computes the earliest possible tim
 
 The algorithm has three stages. First topologically sort the activity DAG. Second perform the forward pass to compute $ES$ and $EF$ and the project duration $T$. Third perform the backward pass to compute $LF$ and $LS$, then evaluate slack $LF - EF$ and mark zero-slack activities as critical.
 
-Worked example. A project has two parallel paths from start to finish. The first path contains activities of durations $3$ and $5$, while the second path is a single activity of duration $6$. The path lengths are
+Worked example. A project has two parallel paths from start to finish. The first path contains activities of durations 3 and 5, while the second path is a single activity of duration 6. The path lengths are
 $$3 + 5 = 8, \qquad 6.$$
 The project duration is therefore $\max(8,6) = 8$ and the single activity has slack $8 - 6 = 2$.
 
-For a single activity with earliest start $2$, duration $4$ and latest finish $11$, its earliest finish is $2 + 4 = 6$, so its total slack is
+For a single activity with earliest start 2, duration 4 and latest finish 11, its earliest finish is $2 + 4 = 6$, so its total slack is
 $$\text{slack} = LF - EF = 11 - 6 = 5.$$
 Equivalently $LF - d - ES = 11 - 4 - 2 = 5$.
 
@@ -36,7 +36,7 @@ Equivalently $LF - d - ES = 11 - 4 - 2 = 5$.
 
 If the precedence graph contains a directed cycle, the forward recurrence never reaches a well-defined ordering. For example, activity A must follow B and B must follow A, so each has earliest start at least the other's finish plus positive duration; the inequalities are inconsistent and no feasible schedule exists.
 
-A second counterexample is treating the path with the most activities as critical. A path with five activities of duration $1$ each has length $5$, while a single activity of duration $9$ has length $9$ and determines the project duration. Counting activities rather than summing durations misidentifies the critical path.
+A second counterexample is treating the path with the most activities as critical. A path with five activities of duration 1 each has length 5, while a single activity of duration 9 has length 9 and determines the project duration. Counting activities rather than summing durations misidentifies the critical path.
 
 ## Common mistakes
 

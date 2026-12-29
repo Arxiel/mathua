@@ -32,7 +32,7 @@ Worked example. A two-arm bandit compares Bernoulli arms with success probabilit
 $$D_{\mathrm{KL}}(0.7 \| 0.3) = 0.7 \ln\frac{0.7}{0.3} + 0.3 \ln\frac{0.3}{0.7}.$$
 Since $\ln(0.3/0.7) = -\ln(0.7/0.3)$, this simplifies to $(0.7 - 0.3)\ln(7/3) = 0.4 \times 0.8473 \approx 0.3389$ nats.
 
-For cumulative regret, suppose horizon is $T = 500$, arm 1 is pulled $120$ times with gap $\Delta_1 = 3$ reward units and the remaining $380$ pulls are on arm 2 with gap $\Delta_2 = 1$. Then
+For cumulative regret, suppose horizon is $T = 500$, arm 1 is pulled 120 times with gap $\Delta_1 = 3$ reward units and the remaining 380 pulls are on arm 2 with gap $\Delta_2 = 1$. Then
 $$R_T = 120 \times 3 + 380 \times 1 = 360 + 380 = 740.$$
 
 For UCB exploration bonus with horizon $T = 400$ and an arm pulled $n = 16$ times,
@@ -40,7 +40,7 @@ $$\sqrt{\frac{2\ln 400}{16}} = \sqrt{\frac{2 \times 5.9915}{16}} = \sqrt{0.7489}
 
 ## Counterexample
 
-A purely greedy algorithm that always pulls the arm with the highest empirical mean can lock onto a suboptimal arm forever. Suppose arm 1 is optimal with mean $0.8$ and arm 2 has mean $0.4$, but on the first pull arm 2 happens to return $1$ and arm 1 returns $0$. Greedy sees empirical means $0$ versus $1$, continues pulling arm 2 and may never gather enough samples on arm 1 to correct its estimate. Expected regret then grows linearly in $T$ with positive probability, violating the logarithmic optimality rate.
+A purely greedy algorithm that always pulls the arm with the highest empirical mean can lock onto a suboptimal arm forever. Suppose arm 1 is optimal with mean 0.8 and arm 2 has mean 0.4, but on the first pull arm 2 happens to return 1 and arm 1 returns 0. Greedy sees empirical means 0 versus 1, continues pulling arm 2 and may never gather enough samples on arm 1 to correct its estimate. Expected regret then grows linearly in $T$ with positive probability, violating the logarithmic optimality rate.
 
 A second counterexample is applying the Lai-Robbins lower bound to deterministic or perfectly correlated arms where the KL divergence between distributions is zero or infinite. If two arms are indistinguishable ($p_k = p^*$), the gap is zero and the bound is not informative. If arms are correlated or rewards occur in nonstationary environments, the independent fixed-distribution assumptions fail and index policies need not be optimal.
 

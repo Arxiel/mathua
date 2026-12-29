@@ -43,7 +43,7 @@ A second failure is using the formula when $\rho \ge 1$. If $\lambda \mathbb{E}[
 
 ## Common mistakes
 
-Students often forget to convert arrival rate units when service time is in minutes. A rate of $6$ per hour is $0.1$ per minute, not $6$ per minute. Another common error uses variance alone as $\mathbb{E}[S^2]$, omitting $s^2$; the second moment is always $\operatorname{Var}(S) + (\mathbb{E}[S])^2$.
+Students often forget to convert arrival rate units when service time is in minutes. A rate of 6 per hour is 0.1 per minute, not 6 per minute. Another common error uses variance alone as $\mathbb{E}[S^2]$, omitting $s^2$; the second moment is always $\operatorname{Var}(S) + (\mathbb{E}[S])^2$.
 
 A frequent conceptual mistake claims Pollaczek-Khinchine requires exponential service. It applies to any service distribution with finite second moment and reduces to the $M/M/1$ formula when $C_s^2 = 1$. Students also confuse $W_q$ with total sojourn time $W = W_q + \mathbb{E}[S]$, forgetting the customer's own service time.
 

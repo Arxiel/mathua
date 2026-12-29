@@ -24,11 +24,11 @@ Weak-star convergence does not imply norm convergence: in $\ell^1=c_0^*$ the sta
 
 ## Extreme points of dual unit balls
 
-The unit ball of $(\mathbb{R}^n,\|\cdot\|_1)^*$ is the $\ell^\infty$ ball $\{f:|f_i|\le1\}$. Its extreme points are the $2^n$ sign vectors with every coordinate equal to $+1$ or $-1$, because a coordinate with $|f_i|<1$ can be perturbed in both directions and still stay in the ball. For $n=6$ the count is $2^6=64$; for $n=9$ it is $512$. A ball of radius $m>0$ is the image of the unit ball under scalar multiplication, so it has the same extreme points and only their coordinates change. More generally, for a finite-dimensional dual $X^*$ the extreme points of the dual unit ball are the norming sign patterns determined by the unit ball of $X$.
+The unit ball of $(\mathbb{R}^n,\|\cdot\|_1)^*$ is the $\ell^\infty$ ball $\{f:|f_i|\le1\}$. Its extreme points are the $2^n$ sign vectors with every coordinate equal to $+1$ or $-1$, because a coordinate with $|f_i|<1$ can be perturbed in both directions and still stay in the ball. For $n=6$ the count is $2^6=64$; for $n=9$ it is 512. A ball of radius $m>0$ is the image of the unit ball under scalar multiplication, so it has the same extreme points and only their coordinates change. More generally, for a finite-dimensional dual $X^*$ the extreme points of the dual unit ball are the norming sign patterns determined by the unit ball of $X$.
 
 ## Counterexample
 
-Consider $\ell^1$ as the dual of $c_0$ with the pairing $\sum x_n y_n$. The sequence $e_n$ converges weak-star to $0$ because for every $x\in c_0$ its $n$-th coordinate tends to $0$. It does not converge in norm since $\|e_n\|_1=1$. This shows that weak-star topology is genuinely weaker than the norm topology even on a separable dual space.
+Consider $\ell^1$ as the dual of $c_0$ with the pairing $\sum x_n y_n$. The sequence $e_n$ converges weak-star to 0 because for every $x\in c_0$ its $n$-th coordinate tends to 0. It does not converge in norm since $\|e_n\|_1=1$. This shows that weak-star topology is genuinely weaker than the norm topology even on a separable dual space.
 
 ### Common mistake
 

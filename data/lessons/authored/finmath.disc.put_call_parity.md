@@ -16,11 +16,11 @@ Consider portfolio A: long one European call plus a zero-coupon bond paying $K$ 
 
 ## Put-call parity and no-arbitrage bounds: worked example and boundary cases
 
-Suppose a non-dividend-paying stock trades at $100$ dollars, a European call with strike $100$ dollars and one year to expiry trades at $8$ dollars and the annual rate is $5$ percent with annual compounding. The discount factor is $1/1.05=0.9524$, so parity gives
+Suppose a non-dividend-paying stock trades at 100 dollars, a European call with strike 100 dollars and one year to expiry trades at 8 dollars and the annual rate is 5 percent with annual compounding. The discount factor is $1/1.05=0.9524$, so parity gives
 $$p=c+\frac{K}{1.05}-S_0=8+100(1.05)^{-1}-100=3.24\text{ dollars}.$$
 The call lower bound is
 $$c\ge\max\left(100-\frac{100}{1.05},0\right)=4.76\text{ dollars},$$
-and the observed call price $8$ dollars satisfies the bound. In the boundary case $S_0=K=100$ with zero rate and zero volatility, both option prices would be zero because the terminal payoffs are zero at the single possible outcome; with a positive rate the call is worth at least the discounted-strike bound.
+and the observed call price 8 dollars satisfies the bound. In the boundary case $S_0=K=100$ with zero rate and zero volatility, both option prices would be zero because the terminal payoffs are zero at the single possible outcome; with a positive rate the call is worth at least the discounted-strike bound.
 
 ## Counterexample and common pitfalls
 

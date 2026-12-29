@@ -30,7 +30,7 @@ The branching approximation neglects susceptible depletion, so it describes earl
 
 ### Common mistake
 
-Students often say that when $R_0>1$ an outbreak is certain. The branching process shows a positive extinction probability even for supercritical transmission because early cases can by chance produce zero offspring. Another mistake is to take the larger root of the fixed-point equation; for geometric offspring the roots are $1/R_0$ and $1$, and $1$ is trivial. Finally, they may forget to convert between $R_0$ as a percentage and a decimal when evaluating $1/(1+R_0)$.
+Students often say that when $R_0>1$ an outbreak is certain. The branching process shows a positive extinction probability even for supercritical transmission because early cases can by chance produce zero offspring. Another mistake is to take the larger root of the fixed-point equation; for geometric offspring the roots are $1/R_0$ and 1, and 1 is trivial. Finally, they may forget to convert between $R_0$ as a percentage and a decimal when evaluating $1/(1+R_0)$.
 
 ## Related concepts
 

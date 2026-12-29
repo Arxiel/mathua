@@ -26,7 +26,7 @@ The colimit of a discrete diagram of $n$ sets each of cardinality $k$ is their c
 
 ## Worked example
 
-In $\mathbf{Set}$ a cocone from a discrete diagram of $3$ sets each of size $2$ into an apex of size $4$ has $(4^2)^3=4^6=4096$ choices. The colimit of a discrete diagram of $5$ sets each of size $3$ is a coproduct with $5\cdot3=15$ elements. For a span with $|X|=3$, $|Z|=5$, $|Y|=7$ where $Z\to X$ is surjective and $Z\to Y$ is injective, the colimit has $3+7-5=5$ elements.
+In $\mathbf{Set}$ a cocone from a discrete diagram of 3 sets each of size 2 into an apex of size 4 has $(4^2)^3=4^6=4096$ choices. The colimit of a discrete diagram of 5 sets each of size 3 is a coproduct with $5\cdot3=15$ elements. For a span with $|X|=3$, $|Z|=5$, $|Y|=7$ where $Z\to X$ is surjective and $Z\to Y$ is injective, the colimit has $3+7-5=5$ elements.
 
 ## Counterexample and common mistake
 

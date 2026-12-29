@@ -14,7 +14,7 @@ A zero-sum game satisfies $u_2(s,t)=-u_1(s,t)$ for every profile, so only the ro
 
 ## Payoff transformations and strategic equivalence
 
-A positive affine transformation $u_i'(s)=a\,u_i(s)+b$ with $a>0$ leaves every player's ordering of outcomes unchanged, so it does not change best responses, dominated strategies or Nash equilibria. If a payoff is $u$ then its transformed value is $au+b$, for instance multiplying $12$ by $4$ and adding $7$ gives $55$. Monotone transformations that are not affine can change mixed-strategy equilibria even when they preserve pure best responses, because expected payoffs combine payoffs linearly.
+A positive affine transformation $u_i'(s)=a\,u_i(s)+b$ with $a>0$ leaves every player's ordering of outcomes unchanged, so it does not change best responses, dominated strategies or Nash equilibria. If a payoff is $u$ then its transformed value is $au+b$, for instance multiplying 12 by 4 and adding 7 gives 55. Monotone transformations that are not affine can change mixed-strategy equilibria even when they preserve pure best responses, because expected payoffs combine payoffs linearly.
 
 ## Definition
 
@@ -28,7 +28,7 @@ For a two-player game, list the row strategies along the rows and the column str
 
 Consider the zero-sum matrix
 $$A=\begin{pmatrix}4&-1\\2&3\end{pmatrix}.$$
-Row minima are $\min(4,-1)=-1$ and $\min(2,3)=2$, so the maximin value is $\max(-1,2)=2$. Column maxima are $\max(4,2)=4$ and $\max(-1,3)=3$, so the minimax value is $\min(4,3)=3$. Since $2<3$ there is no pure saddle point and mixed play is needed. Applying the transformation $u'=4u+7$ to the entry $2$ gives $4(2)+7=15$.
+Row minima are $\min(4,-1)=-1$ and $\min(2,3)=2$, so the maximin value is $\max(-1,2)=2$. Column maxima are $\max(4,2)=4$ and $\max(-1,3)=3$, so the minimax value is $\min(4,3)=3$. Since $2<3$ there is no pure saddle point and mixed play is needed. Applying the transformation $u'=4u+7$ to the entry 2 gives $4(2)+7=15$.
 
 ## Counterexample
 

@@ -26,13 +26,13 @@ For MVA, initialize queues to zero. For each population level $n = 1, \dots, N$,
 
 Worked example. A closed network has $N = 3$ customers and two single-server nodes with service times $s_1 = 1$ minute and $s_2 = 3$ minutes. Iteration $n=1$: $R_1(1)=1$, $R_2(1)=3$, $X(1)=1/4=0.25$, $Q_1(1)=0.25$, $Q_2(1)=0.75$. Iteration $n=2$: $R_1(2)=1(1+0.25)=1.25$, $R_2(2)=3(1+0.75)=5.25$, $X(2)=2/6.5 \approx 0.3077$, $Q_1(2)=0.3846$, $Q_2(2)=1.6154$. Iteration $n=3$: $R_1(3)=1(1+0.3846)=1.3846$, $R_2(3)=3(1+1.6154)=7.8462$, $X(3)=3/9.2308 \approx 0.3250$ customers per minute and $Q_1(3)=0.3250 \times 1.3846 \approx 0.45$ customers.
 
-For a three-node network with service times $s_1 = 2$, $s_2 = 5$ and $s_3 = 10$ minutes, the bottleneck is node 3 with service time $10$, so the maximum asymptotic throughput is $1/10 = 0.1000$ customers per minute.
+For a three-node network with service times $s_1 = 2$, $s_2 = 5$ and $s_3 = 10$ minutes, the bottleneck is node 3 with service time 10, so the maximum asymptotic throughput is $1/10 = 0.1000$ customers per minute.
 
 ## Counterexample
 
 Applying open Jackson traffic equations with zero external arrivals produces only the zero throughput solution, which is wrong for a closed network with $N > 0$. A closed network has fixed customer population, so throughput is determined by the normalizing constant and bottleneck service time, not by external arrival rates. Ignoring conservation and treating nodes as independent open queues misses the coupling that total queue lengths sum to $N$.
 
-A second failure is using the bottleneck bound as exact throughput for finite $N$. With $N = 1$, a two-node network with service times $1$ and $3$ has throughput $1/(1+3) = 0.25$, not $1/3 \approx 0.333$, because the single customer spends time at both nodes. The bottleneck bound is approached only as population grows, not attained at small $N$.
+A second failure is using the bottleneck bound as exact throughput for finite $N$. With $N = 1$, a two-node network with service times 1 and 3 has throughput $1/(1+3) = 0.25$, not $1/3 \approx 0.333$, because the single customer spends time at both nodes. The bottleneck bound is approached only as population grows, not attained at small $N$.
 
 ## Common mistakes
 

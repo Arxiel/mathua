@@ -42,7 +42,7 @@ In the low-density limit $P_{\text{tr}} \to 0$, every constant-volume gas thermo
 
 ### Common mistake
 
-Learners often add $273.15$ when converting a temperature *change* $\Delta t$ from degrees Celsius to kelvins. Because the offset cancels in any difference, $\Delta T = (t_2 + 273.15) - (t_1 + 273.15) = t_2 - t_1$. Always verify whether a formula requires an absolute temperature $T$ (as in ratios) or an interval $\Delta T$.
+Learners often add 273.15 when converting a temperature *change* $\Delta t$ from degrees Celsius to kelvins. Because the offset cancels in any difference, $\Delta T = (t_2 + 273.15) - (t_1 + 273.15) = t_2 - t_1$. Always verify whether a formula requires an absolute temperature $T$ (as in ratios) or an interval $\Delta T$.
 
 ## Related concepts
 

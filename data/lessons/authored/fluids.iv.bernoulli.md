@@ -34,7 +34,7 @@ Water of density $1000\text{ kg/m}^3$ flows along a streamline from $300\text{ k
 1. Downstream pressure: $p_2 = 300 + [500(4-36) - 1000(9.81)(5)]/1000 = 234.95\text{ kPa}$.
 2. Orifice area: $A = \pi(0.10)^2/4 = 7.854\times10^{-3}\text{ m}^2$; jet speed $\sqrt{2(9.81)(2)} = 6.264\text{ m/s}$.
 3. Orifice flow: $Q = 0.60 A (6.264) = 2.952\times10^{-2}\text{ m}^3/\text{s} = 29.52\text{ L/s}$.
-4. Venturi: area ratio $0.25$, $A_2 = 1.963\times10^{-3}\text{ m}^2$; $Q = A_2\sqrt{2(20000)/(1000(1-0.25^2))} = 28.72\text{ L/s}$.
+4. Venturi: area ratio 0.25, $A_2 = 1.963\times10^{-3}\text{ m}^2$; $Q = A_2\sqrt{2(20000)/(1000(1-0.25^2))} = 28.72\text{ L/s}$.
 All calculations assume uniform profiles and no viscous losses except the stated discharge coefficient.
 
 ## Counterexample

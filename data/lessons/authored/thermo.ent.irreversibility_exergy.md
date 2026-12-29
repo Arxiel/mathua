@@ -25,7 +25,7 @@ If the body instead cools directly by conduction into the bath ($W_{\text{actual
 
 ## Derivation
 
-Consider a system transitioning from state $1$ to state $2$ while exchanging heat $Q_0$ with the environment at $T_0$ (taking $Q_0 > 0$ into the system) and performing actual work $W_{\text{actual}}$. By the first law, $W_{\text{actual}} = Q_0 - \Delta U$. Meanwhile, the entropy generated is $S_{\text{gen}} = \Delta S_{\text{sys}} - Q_0 / T_0$, so $Q_0 = T_0 \Delta S_{\text{sys}} - T_0 S_{\text{gen}}$. Substituting $Q_0$ into the work equation gives
+Consider a system transitioning from state 1 to state 2 while exchanging heat $Q_0$ with the environment at $T_0$ (taking $Q_0 > 0$ into the system) and performing actual work $W_{\text{actual}}$. By the first law, $W_{\text{actual}} = Q_0 - \Delta U$. Meanwhile, the entropy generated is $S_{\text{gen}} = \Delta S_{\text{sys}} - Q_0 / T_0$, so $Q_0 = T_0 \Delta S_{\text{sys}} - T_0 S_{\text{gen}}$. Substituting $Q_0$ into the work equation gives
 $$W_{\text{actual}} = (-\Delta U + T_0 \Delta S_{\text{sys}}) - T_0 S_{\text{gen}}.$$
 For a reversible process ($S_{\text{gen}} = 0$) between the same states, $W_{\text{rev}} = -\Delta U + T_0 \Delta S_{\text{sys}}$. Subtracting the two yields the Gouy-Stodola theorem $W_{\text{lost}} = W_{\text{rev}} - W_{\text{actual}} = T_0 S_{\text{gen}}$. Setting $\Delta U = C(T_0 - T_1)$ and $\Delta S_{\text{sys}} = C \ln(T_0/T_1)$ immediately yields the finite-body exergy $W_{\max} = C(T_1 - T_0) - C T_0 \ln(T_1/T_0)$.
 

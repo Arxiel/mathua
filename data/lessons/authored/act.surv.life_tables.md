@@ -31,11 +31,11 @@ Since $d_x$ deaths occur among $l_x$ lives alive at exact age $x$ and no other e
 
 ## Worked example
 
-Take a life table with $l_{40}=100{,}000$ and $d_{40}=1{,}200$. Then $q_{40}=1{,}200/100{,}000=0.012$, $p_{40}=0.988$ and $l_{41}=98{,}800$. If further entries give $l_{45}=94{,}000$ and $l_{48}=91{,}000$, then five-year survival from age $40$ is $l_{45}/l_{40}=0.94$, five-year death probability is $0.06$, and ${}_{5|3}q_{40}=(94{,}000-91{,}000)/100{,}000=0.03$. Under uniform deaths the central rate at age $40$ is $m_{40}=1{,}200/(100{,}000-600)=1{,}200/99{,}400=0.012072$. Using the shortcut $m_{40}=q_{40}/(1-q_{40}/2)=0.012/0.994=0.012072$ gives the same result.
+Take a life table with $l_{40}=100{,}000$ and $d_{40}=1{,}200$. Then $q_{40}=1{,}200/100{,}000=0.012$, $p_{40}=0.988$ and $l_{41}=98{,}800$. If further entries give $l_{45}=94{,}000$ and $l_{48}=91{,}000$, then five-year survival from age 40 is $l_{45}/l_{40}=0.94$, five-year death probability is 0.06, and ${}_{5|3}q_{40}=(94{,}000-91{,}000)/100{,}000=0.03$. Under uniform deaths the central rate at age 40 is $m_{40}=1{,}200/(100{,}000-600)=1{,}200/99{,}400=0.012072$. Using the shortcut $m_{40}=q_{40}/(1-q_{40}/2)=0.012/0.994=0.012072$ gives the same result.
 
 ## Counterexample
 
-Suppose someone computes $q_{40}$ by dividing $d_{40}$ by $l_{41}=98{,}800$ instead of $l_{40}=100{,}000$. The resulting $1{,}200/98{,}800=0.012146$ does not equal the probability that a life aged $40$ dies before $41$ because the denominator must be the number alive at the start of the year. Another invalid shortcut is applying the UDD central-rate formula to a table where deaths are concentrated in the first month of the year; the exposure is then closer to $l_x$ than to $l_x-d_x/2$, so the UDD approximation systematically overstates the average exposure and understates $m_x$.
+Suppose someone computes $q_{40}$ by dividing $d_{40}$ by $l_{41}=98{,}800$ instead of $l_{40}=100{,}000$. The resulting $1{,}200/98{,}800=0.012146$ does not equal the probability that a life aged 40 dies before 41 because the denominator must be the number alive at the start of the year. Another invalid shortcut is applying the UDD central-rate formula to a table where deaths are concentrated in the first month of the year; the exposure is then closer to $l_x$ than to $l_x-d_x/2$, so the UDD approximation systematically overstates the average exposure and understates $m_x$.
 
 ## Common mistake
 

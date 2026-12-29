@@ -24,7 +24,7 @@ bits represents a dyadic interval of length $2^{-l(x)}\le p(x)/2$ around the mid
 
 ## Worked example
 
-Take the ordered source with probabilities $(1/4,1/4,1/2)$ on symbols $a,b,c$. The cumulative probabilities are $F(a)=0$, $F(b)=1/4$ and $F(c)=1/2$. The midpoints are $\bar F(a)=1/8$, $\bar F(b)=1/4+1/8=3/8$ and $\bar F(c)=1/2+1/4=3/4$. Their SFE lengths are $\lceil\log_2 4\rceil+1=3$ for $a$, $3$ for $b$ and $\lceil\log_2 2\rceil+1=2$ for $c$. Truncating the binary expansions gives codewords $001$, $011$ and $11$, whose Kraft sum is $1/8+1/8+1/4=1/2$. The expected length is $\tfrac14\cdot3+\tfrac14\cdot3+\tfrac12\cdot2=2.5$ bits while $H=1.5$ bits, so the SFE penalty exceeds one bit and remains below the upper bound $H+2=3.5$ bits.
+Take the ordered source with probabilities $(1/4,1/4,1/2)$ on symbols $a,b,c$. The cumulative probabilities are $F(a)=0$, $F(b)=1/4$ and $F(c)=1/2$. The midpoints are $\bar F(a)=1/8$, $\bar F(b)=1/4+1/8=3/8$ and $\bar F(c)=1/2+1/4=3/4$. Their SFE lengths are $\lceil\log_2 4\rceil+1=3$ for $a$, 3 for $b$ and $\lceil\log_2 2\rceil+1=2$ for $c$. Truncating the binary expansions gives codewords 001, 011 and 11, whose Kraft sum is $1/8+1/8+1/4=1/2$. The expected length is $\tfrac14\cdot3+\tfrac14\cdot3+\tfrac12\cdot2=2.5$ bits while $H=1.5$ bits, so the SFE penalty exceeds one bit and remains below the upper bound $H+2=3.5$ bits.
 
 ## Counterexample
 

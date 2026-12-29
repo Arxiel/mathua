@@ -24,7 +24,7 @@ For $\dot{x}=Ax$, differentiate $V=x^TPx$ along trajectories to obtain $\dot{V}=
 
 ## Worked example
 
-For $A=-5$ and $Q=20$, the continuous solution is $P=20/(2\times5)=2.00$. For diagonal $A=\operatorname{diag}(-2,-4)$ with $Q=\operatorname{diag}(8,12)$, the diagonal entries are $P_{11}=8/4=2$ and $P_{22}=12/8=1.5$, so the trace is $3.50$. For discrete scalar $A=0.6$ and $Q=16$, $P=16/(1-0.36)=16/0.64=25.00$.
+For $A=-5$ and $Q=20$, the continuous solution is $P=20/(2\times5)=2.00$. For diagonal $A=\operatorname{diag}(-2,-4)$ with $Q=\operatorname{diag}(8,12)$, the diagonal entries are $P_{11}=8/4=2$ and $P_{22}=12/8=1.5$, so the trace is 3.50. For discrete scalar $A=0.6$ and $Q=16$, $P=16/(1-0.36)=16/0.64=25.00$.
 
 ## Counterexample
 

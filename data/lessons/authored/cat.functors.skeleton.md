@@ -26,7 +26,7 @@ A thin category coming from a partial order has no distinct isomorphic objects: 
 
 ## Worked example
 
-A finite category has $12$ objects in isomorphism classes of size $3$ each, so it has $12/3=4$ classes and a skeleton with $4$ objects. A groupoid with $3$ connected components and $4$ automorphisms at each object has a skeleton with $3$ objects and $3\cdot4=12$ morphisms. The thin category of the product of a $3$-element chain and a $4$-element chain has $6\cdot10=60$ morphisms and is its own skeleton.
+A finite category has 12 objects in isomorphism classes of size 3 each, so it has $12/3=4$ classes and a skeleton with 4 objects. A groupoid with 3 connected components and 4 automorphisms at each object has a skeleton with 3 objects and $3\cdot4=12$ morphisms. The thin category of the product of a 3-element chain and a 4-element chain has $6\cdot10=60$ morphisms and is its own skeleton.
 
 ## Counterexample and common mistake
 

@@ -12,7 +12,7 @@ An increasing whole-life annuity-due pays $k+1$ at the start of year $k+1$ for $
 
 ## Decreasing term insurance present value
 
-Decreasing term insurance of term $n$ pays $n-k$ at the end of year $k+1$ for $k=0,\dots,n-1$, so $(DA)^1_{x:\overline{n}|}=\sum_{k=0}^{n-1}(n-k)v^{k+1}{}_k p_x q_{x+k}$. Under constant survival, let $r=pv$. The weighted sum $\sum_{k=0}^{n-1}(n-k)r^k$ equals $(n-(n+1)r+r^{n+1})/(1-r)^2$, so $(DA)^1_{x:\overline{n}|}=qv\,[n-(n+1)r+r^{n+1}]/(1-r)^2$. With $p=0.9$, $i=0.05$ and $n=5$, the bracket is $5-6(6/7)+(6/7)^6=0.253710$, divided by $(1/7)^2=1/49$ gives $12.431794$, and multiplying by $qv=2/21$ yields $1.183991$.
+Decreasing term insurance of term $n$ pays $n-k$ at the end of year $k+1$ for $k=0,\dots,n-1$, so $(DA)^1_{x:\overline{n}|}=\sum_{k=0}^{n-1}(n-k)v^{k+1}{}_k p_x q_{x+k}$. Under constant survival, let $r=pv$. The weighted sum $\sum_{k=0}^{n-1}(n-k)r^k$ equals $(n-(n+1)r+r^{n+1})/(1-r)^2$, so $(DA)^1_{x:\overline{n}|}=qv\,[n-(n+1)r+r^{n+1}]/(1-r)^2$. With $p=0.9$, $i=0.05$ and $n=5$, the bracket is $5-6(6/7)+(6/7)^6=0.253710$, divided by $(1/7)^2=1/49$ gives 12.431794, and multiplying by $qv=2/21$ yields 1.183991.
 
 ## Definition and notation
 
@@ -31,11 +31,11 @@ Start from $\sum_{k=0}^\infty r^k=1/(1-r)$ for $|r|<1$. Differentiating with res
 
 ## Worked example
 
-Let $p=0.9$, $i=0.05$, so $v=20/21=0.952381$, $r=pv=6/7=0.857143$, $q=0.1$ and $qv=0.095238$. The increasing whole-life insurance value is $(IA)_x=0.095238/(1/7)^2=0.095238(49)=4.666667$. The increasing life annuity-due is $(I\ddot a)_x=1/(1/7)^2=49.0$. For a five-year decreasing term insurance, $r^6=(6/7)^6=0.396569$, so $5-6(0.857143)+0.396569=0.253712$; dividing by $(1/7)^2=1/49$ gives $12.4319$ and multiplying by $0.095238$ gives $(DA)^1_{x:\overline{5}|}=1.18399$. The decreasing term value is far below the increasing whole-life value because benefits stop after five years and decline over that short period.
+Let $p=0.9$, $i=0.05$, so $v=20/21=0.952381$, $r=pv=6/7=0.857143$, $q=0.1$ and $qv=0.095238$. The increasing whole-life insurance value is $(IA)_x=0.095238/(1/7)^2=0.095238(49)=4.666667$. The increasing life annuity-due is $(I\ddot a)_x=1/(1/7)^2=49.0$. For a five-year decreasing term insurance, $r^6=(6/7)^6=0.396569$, so $5-6(0.857143)+0.396569=0.253712$; dividing by $(1/7)^2=1/49$ gives 12.4319 and multiplying by 0.095238 gives $(DA)^1_{x:\overline{5}|}=1.18399$. The decreasing term value is far below the increasing whole-life value because benefits stop after five years and decline over that short period.
 
 ## Counterexample
 
-The formulas for increasing benefits assume the payment schedule starts at one and increments by one each year without a cap. If a contract uses a different growth rate $g\ne1$, for example paying $(1+g)^k$, then the geometric factor becomes $pv(1+g)$ and substituting $qv/(1-pv)^2$ gives the wrong value. Likewise, if a decreasing term contract has a benefit that decreases linearly to zero at a fractionally timed maturity, the discrete finite sum must be adjusted for the fractional year; treating a ten-year decreasing term as if it had ten full annual payments when the first payment is $9.5$ changes the weighted sum. Finally, the closed form requires $|r|<1$; at $p=1$ and $i=0$, $r=1$ and the denominator vanishes.
+The formulas for increasing benefits assume the payment schedule starts at one and increments by one each year without a cap. If a contract uses a different growth rate $g\ne1$, for example paying $(1+g)^k$, then the geometric factor becomes $pv(1+g)$ and substituting $qv/(1-pv)^2$ gives the wrong value. Likewise, if a decreasing term contract has a benefit that decreases linearly to zero at a fractionally timed maturity, the discrete finite sum must be adjusted for the fractional year; treating a ten-year decreasing term as if it had ten full annual payments when the first payment is 9.5 changes the weighted sum. Finally, the closed form requires $|r|<1$; at $p=1$ and $i=0$, $r=1$ and the denominator vanishes.
 
 ## Common mistake
 

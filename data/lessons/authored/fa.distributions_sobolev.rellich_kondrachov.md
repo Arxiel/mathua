@@ -16,7 +16,7 @@ Then $W^{1,p}(\Omega)$ embeds compactly into $L^q(\Omega)$ for every $q<p^*=np/(
 
 ## Worked example
 
-With $n=8$ and $p=3$ we have $p^*=24/5=4.8$, so the largest integer $q$ strictly below $p^*$ is $4$.
+With $n=8$ and $p=3$ we have $p^*=24/5=4.8$, so the largest integer $q$ strictly below $p^*$ is 4.
 
 ## Critical exponent and loss of compactness
 
@@ -24,7 +24,7 @@ At the critical exponent $q=p^*$ the embedding $W^{1,p}(\Omega)\to L^{p^*}(\Omeg
 
 ## Admissible exponent counts and nonembedding above critical
 
-For an integer upper bound $Q$, the number of integer exponents $q$ with $1\le q\le Q$ and $q<p^*$ is $\min(Q,\lceil p^*\rceil-1)$, because the largest admissible integer is $\lceil p^*\rceil-1$. With $n=3$ and $p=2$ we get $p^*=6$ and largest admissible integer $5$; if $Q=10$ there are $5$ admissible exponents $1,2,3,4,5$, and if $Q=4$ there are $4$. For $q>p^*$ the embedding can fail even continuously on a bounded domain: in a ball, the singular function $u(x)=|x|^{-\alpha}$ lies in $W^{1,p}$ when $\alpha<n/p-1$ and lies in $L^q$ when $\alpha<n/q$; choosing $\alpha$ between $n/q$ and $n/p-1$ is possible exactly when $q>p^*$. On unbounded domains even the subcritical embedding need not be compact, since translates of a fixed compactly supported bump escape to infinity without a strongly convergent subsequence.
+For an integer upper bound $Q$, the number of integer exponents $q$ with $1\le q\le Q$ and $q<p^*$ is $\min(Q,\lceil p^*\rceil-1)$, because the largest admissible integer is $\lceil p^*\rceil-1$. With $n=3$ and $p=2$ we get $p^*=6$ and largest admissible integer 5; if $Q=10$ there are 5 admissible exponents 1,2,3,4,5, and if $Q=4$ there are 4. For $q>p^*$ the embedding can fail even continuously on a bounded domain: in a ball, the singular function $u(x)=|x|^{-\alpha}$ lies in $W^{1,p}$ when $\alpha<n/p-1$ and lies in $L^q$ when $\alpha<n/q$; choosing $\alpha$ between $n/q$ and $n/p-1$ is possible exactly when $q>p^*$. On unbounded domains even the subcritical embedding need not be compact, since translates of a fixed compactly supported bump escape to infinity without a strongly convergent subsequence.
 
 ## Counterexample
 

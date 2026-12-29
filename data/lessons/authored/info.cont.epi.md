@@ -28,7 +28,7 @@ with equality if and only if $X$ and $Y$ are Gaussian. Along the Gaussian flow $
 
 ## Worked example
 
-Let $X$ and $Y$ be independent Gaussian variables with variances $4$ and $9$. Their entropy powers are $N(X)=4$ and $N(Y)=9$. The sum $X+Y$ is Gaussian with variance $4+9=13$, so its entropy power is
+Let $X$ and $Y$ be independent Gaussian variables with variances 4 and 9. Their entropy powers are $N(X)=4$ and $N(Y)=9$. The sum $X+Y$ is Gaussian with variance $4+9=13$, so its entropy power is
 $$N(X+Y)=13=N(X)+N(Y),$$
 which is the equality case of the EPI. Its differential entropy is
 $$h(X+Y)=\tfrac12\log_2(2\pi e\cdot13)=3.897315\text{ bits}.$$

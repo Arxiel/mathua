@@ -31,7 +31,7 @@ Using iterated expectation, $\mathrm{E}[S]=\mathrm{E}[\mathrm{E}[S\mid N]]=\math
 
 ## Worked example
 
-Consider a collective risk model with frequency mean $m_N=5$, frequency variance $v_N=8$, severity mean $m_X=2{,}000$ and severity variance $v_X=500{,}000$. Expected aggregate loss is $5(2{,}000)=10{,}000$. Variance is $m_Nv_X+v_Nm_X^2=5(500{,}000)+8(4{,}000{,}000)=2{,}500{,}000+32{,}000{,}000=34{,}500{,}000$. For a compound Poisson model with $\lambda=3$, gamma severity shape $\alpha=2$ and scale $\theta=500$, the variance is $3(2)(3)(250{,}000)=4{,}500{,}000$. For $n=20$ independent Poisson units with $\lambda=0.02$ each, the total rate is $0.40$, so $\Pr(S=0)=e^{-0.40}=0.670320$.
+Consider a collective risk model with frequency mean $m_N=5$, frequency variance $v_N=8$, severity mean $m_X=2{,}000$ and severity variance $v_X=500{,}000$. Expected aggregate loss is $5(2{,}000)=10{,}000$. Variance is $m_Nv_X+v_Nm_X^2=5(500{,}000)+8(4{,}000{,}000)=2{,}500{,}000+32{,}000{,}000=34{,}500{,}000$. For a compound Poisson model with $\lambda=3$, gamma severity shape $\alpha=2$ and scale $\theta=500$, the variance is $3(2)(3)(250{,}000)=4{,}500{,}000$. For $n=20$ independent Poisson units with $\lambda=0.02$ each, the total rate is 0.40, so $\Pr(S=0)=e^{-0.40}=0.670320$.
 
 ## Counterexample
 

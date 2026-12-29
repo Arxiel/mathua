@@ -4,7 +4,7 @@ A correlated equilibrium allows a mediator to recommend actions according to a j
 
 ## Correlated distributions over outcomes
 
-A mediator chooses a probability distribution $p$ over strategy profiles with $p(s)\ge0$ and $\sum_s p(s)=1$. In a two-by-two game the four probabilities $p_{11},p_{12},p_{21},p_{22}$ sum to $100$ percent, so if three are known the fourth is $100-p_{11}-p_{12}-p_{21}$. For example probabilities $20$, $30$ and $15$ percent leave $35$ percent for the remaining outcome. The distribution can place positive probability on profiles that are not Nash equilibria.
+A mediator chooses a probability distribution $p$ over strategy profiles with $p(s)\ge0$ and $\sum_s p(s)=1$. In a two-by-two game the four probabilities $p_{11},p_{12},p_{21},p_{22}$ sum to 100 percent, so if three are known the fourth is $100-p_{11}-p_{12}-p_{21}$. For example probabilities 20, 30 and 15 percent leave 35 percent for the remaining outcome. The distribution can place positive probability on profiles that are not Nash equilibria.
 
 ## Obedience constraints
 
@@ -16,7 +16,7 @@ In an $n$-player game with $m$ actions per player there are $m$ recommendations 
 
 Once a correlated distribution is fixed, player $i$'s expected payoff is the probability-weighted average of payoffs over all profiles:
 $$E[u_i]=\sum_{(s_i,s_{-i})}p(s_i,s_{-i})u_i(s_i,s_{-i}).$$
-For example if a row player's four outcomes occur with probabilities $25,25,25,25$ percent and payoffs $100,200,300,400$, the expected payoff is $(2500+5000+7500+10000)/100=250$. Correlated equilibrium can improve every player's payoff over Nash equilibrium by coordinating recommendations.
+For example if a row player's four outcomes occur with probabilities 25,25,25,25 percent and payoffs 100,200,300,400, the expected payoff is $(2500+5000+7500+10000)/100=250$. Correlated equilibrium can improve every player's payoff over Nash equilibrium by coordinating recommendations.
 
 ## Definition
 
@@ -32,13 +32,13 @@ Condition on player $i$ receiving recommendation $s_i$. By Bayes' rule the condi
 
 In the chicken-type game
 $$\begin{pmatrix}(0,0)&(1,2)\\(2,1)&(0,0)\end{pmatrix}$$
-a mediator recommends the two asymmetric profiles $(R_1,C_2)$ and $(R_2,C_1)$ each with probability $50$ percent, and recommends $(R_1,C_1)$ and $(R_2,C_2)$ with probability zero. If player 1 is told $R_1$, player 2 must be playing $C_2$ with probability $1$, so obeying yields $1$ while deviating to $R_2$ yields $2$; this violates obedience, so this distribution is not a correlated equilibrium. Mixing in some probability on the symmetric profiles can restore obedience and raise both players' payoffs above the pure Nash outcome.
+a mediator recommends the two asymmetric profiles $(R_1,C_2)$ and $(R_2,C_1)$ each with probability 50 percent, and recommends $(R_1,C_1)$ and $(R_2,C_2)$ with probability zero. If player 1 is told $R_1$, player 2 must be playing $C_2$ with probability 1, so obeying yields 1 while deviating to $R_2$ yields 2; this violates obedience, so this distribution is not a correlated equilibrium. Mixing in some probability on the symmetric profiles can restore obedience and raise both players' payoffs above the pure Nash outcome.
 
 ## Counterexample
 
 A distribution that gives high expected payoffs need not satisfy obedience. In the coordination game
 $$\begin{pmatrix}(4,4)&(0,0)\\(0,0)&(1,1)\end{pmatrix}$$
-suppose the mediator recommends $(R_1,C_1)$ and $(R_2,C_2)$ with probabilities $0.1$ and $0.9$. If player 1 is told $R_1$, player 2 is certainly at $C_1$, so obeying gives $4$ and deviating gives $0$: obedience holds. If instead the mediator recommends $(R_1,C_2)$ and $(R_2,C_1)$ equally often, each player would infer the wrong action and deviate, so the distribution fails the obedience constraints even though it is a valid probability distribution.
+suppose the mediator recommends $(R_1,C_1)$ and $(R_2,C_2)$ with probabilities 0.1 and 0.9. If player 1 is told $R_1$, player 2 is certainly at $C_1$, so obeying gives 4 and deviating gives 0: obedience holds. If instead the mediator recommends $(R_1,C_2)$ and $(R_2,C_1)$ equally often, each player would infer the wrong action and deviate, so the distribution fails the obedience constraints even though it is a valid probability distribution.
 
 ### Common mistake
 

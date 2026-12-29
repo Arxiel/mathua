@@ -6,7 +6,7 @@ Signaling games explain how privately informed players communicate through costl
 
 Suppose the high type earns a wage premium $w$ from separating and the low type would need $e$ units of education at cost $c$ per unit to mimic. The low type's net gain from mimicking is
 $$w-ce.$$
-For example with a wage premium $50$, education $4$ units and low-type cost $12$ per unit, the gain is $50-12(4)=2>0$, so the low type would mimic and separation fails. Separation requires the gain to be nonpositive, that is $ce\ge w$. The single-crossing condition is that low types have higher marginal cost of education than high types.
+For example with a wage premium 50, education 4 units and low-type cost 12 per unit, the gain is $50-12(4)=2>0$, so the low type would mimic and separation fails. Separation requires the gain to be nonpositive, that is $ce\ge w$. The single-crossing condition is that low types have higher marginal cost of education than high types.
 
 ## Separating payoffs net of education cost
 
@@ -28,7 +28,7 @@ In a separating equilibrium with high type choosing $e_H$ and low type choosing 
 
 ## Worked example
 
-High and low types produce output $300$ and $120$ respectively. Low-type education costs $15$ per unit and high-type costs $6$ per unit. If the high type chooses $e=14$ units while the low type chooses $0$, the low type's mimicry cost is $15(14)=210$, which exceeds the wage premium $300-120=180$, so the low type does not mimic. The high type's separating payoff is $300-6(14)=216$, compared with pooling wage $120$ if pooling were believed to be low. Separation is therefore consistent with both incentives.
+High and low types produce output 300 and 120 respectively. Low-type education costs 15 per unit and high-type costs 6 per unit. If the high type chooses $e=14$ units while the low type chooses 0, the low type's mimicry cost is $15(14)=210$, which exceeds the wage premium $300-120=180$, so the low type does not mimic. The high type's separating payoff is $300-6(14)=216$, compared with pooling wage 120 if pooling were believed to be low. Separation is therefore consistent with both incentives.
 
 ## Counterexample
 

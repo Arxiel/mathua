@@ -34,7 +34,7 @@ $$\int_{M^3} \omega_{\mathrm{CS}}(A') - \int_{M^3} \omega_{\mathrm{CS}}(A) = -\f
 
 ## Proof
 
-For (1), differentiate $\omega_{\mathrm{CS}}(A) = \operatorname{Tr}(A \wedge dA + \frac{2}{3}A^3)$ using the graded Leibniz rule ($dA$ has degree $2$, $A$ has degree $1$):
+For (1), differentiate $\omega_{\mathrm{CS}}(A) = \operatorname{Tr}(A \wedge dA + \frac{2}{3}A^3)$ using the graded Leibniz rule ($dA$ has degree 2, $A$ has degree 1):
 $$d\omega_{\mathrm{CS}}(A) = \operatorname{Tr}\!\left(dA \wedge dA + \frac{2}{3}(dA \wedge A \wedge A - A \wedge dA \wedge A + A \wedge A \wedge dA)\right).$$
 By cyclicity of trace on matrix-valued forms ($\operatorname{Tr}(\alpha \wedge \beta) = (-1)^{pq}\operatorname{Tr}(\beta \wedge \alpha)$): moving the one-form $A$ past the three-form $dA \wedge A$ incurs $(-1)^{1\cdot 3} = -1$, so $-\operatorname{Tr}(A \wedge dA \wedge A) = +\operatorname{Tr}(dA \wedge A \wedge A)$; similarly $\operatorname{Tr}(A \wedge A \wedge dA) = \operatorname{Tr}(dA \wedge A \wedge A)$! Hence the three cubic terms add up to $\frac{2}{3}\cdot 3 = 2\operatorname{Tr}(dA \wedge A^2)$. Meanwhile $\operatorname{Tr}(A^4) = 0$ because moving one $A$ cyclically past $A^3$ gives $\operatorname{Tr}(A \wedge A^3) = -\operatorname{Tr}(A^3 \wedge A) = -\operatorname{Tr}(A^4)$! Therefore
 $$d\omega_{\mathrm{CS}}(A) = \operatorname{Tr}(dA \wedge dA + 2\,dA \wedge A^2 + A^4) = \operatorname{Tr}\bigl((dA + A^2)\wedge(dA + A^2)\bigr) = \operatorname{Tr}(F \wedge F).$$
@@ -57,7 +57,7 @@ $$M_{\mathrm{BPS}} = \frac{4\pi v |m|}{g} = \frac{4\pi (10)(3)}{2} = 60\pi \appr
 
 ## Counterexample
 
-For an **abelian** $\mathrm{U}(1)$ Chern-Simons theory on $S^3$, because $\pi_3(\mathrm{U}(1)) = 0$ has NO large gauge transformations of nonzero degree, the level $k$ is NOT quantized on $S^3$ alone (it becomes quantized only on manifolds with nontrivial $H^1$ or $H^2$, such as $T^3$ or via fractional quantum Hall braiding!). Conversely, in a non-abelian $\mathrm{SU}(2)$ theory with **non-integer** level $k = 1/2$, a degree-$1$ large gauge transformation flips the path integral weight by $e^{2\pi i (1/2)} = -1$, making the quantum partition function **inconsistent** (a global gauge anomaly)! Similarly, breaking $\mathrm{SU}(2)$ completely down to $H = \{e\}$ gives $\pi_2(\mathrm{SU}(2)) = 0$, so **no smooth topological monopoles exist** without an unbroken $\mathrm{U}(1)$ subgroup!
+For an **abelian** $\mathrm{U}(1)$ Chern-Simons theory on $S^3$, because $\pi_3(\mathrm{U}(1)) = 0$ has NO large gauge transformations of nonzero degree, the level $k$ is NOT quantized on $S^3$ alone (it becomes quantized only on manifolds with nontrivial $H^1$ or $H^2$, such as $T^3$ or via fractional quantum Hall braiding!). Conversely, in a non-abelian $\mathrm{SU}(2)$ theory with **non-integer** level $k = 1/2$, a degree-1 large gauge transformation flips the path integral weight by $e^{2\pi i (1/2)} = -1$, making the quantum partition function **inconsistent** (a global gauge anomaly)! Similarly, breaking $\mathrm{SU}(2)$ completely down to $H = \{e\}$ gives $\pi_2(\mathrm{SU}(2)) = 0$, so **no smooth topological monopoles exist** without an unbroken $\mathrm{U}(1)$ subgroup!
 
 ### Common mistake
 

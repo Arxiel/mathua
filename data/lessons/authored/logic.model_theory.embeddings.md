@@ -35,7 +35,7 @@ Consider $(\mathbb{Q}, <) \subseteq (\mathbb{R}, <)$. Because DLO has quantifier
 
 ## Counterexample
 
-A substructure $\mathcal{A} \subseteq \mathcal{M}$ can satisfy $\mathcal{A} \cong \mathcal{M}$ (and thus $\mathcal{A} \equiv \mathcal{M}$) yet fail to be an *elementary* substructure. Let $\mathcal{M} = (\mathbb{N}, <)$ and let $\mathcal{A} = (\mathbb{N} \setminus \{0\}, <)$. The shift $n \mapsto n + 1$ is an isomorphism $\mathcal{M} \cong \mathcal{A}$, so $\mathcal{A} \equiv \mathcal{M}$. However, the formula $\varphi(x) \equiv \exists y\,(y < x)$ with parameter $a = 1 \in A$ holds in $\mathcal{M}$ (witnessed by $0 < 1$) while failing in $\mathcal{A}$ (where $1$ is the minimum element). Hence $\mathcal{A} \not\preceq \mathcal{M}$.
+A substructure $\mathcal{A} \subseteq \mathcal{M}$ can satisfy $\mathcal{A} \cong \mathcal{M}$ (and thus $\mathcal{A} \equiv \mathcal{M}$) yet fail to be an *elementary* substructure. Let $\mathcal{M} = (\mathbb{N}, <)$ and let $\mathcal{A} = (\mathbb{N} \setminus \{0\}, <)$. The shift $n \mapsto n + 1$ is an isomorphism $\mathcal{M} \cong \mathcal{A}$, so $\mathcal{A} \equiv \mathcal{M}$. However, the formula $\varphi(x) \equiv \exists y\,(y < x)$ with parameter $a = 1 \in A$ holds in $\mathcal{M}$ (witnessed by $0 < 1$) while failing in $\mathcal{A}$ (where 1 is the minimum element). Hence $\mathcal{A} \not\preceq \mathcal{M}$.
 
 ### Common mistake
 

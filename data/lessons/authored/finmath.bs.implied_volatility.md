@@ -18,9 +18,9 @@ First show monotonicity. Differentiating the call price with respect to $\sigma$
 
 ## Implied volatility and the volatility smile: worked example and boundary cases
 
-Suppose a European option has an initial Black-Scholes volatility of $30$ percent, the market price exceeds the model price by $0.70$ dollars and vega at the current volatility is $35$ dollars per unit volatility. One Newton step gives
+Suppose a European option has an initial Black-Scholes volatility of 30 percent, the market price exceeds the model price by 0.70 dollars and vega at the current volatility is 35 dollars per unit volatility. One Newton step gives
 $$\sigma_1=30-100\times\frac{0.70}{35}=30-2=28.00\text{ percent},$$
-because the decimal update $-0.70/35=-0.02$ corresponds to $-2$ percentage points. For a volatility smile with a 25-delta put implied volatility of $25$ percent, an at-the-money implied volatility of $20$ percent and a 25-delta call implied volatility of $18$ percent, the skew is
+because the decimal update $-0.70/35=-0.02$ corresponds to $-2$ percentage points. For a volatility smile with a 25-delta put implied volatility of 25 percent, an at-the-money implied volatility of 20 percent and a 25-delta call implied volatility of 18 percent, the skew is
 $$25-18=7.00\text{ percentage points},$$
 and the butterfly is
 $$\frac{25+18}{2}-20=1.50\text{ percentage points}.$$
@@ -28,7 +28,7 @@ At the boundary where the market price equals the lower bound $\max(S-Ke^{-rT},0
 
 ## Counterexample and common pitfalls
 
-The claim that every observed European option price has a finite implied volatility is false. Take $S=100$, $K=100$, $r=5$ percent and $T=1$, so the no-arbitrage lower bound is $100-100e^{-0.05}\approx 4.76$ dollars. Suppose a call trades at $2$ dollars, below that lower bound. Even as $\sigma\to0$ the Black-Scholes call price approaches $4.76$ dollars and it increases with $\sigma$, so it can never equal $2$ dollars; the market price itself violates no-arbitrage parity and no finite implied volatility exists. The example satisfies positive $S,K,T$ and a valid rate, and it isolates a market price below the lower bound rather than an insufficiency of Newton's method.
+The claim that every observed European option price has a finite implied volatility is false. Take $S=100$, $K=100$, $r=5$ percent and $T=1$, so the no-arbitrage lower bound is $100-100e^{-0.05}\approx 4.76$ dollars. Suppose a call trades at 2 dollars, below that lower bound. Even as $\sigma\to0$ the Black-Scholes call price approaches 4.76 dollars and it increases with $\sigma$, so it can never equal 2 dollars; the market price itself violates no-arbitrage parity and no finite implied volatility exists. The example satisfies positive $S,K,T$ and a valid rate, and it isolates a market price below the lower bound rather than an insufficiency of Newton's method.
 
 ### Common mistake
 

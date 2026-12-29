@@ -26,7 +26,7 @@ By the free-forgetful adjunction between $\mathcal{C}^T$ and $\mathcal{C}$, alge
 
 ## Worked example
 
-For the powerset monad on an $n=4$ element set, the free algebra has $2^4=16$ elements. For the reader monad with $|A|=2$ and an $n=3$ element set, the free algebra has $3^2=9$ elements. Between free algebras on a $2$-element set and a $3$-element set for the powerset monad there are $2^{2\cdot3}=2^6=64$ algebra homomorphisms.
+For the powerset monad on an $n=4$ element set, the free algebra has $2^4=16$ elements. For the reader monad with $|A|=2$ and an $n=3$ element set, the free algebra has $3^2=9$ elements. Between free algebras on a 2-element set and a 3-element set for the powerset monad there are $2^{2\cdot3}=2^6=64$ algebra homomorphisms.
 
 ## Counterexample and common mistake
 

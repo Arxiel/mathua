@@ -4,19 +4,19 @@ Gibbard-Satterthwaite is the incentive-compatibility counterpart of Arrow's theo
 
 ## Strategy-proofness and dictatorial rules
 
-A social choice function is strategy-proof if no voter can obtain a more preferred outcome by misreporting preferences, regardless of others' reports. Gibbard-Satterthwaite says an onto strategy-proof rule with at least three outcomes must be dictatorial. With $n$ voters, choosing one voter whose top choice is always selected yields $n$ dictatorial social choice functions. For example with $n=12$ voters there are $12$ dictatorial rules, one for each possible dictator. The result relies on unrestricted domain and at least three alternatives.
+A social choice function is strategy-proof if no voter can obtain a more preferred outcome by misreporting preferences, regardless of others' reports. Gibbard-Satterthwaite says an onto strategy-proof rule with at least three outcomes must be dictatorial. With $n$ voters, choosing one voter whose top choice is always selected yields $n$ dictatorial social choice functions. For example with $n=12$ voters there are 12 dictatorial rules, one for each possible dictator. The result relies on unrestricted domain and at least three alternatives.
 
 ## Manipulating coalitions and reports
 
 When a rule is not strategy-proof, one or more voters may profit by misreporting. A coalition of size $k$ among $n$ voters can be chosen in
 $$\binom{n}{k}$$
-ways. For example with $n=20$ voters and a manipulating coalition of size $3$, there are $\binom{20}{3}=1140$ possible coordinating groups. Coalitions matter because manipulation may require several voters to coordinate a joint misreport in order to change the outcome. The revelation principle and mechanism-design literature studies when such manipulation can be eliminated by restricting preferences or outcomes.
+ways. For example with $n=20$ voters and a manipulating coalition of size 3, there are $\binom{20}{3}=1140$ possible coordinating groups. Coalitions matter because manipulation may require several voters to coordinate a joint misreport in order to change the outcome. The revelation principle and mechanism-design literature studies when such manipulation can be eliminated by restricting preferences or outcomes.
 
 ## Manipulation gains and incentive measures
 
 If a voter's truthful report yields outcome utility $u$ and a manipulative report yields utility $v$, the utility gain from manipulation is
 $$v-u.$$
-For example with truthful payoff $14$ and manipulated payoff $25$, the gain is $11$, so the voter has a strict incentive to misreport. A rule is strategy-proof exactly when this gain is nonpositive for every voter, every profile and every available misreport. A voter changes a report only when the induced outcome improves, which keeps the manipulation check local to a single voter's deviation.
+For example with truthful payoff 14 and manipulated payoff 25, the gain is 11, so the voter has a strict incentive to misreport. A rule is strategy-proof exactly when this gain is nonpositive for every voter, every profile and every available misreport. A voter changes a report only when the induced outcome improves, which keeps the manipulation check local to a single voter's deviation.
 
 ## Definition
 
@@ -28,7 +28,7 @@ For a dictatorial rule with dictator $d$, voter $d$ always gets its top outcome 
 
 ## Worked example
 
-An election with $n=12$ voters and at least three outcomes must use a dictatorial rule if it is onto, strategy-proof and defined on all strict preferences. There are $12$ possible choices of dictator, hence $12$ such rules. A coalition of $k=3$ voters can be formed in $\binom{12}{3}=220$ ways. If a voter's truthful report gives utility $14$ and a manipulated report gives utility $25$, the gain is $11>0$, violating strategy-proofness for that rule.
+An election with $n=12$ voters and at least three outcomes must use a dictatorial rule if it is onto, strategy-proof and defined on all strict preferences. There are 12 possible choices of dictator, hence 12 such rules. A coalition of $k=3$ voters can be formed in $\binom{12}{3}=220$ ways. If a voter's truthful report gives utility 14 and a manipulated report gives utility 25, the gain is $11>0$, violating strategy-proofness for that rule.
 
 ## Counterexample
 

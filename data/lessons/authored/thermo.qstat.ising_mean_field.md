@@ -12,7 +12,7 @@ In the ferromagnetic ground state ($J > 0$, all $s_i = +1$), the total energy is
 
 Replacing the neighboring spin sum $\sum_{j \in \text{nn}(i)} s_j$ by $z m$ creates an effective field $h_{\text{eff}} = z J m + h$, yielding the **mean-field self-consistency equation**:
 $$m = \tanh\!\left[\beta(z J m + h)\right].$$
-At $h = 0$, a nonzero spontaneous magnetization $m \neq 0$ appears precisely when the slope at the origin exceeds $1$: $\beta z J > 1$, fixing the **mean-field critical temperature**
+At $h = 0$, a nonzero spontaneous magnetization $m \neq 0$ appears precisely when the slope at the origin exceeds 1: $\beta z J > 1$, fixing the **mean-field critical temperature**
 $$T_c = \frac{z J}{k_B}.$$
 
 ## Curie-Weiss paramagnetic susceptibility and order parameter
@@ -50,7 +50,7 @@ As $T \to 0$, $\tanh(\beta z J m) \to \pm 1$, saturating to complete alignment $
 
 ### Common mistake
 
-Double-counting nearest-neighbor bonds in the ground-state energy (writing $E_0 = -z N J$ instead of $-\frac{1}{2}z N J$) overestimates the binding energy by a factor of $2$, because each bond connects two sites.
+Double-counting nearest-neighbor bonds in the ground-state energy (writing $E_0 = -z N J$ instead of $-\frac{1}{2}z N J$) overestimates the binding energy by a factor of 2, because each bond connects two sites.
 
 ## Related concepts
 

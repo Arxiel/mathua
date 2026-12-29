@@ -24,13 +24,13 @@ A prefix code over a $D$-ary alphabet with codeword lengths $l_1,\dots,l_M$ exis
 
 ## Worked example
 
-Consider a ternary code with codeword lengths $1,2,2$. The Kraft sum is
+Consider a ternary code with codeword lengths 1,2,2. The Kraft sum is
 $$3^{-1}+3^{-2}+3^{-2}=\tfrac13+\tfrac19+\tfrac19=\tfrac59\le 1.$$
 Multiplying by $3^2=9$ gives the scaled integer sum $3+1+1=5\le 9$, so such a prefix code exists; one example is $\{0,10,11\}$. For the binary source with probabilities $(1/2,1/4,1/4)$ and Huffman lengths $(1,2,2)$ the Kraft sum is $1/2+1/4+1/4=1$ and the expected length is $L=1\cdot 1/2+2\cdot 1/4+2\cdot 1/4=1.5$ bits. The entropy is $H=1.5$ bits, so the lower bound is attained with equality because every probability is a power of $1/2$.
 
 ## Counterexample
 
-The binary lengths $(1,1,3)$ give Kraft sum $1/2+1/2+1/8=9/8>1$, so no prefix code with those lengths exists. Attempting to place two length-one codewords already uses both $0$ and $1$, leaving no string of any positive length free for the third codeword. This refutes the idea that adding enough longer codewords can compensate for too many short ones.
+The binary lengths $(1,1,3)$ give Kraft sum $1/2+1/2+1/8=9/8>1$, so no prefix code with those lengths exists. Attempting to place two length-one codewords already uses both 0 and 1, leaving no string of any positive length free for the third codeword. This refutes the idea that adding enough longer codewords can compensate for too many short ones.
 
 ### Common mistake
 

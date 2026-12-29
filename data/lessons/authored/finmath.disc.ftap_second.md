@@ -12,11 +12,11 @@ A market with $n$ assets and $m$ states can replicate a claim if $y$ lies in the
 
 ## Market completeness and the second fundamental theorem: worked example and boundary cases
 
-Take a two-state market with a stock trading at $100.00$ dollars that pays $120.00$ dollars in the up state and $90.00$ dollars in the down state, together with a risk-free bond yielding $5$ percent. The two assets have linearly independent payoffs, so the market is complete and the risk-neutral probability is unique. Solving $q(120)+(1-q)(90)=100(1.05)$ gives
+Take a two-state market with a stock trading at 100.00 dollars that pays 120.00 dollars in the up state and 90.00 dollars in the down state, together with a risk-free bond yielding 5 percent. The two assets have linearly independent payoffs, so the market is complete and the risk-neutral probability is unique. Solving $q(120)+(1-q)(90)=100(1.05)$ gives
 $$q=\frac{105-90}{120-90}=50.00\text{ percent}.$$
-Consider a claim paying $20$ dollars in the up state and zero in the down state. Its replicating portfolio has delta
+Consider a claim paying 20 dollars in the up state and zero in the down state. Its replicating portfolio has delta
 $$\Delta=\frac{20-0}{120-90}=0.6667$$
-shares and bond position $B=(20-0.6667\times 120)/1.05=-57.1429$ dollars; the portfolio cost is $0.6667\times 100-57.1429=9.52$ dollars, which equals the discounted risk-neutral expectation $0.5(20)/1.05=9.52$. With one asset only, for example a bond paying $100$ in both states, the payoff matrix has rank one in a two-state world, so a claim paying $100$ in the up state and zero in the down state cannot be replicated; adding a redundant second bond with proportional payoffs still leaves rank one, so completeness requires linear independence rather than merely counting assets.
+shares and bond position $B=(20-0.6667\times 120)/1.05=-57.1429$ dollars; the portfolio cost is $0.6667\times 100-57.1429=9.52$ dollars, which equals the discounted risk-neutral expectation $0.5(20)/1.05=9.52$. With one asset only, for example a bond paying 100 in both states, the payoff matrix has rank one in a two-state world, so a claim paying 100 in the up state and zero in the down state cannot be replicated; adding a redundant second bond with proportional payoffs still leaves rank one, so completeness requires linear independence rather than merely counting assets.
 
 ## Counterexample and common pitfalls
 

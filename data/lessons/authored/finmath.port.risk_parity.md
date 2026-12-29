@@ -18,15 +18,15 @@ Portfolio volatility $\sigma_p(w)=\sqrt{w^\top\Sigma w}$ is homogeneous of degre
 
 ## Risk parity and risk contributions: worked example and boundary cases
 
-Take two uncorrelated assets with volatilities $20$ percent and $10$ percent. Equal risk contributions require
+Take two uncorrelated assets with volatilities 20 percent and 10 percent. Equal risk contributions require
 $$w_1=\frac{\sigma_2}{\sigma_1+\sigma_2}=\frac{10}{20+10}=0.3333,$$
-so the weights are $33.33$ percent and $66.67$ percent. Portfolio volatility is
+so the weights are 33.33 percent and 66.67 percent. Portfolio volatility is
 $$\sigma_p=\sqrt{(0.3333\times 20)^2+(0.6667\times 10)^2}=9.43\text{ percent},$$
-and each asset contributes exactly $50$ percent of variance. The weighted average volatility is $0.3333(20)+0.6667(10)=13.33$ percent, so the diversification ratio is $13.33/9.43=1.41$, which exceeds one because correlation is below one. At the boundary where both volatilities are equal and correlation is zero, risk parity reduces to equal weights of $50$ percent; with a single asset the diversification ratio is exactly one.
+and each asset contributes exactly 50 percent of variance. The weighted average volatility is $0.3333(20)+0.6667(10)=13.33$ percent, so the diversification ratio is $13.33/9.43=1.41$, which exceeds one because correlation is below one. At the boundary where both volatilities are equal and correlation is zero, risk parity reduces to equal weights of 50 percent; with a single asset the diversification ratio is exactly one.
 
 ## Counterexample and common pitfalls
 
-The claim that risk parity always maximizes the Sharpe ratio is false. Consider two uncorrelated assets with equal volatility $20$ percent, expected returns $12$ percent and $4$ percent, and risk-free rate $2$ percent. Risk parity assigns $50$ percent to each, giving expected return $8$ percent, volatility $\sqrt{0.5^2 20^2+0.5^2 20^2}\approx 14.14$ percent and Sharpe ratio $(8-2)/14.14\approx 0.42$. The tangency portfolio puts roughly $83.3$ percent in the higher-return asset and $16.7$ percent in the lower-return asset, giving expected return about $10.67$ percent, volatility about $16.97$ percent and Sharpe ratio about $0.51$. Both portfolios are long-only and use the same covariance matrix, so equal risk does not imply maximum reward per unit of total risk.
+The claim that risk parity always maximizes the Sharpe ratio is false. Consider two uncorrelated assets with equal volatility 20 percent, expected returns 12 percent and 4 percent, and risk-free rate 2 percent. Risk parity assigns 50 percent to each, giving expected return 8 percent, volatility $\sqrt{0.5^2 20^2+0.5^2 20^2}\approx 14.14$ percent and Sharpe ratio $(8-2)/14.14\approx 0.42$. The tangency portfolio puts roughly 83.3 percent in the higher-return asset and 16.7 percent in the lower-return asset, giving expected return about 10.67 percent, volatility about 16.97 percent and Sharpe ratio about 0.51. Both portfolios are long-only and use the same covariance matrix, so equal risk does not imply maximum reward per unit of total risk.
 
 ### Common mistake
 

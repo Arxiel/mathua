@@ -20,7 +20,7 @@ while for $\mathfrak{su}(n)$ the fundamental trace relation is $B(X,Y)=2n\operat
 
 In $\mathfrak{sl}(2,\mathbb R)$ let $H_a=\operatorname{diag}(a,-a)$. Then $H_a^2=\operatorname{diag}(a^2,a^2)$ has trace $2a^2$, so
 $$B(H_a,H_a)=4\operatorname{tr}(H_a^2)=4\cdot2a^2=8a^2.$$
-For $a=3$ this is $8\cdot9=72$. For $\mathfrak{su}(3)$ the coefficient $2n$ gives $2\cdot3=6$ in $B(X,Y)=6\operatorname{tr}(XY)$. If a $5$-dimensional Lie algebra has Killing radical of dimension $2$, the rank of its Killing form is $5-2=3$.
+For $a=3$ this is $8\cdot9=72$. For $\mathfrak{su}(3)$ the coefficient $2n$ gives $2\cdot3=6$ in $B(X,Y)=6\operatorname{tr}(XY)$. If a 5-dimensional Lie algebra has Killing radical of dimension 2, the rank of its Killing form is $5-2=3$.
 
 ## Counterexample
 

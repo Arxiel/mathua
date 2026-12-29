@@ -24,11 +24,11 @@ Apply the final value theorem to $E(s)=R(s)/(1+G(s))$. For a unit step $R(s)=1/s
 
 ## Worked example
 
-A type-0 plant $G(s)=9/(s+1)$ driven by a step of height $5$ has $K_p=9$ and error $5/(1+9)=0.50$. A type-1 plant $G(s)=25/[s(s+1)]$ driven by a ramp $r(t)=5t$ has $K_v=25$ and error $5/25=0.20$. A type-2 plant $G(s)=50/[s^2(s+1)]$ driven by $r(t)=10t^2/2$ has $K_a=50$ and error $10/50=0.20$.
+A type-0 plant $G(s)=9/(s+1)$ driven by a step of height 5 has $K_p=9$ and error $5/(1+9)=0.50$. A type-1 plant $G(s)=25/[s(s+1)]$ driven by a ramp $r(t)=5t$ has $K_v=25$ and error $5/25=0.20$. A type-2 plant $G(s)=50/[s^2(s+1)]$ driven by $r(t)=10t^2/2$ has $K_a=50$ and error $10/50=0.20$.
 
 ## Counterexample
 
-The final value theorem cannot be applied blindly to an unstable closed loop. Take a plant $G(s)=K/(s-1)$ with unity negative feedback and $K=0.5$. The characteristic polynomial is $s-1+0.5=s-0.5$ with a right-half-plane pole at $0.5$, so the step response diverges. The algebraic expression $K_p=-0.5$ would suggest a finite error $1/(1-0.5)=2$, but the true error is unbounded because the limit $e(\infty)$ does not exist.
+The final value theorem cannot be applied blindly to an unstable closed loop. Take a plant $G(s)=K/(s-1)$ with unity negative feedback and $K=0.5$. The characteristic polynomial is $s-1+0.5=s-0.5$ with a right-half-plane pole at 0.5, so the step response diverges. The algebraic expression $K_p=-0.5$ would suggest a finite error $1/(1-0.5)=2$, but the true error is unbounded because the limit $e(\infty)$ does not exist.
 
 ### Common mistake
 

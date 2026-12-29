@@ -16,15 +16,15 @@ A par floating-rate note pays the market reference rate and is worth its notiona
 
 ## Interest rate swaps and par swap rates: worked example and boundary cases
 
-Suppose the one-year spot rate is $4$ percent and the two-year spot rate is $5$ percent, both annual. The discount factors are
+Suppose the one-year spot rate is 4 percent and the two-year spot rate is 5 percent, both annual. The discount factors are
 $$d_1=\frac{1}{1.04}=0.96,\qquad d_2=\frac{1}{1.05^2}=0.91.$$
 The two-year par swap rate is
 $$c=\frac{1-d_2}{d_1+d_2}=4.98\text{ percent}.$$
-If the fixed rate were set at $6$ percent, the fixed-rate payer would have a negative value at inception because the fixed payments exceed the par rate. At the boundary where both spot rates are equal to $5$ percent, the discount factors satisfy $1-d_2=0.05(d_1+d_2)$ for a flat curve and the par swap rate equals $5$ percent; for $n=1$ the formula returns the one-year spot rate.
+If the fixed rate were set at 6 percent, the fixed-rate payer would have a negative value at inception because the fixed payments exceed the par rate. At the boundary where both spot rates are equal to 5 percent, the discount factors satisfy $1-d_2=0.05(d_1+d_2)$ for a flat curve and the par swap rate equals 5 percent; for $n=1$ the formula returns the one-year spot rate.
 
 ## Counterexample and common pitfalls
 
-The assertion that the par swap rate equals the average of the spot rates is false. For $s_1=4$ percent and $s_2=5$ percent the average is $4.5$ percent, but the par swap rate is approximately $4.98$ percent. Entering a swap at $4.5$ percent when the par rate is $4.98$ percent gives the fixed-rate payer a positive initial value at the expense of the fixed-rate receiver, which is not an arbitrage because the receiver would reject the off-market trade. The example satisfies the single-curve hypotheses and shows why discount factors, not simple averages, determine the par rate.
+The assertion that the par swap rate equals the average of the spot rates is false. For $s_1=4$ percent and $s_2=5$ percent the average is 4.5 percent, but the par swap rate is approximately 4.98 percent. Entering a swap at 4.5 percent when the par rate is 4.98 percent gives the fixed-rate payer a positive initial value at the expense of the fixed-rate receiver, which is not an arbitrage because the receiver would reject the off-market trade. The example satisfies the single-curve hypotheses and shows why discount factors, not simple averages, determine the par rate.
 
 ### Common mistake
 

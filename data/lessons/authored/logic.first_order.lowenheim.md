@@ -32,7 +32,7 @@ For (1), enlarge $X$ inside $M$ to a subset $A_0$ of cardinality $\kappa$ (possi
 
 ## Worked example
 
-Model a finite Skolem-closure stage to see how witness closure grows before stabilizing. Suppose a finite seed set has $|X_0| = 3$ elements and we apply $r = 2$ unary Skolem functions $h_1, h_2$ with disjoint new outputs at each step for $k = 3$ stages. At stage $0$ there are 3 elements; stage 1 adds at most $2 \cdot 3 = 6$ (total $3 \cdot 3 = 9$); stage 2 multiplies by $(1 + r) = 3$ to 27; stage 3 reaches $3 \cdot (1 + 2)^3 = 81$ elements. In the algebraic closure of $\mathbb{Q}$ inside $\mathbb{R}$, starting from $X = \emptyset$ in the countable signature $\{0, 1, +, \cdot, <\}$ produces the countable real algebraic field $\mathbb{R}_{\mathrm{alg}} \preceq (\mathbb{R}, +, \cdot, <)$, which is countable yet satisfies every first-order sentence true of $\mathbb{R}$.
+Model a finite Skolem-closure stage to see how witness closure grows before stabilizing. Suppose a finite seed set has $|X_0| = 3$ elements and we apply $r = 2$ unary Skolem functions $h_1, h_2$ with disjoint new outputs at each step for $k = 3$ stages. At stage 0 there are 3 elements; stage 1 adds at most $2 \cdot 3 = 6$ (total $3 \cdot 3 = 9$); stage 2 multiplies by $(1 + r) = 3$ to 27; stage 3 reaches $3 \cdot (1 + 2)^3 = 81$ elements. In the algebraic closure of $\mathbb{Q}$ inside $\mathbb{R}$, starting from $X = \emptyset$ in the countable signature $\{0, 1, +, \cdot, <\}$ produces the countable real algebraic field $\mathbb{R}_{\mathrm{alg}} \preceq (\mathbb{R}, +, \cdot, <)$, which is countable yet satisfies every first-order sentence true of $\mathbb{R}$.
 
 ## Counterexample
 

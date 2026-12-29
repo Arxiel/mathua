@@ -26,7 +26,7 @@ In a connected groupoid, for any objects $x$ and $y$ the set of isomorphisms $x\
 
 ## Worked example
 
-Take a connected groupoid with $4$ objects and $3$ automorphisms at each object. Each of the $16$ ordered pairs of objects has $3$ morphisms, so there are $16\cdot3=48$ morphisms. A disjoint union of $5$ copies of a cyclic group of order $7$ has $5\cdot7=35$ morphisms and $5\cdot4=20$ unordered inverse pairs, because $7$ is odd and each copy has $(7+1)/2=4$ pairs.
+Take a connected groupoid with 4 objects and 3 automorphisms at each object. Each of the 16 ordered pairs of objects has 3 morphisms, so there are $16\cdot3=48$ morphisms. A disjoint union of 5 copies of a cyclic group of order 7 has $5\cdot7=35$ morphisms and $5\cdot4=20$ unordered inverse pairs, because 7 is odd and each copy has $(7+1)/2=4$ pairs.
 
 ## Counterexample and common mistake
 
@@ -34,7 +34,7 @@ A category in which some morphism fails to be invertible is not a groupoid. The 
 
 ### Common mistake
 
-A common error is to assume that every object of a groupoid must have the same number of automorphisms. In a disconnected groupoid, one component can be a trivial group of order $1$ and another a cyclic group of order $5$. Only inside a single connected component are all automorphism groups isomorphic via conjugation along connecting isomorphisms.
+A common error is to assume that every object of a groupoid must have the same number of automorphisms. In a disconnected groupoid, one component can be a trivial group of order 1 and another a cyclic group of order 5. Only inside a single connected component are all automorphism groups isomorphic via conjugation along connecting isomorphisms.
 
 ## Related concepts
 

@@ -26,11 +26,11 @@ Isomorphisms in $[D,C]$ are natural isomorphisms. Since $C$ is a thin category, 
 
 ## Worked example
 
-For discrete $D$ on $3$ objects and discrete $E$ on $4$ objects, the functor category $[D,E]$ has $4^3=64$ objects and only identity morphisms. For $D$ discrete on $2$ objects and $C$ a chain of $3$ elements, $[D,C]$ has $3^2=9$ objects and $(3\cdot4/2)^2=6^2=36$ morphisms in total, of which $9$ are identities and $9$ are isomorphisms.
+For discrete $D$ on 3 objects and discrete $E$ on 4 objects, the functor category $[D,E]$ has $4^3=64$ objects and only identity morphisms. For $D$ discrete on 2 objects and $C$ a chain of 3 elements, $[D,C]$ has $3^2=9$ objects and $(3\cdot4/2)^2=6^2=36$ morphisms in total, of which 9 are identities and 9 are isomorphisms.
 
 ## Counterexample and common mistake
 
-The functor category $[\mathbf{Set},\mathbf{Set}]$ is not thin and morphisms in a functor category are not arbitrary families. Let $F=G$ be the identity functor on $\mathbf{Set}$ and define $\alpha_X:X\to X$ to be the identity for every set $X$ except $X=\{0,1\}$, where $\alpha_X$ swaps $0$ and $1$. Take the function $f:\{*\}\to\{0,1\}$ with $f(*)=0$. Naturality would require $\alpha_{\{0,1\}}(f(*))=f(\alpha_{\{*\}}(*))$, which says $1=0$, a contradiction. Hence this family of components is not a natural transformation.
+The functor category $[\mathbf{Set},\mathbf{Set}]$ is not thin and morphisms in a functor category are not arbitrary families. Let $F=G$ be the identity functor on $\mathbf{Set}$ and define $\alpha_X:X\to X$ to be the identity for every set $X$ except $X=\{0,1\}$, where $\alpha_X$ swaps 0 and 1. Take the function $f:\{*\}\to\{0,1\}$ with $f(*)=0$. Naturality would require $\alpha_{\{0,1\}}(f(*))=f(\alpha_{\{*\}}(*))$, which says $1=0$, a contradiction. Hence this family of components is not a natural transformation.
 
 ### Common mistake
 

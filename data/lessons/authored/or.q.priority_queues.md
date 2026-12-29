@@ -8,7 +8,7 @@ Let classes $k = 1, \dots, m$ have Poisson arrival rate $\lambda_k$, independent
 $$W_0 = \sum_{j=1}^{m} \frac{\lambda_j}{\mu_j^2}.$$
 This equals $\frac{1}{2}\sum_j \lambda_j \mathbb{E}[S_j^2]$ because $\mathbb{E}[S_j^2] = 2/\mu_j^2$ for exponential service.
 
-For the highest-priority class $1$, mean waiting time before service is
+For the highest-priority class 1, mean waiting time before service is
 $$W_1 = \frac{W_0}{1 - \rho_1}.$$
 More generally for nonpreemptive strict priority,
 $$W_k = \frac{W_0}{(1 - \sum_{j=1}^{k-1}\rho_j)(1 - \sum_{j=1}^{k}\rho_j)}.$$
@@ -26,7 +26,7 @@ The waiting-time derivation uses work conservation. Any arrival sees a residual 
 
 Compute each class's index $c_k\mu_k$ and sort classes descending to apply the $c\mu$ rule. For waiting times, compute $W_0 = \sum_k \lambda_k/\mu_k^2$ in the time unit of the rates, then apply $W_k = W_0/[(1-\sum_{j<k}\rho_j)(1-\sum_{j\le k}\rho_j)]$ and convert to the desired time unit if needed.
 
-Worked example. Class 1 has waiting cost $c_1 = 10$ and service rate $\mu_1 = 12$ jobs per hour, so its index is $c_1\mu_1 = 120$. Class 2 has $c_2 = 6$ and $\mu_2 = 15$, so its index is $90$. The index difference is $120 - 90 = 30$, favoring class 1 as higher priority.
+Worked example. Class 1 has waiting cost $c_1 = 10$ and service rate $\mu_1 = 12$ jobs per hour, so its index is $c_1\mu_1 = 120$. Class 2 has $c_2 = 6$ and $\mu_2 = 15$, so its index is 90. The index difference is $120 - 90 = 30$, favoring class 1 as higher priority.
 
 For waiting times, suppose class 1 has $\lambda_1 = 5$ and $\mu_1 = 20$ per hour, while class 2 has $\lambda_2 = 3$ and $\mu_2 = 10$ per hour. Then
 $$W_0 = \frac{5}{20^2} + \frac{3}{10^2} = \frac{5}{400} + \frac{3}{100} = 0.0125 + 0.0300 = 0.0425 \text{ hours}.$$

@@ -34,11 +34,11 @@ Now add conditioning. Suppose $H(X\mid Z)=2$ bits and $H(X,Y\mid Z)=5$ bits. The
 
 ## Counterexample
 
-The additive formula $H(X,Y)=H(X)+H(Y)$ fails without independence. Let $X$ be a fair bit and set $Y=X$. Then $H(X)=H(Y)=1$ bit but $H(X,Y)=H(X)=1$ bit, not $2$ bits. A dependency-aware version of the expansion must include the conditional term $H(Y\mid X)=0$.
+The additive formula $H(X,Y)=H(X)+H(Y)$ fails without independence. Let $X$ be a fair bit and set $Y=X$. Then $H(X)=H(Y)=1$ bit but $H(X,Y)=H(X)=1$ bit, not 2 bits. A dependency-aware version of the expansion must include the conditional term $H(Y\mid X)=0$.
 
 ### Common mistake
 
-A frequent error is to drop conditioning in the mutual-information chain rule and claim $I(X_1,X_2;Y)=I(X_1;Y)+I(X_2;Y)$. If $X_1=X_2$ is a fair bit and $Y=X_1$ then the left side is $1$ bit while the right side is $2$ bits. The second term must be $I(X_2;Y\mid X_1)$.
+A frequent error is to drop conditioning in the mutual-information chain rule and claim $I(X_1,X_2;Y)=I(X_1;Y)+I(X_2;Y)$. If $X_1=X_2$ is a fair bit and $Y=X_1$ then the left side is 1 bit while the right side is 2 bits. The second term must be $I(X_2;Y\mid X_1)$.
 
 ## Related concepts
 

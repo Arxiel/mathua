@@ -12,7 +12,7 @@ A standard strong Allee model is $\frac{dN}{dt}=rN\left(\frac{N}{A}-1\right)\lef
 
 ## Extinction threshold and basins of attraction
 
-Linearizing $g(N)=rN(N/A-1)(1-N/K)$ at an equilibrium shows stability. At $N=0$ the small-$N$ expansion is $g(N)\approx -rN$, so $0$ is locally stable. At $N=A$ the derivative is $g'(A)=rA(A/A-1)(-1/K)+rA(1/A)(1-A/K)=r(1-A/K)>0$, so $A$ is unstable. At $N=K$ the derivative is $g'(K)=rK(K/A-1)(-1/K)=-r(K/A-1)<0$, so $K$ is locally stable. Thus initial populations below $A$ decay to $0$ even if $K$ is large, while initial populations above $A$ grow toward $K$. A small perturbation that pushes $N$ across $A$ changes the long-term fate.
+Linearizing $g(N)=rN(N/A-1)(1-N/K)$ at an equilibrium shows stability. At $N=0$ the small-$N$ expansion is $g(N)\approx -rN$, so 0 is locally stable. At $N=A$ the derivative is $g'(A)=rA(A/A-1)(-1/K)+rA(1/A)(1-A/K)=r(1-A/K)>0$, so $A$ is unstable. At $N=K$ the derivative is $g'(K)=rK(K/A-1)(-1/K)=-r(K/A-1)<0$, so $K$ is locally stable. Thus initial populations below $A$ decay to 0 even if $K$ is large, while initial populations above $A$ grow toward $K$. A small perturbation that pushes $N$ across $A$ changes the long-term fate.
 
 ## Derivation
 

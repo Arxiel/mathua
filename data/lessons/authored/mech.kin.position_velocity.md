@@ -28,7 +28,7 @@ Consider a particle at position $\mathbf{r}(t)$ at time $t$ and at $\mathbf{r}(t
 
 A robotic cart moves along a straight horizontal track (positive $x$ to the right) with position $x(t) = 3t^2 - 4t + 5$, where $x$ is in meters and $t$ is in seconds. Find the cart's displacement from $t_1 = 1\text{ s}$ to $t_2 = 4\text{ s}$, its average velocity on that interval and its instantaneous velocity at $t = 4\text{ s}$.
 
-Evaluate the endpoints: $x(1) = 3(1)^2 - 4(1) + 5 = 4\text{ m}$ and $x(4) = 3(4)^2 - 4(4) + 5 = 48 - 16 + 5 = 37\text{ m}$. The displacement is $\Delta x = 37 - 4 = 33\text{ m}$. Over $\Delta t = 4 - 1 = 3\text{ s}$, the average velocity is $v_{\text{avg}} = 33\text{ m} / 3\text{ s} = 11\text{ m/s}$. Differentiating term by term gives $v_x(t) = dx/dt = 6t - 4$, where the coefficient $6$ has units $\text{m/s}^2$ and $-4$ has units $\text{m/s}$. At $t = 4\text{ s}$, $v_x(4) = 6(4) - 4 = 20\text{ m/s}$. Dimensional check: $(\text{m/s}^2)(\text{s}) = \text{m/s}$.
+Evaluate the endpoints: $x(1) = 3(1)^2 - 4(1) + 5 = 4\text{ m}$ and $x(4) = 3(4)^2 - 4(4) + 5 = 48 - 16 + 5 = 37\text{ m}$. The displacement is $\Delta x = 37 - 4 = 33\text{ m}$. Over $\Delta t = 4 - 1 = 3\text{ s}$, the average velocity is $v_{\text{avg}} = 33\text{ m} / 3\text{ s} = 11\text{ m/s}$. Differentiating term by term gives $v_x(t) = dx/dt = 6t - 4$, where the coefficient 6 has units $\text{m/s}^2$ and $-4$ has units $\text{m/s}$. At $t = 4\text{ s}$, $v_x(4) = 6(4) - 4 = 20\text{ m/s}$. Dimensional check: $(\text{m/s}^2)(\text{s}) = \text{m/s}$.
 
 ## Limiting cases and validity
 

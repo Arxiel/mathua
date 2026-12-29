@@ -36,7 +36,7 @@ When $j_2 = 0$, only $j = j_1$ occurs with $C = 1$. As $j_1, j_2 \gg 1$, $|j_1 -
 
 ### Common mistake
 
-Students frequently step $j$ by $\frac{1}{2}$ instead of $1$ between $|j_1 - j_2|$ and $j_1 + j_2$ (e.g. $1 \otimes 1$ gives ONLY $j = 0, 1, 2$, never $\frac{1}{2}$ or $\frac{3}{2}$) or assume uncoupled $|m_1, m_2\rangle$ states are $\hat{J}^2$ eigenstates.
+Students frequently step $j$ by $\frac{1}{2}$ instead of 1 between $|j_1 - j_2|$ and $j_1 + j_2$ (e.g. $1 \otimes 1$ gives ONLY $j = 0, 1, 2$, never $\frac{1}{2}$ or $\frac{3}{2}$) or assume uncoupled $|m_1, m_2\rangle$ states are $\hat{J}^2$ eigenstates.
 
 ## Related concepts
 

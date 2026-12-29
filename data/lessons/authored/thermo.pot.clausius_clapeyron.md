@@ -4,7 +4,7 @@ Raise the pressure on boiling water inside a pressure cooker and its boiling poi
 
 ## Coexistence slope dP/dT from latent heat and volume jump
 
-Along any first-order phase boundary between phases $1$ and $2$ at temperature $T$ with molar (or specific) latent heat $L = T(s_2 - s_1) = \Delta h > 0$ and volume jump $\Delta v = v_2 - v_1$, the coexistence curve $P(T)$ has exact slope
+Along any first-order phase boundary between phases 1 and 2 at temperature $T$ with molar (or specific) latent heat $L = T(s_2 - s_1) = \Delta h > 0$ and volume jump $\Delta v = v_2 - v_1$, the coexistence curve $P(T)$ has exact slope
 $$\frac{dP}{dT} = \frac{\Delta s}{\Delta v} = \frac{L}{T\,\Delta v}.$$
 When $\Delta v > 0$ (most melting and all vaporization transitions), $dP/dT > 0$; when $\Delta v < 0$ (as when ice melts into denser liquid water), $dP/dT < 0$.
 

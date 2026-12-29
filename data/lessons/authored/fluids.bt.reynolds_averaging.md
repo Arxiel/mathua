@@ -8,7 +8,7 @@ Reynolds decomposition writes the instantaneous velocity as $u = \bar u + u'$ wi
 
 ## Reynolds shear stress from velocity covariance
 
-Averaging the momentum equation produces the Reynolds stress tensor $\tau_{ij}^{\mathrm{turb}} = -\rho\overline{u'_i u'_j}$. Off-diagonal components represent turbulent momentum transport; for x-y shear the magnitude is $\rho|\overline{u'v'}|$. The covariance can be written $\overline{u'v'} = R_{uv}u_{\mathrm{rms}}v_{\mathrm{rms}}$, where $R_{uv}$ is the correlation coefficient between $-1$ and $1$. With density $\rho = 1.2\text{ kg/m}^3$, $u_{\mathrm{rms}} = 0.50\text{ m/s}$, $v_{\mathrm{rms}} = 0.30\text{ m/s}$ and $R_{uv} = 0.40$, the Reynolds shear stress magnitude is
+Averaging the momentum equation produces the Reynolds stress tensor $\tau_{ij}^{\mathrm{turb}} = -\rho\overline{u'_i u'_j}$. Off-diagonal components represent turbulent momentum transport; for x-y shear the magnitude is $\rho|\overline{u'v'}|$. The covariance can be written $\overline{u'v'} = R_{uv}u_{\mathrm{rms}}v_{\mathrm{rms}}$, where $R_{uv}$ is the correlation coefficient between $-1$ and 1. With density $\rho = 1.2\text{ kg/m}^3$, $u_{\mathrm{rms}} = 0.50\text{ m/s}$, $v_{\mathrm{rms}} = 0.30\text{ m/s}$ and $R_{uv} = 0.40$, the Reynolds shear stress magnitude is
 $$\rho R_{uv}u_{\mathrm{rms}}v_{\mathrm{rms}} = 1.2(0.40)(0.50)(0.30) = 0.072\text{ Pa}.$$
 In a boundary layer the sign of $-\rho\overline{u'v'}$ provides the apparent shear stress that balances mean momentum and increases wall drag.
 
@@ -28,7 +28,7 @@ Take the Navier-Stokes equation and split each primitive variable into mean plus
 
 ## Worked example
 
-A turbulent airflow has density $1.2\text{ kg/m}^3$, mean speed $10\text{ m/s}$ and turbulence intensity $5.0\%$. Its rms components are $0.50\text{ m/s}$, $0.30\text{ m/s}$ and $0.20\text{ m/s}$, with $u'v'$ correlation coefficient $0.40$. Find one-component turbulence intensity rms, Reynolds shear stress magnitude and turbulent kinetic energy per unit mass.
+A turbulent airflow has density $1.2\text{ kg/m}^3$, mean speed $10\text{ m/s}$ and turbulence intensity $5.0\%$. Its rms components are $0.50\text{ m/s}$, $0.30\text{ m/s}$ and $0.20\text{ m/s}$, with $u'v'$ correlation coefficient 0.40. Find one-component turbulence intensity rms, Reynolds shear stress magnitude and turbulent kinetic energy per unit mass.
 1. Velocity fluctuation: $u_{\mathrm{rms}} = 10(5.0/100) = 0.50\text{ m/s}$.
 2. Reynolds shear stress: $\rho R_{uv}u_{\mathrm{rms}}v_{\mathrm{rms}} = 1.2(0.40)(0.50)(0.30) = 0.072\text{ Pa}$.
 3. Turbulent kinetic energy: $k = \frac{1}{2}(0.50^2 + 0.30^2 + 0.20^2) = 0.190\text{ m}^2/\text{s}^2$.
@@ -36,7 +36,7 @@ The small-scale dissipation rate balancing this energy production is set by larg
 
 ## Counterexample
 
-A student treats turbulence intensity as the peak amplitude of a sinusoidal fluctuation. For a fluctuation $u' = 0.50\sin(\omega t)\text{ m/s}$, the rms is $0.50/\sqrt{2} = 0.354\text{ m/s}$, not $0.50$, so using peak amplitude overstates intensity by 41 percent. Another counterexample is assuming Reynolds shear stress is zero whenever mean velocity gradient is nonzero but the flow is laminar; turbulence models must not be applied indiscriminately. Conversely, in isotropic turbulence the normal Reynolds stresses are equal and all shear components vanish, but turbulent kinetic energy is still nonzero; a student who equates the full Reynolds stress tensor with zero when $\overline{u'v'} = 0$ misses the normal stresses entirely.
+A student treats turbulence intensity as the peak amplitude of a sinusoidal fluctuation. For a fluctuation $u' = 0.50\sin(\omega t)\text{ m/s}$, the rms is $0.50/\sqrt{2} = 0.354\text{ m/s}$, not 0.50, so using peak amplitude overstates intensity by 41 percent. Another counterexample is assuming Reynolds shear stress is zero whenever mean velocity gradient is nonzero but the flow is laminar; turbulence models must not be applied indiscriminately. Conversely, in isotropic turbulence the normal Reynolds stresses are equal and all shear components vanish, but turbulent kinetic energy is still nonzero; a student who equates the full Reynolds stress tensor with zero when $\overline{u'v'} = 0$ misses the normal stresses entirely.
 
 ## Common mistake
 

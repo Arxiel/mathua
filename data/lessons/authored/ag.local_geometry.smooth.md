@@ -20,7 +20,7 @@ Smoothness is local: it can be checked on any open affine cover, and it is uncha
 
 ## Worked example and failure modes
 
-**Worked example.** The plane curve $V(y^2-x^3)\subset\mathbb{A}^2_k$ over an algebraically closed field of characteristic not equal to $2$ or $3$ has defining polynomial $f=y^2-x^3$ with gradient $(-3x^2,2y)$. Setting $f=0$ gives $y^2=x^3$; setting both partials to zero gives $x=0$ and $y=0$. Thus the singular locus is the single point $\{(0,0)\}$. Every other point of the curve, such as $(1,1)$ and $(1,-1)$, has gradient $(-3,\pm2)\neq(0,0)$ and is smooth.
+**Worked example.** The plane curve $V(y^2-x^3)\subset\mathbb{A}^2_k$ over an algebraically closed field of characteristic not equal to 2 or 3 has defining polynomial $f=y^2-x^3$ with gradient $(-3x^2,2y)$. Setting $f=0$ gives $y^2=x^3$; setting both partials to zero gives $x=0$ and $y=0$. Thus the singular locus is the single point $\{(0,0)\}$. Every other point of the curve, such as $(1,1)$ and $(1,-1)$, has gradient $(-3,\pm2)\neq(0,0)$ and is smooth.
 
 **Counterexample.** Smoothness can fail even for an irreducible curve: the cusp $y^2=x^3$ is irreducible and has an isolated singular point at the origin. Conversely a reducible variety is not automatically singular everywhere: the union of two intersecting lines $V(xy)$ is smooth away from the intersection point $(0,0)$ and singular only there, because the Jacobian has full rank one on each smooth branch away from the origin.
 

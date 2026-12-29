@@ -27,7 +27,7 @@ At each review, observe on-hand inventory, pipeline orders and backorders, compu
 Worked example. A periodic-review system has deterministic demand $d = 40$ units per period, lead time $L = 3$ periods, per-period demand standard deviation $\sigma = 8$ and safety factor $z = 2$. Its base-stock level is
 $$S = 40 \times 3 + 2 \times 8 \times \sqrt{3} \approx 120 + 27.71 = 147.71 \text{ units}.$$
 
-For an order decision, suppose the base-stock level is $S = 200$. On-hand inventory is $85$ units and $60$ units are already on order in the pipeline, with no backorders. Inventory position is $85 + 60 = 145$, so the order quantity is
+For an order decision, suppose the base-stock level is $S = 200$. On-hand inventory is 85 units and 60 units are already on order in the pipeline, with no backorders. Inventory position is $85 + 60 = 145$, so the order quantity is
 $$q = \max(0, 200 - 145) = 55 \text{ units}.$$
 
 For a deterministic policy with $d = 30$, $L = 2$ and $R = 1$, the risk period is $L + R = 3$ periods, so $S = 30 \times 3 = 90$ units.
@@ -36,7 +36,7 @@ For a deterministic policy with $d = 30$, $L = 2$ and $R = 1$, the risk period i
 
 A base-stock policy can be a poor fit when fixed ordering costs are significant. If placing an order costs $K = 500$ regardless of quantity, ordering a small amount $q = S - IP$ every time inventory dips below $S$ incurs repeated setup costs. The optimal policy with fixed cost is an $(s,S)$ policy that waits until inventory position falls to a lower trigger $s$ and then orders a larger lot up to $S$. Ignoring $K$ and using base-stock can multiply ordering cost and increase total cost.
 
-A second counterexample is treating inventory position as on-hand inventory only. If on-hand inventory is $20$, pipeline is $100$ and $S = 150$, using only on-hand would order $130$ units, bringing true inventory position to $250$ and creating avoidable excess inventory when the pipeline arrives.
+A second counterexample is treating inventory position as on-hand inventory only. If on-hand inventory is 20, pipeline is 100 and $S = 150$, using only on-hand would order 130 units, bringing true inventory position to 250 and creating avoidable excess inventory when the pipeline arrives.
 
 ## Common mistakes
 

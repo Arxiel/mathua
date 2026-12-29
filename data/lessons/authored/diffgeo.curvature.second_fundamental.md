@@ -18,11 +18,11 @@ For a surface in $\mathbb R^3$ this reduces to the Theorema Egregium $K_\Sigma=\
 
 ## Worked example
 
-Consider the paraboloid $z=x^2+y^2$ at the origin with upward unit normal. The graph has first derivatives zero at $(0,0)$ and Hessian $\operatorname{diag}(2,2)$, so the second fundamental form at the origin has matrix $\operatorname{diag}(2,2)$. Hence $k_1=k_2=2$, Gaussian curvature $K=2\cdot2=4$, mean curvature $H=(2+2)/2=2$, and the trace of the shape operator is $4$.
+Consider the paraboloid $z=x^2+y^2$ at the origin with upward unit normal. The graph has first derivatives zero at $(0,0)$ and Hessian $\operatorname{diag}(2,2)$, so the second fundamental form at the origin has matrix $\operatorname{diag}(2,2)$. Hence $k_1=k_2=2$, Gaussian curvature $K=2\cdot2=4$, mean curvature $H=(2+2)/2=2$, and the trace of the shape operator is 4.
 
 ## Counterexample
 
-The saddle $z=xy$ at the origin has principal curvatures $1$ and $-1$. Its Gaussian curvature is $K=-1$ and its mean curvature is $H=0$, illustrating a minimal surface that is not flat. A curve in $\mathbb R^3$ has codimension two and its second fundamental form is vector-valued in the normal plane, so no single scalar principal curvature formula applies.
+The saddle $z=xy$ at the origin has principal curvatures 1 and $-1$. Its Gaussian curvature is $K=-1$ and its mean curvature is $H=0$, illustrating a minimal surface that is not flat. A curve in $\mathbb R^3$ has codimension two and its second fundamental form is vector-valued in the normal plane, so no single scalar principal curvature formula applies.
 
 ## Common misconceptions
 

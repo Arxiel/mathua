@@ -24,7 +24,7 @@ Because $X_i$ is a function of $(W,Y^{i-1})$ and the channel is memoryless, $I(W
 
 ## Worked example
 
-Take a BEC with erasure probability $\epsilon=1/4$. Its capacity with or without feedback is $C_{\mathrm{fb}}=1-1/4=0.75$ bits per use. With a simple retransmission rule over the feedback channel the expected number of uses per delivered bit is $1/(1-\epsilon)=1/(3/4)=4/3=1.333333$, whose inverse is $0.75$ bits per use. For a BSC with crossover $1/4$ the feedback capacity is still $1-h_2(1/4)=0.188722$ bits per use, exactly the value without feedback. Feedback changes coding convenience but not these numbers.
+Take a BEC with erasure probability $\epsilon=1/4$. Its capacity with or without feedback is $C_{\mathrm{fb}}=1-1/4=0.75$ bits per use. With a simple retransmission rule over the feedback channel the expected number of uses per delivered bit is $1/(1-\epsilon)=1/(3/4)=4/3=1.333333$, whose inverse is 0.75 bits per use. For a BSC with crossover $1/4$ the feedback capacity is still $1-h_2(1/4)=0.188722$ bits per use, exactly the value without feedback. Feedback changes coding convenience but not these numbers.
 
 ## Counterexample
 

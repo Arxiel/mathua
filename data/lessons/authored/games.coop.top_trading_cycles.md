@@ -6,7 +6,7 @@ Top trading cycles (TTC) allocates indivisible houses among agents who each own 
 
 In each round of TTC every remaining agent points to the most preferred remaining house and every remaining house points to its owner. Because each node has out-degree one in a finite directed graph, at least one directed cycle exists. Every agent in a cycle receives the house it points to, and all agents and houses in cycles are removed. If a market starts with $n$ agents and the first cycle contains $k$ agents, then
 $$n-k$$
-agents remain for the next round. For example with $n=12$ agents and a first cycle of length $4$, $8$ agents remain.
+agents remain for the next round. For example with $n=12$ agents and a first cycle of length 4, 8 agents remain.
 
 ## Counting house assignments
 
@@ -30,7 +30,7 @@ At each round the directed graph on remaining agents and houses gives every node
 
 ## Worked example
 
-Three agents $1,2,3$ own houses $A,B,C$ respectively with preferences $1:B\succ A\succ C$, $2:C\succ B\succ A$ and $3:A\succ C\succ B$. Agent $1$ points to $B$, which points to its owner $2$; agent $2$ points to $C$, which points to owner $3$; agent $3$ points to $A$, which points to owner $1$. All three form one cycle $1\to B\to2\to C\to3\to A\to1$, so the cycle is executed immediately: agent $1$ gets $B$, agent $2$ gets $C$ and agent $3$ gets $A$. After removing the cycle of length $3$, $3-3=0$ agents remain. The market has $3!=6$ possible assignments and no later rounds.
+Three agents 1,2,3 own houses $A,B,C$ respectively with preferences $1:B\succ A\succ C$, $2:C\succ B\succ A$ and $3:A\succ C\succ B$. Agent 1 points to $B$, which points to its owner 2; agent 2 points to $C$, which points to owner 3; agent 3 points to $A$, which points to owner 1. All three form one cycle $1\to B\to2\to C\to3\to A\to1$, so the cycle is executed immediately: agent 1 gets $B$, agent 2 gets $C$ and agent 3 gets $A$. After removing the cycle of length 3, $3-3=0$ agents remain. The market has $3!=6$ possible assignments and no later rounds.
 
 ## Counterexample
 

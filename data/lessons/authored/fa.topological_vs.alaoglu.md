@@ -24,7 +24,7 @@ For $n=12$ the unit cube has $2^{12}=4096$ extreme points, and the radius $M=6$ 
 
 ## Dual bounds and extreme points of finite-dimensional balls
 
-Before applying compactness, the elementary dual bound is useful: if $\|f\|\le M$ and $\|x\|\le R$ then $|f(x)|\le MR$. With $M=8$ and $R=25$ the guaranteed bound is $200$. For $x\in\ell^1_n$ with all $n$ coordinates equal to $a>0$, the dual norm of $\ell^1_n$ is the $\ell^\infty_n$ norm, so $\max_{|f(x)|\le M}|f(x)|=M\|x\|_1=Mna$. With $n=13$, $a=1$ and $M=12$ the maximum is $12\cdot13=156$. This calculation is the finite-dimensional shadow of the dual pairing $\langle f,x\rangle=f(x)$ and is a useful sanity check for dual norm computations.
+Before applying compactness, the elementary dual bound is useful: if $\|f\|\le M$ and $\|x\|\le R$ then $|f(x)|\le MR$. With $M=8$ and $R=25$ the guaranteed bound is 200. For $x\in\ell^1_n$ with all $n$ coordinates equal to $a>0$, the dual norm of $\ell^1_n$ is the $\ell^\infty_n$ norm, so $\max_{|f(x)|\le M}|f(x)|=M\|x\|_1=Mna$. With $n=13$, $a=1$ and $M=12$ the maximum is $12\cdot13=156$. This calculation is the finite-dimensional shadow of the dual pairing $\langle f,x\rangle=f(x)$ and is a useful sanity check for dual norm computations.
 
 ## Counterexample
 

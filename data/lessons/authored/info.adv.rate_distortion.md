@@ -38,7 +38,7 @@ Running the Gaussian formula backward at rate $R=2$ gives distortion $D=16\cdot 
 
 ## Counterexample
 
-The binary formula must be clamped at zero beyond $D_{\max}$. For a Bernoulli source with $p=0.1$, the expression $h_2(0.1)-h_2(0.5)=0.469 -1=-0.531$ bits is negative when $D=1/2$. The true value is $R(1/2)=0$ because the distortion threshold is $D_{\max}=\min(p,1-p)=0.1$, and any distortion above $0.1$ can be achieved with a constant reconstruction at rate zero. Negative rates are impossible by the definition as a mutual information.
+The binary formula must be clamped at zero beyond $D_{\max}$. For a Bernoulli source with $p=0.1$, the expression $h_2(0.1)-h_2(0.5)=0.469 -1=-0.531$ bits is negative when $D=1/2$. The true value is $R(1/2)=0$ because the distortion threshold is $D_{\max}=\min(p,1-p)=0.1$, and any distortion above 0.1 can be achieved with a constant reconstruction at rate zero. Negative rates are impossible by the definition as a mutual information.
 
 ### Common mistake
 

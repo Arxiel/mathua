@@ -4,13 +4,13 @@ Social choice theory studies how individual preferences are aggregated into a co
 
 ## Pairwise majority contests
 
-With $m$ alternatives there are $\binom{m}{2}=m(m-1)/2$ unordered pairs to compare by majority rule. For example with $m=4$ alternatives there are $6$ pairwise contests: each of the four alternatives is compared with the other three but each comparison is counted once. A Condorcet winner is an alternative that beats every other alternative in pairwise majority voting. A Condorcet cycle occurs when the pairwise majority relation has a directed cycle such as $A\succ B\succ C\succ A$.
+With $m$ alternatives there are $\binom{m}{2}=m(m-1)/2$ unordered pairs to compare by majority rule. For example with $m=4$ alternatives there are 6 pairwise contests: each of the four alternatives is compared with the other three but each comparison is counted once. A Condorcet winner is an alternative that beats every other alternative in pairwise majority voting. A Condorcet cycle occurs when the pairwise majority relation has a directed cycle such as $A\succ B\succ C\succ A$.
 
 ## Borda count and positional scoring
 
-In a Borda count election with $m$ candidates, each voter awards $m-1$ points for first place, $m-2$ for second and so on down to $0$ for last. The candidate ranked at position $r$ from the top receives
+In a Borda count election with $m$ candidates, each voter awards $m-1$ points for first place, $m-2$ for second and so on down to 0 for last. The candidate ranked at position $r$ from the top receives
 $$m-r$$
-points from that voter. For example with $m=5$ candidates the ranks receive $4,3,2,1,0$ points, so the candidate ranked $r=2$ receives $5-2=3$ points. Summing over voters gives each candidate a Borda score and the highest score wins. Borda can select a different winner from plurality or pairwise majority.
+points from that voter. For example with $m=5$ candidates the ranks receive 4,3,2,1,0 points, so the candidate ranked $r=2$ receives $5-2=3$ points. Summing over voters gives each candidate a Borda score and the highest score wins. Borda can select a different winner from plurality or pairwise majority.
 
 ## Condorcet margins from a preference profile
 
@@ -24,11 +24,11 @@ Let $N$ be a finite set of voters and $X$ a finite set of at least two alternati
 
 ## Derivation
 
-For any pair of alternatives the voters split into those preferring the first, those preferring the second and possibly indifferent voters if weak preferences are allowed. With strict preferences and no ties in the count, the majority winner is the one with more than half the votes. In the three-type cyclic profile, count $A$ versus $B$: types 1 and 3 put $A$ above $B$ and type 2 puts $B$ above $A$, so support for $A$ is $a+c$ and support for $B$ is $b$, giving margin $a+c-b$. Doing the same for $B$ versus $C$ gives $b+a-c$ and for $C$ versus $A$ gives $c+b-a$. When each of $a,b,c$ is less than $50$ and sums to $100$, these margins can all be positive, producing the cycle $A\succ_M B\succ_M C\succ_M A$.
+For any pair of alternatives the voters split into those preferring the first, those preferring the second and possibly indifferent voters if weak preferences are allowed. With strict preferences and no ties in the count, the majority winner is the one with more than half the votes. In the three-type cyclic profile, count $A$ versus $B$: types 1 and 3 put $A$ above $B$ and type 2 puts $B$ above $A$, so support for $A$ is $a+c$ and support for $B$ is $b$, giving margin $a+c-b$. Doing the same for $B$ versus $C$ gives $b+a-c$ and for $C$ versus $A$ gives $c+b-a$. When each of $a,b,c$ is less than 50 and sums to 100, these margins can all be positive, producing the cycle $A\succ_M B\succ_M C\succ_M A$.
 
 ## Worked example
 
-Voters divide into three types with percentages $40$, $35$ and $25$ as in the cyclic profile. For $A$ versus $B$, supporters of $A$ are types 1 and 3 with total $65$ percent and supporters of $B$ are type 2 with $35$ percent, so the margin is $30$ points. For $B$ versus $C$, types 2 and 1 support $B$ with $75$ percent against $C$ with $25$ percent, margin $50$ points. For $C$ versus $A$, types 3 and 2 support $C$ with $60$ percent against $A$ with $40$ percent, margin $20$ points. Thus $A$ beats $B$ by $30$, $B$ beats $C$ by $50$ and $C$ beats $A$ by $20$: a Condorcet cycle.
+Voters divide into three types with percentages 40, 35 and 25 as in the cyclic profile. For $A$ versus $B$, supporters of $A$ are types 1 and 3 with total 65 percent and supporters of $B$ are type 2 with 35 percent, so the margin is 30 points. For $B$ versus $C$, types 2 and 1 support $B$ with 75 percent against $C$ with 25 percent, margin 50 points. For $C$ versus $A$, types 3 and 2 support $C$ with 60 percent against $A$ with 40 percent, margin 20 points. Thus $A$ beats $B$ by 30, $B$ beats $C$ by 50 and $C$ beats $A$ by 20: a Condorcet cycle.
 
 ## Counterexample
 

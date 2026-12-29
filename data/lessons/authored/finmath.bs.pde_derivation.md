@@ -20,17 +20,17 @@ Choosing $\Delta=V_S$ eliminates the $dW$ coefficient, leaving a deterministic c
 
 ## Black-Scholes-Merton PDE derivation: worked example and boundary cases
 
-Suppose an option has value $V=10$ dollars, delta $\Delta=0.6$, the stock trades at $S=100$ dollars and the risk-free rate is $5$ percent. The financing carry term in the PDE is
+Suppose an option has value $V=10$ dollars, delta $\Delta=0.6$, the stock trades at $S=100$ dollars and the risk-free rate is 5 percent. The financing carry term in the PDE is
 $$r(V-\Delta S)=0.05(10-0.6\times 100)=-2.50\text{ dollars per year}.$$
-For a stock at $100$ dollars with volatility $20$ percent and option gamma $\Gamma=0.02$, the convexity term is
+For a stock at 100 dollars with volatility 20 percent and option gamma $\Gamma=0.02$, the convexity term is
 $$\frac{1}{2}\sigma^2 S^2\Gamma=0.5(0.20)^2(100)^2(0.02)=4.00\text{ dollars per year}.$$
-If a trader is short $10$ call contracts controlling $1000$ shares and the option delta is $0.6$ per share, the delta-hedge requires
+If a trader is short 10 call contracts controlling 1000 shares and the option delta is 0.6 per share, the delta-hedge requires
 $$10\times 100\times 0.6=600.00\text{ shares}$$
 to be purchased. At the boundary of zero volatility the convexity term vanishes and the PDE reduces to a deterministic discounting relation; at zero gamma the local hedge loses its second-order sensitivity.
 
 ## Counterexample and common pitfalls
 
-The claim that the expected stock drift $\mu$ must be estimated to price a European option under Black-Scholes is false. The derivation cancels $\mu$ when $\Delta=V_S$ removes the Brownian coefficient, and the PDE contains only $\sigma$, $r$ and the payoff. For instance, two stocks with the same $S=100$, $\sigma=20$ percent and $r=5$ percent but expected returns $5$ percent and $15$ percent have the same Black-Scholes call and put prices because the delta-hedged portfolio earns only the risk-free rate in both cases. Both stocks satisfy the GBM hypotheses and differ only in physical drift, so the example isolates the irrelevance of $\mu$.
+The claim that the expected stock drift $\mu$ must be estimated to price a European option under Black-Scholes is false. The derivation cancels $\mu$ when $\Delta=V_S$ removes the Brownian coefficient, and the PDE contains only $\sigma$, $r$ and the payoff. For instance, two stocks with the same $S=100$, $\sigma=20$ percent and $r=5$ percent but expected returns 5 percent and 15 percent have the same Black-Scholes call and put prices because the delta-hedged portfolio earns only the risk-free rate in both cases. Both stocks satisfy the GBM hypotheses and differ only in physical drift, so the example isolates the irrelevance of $\mu$.
 
 ### Common mistake
 

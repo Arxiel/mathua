@@ -8,7 +8,7 @@ Suppose cooperation pays $c$ per period, a one-period deviation pays $d$, and pe
 $$\frac{c}{1-\delta}\ge d+\frac{\delta p}{1-\delta}
 \quad\Longleftrightarrow\quad
 \delta\ge\frac{d-c}{d-p}.$$
-For example with $d=12$, $c=8$ and $p=2$, the threshold is $(12-8)/(12-2)=0.4$, or $40$ percent. Any discount factor of at least $0.4$ makes cooperation optimal.
+For example with $d=12$, $c=8$ and $p=2$, the threshold is $(12-8)/(12-2)=0.4$, or 40 percent. Any discount factor of at least 0.4 makes cooperation optimal.
 
 ## Value of deviating then serving punishment
 
@@ -24,7 +24,7 @@ With $\delta=4/5$ this simplifies to $d+4p-5c$. Cooperation is incentive compati
 
 ## Definition
 
-Let $G$ be an infinitely repeated game with discount factor $\delta\in(0,1)$. Grim trigger for player $i$ is the strategy: cooperate in period $0$ and in every later period as long as every previous profile equals the cooperation profile; after any history containing a deviation, play the stage-game punishment action forever. A grim-trigger profile is a subgame-perfect equilibrium if neither player gains by deviating at any history, which reduces to the one-shot deviation inequality at the cooperation history and a stage-game Nash condition at punishment histories.
+Let $G$ be an infinitely repeated game with discount factor $\delta\in(0,1)$. Grim trigger for player $i$ is the strategy: cooperate in period 0 and in every later period as long as every previous profile equals the cooperation profile; after any history containing a deviation, play the stage-game punishment action forever. A grim-trigger profile is a subgame-perfect equilibrium if neither player gains by deviating at any history, which reduces to the one-shot deviation inequality at the cooperation history and a stage-game Nash condition at punishment histories.
 
 ## Derivation
 
@@ -36,7 +36,7 @@ A stage game has cooperation payoff $c=6$, deviation payoff $d=14$ and punishmen
 
 ## Counterexample
 
-Grim trigger does not sustain cooperation when players are impatient. With the same payoffs $c=6$, $d=14$ and $p=2$, if $\delta=1/2$ the cooperation value is $12$ while deviating gives $14+1\cdot2=16$, so a player prefers to defect immediately. Similarly if the stage punishment action is not a Nash equilibrium of the stage game, a player might deviate again during punishment, so the trigger profile need not be subgame perfect.
+Grim trigger does not sustain cooperation when players are impatient. With the same payoffs $c=6$, $d=14$ and $p=2$, if $\delta=1/2$ the cooperation value is 12 while deviating gives $14+1\cdot2=16$, so a player prefers to defect immediately. Similarly if the stage punishment action is not a Nash equilibrium of the stage game, a player might deviate again during punishment, so the trigger profile need not be subgame perfect.
 
 ### Common mistake
 

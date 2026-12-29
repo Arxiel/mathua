@@ -12,7 +12,7 @@ Drag on a bluff body is commonly written
 $$F = \frac{1}{2}\rho U^2 C_D A,$$
 where $A$ is a reference area, usually frontal area $\pi d^2/4$ for a sphere or cylinder. With air density $\rho = 1.2\text{ kg/m}^3$, speed $U = 20\text{ m/s}$, diameter $d = 0.10\text{ m}$ and drag coefficient $C_D = 0.50$, $A = \pi(0.10)^2/4 = 7.854\times10^{-3}\text{ m}^2$ and
 $$F = \frac{1}{2}(1.2)(400)(0.50)(7.854\times10^{-3}) = 0.942\text{ N}.$$
-At high Reynolds numbers, separation makes $C_D$ of a sphere approximately constant near $0.47$ over a broad range, so drag scales with speed squared and frontal area. Streamlining delays separation and lowers $C_D$ dramatically.
+At high Reynolds numbers, separation makes $C_D$ of a sphere approximately constant near 0.47 over a broad range, so drag scales with speed squared and frontal area. Streamlining delays separation and lowers $C_D$ dramatically.
 
 ## Wake momentum deficit and drag per span
 
@@ -39,7 +39,7 @@ The positive pressure gradient in Step 3 signals a decelerating external flow an
 
 ## Counterexample
 
-A student treats a golf ball as a smooth sphere with $C_D \approx 0.47$ and concludes that dimples cannot reduce drag because they add roughness. In fact dimples trip the boundary layer to turbulence, which carries more momentum near the wall and delays separation, shrinking the wake and lowering $C_D$ around typical drive speeds to roughly $0.25$. The counterexample shows that separation and wake width, not surface smoothness alone, control bluff-body drag. Another counterexample is applying $F = \frac{1}{2}\rho U^2 C_D A$ with $C_D$ from a streamlined airfoil at zero lift to a flat plate normal to the flow; the separated normal plate has $C_D$ near $1.2$, not $0.01$, so using the wrong regime coefficient mispredicts drag by two orders of magnitude.
+A student treats a golf ball as a smooth sphere with $C_D \approx 0.47$ and concludes that dimples cannot reduce drag because they add roughness. In fact dimples trip the boundary layer to turbulence, which carries more momentum near the wall and delays separation, shrinking the wake and lowering $C_D$ around typical drive speeds to roughly 0.25. The counterexample shows that separation and wake width, not surface smoothness alone, control bluff-body drag. Another counterexample is applying $F = \frac{1}{2}\rho U^2 C_D A$ with $C_D$ from a streamlined airfoil at zero lift to a flat plate normal to the flow; the separated normal plate has $C_D$ near 1.2, not 0.01, so using the wrong regime coefficient mispredicts drag by two orders of magnitude.
 
 ## Common mistake
 

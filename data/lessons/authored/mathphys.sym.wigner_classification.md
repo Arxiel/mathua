@@ -48,8 +48,8 @@ This forces $c = 0$ and $|a| = 1$, so $a = e^{i\theta/2}$ and $\det A = ad = 1$ 
 
 Compare the polarization counts of a massive spin-2 tensor boson versus a massless graviton (helicity $\pm 2$, parity-invariant) and a massive spin-1 vector boson ($W/Z$) versus a massless photon (helicity $\pm 1$, parity-invariant):
 - Massive spin $s = 1$: little group $\mathrm{SU}(2)$ gives $2(1) + 1 = 3$ polarizations (two transverse plus one longitudinal).
-- Massless photon ($|\lambda| = 1$): little group $\widetilde{\mathrm{ISO}}(2)$ with trivial translations gives $1$ state per helicity, totaling $2$ polarizations ($\lambda = +1, -1$) under parity.
-- Massive spin $s = 2$: $2(2) + 1 = 5$ polarizations, whereas a massless graviton ($|\lambda| = 2$) has only $2$ polarizations ($\lambda = +2, -2$).
+- Massless photon ($|\lambda| = 1$): little group $\widetilde{\mathrm{ISO}}(2)$ with trivial translations gives 1 state per helicity, totaling 2 polarizations ($\lambda = +1, -1$) under parity.
+- Massive spin $s = 2$: $2(2) + 1 = 5$ polarizations, whereas a massless graviton ($|\lambda| = 2$) has only 2 polarizations ($\lambda = +2, -2$).
 
 ## Counterexample
 
@@ -57,7 +57,7 @@ If one keeps the noncompact translation subgroup $\mathbb{R}^2 \subset \widetild
 
 ### Common mistake
 
-Students frequently assume a massless spin-$s$ particle has $2s + 1$ spin states just like a massive particle, forgetting that no rest frame exists at $m = 0$. The abrupt drop from $2s + 1$ states (for $m > 0$) to $2$ helicity states $\pm s$ (for $m = 0$, $s > 0$) is controlled directly by the contraction of the little group from compact $\mathrm{SU}(2)$ to noncompact $\widetilde{\mathrm{ISO}}(2)$.
+Students frequently assume a massless spin-$s$ particle has $2s + 1$ spin states just like a massive particle, forgetting that no rest frame exists at $m = 0$. The abrupt drop from $2s + 1$ states (for $m > 0$) to 2 helicity states $\pm s$ (for $m = 0$, $s > 0$) is controlled directly by the contraction of the little group from compact $\mathrm{SU}(2)$ to noncompact $\widetilde{\mathrm{ISO}}(2)$.
 
 ## Related concepts
 

@@ -25,7 +25,7 @@ The formula is practical: compute the arithmetic genus from the degree, locate a
 
 ## Worked example and failure modes
 
-**Worked example.** Let $C\subset\mathbb{P}^2_k$ be an irreducible quartic curve of degree $4$ with exactly one ordinary node and no other singularities. Its arithmetic genus is
+**Worked example.** Let $C\subset\mathbb{P}^2_k$ be an irreducible quartic curve of degree 4 with exactly one ordinary node and no other singularities. Its arithmetic genus is
 $$p_a(C)=\frac{(4-1)(4-2)}{2}=3.$$
 A node has two transverse smooth branches, so its delta invariant is $\delta=1$. Hence the geometric genus is $g(C)=3-1=2$. The normalization $C^\nu$ of the quartic is a smooth projective curve of genus two, and the normalization map separates the two branches of the node into two distinct points of $C^\nu$ lying over the node.
 

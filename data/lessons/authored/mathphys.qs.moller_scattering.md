@@ -46,7 +46,7 @@ Consider one-dimensional scattering off a symmetric barrier with $2 \times 2$ en
 $$S(k) = \begin{pmatrix} r & t \\ t & r \end{pmatrix}, \qquad t = \frac{3}{5}e^{i\phi}, \quad r = \frac{4i}{5}e^{i\phi}.$$
 Verify unitarity directly:
 $$|t|^2 + |r|^2 = \frac{9}{25} + \frac{16}{25} = 1, \qquad r^{*}\,t + t^{*}\,r = \left(-\frac{4i}{5}\right)\left(\frac{3}{5}\right) + \left(\frac{3}{5}\right)\left(\frac{4i}{5}\right) = 0.$$
-Thus $S^{*}S = I_2$: the transmission probability $T = |t|^2 = 0.36$ and reflection probability $R = |r|^2 = 0.64$ sum to $1$. In 3D $s$-wave scattering ($\ell = 0$) at wavenumber $k = 2$ with phase shift $\delta_0 = \pi/6$, the partial-wave cross section is $\sigma_0 = \frac{4\pi}{k^2}\sin^2\delta_0 = \frac{4\pi}{4}\cdot\frac{1}{4} = \frac{\pi}{4}$.
+Thus $S^{*}S = I_2$: the transmission probability $T = |t|^2 = 0.36$ and reflection probability $R = |r|^2 = 0.64$ sum to 1. In 3D $s$-wave scattering ($\ell = 0$) at wavenumber $k = 2$ with phase shift $\delta_0 = \pi/6$, the partial-wave cross section is $\sigma_0 = \frac{4\pi}{k^2}\sin^2\delta_0 = \frac{4\pi}{4}\cdot\frac{1}{4} = \frac{\pi}{4}$.
 
 ## Counterexample
 

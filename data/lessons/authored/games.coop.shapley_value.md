@@ -8,7 +8,7 @@ For an $n$-player game the Shapley value of player $i$ is
 $$\phi_i(v)=\sum_{S\subseteq N\setminus\{i\}}\frac{|S|!(n-|S|-1)!}{n!}\bigl(v(S\cup\{i\})-v(S)\bigr).$$
 For three players the weights are $1/3$ for the empty coalition, $1/6$ for each singleton and $1/3$ for each pair. A symmetric game with $v(\{i\})=0$, every pair value $p$ and grand value $V$ gives
 $$\phi_i=\frac13(0)+\frac16(p-0)+\frac16(p-0)+\frac13(V-p)=\frac{p}{3}+\frac{V-p}{3}=\frac{V}{3}.$$
-The pairwise value $p$ cancels because it is shared symmetrically and the total value is split equally. For example with $p=24$ and $V=90$, each player receives $30$.
+The pairwise value $p$ cancels because it is shared symmetrically and the total value is split equally. For example with $p=24$ and $V=90$, each player receives 30.
 
 ## Shapley value of a quadratic game
 
@@ -36,13 +36,13 @@ Group permutations by the set $S$ of players that precede player $i$. For a fixe
 
 ## Worked example
 
-Consider a three-player production game with no singleton value, pair values $p=30$ and grand value $V=120$. For player 1 the marginal contribution is $0$ when starting alone, $30$ when joining one of players 2 or 3, and $120-30=90$ when joining both. The weights are $1/3$ on the empty predecessor set, $1/6$ on each singleton predecessor set and $1/3$ on the pair predecessor set:
+Consider a three-player production game with no singleton value, pair values $p=30$ and grand value $V=120$. For player 1 the marginal contribution is 0 when starting alone, 30 when joining one of players 2 or 3, and $120-30=90$ when joining both. The weights are $1/3$ on the empty predecessor set, $1/6$ on each singleton predecessor set and $1/3$ on the pair predecessor set:
 $$\phi_1=\frac13(0)+\frac16(30)+\frac16(30)+\frac13(90)=5+5+30=40.$$
-By symmetry each player receives $40$ and the three values sum to $120$.
+By symmetry each player receives 40 and the three values sum to 120.
 
 ## Counterexample
 
-The Shapley value need not lie in the core of a general TU game. In a three-player game where the grand coalition is worth $0$ but each pair is worth $30$ and singletons are $0$, symmetry gives each player $0$ from the Shapley value while pairs can earn $30$ together. An allocation giving each $0$ is blocked by any pair, so the Shapley value is outside an empty core. The core existence condition is separate from the Shapley axioms.
+The Shapley value need not lie in the core of a general TU game. In a three-player game where the grand coalition is worth 0 but each pair is worth 30 and singletons are 0, symmetry gives each player 0 from the Shapley value while pairs can earn 30 together. An allocation giving each 0 is blocked by any pair, so the Shapley value is outside an empty core. The core existence condition is separate from the Shapley axioms.
 
 ### Common mistake
 

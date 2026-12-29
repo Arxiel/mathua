@@ -28,7 +28,7 @@ For a finite-dimensional matrix $A$ the resolvent entries are rational functions
 
 ## Counterexample
 
-Let $A=\operatorname{diag}(2,0)$ on $\mathbb{C}^2$ and take $\lambda=1$. Then $\|A\|=2$ and $|\lambda|-\|A\|=-1$, so the formula $\|(\lambda I-A)^{-1}\|\le1/(|\lambda|-\|A\|)$ would give a negative upper bound. Yet $I-A=\operatorname{diag}(-1,1)$ is invertible with inverse norm $1$. The inequality is not false as a statement about this $\lambda$ because its hypothesis $|\lambda|>\|A\|$ fails; it is simply unavailable outside the disk of radius $\|A\|$.
+Let $A=\operatorname{diag}(2,0)$ on $\mathbb{C}^2$ and take $\lambda=1$. Then $\|A\|=2$ and $|\lambda|-\|A\|=-1$, so the formula $\|(\lambda I-A)^{-1}\|\le1/(|\lambda|-\|A\|)$ would give a negative upper bound. Yet $I-A=\operatorname{diag}(-1,1)$ is invertible with inverse norm 1. The inequality is not false as a statement about this $\lambda$ because its hypothesis $|\lambda|>\|A\|$ fails; it is simply unavailable outside the disk of radius $\|A\|$.
 
 ### Common mistake
 

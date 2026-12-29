@@ -24,11 +24,11 @@ so a pointer into $D+1$ dictionary options costs $\lceil\log_2(D+1)\rceil$ bits,
 
 ## Worked example
 
-Parse the binary string $010011$ with LZ78. Reading left to right, the first new phrase is $0$, then $1$, then $00$ because $0$ is in the dictionary and $00$ is new, then $11$ because $1$ is known and $11$ is new. The parsing produces four phrases and the dictionary after parsing has five entries including the empty string. A dictionary of $D=10$ phrases requires $\lceil\log_2 11\rceil=4$ pointer bits. A complete binary dictionary containing all nonempty strings of length at most $4$ has $2^5-2=30$ entries.
+Parse the binary string 010011 with LZ78. Reading left to right, the first new phrase is 0, then 1, then 00 because 0 is in the dictionary and 00 is new, then 11 because 1 is known and 11 is new. The parsing produces four phrases and the dictionary after parsing has five entries including the empty string. A dictionary of $D=10$ phrases requires $\lceil\log_2 11\rceil=4$ pointer bits. A complete binary dictionary containing all nonempty strings of length at most 4 has $2^5-2=30$ entries.
 
 ## Counterexample
 
-Lempel-Ziv compression can expand very short strings. The string $01$ parses into two phrases of length one, and each LZ78 phrase requires a pointer plus a symbol bit, so the encoded representation uses more than the two raw bits of the input. Optimality is asymptotic over long strings and valid sources; it does not guarantee that every individual short message shrinks.
+Lempel-Ziv compression can expand very short strings. The string 01 parses into two phrases of length one, and each LZ78 phrase requires a pointer plus a symbol bit, so the encoded representation uses more than the two raw bits of the input. Optimality is asymptotic over long strings and valid sources; it does not guarantee that every individual short message shrinks.
 
 ### Common mistake
 

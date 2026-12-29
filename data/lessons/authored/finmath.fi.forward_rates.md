@@ -18,13 +18,13 @@ Consider two replication strategies over $[0,t_2]$. The first invests one dollar
 
 Suppose $s_1=4$ percent and $s_2=5$ percent with annual compounding. The one-year forward rate one year from now is
 $$f_{1,2}=\frac{(1.05)^2}{1.04}-1=0.0601\approx 6.01\text{ percent}.$$
-The no-arbitrage forward price today of a zero-coupon bond paying $100$ dollars at year two and delivered at year one is
+The no-arbitrage forward price today of a zero-coupon bond paying 100 dollars at year two and delivered at year one is
 $$F_0=\frac{100(1.04)}{(1.05)^2}=94.33\text{ dollars}.$$
-The forward rate exceeds the two-year spot rate because the upward-sloping curve makes the later interval command a higher rate. In the limiting case of a flat curve at $5$ percent, the formula returns exactly $5$ percent for every interval, and when $t_1=0$ the forward rate equals $s_{t_2}$.
+The forward rate exceeds the two-year spot rate because the upward-sloping curve makes the later interval command a higher rate. In the limiting case of a flat curve at 5 percent, the formula returns exactly 5 percent for every interval, and when $t_1=0$ the forward rate equals $s_{t_2}$.
 
 ## Counterexample and common pitfalls
 
-Substituting the arithmetic average of the two spot rates, $4.5$ percent, for the forward rate is incorrect. At $4.5$ percent the rollover strategy grows to $100(1.04)(1.045)=108.68$ dollars, while the two-year spot investment grows to $100(1.05)^2=110.25$ dollars, leaving a riskless arbitrage difference of $1.57$ dollars per $100$ invested. Both spot rates satisfy the no-arbitrage curve hypotheses, so the example refutes the averaging shortcut.
+Substituting the arithmetic average of the two spot rates, 4.5 percent, for the forward rate is incorrect. At 4.5 percent the rollover strategy grows to $100(1.04)(1.045)=108.68$ dollars, while the two-year spot investment grows to $100(1.05)^2=110.25$ dollars, leaving a riskless arbitrage difference of 1.57 dollars per 100 invested. Both spot rates satisfy the no-arbitrage curve hypotheses, so the example refutes the averaging shortcut.
 
 ### Common mistake
 

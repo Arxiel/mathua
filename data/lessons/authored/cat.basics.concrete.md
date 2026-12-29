@@ -26,7 +26,7 @@ An isomorphism in a concrete category has a bijective underlying function, but t
 
 ## Worked example
 
-In the concrete category of finite sets, consider morphisms from a $3$-element set to a $7$-element set. The number of monomorphisms is $7\cdot 6\cdot 5=210$, since the first input has $7$ possible images, the second has $6$ and the third has $5$. The number of isomorphisms from a $4$-element set to another $4$-element set is $4!=24$.
+In the concrete category of finite sets, consider morphisms from a 3-element set to a 7-element set. The number of monomorphisms is $7\cdot 6\cdot 5=210$, since the first input has 7 possible images, the second has 6 and the third has 5. The number of isomorphisms from a 4-element set to another 4-element set is $4!=24$.
 
 ## Counterexample and common mistake
 

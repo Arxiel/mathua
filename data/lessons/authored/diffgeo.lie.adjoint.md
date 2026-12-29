@@ -24,7 +24,7 @@ and its kernel is the center of $\mathfrak g$: $\operatorname{ad}_X=0$ if and on
 
 In $\mathfrak{sl}(2,\mathbb R)$ take the diagonal element $H=\operatorname{diag}(1,-1)$, $E=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $F=\begin{pmatrix}0&0\\1&0\end{pmatrix}$. Then
 $$[H,E]=2E,\qquad[H,F]=-2F,\qquad[H,H]=0.$$
-So $\operatorname{ad}_H$ has eigenvalues $2,-2,0$ and is represented in the basis $(H,E,F)$ by a $3\times3$ matrix with trace $0$ and rank $2$. More generally, a matrix for $\operatorname{ad}_X$ on a Lie algebra of dimension $5$ has $5^2=25$ entries. The adjoint representation of $\mathrm{SU}(3)$ acts on $\mathfrak{su}(3)$ of dimension $3^2-1=8$.
+So $\operatorname{ad}_H$ has eigenvalues $2,-2,0$ and is represented in the basis $(H,E,F)$ by a $3\times3$ matrix with trace 0 and rank 2. More generally, a matrix for $\operatorname{ad}_X$ on a Lie algebra of dimension 5 has $5^2=25$ entries. The adjoint representation of $\mathrm{SU}(3)$ acts on $\mathfrak{su}(3)$ of dimension $3^2-1=8$.
 
 ## Counterexample
 

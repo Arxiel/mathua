@@ -16,7 +16,7 @@ with the left-to-right composition convention. Complex vector bundles use $\math
 
 ## Worked example
 
-The tangent bundle $TS^2$ has rank $2$ over a base of dimension $2$. The zero section is a copy of $S^2$ and each fiber adds two dimensions, so $\dim TS^2=2+2=4$. In a local tangent coordinate frame a transition matrix is a $2\times2$ invertible matrix with $4$ entries. For the trivial bundle $S^1\times\mathbb R^1$, rank is one and total dimension is $1+1=2$. The tensor product of a rank-$2$ bundle and a rank-$3$ bundle has rank $2\cdot3=6$ because each fiber is the tensor product of vector spaces.
+The tangent bundle $TS^2$ has rank 2 over a base of dimension 2. The zero section is a copy of $S^2$ and each fiber adds two dimensions, so $\dim TS^2=2+2=4$. In a local tangent coordinate frame a transition matrix is a $2\times2$ invertible matrix with 4 entries. For the trivial bundle $S^1\times\mathbb R^1$, rank is one and total dimension is $1+1=2$. The tensor product of a rank-2 bundle and a rank-3 bundle has rank $2\cdot3=6$ because each fiber is the tensor product of vector spaces.
 
 ## Counterexample
 

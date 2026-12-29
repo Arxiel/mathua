@@ -4,7 +4,7 @@ A bounded operator is normal when it commutes with its adjoint. Normal operators
 
 ## Normal operators and adjoint norms
 
-Let $H$ be a complex Hilbert space and $T\in B(H)$. Then $T$ is **normal** when $TT^*=T^*T$. This is equivalent to the identity $\|Tx\|=\|T^*x\|$ for every $x\in H$, because $\|Tx\|^2-\|T^*x\|^2=\langle (T^*T-TT^*)x,x\rangle$ and a bounded operator with zero quadratic form for all $x$ is zero over $\mathbb{C}$. Self-adjoint and unitary operators are normal. The real rotation-scaling matrix $[[a,b],[-b,a]]$ is normal because $A^*=[[a,-b],[b,a]]$ commutes with $A$. If $a=sp$ and $b=sq$ with scale $s=6$ and Pythagorean legs $p=12$, $q=16$ of hypotenuse $20$, then $a=72$, $b=96$ and the operator norm is $\sqrt{a^2+b^2}=6\cdot20=120$. For normal finite-dimensional operators the spectral theorem gives an orthonormal basis of eigenvectors, so the operator is unitarily diagonalizable over $\mathbb{C}$.
+Let $H$ be a complex Hilbert space and $T\in B(H)$. Then $T$ is **normal** when $TT^*=T^*T$. This is equivalent to the identity $\|Tx\|=\|T^*x\|$ for every $x\in H$, because $\|Tx\|^2-\|T^*x\|^2=\langle (T^*T-TT^*)x,x\rangle$ and a bounded operator with zero quadratic form for all $x$ is zero over $\mathbb{C}$. Self-adjoint and unitary operators are normal. The real rotation-scaling matrix $[[a,b],[-b,a]]$ is normal because $A^*=[[a,-b],[b,a]]$ commutes with $A$. If $a=sp$ and $b=sq$ with scale $s=6$ and Pythagorean legs $p=12$, $q=16$ of hypotenuse 20, then $a=72$, $b=96$ and the operator norm is $\sqrt{a^2+b^2}=6\cdot20=120$. For normal finite-dimensional operators the spectral theorem gives an orthonormal basis of eigenvectors, so the operator is unitarily diagonalizable over $\mathbb{C}$.
 
 ## Theorem
 
@@ -26,7 +26,7 @@ If $T$ is normal on a finite-dimensional Hilbert space, unitary diagonalization 
 
 ## Counterexample
 
-The matrix $T=[[1,1],[0,1]]$ has only the eigenvalue $1$, so its spectral radius is $1$. However $\|T\|=1$ and $T^2=[[1,2],[0,1]]$ has norm $\|T^2\|>1$, while normality would force $\|T^2\|=\|T\|^2=1$. Indeed $T$ is not normal: $T^*T=[[1,1],[1,2]]$ and $TT^*=[[2,1],[1,1]]$ differ. Thus non-normal operators need not satisfy $\|T^k\|=\|T\|^k$ or $\|T\|=\rho(T)$.
+The matrix $T=[[1,1],[0,1]]$ has only the eigenvalue 1, so its spectral radius is 1. However $\|T\|=1$ and $T^2=[[1,2],[0,1]]$ has norm $\|T^2\|>1$, while normality would force $\|T^2\|=\|T\|^2=1$. Indeed $T$ is not normal: $T^*T=[[1,1],[1,2]]$ and $TT^*=[[2,1],[1,1]]$ differ. Thus non-normal operators need not satisfy $\|T^k\|=\|T\|^k$ or $\|T\|=\rho(T)$.
 
 ### Common mistake
 

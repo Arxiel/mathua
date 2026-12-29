@@ -12,7 +12,7 @@ Let $K:D_n\to\mathbf{1}$ be the unique functor from the discrete category on $n$
 
 ## Right Kan extension as limit
 
-With the same $K$ and $F$, the right Kan extension of $F$ along $K$ at the unique object is the limit of $F$, namely the product of $n$ copies of a $k$-element set. It has $k^n$ elements. For $n=3$ and $k=2$, the right Kan extension has $2^3=8$ elements while the left Kan extension has $6$ elements.
+With the same $K$ and $F$, the right Kan extension of $F$ along $K$ at the unique object is the limit of $F$, namely the product of $n$ copies of a $k$-element set. It has $k^n$ elements. For $n=3$ and $k=2$, the right Kan extension has $2^3=8$ elements while the left Kan extension has 6 elements.
 
 ## Kan extensions and natural transformations
 
@@ -26,7 +26,7 @@ Kan extensions can be characterized by natural isomorphisms of functor categorie
 
 ## Worked example
 
-Let $D$ be discrete on $4$ objects and $F:D\to\mathbf{Set}$ assign a $3$-element set to each object. The left Kan extension along $D\to\mathbf{1}$ has $4\cdot3=12$ elements at the unique object and the right Kan extension has $3^4=81$ elements. If $G$ is constant with a $2$-element set, the number of natural transformations $F\Rightarrow G$ is $(2^3)^4=8^4=4096$, which also counts maps from $F$ to $G$ and matches the universal property of the left Kan extension applied to $G$.
+Let $D$ be discrete on 4 objects and $F:D\to\mathbf{Set}$ assign a 3-element set to each object. The left Kan extension along $D\to\mathbf{1}$ has $4\cdot3=12$ elements at the unique object and the right Kan extension has $3^4=81$ elements. If $G$ is constant with a 2-element set, the number of natural transformations $F\Rightarrow G$ is $(2^3)^4=8^4=4096$, which also counts maps from $F$ to $G$ and matches the universal property of the left Kan extension applied to $G$.
 
 ## Counterexample and common mistake
 

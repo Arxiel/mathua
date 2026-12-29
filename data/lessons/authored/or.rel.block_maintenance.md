@@ -38,7 +38,7 @@ $$5 \times 50 = 250.$$
 
 Block replacement can be more expensive than age replacement when items have increasing failure rates and failures are expensive. Suppose a component wears out predictably, so replacing it just before failure avoids most failure cost. Block replacement at a long interval lets many units fail before the block ends, while shortening the block replaces many still-healthy units and pays preventive cost repeatedly. Age replacement replaces each unit at its own optimal age and can exploit the hazard curve that block replacement ignores.
 
-A second counterexample is using the simple formula $c_{\text{block}} = c_p/T + c_f \lambda$ when the failure rate is not constant. For a bathtub or Weibull hazard, failures within a block do not occur as a Poisson process and $f \neq \lambda T$; ignoring aging can recommend an overly long block interval that causes excessive failures. Similarly, counting inspections with $\lceil H/T \rceil$ instead of $\lfloor H/T \rfloor$ overstates cost when $H$ is not a multiple of $T$; for $H=100$ and $T=15$, ceiling gives $7$ while scheduled times $15$ through $90$ give $6$ (time $105$ exceeds horizon).
+A second counterexample is using the simple formula $c_{\text{block}} = c_p/T + c_f \lambda$ when the failure rate is not constant. For a bathtub or Weibull hazard, failures within a block do not occur as a Poisson process and $f \neq \lambda T$; ignoring aging can recommend an overly long block interval that causes excessive failures. Similarly, counting inspections with $\lceil H/T \rceil$ instead of $\lfloor H/T \rfloor$ overstates cost when $H$ is not a multiple of $T$; for $H=100$ and $T=15$, ceiling gives 7 while scheduled times 15 through 90 give 6 (time 105 exceeds horizon).
 
 ## Common mistakes
 

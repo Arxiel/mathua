@@ -18,7 +18,7 @@ For example with $k=4$, $d=35$ and $e=20$, the total gain is $4(15)=60$. The nor
 
 If investing in reputation costs $C$ and yields a deterrence benefit $B$ with probability $q$ percent, the expected net value is
 $$E[\text{net}]=\frac{q}{100}B-C.$$
-For example with $q=40$, $B=500$ and $C=150$, the expected net value is $0.4(500)-150=50$, so the investment pays. If the cost rises to $250$, the net value becomes $-50$ and the firm should not invest. Reputation is valuable when the probability-weighted benefit exceeds the cost.
+For example with $q=40$, $B=500$ and $C=150$, the expected net value is $0.4(500)-150=50$, so the investment pays. If the cost rises to 250, the net value becomes $-50$ and the firm should not invest. Reputation is valuable when the probability-weighted benefit exceeds the cost.
 
 ## Definition
 
@@ -30,7 +30,7 @@ Suppose a normal-type incumbent faces a short-lived entrant each period. If the 
 
 ## Worked example
 
-A chain store operates for $T=3$ periods against successive entrants. A normal incumbent earns $30$ per period when entrants stay out and $12$ per period when they enter. By mimicking a tough type in the first $2$ periods it keeps entrants out and gains $2(30-12)=36$ relative to accommodating immediately. If building that reputation requires a commitment cost $C=25$, the net gain is $36-25=11$, so reputation building is worthwhile. In a longer horizon the gain scales with the number of early periods while the final period still unravels.
+A chain store operates for $T=3$ periods against successive entrants. A normal incumbent earns 30 per period when entrants stay out and 12 per period when they enter. By mimicking a tough type in the first 2 periods it keeps entrants out and gains $2(30-12)=36$ relative to accommodating immediately. If building that reputation requires a commitment cost $C=25$, the net gain is $36-25=11$, so reputation building is worthwhile. In a longer horizon the gain scales with the number of early periods while the final period still unravels.
 
 ## Counterexample
 

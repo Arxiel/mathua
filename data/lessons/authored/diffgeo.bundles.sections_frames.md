@@ -14,7 +14,7 @@ Let $\pi:E\to M$ be a smooth rank-$r$ vector bundle. A smooth section is a smoot
 
 ## Worked example
 
-On a $2$-manifold the tangent bundle has rank $2$. In a local coordinate frame a section $(s^1,s^2)$ has first covariant derivative components $\partial_i s^a+\sum_b\Gamma^a_{ib}s^b$, so there are $2\cdot2=4$ scalar partial derivative terms from the two components along two coordinate directions. On the round sphere a rotational tangent vector field vanishes at the north and south poles, each with index $+1$, and the sum $1+1=2$ equals $\chi(S^2)=2$. For a frame change in rank three with diagonal matrix $\operatorname{diag}(2,3,5)$, the transition determinant is $2\cdot3\cdot5=30$.
+On a 2-manifold the tangent bundle has rank 2. In a local coordinate frame a section $(s^1,s^2)$ has first covariant derivative components $\partial_i s^a+\sum_b\Gamma^a_{ib}s^b$, so there are $2\cdot2=4$ scalar partial derivative terms from the two components along two coordinate directions. On the round sphere a rotational tangent vector field vanishes at the north and south poles, each with index $+1$, and the sum $1+1=2$ equals $\chi(S^2)=2$. For a frame change in rank three with diagonal matrix $\operatorname{diag}(2,3,5)$, the transition determinant is $2\cdot3\cdot5=30$.
 
 ## Counterexample
 

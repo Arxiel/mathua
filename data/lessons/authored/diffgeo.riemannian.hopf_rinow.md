@@ -19,11 +19,11 @@ Consequently a compact connected Riemannian manifold is complete, and a complete
 
 ## Worked example
 
-The round sphere $S^n$ of radius $R$ is compact, hence complete. Its diameter is $\pi R$, and every pair of points is joined by a minimizing great-circle arc of length at most $\pi R$. For $R=2$ the diameter is $2\pi$ and the injectivity radius at every point is $\pi$. The flat square torus of side length $6$ is complete with injectivity radius $3$, because the shortest nonzero lattice vector has length $6$ and half of it is the cut radius.
+The round sphere $S^n$ of radius $R$ is compact, hence complete. Its diameter is $\pi R$, and every pair of points is joined by a minimizing great-circle arc of length at most $\pi R$. For $R=2$ the diameter is $2\pi$ and the injectivity radius at every point is $\pi$. The flat square torus of side length 6 is complete with injectivity radius 3, because the shortest nonzero lattice vector has length 6 and half of it is the cut radius.
 
 ## Counterexample
 
-The open disk of radius $1$ with the Euclidean metric is incomplete: a radial geodesic reaches the boundary in finite time and stops, and a closed bounded ball of radius $1/2$ inside the disk is compact, but there are closed bounded subsets near the boundary that are not compact in the disk. Also, an incomplete punctured plane has bounded closed balls that are not compact because they contain sequences converging to the removed origin. Thus completeness cannot be dropped from the equivalence.
+The open disk of radius 1 with the Euclidean metric is incomplete: a radial geodesic reaches the boundary in finite time and stops, and a closed bounded ball of radius $1/2$ inside the disk is compact, but there are closed bounded subsets near the boundary that are not compact in the disk. Also, an incomplete punctured plane has bounded closed balls that are not compact because they contain sequences converging to the removed origin. Thus completeness cannot be dropped from the equivalence.
 
 ## Common misconceptions
 

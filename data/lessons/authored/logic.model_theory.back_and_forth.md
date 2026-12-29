@@ -43,7 +43,7 @@ The **countability** hypothesis in Cantor's theorem cannot be omitted. Let $\mat
 
 ### Common mistake
 
-Students sometimes verify only the Forth property and declare $\mathcal{M} \cong \mathcal{N}$. Every finite order-preserving map from $(\mathbb{Q}, <)$ to $(\mathbb{Q} \cap [0, \infty), <)$ satisfies the Forth property (one can always embed any new rational above 0), yet the two orders are not isomorphic because the second has a least element $0$—which immediately breaks the Back property when $b = 0$ is challenged after mapping some $a$ to $1$.
+Students sometimes verify only the Forth property and declare $\mathcal{M} \cong \mathcal{N}$. Every finite order-preserving map from $(\mathbb{Q}, <)$ to $(\mathbb{Q} \cap [0, \infty), <)$ satisfies the Forth property (one can always embed any new rational above 0), yet the two orders are not isomorphic because the second has a least element 0—which immediately breaks the Back property when $b = 0$ is challenged after mapping some $a$ to 1.
 
 ## Related concepts
 

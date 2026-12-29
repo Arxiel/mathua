@@ -6,17 +6,17 @@ The folk theorem characterizes which payoff vectors can be sustained as equilibr
 
 The set of feasible payoff vectors of a repeated game is the convex hull of the finite set of stage-game payoff profiles. A convex combination places weights $p$ and $1-p$ on two profiles with payoffs $A$ and $B$, yielding
 $$V=pA+(1-p)B.$$
-For example weights $60$ percent on $200$ and $40$ percent on $50$ yield $0.6(200)+0.4(50)=140$. Public randomization or time averaging across periods realizes such convex combinations.
+For example weights 60 percent on 200 and 40 percent on 50 yield $0.6(200)+0.4(50)=140$. Public randomization or time averaging across periods realizes such convex combinations.
 
 ## Long-run average payoffs and cycles
 
-A repeated game that cycles through stage payoffs $a,b,c$ with equal time shares has long-run average payoff $(a+b+c)/3$. For example cycling through $12$, $18$ and $24$ gives average $18$. The folk theorem says any feasible payoff strictly above all players' minmax values can be approximated or achieved when discount factors are close enough to one. Cycles are a simple way to realize points inside the convex hull without a mediator.
+A repeated game that cycles through stage payoffs $a,b,c$ with equal time shares has long-run average payoff $(a+b+c)/3$. For example cycling through 12, 18 and 24 gives average 18. The folk theorem says any feasible payoff strictly above all players' minmax values can be approximated or achieved when discount factors are close enough to one. Cycles are a simple way to realize points inside the convex hull without a mediator.
 
 ## Individual rationality and minmax values
 
 Individual rationality requires each player's equilibrium payoff to be at least that player's minmax value, the lowest payoff opponents can hold the player to. In a zero-sum stage game with row payoffs $\begin{pmatrix}a&b\\c&d\end{pmatrix}$, player 1's maximin lower bound is
 $$\max\bigl(\min(a,b),\min(c,d)\bigr).$$
-For example with $\begin{pmatrix}7&3\\5&6\end{pmatrix}$ the row minima are $3$ and $5$, so the maximin value is $5$. Payoffs below a player's minmax cannot be enforced because the player could deviate to guarantee more.
+For example with $\begin{pmatrix}7&3\\5&6\end{pmatrix}$ the row minima are 3 and 5, so the maximin value is 5. Payoffs below a player's minmax cannot be enforced because the player could deviate to guarantee more.
 
 ## Definition
 
@@ -28,11 +28,11 @@ Feasibility follows from averaging stage profiles over time: if each profile is 
 
 ## Worked example
 
-A repeated-stage game has three pure payoff profiles for player 1: $12$, $18$ and $24$. A cycle using each profile for one third of the periods has long-run average $(12+18+24)/3=18$. If player 1's minmax value is $8$, the average $18$ is individually rational. However, a target payoff of $5$ is below the minmax value, so player 1 could guarantee at least $8$ and a target of $5$ cannot be an equilibrium payoff. A weighted combination placing $75$ percent on $24$ and $25$ percent on $12$ gives $21$, another feasible individually rational point.
+A repeated-stage game has three pure payoff profiles for player 1: 12, 18 and 24. A cycle using each profile for one third of the periods has long-run average $(12+18+24)/3=18$. If player 1's minmax value is 8, the average 18 is individually rational. However, a target payoff of 5 is below the minmax value, so player 1 could guarantee at least 8 and a target of 5 cannot be an equilibrium payoff. A weighted combination placing 75 percent on 24 and 25 percent on 12 gives 21, another feasible individually rational point.
 
 ## Counterexample
 
-The folk theorem requires individual rationality. In a two-player game where player 1's minmax value is $10$, a payoff vector $(8,8)$ might be feasible as a convex combination of stage payoffs, but player 1 can guarantee at least $10$ by playing a maximin strategy. Therefore $(8,8)$ cannot be supported by any equilibrium, regardless of how patient the players are. Feasibility alone is not enough.
+The folk theorem requires individual rationality. In a two-player game where player 1's minmax value is 10, a payoff vector $(8,8)$ might be feasible as a convex combination of stage payoffs, but player 1 can guarantee at least 10 by playing a maximin strategy. Therefore $(8,8)$ cannot be supported by any equilibrium, regardless of how patient the players are. Feasibility alone is not enough.
 
 ### Common mistake
 

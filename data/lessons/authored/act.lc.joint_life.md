@@ -35,7 +35,7 @@ Take $p_1=0.9$, $p_2=0.8$, $i=0.05$ so $v=20/21=0.952381$ and $p_j=0.72$. The fi
 
 ## Counterexample
 
-Independence is essential for multiplying survival probabilities. Suppose a common fatal accident kills both lives together with probability $0.1$ and otherwise both survive with probability $0.9$. Then each life has marginal survival probability $0.9$, but joint survival is $0.9$, not $0.9^2=0.81$. Using the product formula understates joint survival and overstates joint-life annuity values. Similarly, positive selection correlation, such as spouses sharing long-lived habits, makes joint survival exceed the product of marginals.
+Independence is essential for multiplying survival probabilities. Suppose a common fatal accident kills both lives together with probability 0.1 and otherwise both survive with probability 0.9. Then each life has marginal survival probability 0.9, but joint survival is 0.9, not $0.9^2=0.81$. Using the product formula understates joint survival and overstates joint-life annuity values. Similarly, positive selection correlation, such as spouses sharing long-lived habits, makes joint survival exceed the product of marginals.
 
 ## Common mistake
 

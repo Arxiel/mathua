@@ -33,7 +33,7 @@ $$\hat\mu_{\text{CV}} = 50 + 0.5(20 - 15) = 50 + 2.50 = 52.50.$$
 
 If response variance is $v = 100$ and correlation with the control variate is $\rho = 0.60$, the optimal control-variate residual variance is
 $$v(1 - \rho^2) = 100(1 - 0.60^2) = 100(1 - 0.36) = 64.00.$$
-Variance is reduced by $36$ percent relative to $100$.
+Variance is reduced by 36 percent relative to 100.
 
 For stratified sampling with $K = 4$ equal strata, within-stratum variance $v = 80$ and $n_i = 5$ samples per stratum, estimator variance is $80/(4 \times 5) = 4$ and standard error is
 $$\mathrm{SE} = \sqrt{\frac{80}{4 \times 5}} = \sqrt{4} = 2.0000.$$
@@ -42,7 +42,7 @@ $$\mathrm{SE} = \sqrt{\frac{80}{4 \times 5}} = \sqrt{4} = 2.0000.$$
 
 A control variate with the wrong correlation sign or estimated coefficient can increase variance. If correlation is $\rho = -0.5$ and one incorrectly uses positive $\beta$ matched to the minus sign in $\beta(\mu_X-\bar X)$, the variance term $2\beta \operatorname{Cov}(Y,X)$ can become positive and push residual variance above $v$. Even with a valid correlation, using an arbitrary large $\beta$ increases variance because of the $\beta^2 v_X$ term; the optimal magnitude proportionally matches covariance to variance. Estimating $\beta$ from the same sample that estimates the mean introduces small-sample bias if not careful, though asymptotically approach remains consistent.
 
-A second counterexample is applying the equal-weight formula $v/(K n_i)$ to strata with unequal probabilities or unequal within-stratum variances. Suppose two strata have probabilities $0.9$ and $0.1$ and within variances $100$ and $1$; weighting each by $1/2$ instead of $0.9$ and $0.1$ gives a biased stratum-weighted target and incorrect variance. General stratified variance is $\sum_i w_i^2 v_i/n_i$, which reduces to the simple formula only when weights and variances are equal. Likewise, if samples within a stratum are correlated, the $v/n_i$ term underestimates true variance.
+A second counterexample is applying the equal-weight formula $v/(K n_i)$ to strata with unequal probabilities or unequal within-stratum variances. Suppose two strata have probabilities 0.9 and 0.1 and within variances 100 and 1; weighting each by $1/2$ instead of 0.9 and 0.1 gives a biased stratum-weighted target and incorrect variance. General stratified variance is $\sum_i w_i^2 v_i/n_i$, which reduces to the simple formula only when weights and variances are equal. Likewise, if samples within a stratum are correlated, the $v/n_i$ term underestimates true variance.
 
 ## Common mistakes
 

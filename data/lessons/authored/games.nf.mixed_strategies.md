@@ -12,13 +12,13 @@ For example if $p=40$, $a_1=100$ and $a_2=50$, then $E=0.4(100)+0.6(50)=70$. Onl
 
 When both players mix, the row player's expected payoff is the sum over the four cells of the product of both probabilities and the cell payoff:
 $$E=\frac{pq}{10^4}a_{11}+\frac{p(100-q)}{10^4}a_{12}+\frac{(100-p)q}{10^4}a_{21}+\frac{(100-p)(100-q)}{10^4}a_{22},$$
-where $p$ and $q$ are percentages. For instance with $p=q=50$ and all four payoffs equal to $100$, each cell has probability $1/4$ and the expected payoff is $100$. The formula is the bilinear expectation of a two-player mixed profile.
+where $p$ and $q$ are percentages. For instance with $p=q=50$ and all four payoffs equal to 100, each cell has probability $1/4$ and the expected payoff is 100. The formula is the bilinear expectation of a two-player mixed profile.
 
 ## Uniform mixing and average payoffs
 
 Uniform mixing over $n$ pure strategies places probability $1/n$ on each. If the payoffs of those strategies against a fixed opponent column form an arithmetic progression with first term $a$ and common difference $b$, the average is
 $$E=a+\frac{b(n-1)}{2}.$$
-For example with $a=10$, $b=4$ and $n=6$ the payoffs are $10,14,18,22,26,30$ and the average is $20$. Uniform mixing is often a security strategy in symmetric zero-sum games but it is not always optimal against a non-uniform opponent.
+For example with $a=10$, $b=4$ and $n=6$ the payoffs are 10,14,18,22,26,30 and the average is 20. Uniform mixing is often a security strategy in symmetric zero-sum games but it is not always optimal against a non-uniform opponent.
 
 ## Definition
 
@@ -33,15 +33,15 @@ Independence of players' randomizations means the probability of a pure profile 
 
 A row player mixes between rows with payoff matrix
 $$\begin{pmatrix}10&0\\2&6\end{pmatrix}.$$
-If the column player plays column 1 with probability $30$ percent, then row 1 yields $0.3(10)+0.7(0)=3$ and row 2 yields $0.3(2)+0.7(6)=4.8$, so row 2 earns more against this column mixture. If instead the row player mixes uniformly between the two rows against column 1, the expected payoff is $(10+2)/2=6$. Against column 2 by the same uniform mix it is $(0+6)/2=3$, so the overall expected payoff under a $50$-$50$ column mix is $(6+3)/2=4.5$.
+If the column player plays column 1 with probability 30 percent, then row 1 yields $0.3(10)+0.7(0)=3$ and row 2 yields $0.3(2)+0.7(6)=4.8$, so row 2 earns more against this column mixture. If instead the row player mixes uniformly between the two rows against column 1, the expected payoff is $(10+2)/2=6$. Against column 2 by the same uniform mix it is $(0+6)/2=3$, so the overall expected payoff under a 50-50 column mix is $(6+3)/2=4.5$.
 
 ## Counterexample
 
-Mixing does not always improve payoff against a fixed pure opponent. In the example above, against column 1 row 2 pure earns $2$ which is less than row 1 pure's $10$, and any mixture puts weight on the lower payoff and falls below $10$. Mixing is valuable because it changes the opponent's incentives, not because averaging inherently increases payoffs.
+Mixing does not always improve payoff against a fixed pure opponent. In the example above, against column 1 row 2 pure earns 2 which is less than row 1 pure's 10, and any mixture puts weight on the lower payoff and falls below 10. Mixing is valuable because it changes the opponent's incentives, not because averaging inherently increases payoffs.
 
 ### Common mistake
 
-A common error is to average the row payoffs without weighting by the opponent's probabilities, or to use the percentage as a fraction of one without dividing by $100$. Always write the mixing weights as probabilities summing to one and multiply independently for both players.
+A common error is to average the row payoffs without weighting by the opponent's probabilities, or to use the percentage as a fraction of one without dividing by 100. Always write the mixing weights as probabilities summing to one and multiply independently for both players.
 
 ## Related concepts
 

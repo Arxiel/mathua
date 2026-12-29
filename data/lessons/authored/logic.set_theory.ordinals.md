@@ -4,7 +4,7 @@ Ordinals generalize the natural numbers to measure the order type of any well-or
 
 ## Von Neumann ordinals and transitive sets
 
-A set $A$ is **transitive** when every element of an element of $A$ is an element of $A$: $\forall x \in A\,\forall y \in x\,(y \in A)$. A **von Neumann ordinal** is a transitive set $A$ such that $\in$ restricted to $A$ is a strict well-ordering of $A$. The empty set $\emptyset$ is an ordinal, usually written $0$; the successor of an ordinal $\alpha$ is $\alpha + 1 = \alpha \cup \{\alpha\}$, and a nonzero ordinal that is not a successor is a **limit ordinal**, such as $\omega = \{0, 1, 2, \dots\}$.
+A set $A$ is **transitive** when every element of an element of $A$ is an element of $A$: $\forall x \in A\,\forall y \in x\,(y \in A)$. A **von Neumann ordinal** is a transitive set $A$ such that $\in$ restricted to $A$ is a strict well-ordering of $A$. The empty set $\emptyset$ is an ordinal, usually written 0; the successor of an ordinal $\alpha$ is $\alpha + 1 = \alpha \cup \{\alpha\}$, and a nonzero ordinal that is not a successor is a **limit ordinal**, such as $\omega = \{0, 1, 2, \dots\}$.
 
 Every ordinal $\alpha$ equals the set of ordinals strictly smaller than it: $\alpha = \{\beta : \beta < \alpha\}$. Consequently:
 - $0 = \emptyset$;
@@ -25,7 +25,7 @@ Thus $2 \cdot \omega = \sup_{n < \omega} 2n = \omega$ while $\omega \cdot 2 = \o
 
 ## Cantor normal form and limit ordinals
 
-Every ordinal $\alpha > 0$ has a unique **Cantor normal form** $\alpha = \omega^{\beta_1} c_1 + \cdots + \omega^{\beta_k} c_k$ with ordinals $\beta_1 > \cdots > \beta_k \ge 0$ and positive natural coefficients $c_i$, which makes ordinal arithmetic computationally transparent: the leading term dominates addition, so adding $\omega^\gamma$ with $\gamma < \beta_k$ appends a new lower term on the right, while putting $\omega^\gamma$ with $\gamma > \beta_1$ on the left absorbs the whole expression. A nonzero ordinal is a **successor ordinal** if it has the form $\alpha + 1$ and a **limit ordinal** if it is neither $0$ nor a successor; equivalently $\lambda = \bigcup_{\beta < \lambda} \beta$ and $\operatorname{cf}(\lambda) \le \lambda$. The first infinite limit ordinal is $\omega$, followed by $\omega + \omega = \omega \cdot 2$, $\omega^2$ and $\omega^\omega$; the supremum of the tower $\omega, \omega^\omega, \omega^{\omega^\omega}, \dots$ is the ordinal $\varepsilon_0$, the least fixed point of $\alpha \mapsto \omega^\alpha$, which is the proof-theoretic ordinal of Peano arithmetic. Limit ordinals are the successors of no ordinal and are handled by the limit clause in transfinite induction and recursion.
+Every ordinal $\alpha > 0$ has a unique **Cantor normal form** $\alpha = \omega^{\beta_1} c_1 + \cdots + \omega^{\beta_k} c_k$ with ordinals $\beta_1 > \cdots > \beta_k \ge 0$ and positive natural coefficients $c_i$, which makes ordinal arithmetic computationally transparent: the leading term dominates addition, so adding $\omega^\gamma$ with $\gamma < \beta_k$ appends a new lower term on the right, while putting $\omega^\gamma$ with $\gamma > \beta_1$ on the left absorbs the whole expression. A nonzero ordinal is a **successor ordinal** if it has the form $\alpha + 1$ and a **limit ordinal** if it is neither 0 nor a successor; equivalently $\lambda = \bigcup_{\beta < \lambda} \beta$ and $\operatorname{cf}(\lambda) \le \lambda$. The first infinite limit ordinal is $\omega$, followed by $\omega + \omega = \omega \cdot 2$, $\omega^2$ and $\omega^\omega$; the supremum of the tower $\omega, \omega^\omega, \omega^{\omega^\omega}, \dots$ is the ordinal $\varepsilon_0$, the least fixed point of $\alpha \mapsto \omega^\alpha$, which is the proof-theoretic ordinal of Peano arithmetic. Limit ordinals are the successors of no ordinal and are handled by the limit clause in transfinite induction and recursion.
 
 ## Definition
 
@@ -45,9 +45,9 @@ For (3), if $\alpha$ is an ordinal then $\alpha + 1 = \alpha \cup \{\alpha\}$ is
 
 ## Worked example
 
-Check finite ordinal arithmetic from the recursive definitions. The successor of $3$ is $3 + 1 = 3 \cup \{3\} = \{0, 1, 2, 3\} = 4$; hence $3 + 1 = 4$. Using the recursion $\alpha + (\beta+1) = (\alpha+\beta)+1$, for $\alpha = 5$ and $\beta = 4$:
+Check finite ordinal arithmetic from the recursive definitions. The successor of 3 is $3 + 1 = 3 \cup \{3\} = \{0, 1, 2, 3\} = 4$; hence $3 + 1 = 4$. Using the recursion $\alpha + (\beta+1) = (\alpha+\beta)+1$, for $\alpha = 5$ and $\beta = 4$:
 $$5 + 0 = 5,\quad 5 + 1 = 6,\quad 5 + 2 = 7,\quad 5 + 3 = 8,\quad 5 + 4 = 9,$$
-so $5 + 4 = 9$. For multiplication with $\alpha = 4$ and $\beta = 3$: $4 \cdot 0 = 0$, $4 \cdot 1 = 4$, $4 \cdot 2 = 8$, $4 \cdot 3 = 12$. For a limit, $\omega + 1 = (\omega) + 1 = \omega \cup \{\omega\}$ has $\omega$ as its largest element, while $1 + \omega = \sup_{n < \omega}(1 + n) = \omega$. The order type of $b$ copies of a finite block of size $k$ placed in sequence is the finite ordinal $k \cdot b$; for $b = 7$ blocks of $k = 6$ elements the order type is $42$. In the well-ordering of $n$ elements, the number of strict comparisons $x < y$ among distinct elements is $\binom{n}{2}$; for $n = 10$ this is $45$.
+so $5 + 4 = 9$. For multiplication with $\alpha = 4$ and $\beta = 3$: $4 \cdot 0 = 0$, $4 \cdot 1 = 4$, $4 \cdot 2 = 8$, $4 \cdot 3 = 12$. For a limit, $\omega + 1 = (\omega) + 1 = \omega \cup \{\omega\}$ has $\omega$ as its largest element, while $1 + \omega = \sup_{n < \omega}(1 + n) = \omega$. The order type of $b$ copies of a finite block of size $k$ placed in sequence is the finite ordinal $k \cdot b$; for $b = 7$ blocks of $k = 6$ elements the order type is 42. In the well-ordering of $n$ elements, the number of strict comparisons $x < y$ among distinct elements is $\binom{n}{2}$; for $n = 10$ this is 45.
 
 ## Counterexample
 

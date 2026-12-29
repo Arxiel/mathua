@@ -21,7 +21,7 @@ The closedness follows because the minors define a projective closed set and the
 
 **Worked example.** For $m=n=1$ the Segre map sends $([x_0:x_1],[y_0:y_1])$ to $[x_0y_0:x_0y_1:x_1y_0:x_1y_1]\in\mathbb{P}^3_k$. Its image satisfies the single $2\times2$ minor equation
 $$z_{00}z_{11}-z_{01}z_{10}=0,$$
-a smooth quadric surface in $\mathbb{P}^3_k$. Over $\mathbb{F}_2$ the product $\mathbb{P}^1(\mathbb{F}_2)\times\mathbb{P}^1(\mathbb{F}_2)$ has $3\cdot3=9$ points, and the quadric has $9$ points, matching the embedding.
+a smooth quadric surface in $\mathbb{P}^3_k$. Over $\mathbb{F}_2$ the product $\mathbb{P}^1(\mathbb{F}_2)\times\mathbb{P}^1(\mathbb{F}_2)$ has $3\cdot3=9$ points, and the quadric has 9 points, matching the embedding.
 
 **Counterexample.** The Segre image is not all of the target projective space. The point $[1:0:0:1]$ lies outside the quadric because the $2\times2$ determinant is $1\cdot1-0=1\neq0$. Its matrix has rank two and cannot be written as a product of two coordinate vectors. Hence the Segre embedding is a proper closed subvariety of the target rather than a surjection.
 

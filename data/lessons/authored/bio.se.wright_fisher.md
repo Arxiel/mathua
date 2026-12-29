@@ -14,7 +14,7 @@ Given the current frequency $p$, the next generation count has mean $E[X]=2Np$ a
 
 ### Neutral fixation probability
 
-Let $u(p)$ be the probability that an allele at frequency $p$ eventually fixes at $p=1$. Since $p$ is a martingale and the absorbing states are $0$ and $1$, the optional stopping theorem gives $p=E[p_\infty]=1\cdot u(p)+0\cdot(1-u(p))=u(p)$. Therefore the neutral fixation probability equals the initial frequency $p$. If an allele is present in $i$ of $2N$ gene copies, its fixation probability is $i/(2N)$. Symmetrically its probability of eventual loss is $1-i/(2N)$. For a new neutral mutation present in one copy, the fixation probability is $1/(2N)$, tiny in large populations. Selection changes this by weighting reproductive success; under neutrality every copy has equal expected contribution.
+Let $u(p)$ be the probability that an allele at frequency $p$ eventually fixes at $p=1$. Since $p$ is a martingale and the absorbing states are 0 and 1, the optional stopping theorem gives $p=E[p_\infty]=1\cdot u(p)+0\cdot(1-u(p))=u(p)$. Therefore the neutral fixation probability equals the initial frequency $p$. If an allele is present in $i$ of $2N$ gene copies, its fixation probability is $i/(2N)$. Symmetrically its probability of eventual loss is $1-i/(2N)$. For a new neutral mutation present in one copy, the fixation probability is $1/(2N)$, tiny in large populations. Selection changes this by weighting reproductive success; under neutrality every copy has equal expected contribution.
 
 ## Heterozygosity decay and drift variance
 

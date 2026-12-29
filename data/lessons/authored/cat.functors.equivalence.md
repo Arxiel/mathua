@@ -26,11 +26,11 @@ A skeleton of a groupoid has one object per connected component and automorphism
 
 ## Worked example
 
-For discrete categories on $3$ objects, there are $3!=6$ equivalences from the category to itself and $6$ quasi-inverse pairs. Between discrete categories on $3$ and $4$ objects there are $0$ equivalences. A groupoid with $3$ connected components and $2$ automorphisms per object in each component has a skeleton with $3$ objects and $3\cdot2=6$ morphisms.
+For discrete categories on 3 objects, there are $3!=6$ equivalences from the category to itself and 6 quasi-inverse pairs. Between discrete categories on 3 and 4 objects there are 0 equivalences. A groupoid with 3 connected components and 2 automorphisms per object in each component has a skeleton with 3 objects and $3\cdot2=6$ morphisms.
 
 ## Counterexample and common mistake
 
-A functor between discrete categories that is merely surjective on objects need not be an equivalence: a map from a $4$-element set onto a $2$-element set is not injective, so it is not fully faithful. Conversely a functor that is injective on objects but misses one object is not essentially surjective. Both conditions are needed.
+A functor between discrete categories that is merely surjective on objects need not be an equivalence: a map from a 4-element set onto a 2-element set is not injective, so it is not fully faithful. Conversely a functor that is injective on objects but misses one object is not essentially surjective. Both conditions are needed.
 
 ### Common mistake
 

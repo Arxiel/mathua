@@ -24,7 +24,7 @@ The scalar LQR Riccati is a quadratic in $P$: $(b^2/r)P^2+2aP-q=0$. Its roots ar
 
 ## Worked example
 
-For a scalar LQR with $a=2$, $b=1$, $q=5$ and $r=1$, the positive Riccati solution is $P=\frac{1}{1}(-2+\sqrt{2^2+1^2\times5/1})=-2+\sqrt9=1.00$. For a scalar Kalman-Bucy filter with $a=2$, $c=2$, $q=3$ and $r=1$, the variance is $P=\frac{1}{4}(-2+\sqrt{4+4\times3})=\frac{1}{4}(-2+4)=0.50$. If a sensitivity peak is $M_s=1.6$, the allowable multiplicative uncertainty bound is $1/1.6=0.625$, which rounds to $0.63$.
+For a scalar LQR with $a=2$, $b=1$, $q=5$ and $r=1$, the positive Riccati solution is $P=\frac{1}{1}(-2+\sqrt{2^2+1^2\times5/1})=-2+\sqrt9=1.00$. For a scalar Kalman-Bucy filter with $a=2$, $c=2$, $q=3$ and $r=1$, the variance is $P=\frac{1}{4}(-2+\sqrt{4+4\times3})=\frac{1}{4}(-2+4)=0.50$. If a sensitivity peak is $M_s=1.6$, the allowable multiplicative uncertainty bound is $1/1.6=0.625$, which rounds to 0.63.
 
 ## Counterexample
 

@@ -6,7 +6,7 @@ Arrow's impossibility theorem states that no social welfare function can simulta
 
 Independence of irrelevant alternatives (IIA) requires the social ranking of two alternatives $x$ and $y$ to depend only on how voters rank $x$ against $y$, not on their rankings of other alternatives. With $m$ alternatives, the number of ordered pairs of distinct alternatives is
 $$m(m-1),$$
-and with $m=5$ there are $20$ ordered comparisons. Each pair's relative social ranking must be determined separately. This axiom blocks score-based rules such as Borda count because a third alternative can change the margin between two others.
+and with $m=5$ there are 20 ordered comparisons. Each pair's relative social ranking must be determined separately. This axiom blocks score-based rules such as Borda count because a third alternative can change the margin between two others.
 
 ## Rankings and positional restrictions
 
@@ -16,7 +16,7 @@ rankings for that rank position. For example with $m=4$ alternatives there are $
 
 ## Dictatorships and unrestricted domain
 
-A dictatorial social welfare function always ranks alternatives according to one designated voter's ranking, regardless of the other voters. With $n$ voters and at least three alternatives, choosing one voter as dictator gives $n$ dictatorial social welfare functions, one for each possible dictator. Arrow's theorem says that if a social welfare function with at least three alternatives satisfies unrestricted domain, Pareto unanimity and IIA, then it must be one of these $n$ dictatorships. For example with $n=9$ voters there are $9$ dictatorial social welfare functions.
+A dictatorial social welfare function always ranks alternatives according to one designated voter's ranking, regardless of the other voters. With $n$ voters and at least three alternatives, choosing one voter as dictator gives $n$ dictatorial social welfare functions, one for each possible dictator. Arrow's theorem says that if a social welfare function with at least three alternatives satisfies unrestricted domain, Pareto unanimity and IIA, then it must be one of these $n$ dictatorships. For example with $n=9$ voters there are 9 dictatorial social welfare functions.
 
 ## Definition
 
@@ -28,7 +28,7 @@ The standard proof proceeds in two lemmas. First, a pivotal voter exists for a p
 
 ## Worked example
 
-An election has $m=4$ alternatives and $n=7$ voters. There are $4!=24$ possible strict rankings of the alternatives and $4(3)=12$ ordered pairs of distinct alternatives. Placing a fixed alternative at rank $2$ leaves $3!=6$ rankings of the remaining alternatives. Arrow's theorem says that if the rule satisfies unrestricted domain, Pareto and IIA, society must follow one of the $7$ voters as dictator. Thus among the $7$ dictatorial rules there is no non-dictatorial rule maintaining all three axioms.
+An election has $m=4$ alternatives and $n=7$ voters. There are $4!=24$ possible strict rankings of the alternatives and $4(3)=12$ ordered pairs of distinct alternatives. Placing a fixed alternative at rank 2 leaves $3!=6$ rankings of the remaining alternatives. Arrow's theorem says that if the rule satisfies unrestricted domain, Pareto and IIA, society must follow one of the 7 voters as dictator. Thus among the 7 dictatorial rules there is no non-dictatorial rule maintaining all three axioms.
 
 ## Counterexample
 

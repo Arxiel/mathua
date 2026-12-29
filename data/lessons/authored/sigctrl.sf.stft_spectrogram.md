@@ -24,11 +24,11 @@ Multiply the signal by a shifted analysis window that isolates a short segment a
 
 ## Worked example
 
-For $f_s=1000$ Hz and $L=64$, the frequency bin spacing is $1000/64=15.625$ Hz, which rounds to $15.63$ Hz. For $L=128$ and $f_s=8$ kHz, the window duration is $128/8=16.00$ ms. A $1000$-sample record analyzed with $L=64$ and $H=16$ has $\lfloor(1000-64)/16\rfloor+1=58+1=59$ complete frames.
+For $f_s=1000$ Hz and $L=64$, the frequency bin spacing is $1000/64=15.625$ Hz, which rounds to 15.63 Hz. For $L=128$ and $f_s=8$ kHz, the window duration is $128/8=16.00$ ms. A 1000-sample record analyzed with $L=64$ and $H=16$ has $\lfloor(1000-64)/16\rfloor+1=58+1=59$ complete frames.
 
 ## Counterexample
 
-A long window is often claimed to give better spectrograms in every respect. Take a recording containing two short clicks separated by $10$ ms sampled at $8$ kHz. A $256$-sample window lasts $32$ ms, so both clicks fall inside the same frame and can no longer be resolved in time even though frequency resolution is excellent. A short $16$-sample window separates the clicks in time but cannot separate nearby tones in frequency.
+A long window is often claimed to give better spectrograms in every respect. Take a recording containing two short clicks separated by 10 ms sampled at 8 kHz. A 256-sample window lasts 32 ms, so both clicks fall inside the same frame and can no longer be resolved in time even though frequency resolution is excellent. A short 16-sample window separates the clicks in time but cannot separate nearby tones in frequency.
 
 ### Common mistake
 

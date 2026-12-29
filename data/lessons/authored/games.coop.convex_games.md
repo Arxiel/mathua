@@ -8,7 +8,7 @@ A TU game is convex or supermodular if for all coalitions $S\subseteq T$ and pla
 $$v(S\cup\{i\})-v(S)\le v(T\cup\{i\})-v(T).$$
 For the quadratic game $v(S)=a|S|+b|S|^2$ with $b\ge0$, adding a player to a coalition of size $k$ contributes
 $$a+b\bigl((k+1)^2-k^2\bigr)=a+b(2k+1).$$
-This increases with $k$, confirming convexity. For example with $a=5$, $b=3$ and $k=2$, the marginal contribution is $5+3(5)=20$; adding the same player to a coalition of size $3$ would contribute $5+3(7)=26$.
+This increases with $k$, confirming convexity. For example with $a=5$, $b=3$ and $k=2$, the marginal contribution is $5+3(5)=20$; adding the same player to a coalition of size 3 would contribute $5+3(7)=26$.
 
 ## Shapley value of a convex quadratic game
 
@@ -36,11 +36,11 @@ If $S\subseteq T$ then $|S|\le|T|$, and with $b\ge0$ the expression $a+b(2|S|+1)
 
 ## Worked example
 
-Consider the five-player game $v(S)=4|S|+3|S|^2$. The marginal contribution of a player joining a coalition of size $2$ is $4+3(5)=19$, while joining a coalition of size $4$ contributes $4+3(9)=31$, illustrating increasing returns. The Shapley value of each player is $4+3(5)=19$, and output $5(19)=95$ equals $v(N)=4(5)+3(25)=20+75=95$. A three-player coalition receives $57$ under the Shapley allocation while its standalone value is $4(3)+3(9)=39$, leaving surplus $18=3(3)(5-3)$.
+Consider the five-player game $v(S)=4|S|+3|S|^2$. The marginal contribution of a player joining a coalition of size 2 is $4+3(5)=19$, while joining a coalition of size 4 contributes $4+3(9)=31$, illustrating increasing returns. The Shapley value of each player is $4+3(5)=19$, and output $5(19)=95$ equals $v(N)=4(5)+3(25)=20+75=95$. A three-player coalition receives 57 under the Shapley allocation while its standalone value is $4(3)+3(9)=39$, leaving surplus $18=3(3)(5-3)$.
 
 ## Counterexample
 
-A game with decreasing marginal contributions is not convex. Take a three-player cost-sharing game where $v(\{i\})=0$, each pair has value $10$ and the grand coalition has value $15$. Adding a player to a pair of size $2$ contributes $15-10=5$, while adding a player to a singleton contributes $10-0=10$, so marginal contributions decrease and supermodularity fails. In such a non-convex game the Shapley value need not lie in the core if the core is even nonempty.
+A game with decreasing marginal contributions is not convex. Take a three-player cost-sharing game where $v(\{i\})=0$, each pair has value 10 and the grand coalition has value 15. Adding a player to a pair of size 2 contributes $15-10=5$, while adding a player to a singleton contributes $10-0=10$, so marginal contributions decrease and supermodularity fails. In such a non-convex game the Shapley value need not lie in the core if the core is even nonempty.
 
 ### Common mistake
 

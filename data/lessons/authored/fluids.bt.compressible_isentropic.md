@@ -12,13 +12,13 @@ where $\gamma$ is the ratio of specific heats, $R$ the specific gas constant and
 
 Bringing a steady gas stream to rest adiabatically and reversibly raises its temperature according to
 $$T_0 = T\left(1 + \frac{\gamma - 1}{2}M^2\right).$$
-For air at $T = 300\text{ K}$, $M = 0.60$ and $\gamma = 1.4$, the factor is $1 + 0.2(0.36) = 1.072$, so $T_0 = 300(1.072) = 321.60\text{ K}$. Stagnation temperature is the temperature measured at a point where velocity is brought to zero without heat transfer or shaft work; it represents total enthalpy divided by specific heat. At Mach $0.3$ the rise is only about $1.8\%$, while at Mach $2$ it is $80\%$, which is why high-speed aircraft skin and engine inlets experience significant aerodynamic heating.
+For air at $T = 300\text{ K}$, $M = 0.60$ and $\gamma = 1.4$, the factor is $1 + 0.2(0.36) = 1.072$, so $T_0 = 300(1.072) = 321.60\text{ K}$. Stagnation temperature is the temperature measured at a point where velocity is brought to zero without heat transfer or shaft work; it represents total enthalpy divided by specific heat. At Mach 0.3 the rise is only about $1.8\%$, while at Mach 2 it is $80\%$, which is why high-speed aircraft skin and engine inlets experience significant aerodynamic heating.
 
 ## Isentropic stagnation pressure
 
 If the deceleration to stagnation is also isentropic, pressure rises according to
 $$p_0 = p\left(1 + \frac{\gamma - 1}{2}M^2\right)^{\gamma/(\gamma-1)}.$$
-With air at $p = 100\text{ kPa}$, $M = 0.60$ and $\gamma = 1.4$, the bracket is $1.072$ and the exponent is $3.5$, giving $p_0 = 100(1.072)^{3.5} = 127.55\text{ kPa}$. Stagnation pressure is a measure of total pressure available in an isentropic deceleration. In a real adiabatic deceleration the stagnation temperature is conserved, but viscous dissipation and shocks reduce stagnation pressure, so stagnation-pressure loss is used to quantify irreversibility in ducts and engine components.
+With air at $p = 100\text{ kPa}$, $M = 0.60$ and $\gamma = 1.4$, the bracket is 1.072 and the exponent is 3.5, giving $p_0 = 100(1.072)^{3.5} = 127.55\text{ kPa}$. Stagnation pressure is a measure of total pressure available in an isentropic deceleration. In a real adiabatic deceleration the stagnation temperature is conserved, but viscous dissipation and shocks reduce stagnation pressure, so stagnation-pressure loss is used to quantify irreversibility in ducts and engine components.
 
 ## Definitions and governing equations
 
@@ -26,7 +26,7 @@ For a calorically perfect ideal gas, the equation of state is $p = \rho R T$ and
 
 ## Derivation
 
-Start with the isentropic relation in differential form $dp = c^2 d\rho$ with $c^2 = (\partial p/\partial \rho)_s$. For an ideal gas at constant entropy, $p = K\rho^\gamma$, so $dp/d\rho = \gamma K\rho^{\gamma-1} = \gamma p/\rho$. Substituting $p = \rho RT$ gives $c^2 = \gamma RT$. For stagnation temperature, take the steady energy equation along a streamline with no heat or work: $c_p T + \frac{1}{2}u^2 = c_p T_0$. Divide by $c_p T$ and write $u^2 = M^2 c^2 = M^2\gamma RT$; then $u^2/(2c_p T) = M^2\gamma R/(2c_p) = M^2(\gamma-1)/2$ because $c_p = \gamma R/(\gamma-1)$. This yields $T_0/T = 1 + (\gamma-1)M^2/2$. For isentropic stagnation, raise temperature ratio to the power $\gamma/(\gamma-1)$ using $p \propto T^{\gamma/(\gamma-1)}$ to obtain $p_0/p$. Numerically for $M = 0.6$ and $\gamma = 1.4$, the bracket is $1.072$; $1.072^{3.5} = 1.2755$, giving $p_0 = 127.55\text{ kPa}$ from $100\text{ kPa}$.
+Start with the isentropic relation in differential form $dp = c^2 d\rho$ with $c^2 = (\partial p/\partial \rho)_s$. For an ideal gas at constant entropy, $p = K\rho^\gamma$, so $dp/d\rho = \gamma K\rho^{\gamma-1} = \gamma p/\rho$. Substituting $p = \rho RT$ gives $c^2 = \gamma RT$. For stagnation temperature, take the steady energy equation along a streamline with no heat or work: $c_p T + \frac{1}{2}u^2 = c_p T_0$. Divide by $c_p T$ and write $u^2 = M^2 c^2 = M^2\gamma RT$; then $u^2/(2c_p T) = M^2\gamma R/(2c_p) = M^2(\gamma-1)/2$ because $c_p = \gamma R/(\gamma-1)$. This yields $T_0/T = 1 + (\gamma-1)M^2/2$. For isentropic stagnation, raise temperature ratio to the power $\gamma/(\gamma-1)$ using $p \propto T^{\gamma/(\gamma-1)}$ to obtain $p_0/p$. Numerically for $M = 0.6$ and $\gamma = 1.4$, the bracket is 1.072; $1.072^{3.5} = 1.2755$, giving $p_0 = 127.55\text{ kPa}$ from $100\text{ kPa}$.
 
 ## Worked example
 
@@ -39,7 +39,7 @@ The temperature rise is 21.6 K, corresponding to kinetic energy per unit mass $\
 
 ## Counterexample
 
-A student applies incompressible Bernoulli $p + \frac{1}{2}\rho U^2 = p_0$ at Mach $0.8$ in air and predicts stagnation pressure rise from $100\text{ kPa}$ to about $100 + \frac{1}{2}(1.2)(278)^2 \approx 146\text{{ kPa}}$. In reality the gas compresses, heats substantially and the isentropic stagnation pressure is about $152\text{{ kPa}}$; more importantly density is not constant, so incompressible Bernoulli underestimates temperature and misses density variation in a nozzle. At Mach 2 the error becomes large: incompressible formula predicts pressure rise without limit while actual $p_0/p = (1+0.5(2)^2)^{3.5} = 7.824$ and temperature ratio $3$. Using incompressible relations for high subsonic and supersonic flow is the counterexample.
+A student applies incompressible Bernoulli $p + \frac{1}{2}\rho U^2 = p_0$ at Mach 0.8 in air and predicts stagnation pressure rise from $100\text{ kPa}$ to about $100 + \frac{1}{2}(1.2)(278)^2 \approx 146\text{{ kPa}}$. In reality the gas compresses, heats substantially and the isentropic stagnation pressure is about $152\text{{ kPa}}$; more importantly density is not constant, so incompressible Bernoulli underestimates temperature and misses density variation in a nozzle. At Mach 2 the error becomes large: incompressible formula predicts pressure rise without limit while actual $p_0/p = (1+0.5(2)^2)^{3.5} = 7.824$ and temperature ratio 3. Using incompressible relations for high subsonic and supersonic flow is the counterexample.
 
 ## Common mistake
 

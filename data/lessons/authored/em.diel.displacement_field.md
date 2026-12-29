@@ -12,7 +12,7 @@ where $\kappa = \varepsilon_r = 1 + \chi_e$ is the relative permittivity (dielec
 
 Given the electric field $E$ and dielectric constant $\kappa$ (or susceptibility $\chi_e = \kappa - 1$), the induced polarization magnitude is
 $$P = \varepsilon_0 \chi_e E = \varepsilon_0(\kappa - 1)E = \frac{\kappa - 1}{\kappa} D.$$
-Notice that the ratio $P/D = (\kappa - 1)/\kappa$ approaches $0$ in vacuum ($\kappa = 1$) and approaches $1$ in very high-$\kappa$ ceramics, where bound surface charge almost completely screens the free electrode charge.
+Notice that the ratio $P/D = (\kappa - 1)/\kappa$ approaches 0 in vacuum ($\kappa = 1$) and approaches 1 in very high-$\kappa$ ceramics, where bound surface charge almost completely screens the free electrode charge.
 
 ## Free-charge Gauss law in a dielectric-filled capacitor
 

@@ -26,7 +26,7 @@ The exponential functor $R(Y)=Y^2$ on sets, sending $Y$ to the set of functions 
 
 ## Worked example
 
-Let $R:\mathbf{Set}\to\mathbf{Set}$ be a right adjoint sending a $2$-element set to a $4$-element set. The product of $3$ copies of a $2$-element set has $2^3=8$ elements and its image under $R$ is isomorphic to the product of $3$ copies of a $4$-element set, which has $4^3=64$ elements. Let $L:\mathbf{Set}\to\mathbf{Set}$ be a left adjoint sending a $3$-element set to a $2$-element set; the coproduct of $4$ copies of a $3$-element set has $12$ elements and its image has $4\cdot2=8$ elements. For $R(Y)=Y^2$ applied to a pullback of cardinality $2\cdot3\cdot2=12$, the image has $12^2=144$ elements.
+Let $R:\mathbf{Set}\to\mathbf{Set}$ be a right adjoint sending a 2-element set to a 4-element set. The product of 3 copies of a 2-element set has $2^3=8$ elements and its image under $R$ is isomorphic to the product of 3 copies of a 4-element set, which has $4^3=64$ elements. Let $L:\mathbf{Set}\to\mathbf{Set}$ be a left adjoint sending a 3-element set to a 2-element set; the coproduct of 4 copies of a 3-element set has 12 elements and its image has $4\cdot2=8$ elements. For $R(Y)=Y^2$ applied to a pullback of cardinality $2\cdot3\cdot2=12$, the image has $12^2=144$ elements.
 
 ## Counterexample and common mistake
 

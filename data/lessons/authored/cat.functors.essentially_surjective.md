@@ -26,7 +26,7 @@ Let $D$ be a disjoint union of $m$ connected groupoids each with $k$ objects. A 
 
 ## Worked example
 
-For discrete categories, the number of essentially surjective functors from a $4$-element discrete category to a $2$-element discrete category is $2^4-2=14$, since there are $16$ functions and two constant functions fail surjectivity. There are $4!=24$ equivalences from a $4$-object discrete category to itself. For a groupoid consisting of $2$ connected components with $3$ objects each, an essentially surjective functor from a $3$-object discrete category has $2^3-2=6$ surjective component maps and $3^3=27$ object choices within components, giving $162$ functors.
+For discrete categories, the number of essentially surjective functors from a 4-element discrete category to a 2-element discrete category is $2^4-2=14$, since there are 16 functions and two constant functions fail surjectivity. There are $4!=24$ equivalences from a 4-object discrete category to itself. For a groupoid consisting of 2 connected components with 3 objects each, an essentially surjective functor from a 3-object discrete category has $2^3-2=6$ surjective component maps and $3^3=27$ object choices within components, giving 162 functors.
 
 ## Counterexample and common mistake
 

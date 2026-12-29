@@ -30,7 +30,7 @@ Compute the divergence $\nabla\cdot\mathbf{u} = \partial_x u_x + \partial_y u_y 
 
 ## Worked example
 
-A solid has $\lambda = 100\text{ GPa}$ and $\mu = 80\text{ GPa}$. Find the body force magnitude for $u_x = 0.1x^2$ and $u_y = 0.2y^2$, the y body force for $u_x = 0.1xy$ and $u_y = 0.2x^2$, and the axial stress at uniaxial strain $0.001$.
+A solid has $\lambda = 100\text{ GPa}$ and $\mu = 80\text{ GPa}$. Find the body force magnitude for $u_x = 0.1x^2$ and $u_y = 0.2y^2$, the y body force for $u_x = 0.1xy$ and $u_y = 0.2x^2$, and the axial stress at uniaxial strain 0.001.
 1. Quadratic field: $f = 2(100+160)\sqrt{0.1^2+0.2^2} = 520(0.2236) = 116.27\text{ GN/m}^3$.
 2. Mixed field: $f_y = -[(100+80)(0.1) + 2(80)(0.2)] = -(18 + 32) = -50.00\text{ GN/m}^3$.
 3. Uniaxial strain stress: $\sigma = (100+160)\times10^9 \times 0.001 = 260\text{ MPa}$.

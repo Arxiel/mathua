@@ -15,13 +15,13 @@ Discount each contractual cash flow at the yield $y$ and add the present values.
 
 ## Fixed-rate bond pricing: worked example and boundary cases
 
-Consider a three-year annual-coupon bond with face value $1000$ dollars, coupon rate $5$ percent and yield $6$ percent. Each coupon is $50$ dollars. The annuity factor is $(1-1.06^{-3})/0.06=2.67$ and the face-value discount factor is $1.06^{-3}=0.84$. Therefore
+Consider a three-year annual-coupon bond with face value 1000 dollars, coupon rate 5 percent and yield 6 percent. Each coupon is 50 dollars. The annuity factor is $(1-1.06^{-3})/0.06=2.67$ and the face-value discount factor is $1.06^{-3}=0.84$. Therefore
 $$P=50\times 2.67+1000\times 0.84=973.27\text{ dollars}.$$
-Because the coupon rate is below the yield, the bond trades at a discount. For accrued interest, suppose a semiannual bond with face value $1000$ dollars and annual coupon rate $5$ percent has accrued $90$ days in a $180$-day coupon period. The semiannual coupon is $25$ dollars, so $AI=25\times 90/180=25.00$ dollars. At the coupon date $d_{\text{elapsed}}=0$ gives zero accrued interest and at period end it equals the full coupon.
+Because the coupon rate is below the yield, the bond trades at a discount. For accrued interest, suppose a semiannual bond with face value 1000 dollars and annual coupon rate 5 percent has accrued 90 days in a 180-day coupon period. The semiannual coupon is 25 dollars, so $AI=25\times 90/180=25.00$ dollars. At the coupon date $d_{\text{elapsed}}=0$ gives zero accrued interest and at period end it equals the full coupon.
 
 ## Counterexample and common pitfalls
 
-The statement that a bond with a coupon rate above its yield must trade below par is false. Take a two-year annual bond with face value $1000$ dollars, coupon rate $7$ percent and yield $5$ percent. Its price is $70/1.05+1070/1.05^2\approx 1037.19$ dollars, which is above par. Both cash flows and discounting satisfy the pricing formula, so the counterexample shows why the relation between coupon and yield determines the direction of the premium or discount.
+The statement that a bond with a coupon rate above its yield must trade below par is false. Take a two-year annual bond with face value 1000 dollars, coupon rate 7 percent and yield 5 percent. Its price is $70/1.05+1070/1.05^2\approx 1037.19$ dollars, which is above par. Both cash flows and discounting satisfy the pricing formula, so the counterexample shows why the relation between coupon and yield determines the direction of the premium or discount.
 
 ### Common mistake
 

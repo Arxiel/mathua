@@ -16,9 +16,9 @@ To derive the continuous relation, buy one unit of the asset today at $S_0$ and 
 
 ## Forwards, futures and cost of carry: worked example and boundary cases
 
-Suppose a stock trades at $100$ dollars, pays a continuous dividend yield of $2$ percent and the continuously compounded risk-free rate is $5$ percent. For a one-year forward,
+Suppose a stock trades at 100 dollars, pays a continuous dividend yield of 2 percent and the continuously compounded risk-free rate is 5 percent. For a one-year forward,
 $$F_0=100e^{(0.05-0.02)\times 1}=100e^{0.03}=103.05\text{ dollars}.$$
-If the observed futures price were $105.00$ dollars, the signed mispricing would be $105.00-103.05=1.95$ dollars per unit. An investor could buy the stock at $100$, short the futures at $105.00$ and carry the position for one year to lock in that difference, before transaction costs and margin effects. In the boundary case $q=0.05$ equal to the rate, the exponent vanishes and the forward price equals $100$ dollars; at $T=0$ every forward price collapses to the spot price regardless of $q$.
+If the observed futures price were 105.00 dollars, the signed mispricing would be $105.00-103.05=1.95$ dollars per unit. An investor could buy the stock at 100, short the futures at 105.00 and carry the position for one year to lock in that difference, before transaction costs and margin effects. In the boundary case $q=0.05$ equal to the rate, the exponent vanishes and the forward price equals 100 dollars; at $T=0$ every forward price collapses to the spot price regardless of $q$.
 
 ## Counterexample and common pitfalls
 

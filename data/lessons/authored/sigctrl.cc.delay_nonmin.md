@@ -24,7 +24,7 @@ The time-shift property follows by substituting $t'=t-T_d$ in the Fourier integr
 
 ## Worked example
 
-A delay $T_d=20$ ms at frequency $25$ Hz gives phase $-360\times25\times0.020=-180.00^\circ$. If an undelayed loop has phase margin $50^\circ$ at $10$ Hz and a $5$ ms delay is added, the lag is $360\times10\times0.005=18^\circ$, leaving $50-18=32.00^\circ$ of phase margin. A right-half-plane zero with $z=4$ at $\omega=3$ rad/s has phase $-\arctan(3/4)\approx-36.87^\circ$.
+A delay $T_d=20$ ms at frequency 25 Hz gives phase $-360\times25\times0.020=-180.00^\circ$. If an undelayed loop has phase margin $50^\circ$ at 10 Hz and a 5 ms delay is added, the lag is $360\times10\times0.005=18^\circ$, leaving $50-18=32.00^\circ$ of phase margin. A right-half-plane zero with $z=4$ at $\omega=3$ rad/s has phase $-\arctan(3/4)\approx-36.87^\circ$.
 
 ## Counterexample
 

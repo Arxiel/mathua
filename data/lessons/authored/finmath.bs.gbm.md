@@ -16,7 +16,7 @@ Equivalently $S_t=S_0\exp((\mu-\frac{1}{2}\sigma^2)t+\sigma W_t)$ is lognormal. 
 
 Ito's formula for a smooth function $f(S,t)$ gives
 $$df=\left(f_t+\mu S f_S+\frac{1}{2}\sigma^2 S^2 f_{SS}\right)dt+\sigma S f_S\,dW_t.$$
-Apply this to $f(S,t)=\ln S$. Then $f_S=1/S$, $f_{SS}=-1/S^2$ and the diffusion coefficient is $\sigma S(1/S)=\sigma$, while the drift is $\mu S(1/S)+\frac{1}{2}\sigma^2 S^2(-1/S^2)=\mu-\frac{1}{2}\sigma^2$. Integrating from $0$ to $t$ gives $\ln S_t-\ln S_0=(\mu-\frac{1}{2}\sigma^2)t+\sigma W_t$, and exponentiating gives the closed-form solution. The expectation follows from the moment-generating function of a normal random variable: $E[e^{\sigma W_t}]=e^{\frac{1}{2}\sigma^2t}$, so $E[S_t]=S_0e^{(\mu-\frac{1}{2}\sigma^2)t}e^{\frac{1}{2}\sigma^2t}=S_0e^{\mu t}$. The median is the exponential of the mean log return because the exponential is monotone. Because $\ln$ is concave, Jensen's inequality gives $E[\ln S_t]< \ln E[S_t]$ whenever $\sigma>0$.
+Apply this to $f(S,t)=\ln S$. Then $f_S=1/S$, $f_{SS}=-1/S^2$ and the diffusion coefficient is $\sigma S(1/S)=\sigma$, while the drift is $\mu S(1/S)+\frac{1}{2}\sigma^2 S^2(-1/S^2)=\mu-\frac{1}{2}\sigma^2$. Integrating from 0 to $t$ gives $\ln S_t-\ln S_0=(\mu-\frac{1}{2}\sigma^2)t+\sigma W_t$, and exponentiating gives the closed-form solution. The expectation follows from the moment-generating function of a normal random variable: $E[e^{\sigma W_t}]=e^{\frac{1}{2}\sigma^2t}$, so $E[S_t]=S_0e^{(\mu-\frac{1}{2}\sigma^2)t}e^{\frac{1}{2}\sigma^2t}=S_0e^{\mu t}$. The median is the exponential of the mean log return because the exponential is monotone. Because $\ln$ is concave, Jensen's inequality gives $E[\ln S_t]< \ln E[S_t]$ whenever $\sigma>0$.
 
 ## Geometric Brownian motion and lognormal returns: worked example and boundary cases
 
@@ -28,7 +28,7 @@ The expected continuously compounded log return in percent is $(\mu-\frac{1}{2}\
 
 ## Counterexample and common pitfalls
 
-The claim that the expected log return equals the arithmetic drift $\mu$ is false when volatility is positive. With $\mu=8$ percent and $\sigma=20$ percent over one year, the expected log return is $8-2=6$ percent, not $8$ percent. Equivalently the median price $106.18$ dollars is below the expected price $108.33$ dollars, and $E[\ln S_T]=4.67$ is below $\ln E[S_T]=4.69$. The example satisfies positive volatility and constant parameters, and it illustrates the Ito correction $-\frac{1}{2}\sigma^2$ rather than a violation of the model.
+The claim that the expected log return equals the arithmetic drift $\mu$ is false when volatility is positive. With $\mu=8$ percent and $\sigma=20$ percent over one year, the expected log return is $8-2=6$ percent, not 8 percent. Equivalently the median price 106.18 dollars is below the expected price 108.33 dollars, and $E[\ln S_T]=4.67$ is below $\ln E[S_T]=4.69$. The example satisfies positive volatility and constant parameters, and it illustrates the Ito correction $-\frac{1}{2}\sigma^2$ rather than a violation of the model.
 
 ### Common mistake
 

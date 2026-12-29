@@ -26,7 +26,7 @@ For a finite monoid $M$ with $m$ elements, the **writer monad** sends a set $X$ 
 
 ## Worked example
 
-Take $A$ with $2$ elements and $X$ with $3$ elements. Then $T(X)=X^A$ has $3^2=9$ elements and $T(T(X))$ has $9^2=81=3^4$ elements. For the writer monad with a monoid $M$ of $5$ elements and a set $X$ of $3$ elements, $T(X)$ has $15$ elements and $T(T(X))$ has $3\cdot25=75$ elements.
+Take $A$ with 2 elements and $X$ with 3 elements. Then $T(X)=X^A$ has $3^2=9$ elements and $T(T(X))$ has $9^2=81=3^4$ elements. For the writer monad with a monoid $M$ of 5 elements and a set $X$ of 3 elements, $T(X)$ has 15 elements and $T(T(X))$ has $3\cdot25=75$ elements.
 
 ## Counterexample and common mistake
 

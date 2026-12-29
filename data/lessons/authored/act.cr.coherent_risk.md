@@ -35,7 +35,7 @@ Translation and scaling: let $\rho(X)=10{,}000$, $a=1.5$ and $c=-2{,}000$. Then 
 
 ## Counterexample
 
-Value-at-Risk is not coherent because it fails subadditivity. Take two independent risky positions that each lose $100$ with probability $0.05$ and zero otherwise. At $\alpha=0.95$, each position has $\operatorname{VaR}_{0.95}=0$, while the combined loss is positive with probability $1-0.95^2=0.0975>0.05$, so $\operatorname{VaR}_{0.95}(X+Y)=100>0+0$. Subadditivity fails. Another failure is to claim that any positively homogeneous translation-invariant measure is coherent; the standard deviation $\sigma(X)$ satisfies positive homogeneity but not translation invariance $\sigma(X+c)=\sigma(X)\ne\sigma(X)+c$, and maximum loss can fail translation invariance at the boundary if not defined on all real shifts.
+Value-at-Risk is not coherent because it fails subadditivity. Take two independent risky positions that each lose 100 with probability 0.05 and zero otherwise. At $\alpha=0.95$, each position has $\operatorname{VaR}_{0.95}=0$, while the combined loss is positive with probability $1-0.95^2=0.0975>0.05$, so $\operatorname{VaR}_{0.95}(X+Y)=100>0+0$. Subadditivity fails. Another failure is to claim that any positively homogeneous translation-invariant measure is coherent; the standard deviation $\sigma(X)$ satisfies positive homogeneity but not translation invariance $\sigma(X+c)=\sigma(X)\ne\sigma(X)+c$, and maximum loss can fail translation invariance at the boundary if not defined on all real shifts.
 
 ## Common mistake
 

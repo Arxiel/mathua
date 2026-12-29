@@ -8,7 +8,7 @@ A real signal $x(t)$ is bandlimited to $f_{\max}$ when its Fourier transform van
 
 ## Minimum sampling rate
 
-The minimum rate that avoids spectral overlap is twice the highest frequency: $f_{s,\min}=2f_{\max}$. Sampling above this rate leaves a guard band between replicated spectral copies. For example, a signal bandlimited to $12$ kHz requires at least $24$ kHz sampling. Sampling below the bound causes the copies to overlap and high-frequency energy folds into lower frequencies.
+The minimum rate that avoids spectral overlap is twice the highest frequency: $f_{s,\min}=2f_{\max}$. Sampling above this rate leaves a guard band between replicated spectral copies. For example, a signal bandlimited to 12 kHz requires at least 24 kHz sampling. Sampling below the bound causes the copies to overlap and high-frequency energy folds into lower frequencies.
 
 ## Sample count over an interval
 
@@ -24,7 +24,7 @@ Sampling multiplies $x(t)$ by an impulse train of period $T_s$, whose Fourier tr
 
 ## Worked example
 
-A signal bandlimited to $12$ kHz requires a minimum sampling rate of $2\times12=24$ kHz. A signal with $f_{\max}=20$ kHz sampled at its Nyquist rate for $25$ ms yields $2\times20\times25=1000$ samples. If a signal with highest frequency $40$ kHz is sampled at $100$ kHz, the oversampling ratio is $100/(2\times40)=1.25$.
+A signal bandlimited to 12 kHz requires a minimum sampling rate of $2\times12=24$ kHz. A signal with $f_{\max}=20$ kHz sampled at its Nyquist rate for 25 ms yields $2\times20\times25=1000$ samples. If a signal with highest frequency 40 kHz is sampled at 100 kHz, the oversampling ratio is $100/(2\times40)=1.25$.
 
 ## Counterexample
 

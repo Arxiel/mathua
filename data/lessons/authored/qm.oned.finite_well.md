@@ -4,7 +4,7 @@ Real confining potentials—semiconductor quantum wells, nuclear potentials and 
 
 ## Symmetric well parity and evanescent tails
 
-Centering the well of width $2a$ on $[-a, a]$ with $V(x) = -V_0$ inside and $0$ outside preserves inversion symmetry $V(-x) = V(x)$. Nondegenerate bound states alternate between even parity ($\cos(kx)$ inside) and odd parity ($\sin(kx)$ inside), matched smoothly to $e^{-\kappa|x|}$ tails outside.
+Centering the well of width $2a$ on $[-a, a]$ with $V(x) = -V_0$ inside and 0 outside preserves inversion symmetry $V(-x) = V(x)$. Nondegenerate bound states alternate between even parity ($\cos(kx)$ inside) and odd parity ($\sin(kx)$ inside), matched smoothly to $e^{-\kappa|x|}$ tails outside.
 
 ## Transcendental quantization conditions
 
@@ -12,11 +12,11 @@ Setting $z = ka$ and $z_0 = a\sqrt{2mV_0}/\hbar$ with $k = \sqrt{2m(E + V_0)}/\h
 
 ## Bound-state counting and threshold depths
 
-Because $\tan z$ starts at $0$ at $z = 0$ while $\sqrt{(z_0/z)^2 - 1} \to +\infty$, at least one even bound state ALWAYS exists for any $z_0 > 0$. Each time $z_0$ passes an integer multiple of $\pi/2$, another bound state enters, giving total count $N = \lceil 2z_0/\pi \rceil$ (for non-integer $2z_0/\pi$).
+Because $\tan z$ starts at 0 at $z = 0$ while $\sqrt{(z_0/z)^2 - 1} \to +\infty$, at least one even bound state ALWAYS exists for any $z_0 > 0$. Each time $z_0$ passes an integer multiple of $\pi/2$, another bound state enters, giving total count $N = \lceil 2z_0/\pi \rceil$ (for non-integer $2z_0/\pi$).
 
 ## Definition
 
-For $V(x) = -V_0 < 0$ on $|x| < a$ ($a > 0$, unit $\mathrm{m}$) and $0$ on $|x| > a$, bound states obey $-V_0 < E < 0$ with $z_0 = a\sqrt{2mV_0}/\hbar$ (dimensionless) and $z = ka \in (0, z_0)$ solving
+For $V(x) = -V_0 < 0$ on $|x| < a$ ($a > 0$, unit $\mathrm{m}$) and 0 on $|x| > a$, bound states obey $-V_0 < E < 0$ with $z_0 = a\sqrt{2mV_0}/\hbar$ (dimensionless) and $z = ka \in (0, z_0)$ solving
 $$\tan z = \frac{\sqrt{z_0^2 - z^2}}{z} \quad (\text{even}), \qquad -\cot z = \frac{\sqrt{z_0^2 - z^2}}{z} \quad (\text{odd}),$$
 with $E = -V_0(1 - z^2/z_0^2)$ ($\mathrm{J}$ or $\mathrm{eV}$) and bound-state count $N = \lceil 2z_0/\pi \rceil$.
 

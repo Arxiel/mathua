@@ -20,7 +20,7 @@ After one time constant ($t = \tau$), a discharging capacitor retains $e^{-1} \a
 
 The time for a discharging capacitor's voltage to fall by half (or a charging capacitor to cover half the remaining gap) is
 $$t_{1/2} = \tau \ln 2 \approx 0.6931\,\tau.$$
-During a complete charging cycle from $0$ to $\mathcal{E}$, the battery delivers total work $W_{\text{bat}} = Q_{\text{final}}\mathcal{E} = C\mathcal{E}^2$. Exactly half ($U_C = \frac{1}{2}C\mathcal{E}^2$) is stored in the capacitor; the other half ($E_{\text{diss}} = \frac{1}{2}C\mathcal{E}^2$) is dissipated as Joule heat in the resistor—completely independent of the value of $R$!
+During a complete charging cycle from 0 to $\mathcal{E}$, the battery delivers total work $W_{\text{bat}} = Q_{\text{final}}\mathcal{E} = C\mathcal{E}^2$. Exactly half ($U_C = \frac{1}{2}C\mathcal{E}^2$) is stored in the capacitor; the other half ($E_{\text{diss}} = \frac{1}{2}C\mathcal{E}^2$) is dissipated as Joule heat in the resistor—completely independent of the value of $R$!
 
 ## Definition
 

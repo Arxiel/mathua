@@ -45,7 +45,7 @@ Unit check: $(\text{T}\cdot\text{m/A})(\text{A}\cdot\text{m}^2)/\text{m}^3 = \te
 
 ### Common mistake
 
-Forgetting the factor of $2$ on the dipole axis ($B_{\text{axial}} = 2 B_{\text{eq}}$ at equal distances), or dropping the minus sign in $U = -m B \cos\theta$ and concluding that spin-flip work from $0^\circ$ to $180^\circ$ is $mB$ instead of $2mB$.
+Forgetting the factor of 2 on the dipole axis ($B_{\text{axial}} = 2 B_{\text{eq}}$ at equal distances), or dropping the minus sign in $U = -m B \cos\theta$ and concluding that spin-flip work from $0^\circ$ to $180^\circ$ is $mB$ instead of $2mB$.
 
 ## Related concepts
 

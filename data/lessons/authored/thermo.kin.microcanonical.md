@@ -36,7 +36,7 @@ A classical system of $f = 60$ quadratic degrees of freedom has phase-space mult
 Differentiating $\ln \Omega = \ln C + 20\ln V + 30\ln E$:
 $$\frac{1}{k_B T} = \frac{\partial \ln \Omega}{\partial E} = \frac{30}{E} \implies E = 30\,k_B T,$$
 $$\frac{P}{k_B T} = \frac{\partial \ln \Omega}{\partial V} = \frac{20}{V} \implies \frac{PV}{k_B T} = 20.$$
-Dimensional check: $E/(k_B T) = 30$ and $PV/(k_B T) = 20$ are pure dimensionless numbers matching $N = 20$ molecules with $3$ translational modes each.
+Dimensional check: $E/(k_B T) = 30$ and $PV/(k_B T) = 20$ are pure dimensionless numbers matching $N = 20$ molecules with 3 translational modes each.
 
 ## Limiting cases and validity
 

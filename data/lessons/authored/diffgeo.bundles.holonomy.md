@@ -16,7 +16,7 @@ a subgroup of $\mathrm{GL}(E_p)$. The restricted holonomy group uses only loops 
 
 ## Worked example
 
-On a cone formed from a circular sector of total angle $2\pi m/n$ with $m=2$ and $n=3$, the total angle is $4\pi/3$ and the angular deficit is $2\pi-4\pi/3=2\pi/3$. Parallel transport around the tip rotates a fiber vector by the deficit angle. Measured in units of $2\pi/n=2\pi/3$, the holonomy angle is $1$, and the formula $n-m=3-2=1$ gives the same value. On the unit sphere a geodesic triangle with angles $90^\circ$, $90^\circ$, $90^\circ$ has holonomy rotation $90^\circ$.
+On a cone formed from a circular sector of total angle $2\pi m/n$ with $m=2$ and $n=3$, the total angle is $4\pi/3$ and the angular deficit is $2\pi-4\pi/3=2\pi/3$. Parallel transport around the tip rotates a fiber vector by the deficit angle. Measured in units of $2\pi/n=2\pi/3$, the holonomy angle is 1, and the formula $n-m=3-2=1$ gives the same value. On the unit sphere a geodesic triangle with angles $90^\circ$, $90^\circ$, $90^\circ$ has holonomy rotation $90^\circ$.
 
 ## Counterexample
 

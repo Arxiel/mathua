@@ -30,11 +30,11 @@ For a type $P$ with counts $n_a=nP(a)$ the multinomial count gives $|T(P)|=n!/\p
 
 Take binary sequences of length $n=8$ with $k=2$ ones. The type class has size
 $$\binom82=\frac{8!}{2!\,6!}=28.$$
-Under a fair coin the probability of this type class is $28/2^8=28/256=0.109375$. The number of distinct binary types of length $8$ is $n+1=9$, matching the general formula $\binom{n+2-1}{2-1}=\binom91=9$. For a ternary alphabet with $n=5$ the number of types is $\binom{5+3-1}{3-1}=\binom72=21$. The exponential entropy term for the binary type is $2^{n h_2(1/4)}=2^{8\cdot0.811278}=2^{6.490225}\approx 89.9$, which overestimates the true type-class size $28$ by a polynomial factor.
+Under a fair coin the probability of this type class is $28/2^8=28/256=0.109375$. The number of distinct binary types of length 8 is $n+1=9$, matching the general formula $\binom{n+2-1}{2-1}=\binom91=9$. For a ternary alphabet with $n=5$ the number of types is $\binom{5+3-1}{3-1}=\binom72=21$. The exponential entropy term for the binary type is $2^{n h_2(1/4)}=2^{8\cdot0.811278}=2^{6.490225}\approx 89.9$, which overestimates the true type-class size 28 by a polynomial factor.
 
 ## Counterexample
 
-The exponential relation $|T(P)|=2^{nH(P)}$ is not exact. At $n=8$ and $k=2$ the exact binomial size is $28$ while $2^{n h_2(1/4)}\approx 89.9$, a factor of about $3.2$. The discrepancy comes from the factorial polynomial prefactor. Treating the size as exactly $2^{nH(P)}$ gives wrong finite-length counts even though it is correct in the exponent as $n\to\infty$.
+The exponential relation $|T(P)|=2^{nH(P)}$ is not exact. At $n=8$ and $k=2$ the exact binomial size is 28 while $2^{n h_2(1/4)}\approx 89.9$, a factor of about 3.2. The discrepancy comes from the factorial polynomial prefactor. Treating the size as exactly $2^{nH(P)}$ gives wrong finite-length counts even though it is correct in the exponent as $n\to\infty$.
 
 ### Common mistake
 

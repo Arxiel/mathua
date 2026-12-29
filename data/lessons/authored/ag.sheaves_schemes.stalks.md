@@ -26,9 +26,9 @@ On a smooth curve a germ of a regular function at $P$ can be expanded using the 
 
 **Worked example.** On the affine line $\mathbb{A}^1_k$ at the origin $P=0$, the stalk of the structure sheaf is
 $$\mathcal{O}_{\mathbb{A}^1,0}=k[x]_{(x)}=\left\{\frac{f(x)}{g(x)}:g(0)\neq0\right\}.$$
-The rational function $x^2/(1-x)$ is a regular germ at $0$ because $1-x$ is a unit there. It is not equal as a germ to $x^2$: the difference $x^2/(1-x)-x^2=x^3/(1-x)$ has order three at $0$ and is therefore not zero in the local ring. The elements $1$ and $1/(1-x)$ are also distinct germs, and $1/(1-x)$ is a unit with inverse $1-x$.
+The rational function $x^2/(1-x)$ is a regular germ at 0 because $1-x$ is a unit there. It is not equal as a germ to $x^2$: the difference $x^2/(1-x)-x^2=x^3/(1-x)$ has order three at 0 and is therefore not zero in the local ring. The elements 1 and $1/(1-x)$ are also distinct germs, and $1/(1-x)$ is a unit with inverse $1-x$.
 
-**Counterexample.** The local ring $k[x]_{(x)}$ is not a field: the element $x$ is nonzero but has no inverse in the local ring, because $1/x$ has a pole at the origin and is not regular there. Its maximal ideal $(x)$ consists exactly of germs vanishing at $0$. Over a field this shows that a stalk of the structure sheaf remembers the point and is not the full rational function field $k(x)$.
+**Counterexample.** The local ring $k[x]_{(x)}$ is not a field: the element $x$ is nonzero but has no inverse in the local ring, because $1/x$ has a pole at the origin and is not regular there. Its maximal ideal $(x)$ consists exactly of germs vanishing at 0. Over a field this shows that a stalk of the structure sheaf remembers the point and is not the full rational function field $k(x)$.
 
 **Common mistake.** A student may think that a germ is an actual function defined on a fixed neighborhood or that equality of germs requires equality on the whole given open set. In the definition one may shrink the neighborhood, so two sections that agree only near $x$ define the same germ even if they differ farther away. For example $x$ and $x+x^2$ define different germs because their difference has order two, while a section and its restriction to a smaller neighborhood define the same germ. The important point is that a germ has no fixed domain of definition.
 

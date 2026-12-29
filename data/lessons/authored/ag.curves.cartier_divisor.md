@@ -14,13 +14,13 @@ Let $X$ be a smooth projective curve over an algebraically closed field $k$. A C
 1. Cartier divisors on $C$ coincide with Weil divisors, and the degree homomorphism extends to this group.
 2. There is a bijection between linear equivalence classes of Cartier divisors and isomorphism classes of invertible sheaves (line bundles) on $C$.
 3. The degree of $\mathcal{O}_C(D)$ equals $\deg D$, and $H^0(C,\mathcal{O}_C(D))\cong L(D)=\{f\in k(C)^\times:\operatorname{div}(f)+D\ge0\}\cup\{0\}$.
-4. For the projective line, every line bundle is isomorphic to $\mathcal{O}_{\mathbb{P}^1}(n)$ for a unique integer $n$, and $h^0(\mathbb{P}^1,\mathcal{O}(n))=n+1$ for $n\ge0$ and $0$ for $n<0$.
+4. For the projective line, every line bundle is isomorphic to $\mathcal{O}_{\mathbb{P}^1}(n)$ for a unique integer $n$, and $h^0(\mathbb{P}^1,\mathcal{O}(n))=n+1$ for $n\ge0$ and 0 for $n<0$.
 
 **Proof sketch.** On a smooth curve every local ring is a discrete valuation ring, hence a principal ideal domain. A Weil divisor supported at a finite set of points gives local equations $t_P^{n_P}$ on small neighborhoods, and these define a Cartier divisor by choosing a finite open cover separating the points. The transition functions of a Cartier divisor satisfy the cocycle relation, so they glue a line bundle; conversely a line bundle with chosen local trivializations yields transition functions and hence local rational equations defining a Cartier divisor. Linear equivalence corresponds to multiplying by a global rational function, which is an isomorphism of the associated line bundles. Sections of $\mathcal{O}(D)$ are rational functions whose poles are bounded by $D$, which gives $L(D)$. On $\mathbb{P}^1$ the divisor $n\cdot[\infty]$ gives $\mathcal{O}(n)$ with sections homogeneous polynomials of degree $n$, dimension $n+1$. This derivation shows how divisor arithmetic becomes sheaf cohomology.
 
 ## Worked example and failure modes
 
-**Worked example.** On $\mathbb{P}^1_k$ take the Cartier divisor $D=3[\infty]$, defined on the chart $x_0\neq0$ by the function $1$ and on the chart $x_1\neq0$ by the function $t^3$ where $t=x_1/x_0$. The transition ratio $t^3$ is regular and nonzero away from $x_1=0$, matching the local description. The line bundle is $\mathcal{O}_{\mathbb{P}^1}(3)$, and
+**Worked example.** On $\mathbb{P}^1_k$ take the Cartier divisor $D=3[\infty]$, defined on the chart $x_0\neq0$ by the function 1 and on the chart $x_1\neq0$ by the function $t^3$ where $t=x_1/x_0$. The transition ratio $t^3$ is regular and nonzero away from $x_1=0$, matching the local description. The line bundle is $\mathcal{O}_{\mathbb{P}^1}(3)$, and
 $$H^0(\mathbb{P}^1,\mathcal{O}(3))\cong\langle 1,t,t^2,t^3\rangle$$
 has dimension $4=3+1$. A Cartier divisor $D=[P]+[Q]$ of degree two has section space of dimension three, spanned by rational functions with poles at most simple at $P,Q$ and bounded at infinity.
 

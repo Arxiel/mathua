@@ -24,7 +24,7 @@ Substitute $x(t)=e^{st}$ into the convolution integral: $y(t)=\int h(\tau)e^{s(t
 
 ## Worked example
 
-Take $h(t)=6e^{-2t}u(t)$ and input $x(t)=e^{j4t}$. Then $|H(j4)|=6/\sqrt{2^2+4^2}=6/\sqrt{20}\approx1.3416$, which rounds to $1.34$. For a constant input of level $5$, $H(0)=6/2=3$, so the output level is $5\times3=15$. In discrete time, $h[n]=12(0.5)^nu[n]$ with $\Omega=\pi/2$ gives $|H(e^{j\pi/2})|=12/\sqrt{1+0.25}=12/\sqrt{1.25}\approx10.73$.
+Take $h(t)=6e^{-2t}u(t)$ and input $x(t)=e^{j4t}$. Then $|H(j4)|=6/\sqrt{2^2+4^2}=6/\sqrt{20}\approx1.3416$, which rounds to 1.34. For a constant input of level 5, $H(0)=6/2=3$, so the output level is $5\times3=15$. In discrete time, $h[n]=12(0.5)^nu[n]$ with $\Omega=\pi/2$ gives $|H(e^{j\pi/2})|=12/\sqrt{1+0.25}=12/\sqrt{1.25}\approx10.73$.
 
 ## Counterexample
 

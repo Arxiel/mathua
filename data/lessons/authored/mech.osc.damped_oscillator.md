@@ -44,7 +44,7 @@ As $b \to 0$, $\gamma \to 0$, $\omega_d \to \omega_0$ and $Q \to \infty$, recove
 
 ### Common mistake
 
-Students frequently report $E(t) = E_0 e^{-\gamma t}$ instead of $E_0 e^{-2\gamma t}$, forgetting that energy scales with the SQUARE of amplitude. Similarly, many forget the factor of $2$ in $\gamma = b/(2m)$ and $b_c = 2\sqrt{km}$.
+Students frequently report $E(t) = E_0 e^{-\gamma t}$ instead of $E_0 e^{-2\gamma t}$, forgetting that energy scales with the SQUARE of amplitude. Similarly, many forget the factor of 2 in $\gamma = b/(2m)$ and $b_c = 2\sqrt{km}$.
 
 ## Related concepts
 

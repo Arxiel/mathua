@@ -34,9 +34,9 @@ For any fixed-mass particle or closed rigid body, $dm/dt = 0$, yielding $\mathbf
 
 A laboratory sled of mass $m = 6\text{ kg}$ starts from rest at $x = 0$ on a frictionless horizontal track ($+x$ rightward). A motorized actuator applies a time-varying horizontal force $F_x(t) = 12t$ (in newtons, with $t$ in seconds, so the slope is $12\text{ N/s}$). Find the sled's acceleration, velocity and displacement at $t = 3\text{ s}$.
 
-By Newton's second law, $a_x(t) = F_x(t)/m = (12t)/6 = 2t\text{ m/s}^2$. At $t = 3\text{ s}$, $a_x(3) = 6\text{ m/s}^2$. Integrate acceleration from $0$ to $t$ with $v_0 = 0$:
+By Newton's second law, $a_x(t) = F_x(t)/m = (12t)/6 = 2t\text{ m/s}^2$. At $t = 3\text{ s}$, $a_x(3) = 6\text{ m/s}^2$. Integrate acceleration from 0 to $t$ with $v_0 = 0$:
 $$v_x(t) = \int_0^t 2t'\,dt' = t^2 \implies v_x(3) = 9\text{ m/s}.$$
-Integrate velocity from $0$ to $t$ with $x_0 = 0$:
+Integrate velocity from 0 to $t$ with $x_0 = 0$:
 $$x(t) = \int_0^t (t')^2\,dt' = \frac{t^3}{3} \implies x(3) = \frac{27}{3} = 9\text{ m}.$$
 Dimensional check: $(12\text{ N/s})/(6\text{ kg}) = 2\text{ m/s}^3$, so multiplying by $t^3$ yields meters.
 

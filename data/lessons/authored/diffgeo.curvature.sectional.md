@@ -18,11 +18,11 @@ for all vector fields. In dimension two scalar curvature is $S=2K$, and for a su
 
 ## Worked example
 
-On a round sphere of radius $R=2$ every tangent 2-plane has sectional curvature $K=1/R^2=1/4$. If $u$ and $v$ are orthogonal tangent vectors of lengths $3$ and $4$, the denominator is $9\cdot16=144$. Since $K=1/4$, the numerator must be $K\cdot144=36$, and indeed $\langle R(u,v)v,u\rangle=36$. On a flat cylinder the Gaussian curvature is $K=0$ although one principal curvature is nonzero.
+On a round sphere of radius $R=2$ every tangent 2-plane has sectional curvature $K=1/R^2=1/4$. If $u$ and $v$ are orthogonal tangent vectors of lengths 3 and 4, the denominator is $9\cdot16=144$. Since $K=1/4$, the numerator must be $K\cdot144=36$, and indeed $\langle R(u,v)v,u\rangle=36$. On a flat cylinder the Gaussian curvature is $K=0$ although one principal curvature is nonzero.
 
 ## Counterexample
 
-Scaling a metric by a positive factor $c^2$ scales sectional curvature by $c^{-2}$. The unit sphere has $K=1$, while the sphere of radius $2$ has $K=1/4$; sectional curvature is not invariant under scaling of the metric. Also, a symmetric bilinear form on 2-planes with the wrong Bianchi signs need not come from a curvature tensor, so not every assignment of numbers to planes is realized.
+Scaling a metric by a positive factor $c^2$ scales sectional curvature by $c^{-2}$. The unit sphere has $K=1$, while the sphere of radius 2 has $K=1/4$; sectional curvature is not invariant under scaling of the metric. Also, a symmetric bilinear form on 2-planes with the wrong Bianchi signs need not come from a curvature tensor, so not every assignment of numbers to planes is realized.
 
 ## Common misconceptions
 

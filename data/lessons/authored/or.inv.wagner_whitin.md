@@ -25,17 +25,17 @@ Compute $C(0)=0$, then for $t = 1, \dots, T$ evaluate every candidate last order
 Worked example. Consider three periods with demands $d_1 = 10$, $d_2 = 8$, $d_3 = 6$, setup cost $K = 100$ and holding cost $h = 2$ per unit per period. The four possible zero-inventory order schedules including period 1 are:
 
 - Order every period: $3 \times 100 = 300$.
-- Order periods 1 and 2, with period 2 covering $d_2$ and $d_3$: setup $200$ plus holding $2 \times 6 = 12$, total $212$.
-- Order periods 1 and 3, with period 1 covering $d_1$ and $d_2$: setup $200$ plus holding $2 \times 8 = 16$, total $216$.
-- Order only period 1, covering all demand: setup $100$ plus holding $2 \times 8 + 2 \times 2 \times 6 = 16 + 24 = 40$, total $140$.
+- Order periods 1 and 2, with period 2 covering $d_2$ and $d_3$: setup 200 plus holding $2 \times 6 = 12$, total 212.
+- Order periods 1 and 3, with period 1 covering $d_1$ and $d_2$: setup 200 plus holding $2 \times 8 = 16$, total 216.
+- Order only period 1, covering all demand: setup 100 plus holding $2 \times 8 + 2 \times 2 \times 6 = 16 + 24 = 40$, total 140.
 
-The minimum is $140$, so the optimal plan produces all demand in period 1.
+The minimum is 140, so the optimal plan produces all demand in period 1.
 
 A single order covering periods 1 and 2 with setup $K$ and holding $h$ costs $K + h d_2$. For $K = 100$, $h = 2$ and $d_2 = 8$, that plan costs $100 + 16 = 116$.
 
 ## Counterexample
 
-A lot-for-lot policy that orders exactly each period's demand is feasible and avoids holding cost, but it is not generally optimal when setup costs are large. In the worked example lot-for-lot costs $300$ while ordering everything in period 1 costs $140$. Conversely, always ordering everything in period 1 is not always optimal either when holding cost is large relative to setup cost or when early demand is small; the dynamic program is needed to compare blocks.
+A lot-for-lot policy that orders exactly each period's demand is feasible and avoids holding cost, but it is not generally optimal when setup costs are large. In the worked example lot-for-lot costs 300 while ordering everything in period 1 costs 140. Conversely, always ordering everything in period 1 is not always optimal either when holding cost is large relative to setup cost or when early demand is small; the dynamic program is needed to compare blocks.
 
 A schedule that orders in period $t$ while carrying positive inventory violates the zero-inventory-ordering property. It can still be feasible, but an exchange can shift the earlier excess production to period $t$ and reduce holding cost without extra setup, so such a schedule is dominated.
 

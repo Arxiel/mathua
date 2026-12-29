@@ -18,7 +18,7 @@ For a closed oriented surface ($b=0$) this becomes $\int_S K\,dA=4\pi(1-g)$. If 
 
 ## Worked example
 
-For the sphere $S^2$ of radius $2$, Gaussian curvature is $K=1/4$ and area is $4\pi R^2=16\pi$, so
+For the sphere $S^2$ of radius 2, Gaussian curvature is $K=1/4$ and area is $4\pi R^2=16\pi$, so
 $$\int_{S^2}K\,dA=\frac14\cdot16\pi=4\pi=2\pi\chi(S^2)=2\pi\cdot2.$$
 For a closed orientable surface of genus $g=1$ (a torus), $\chi=2-2=0$ and the total curvature integral must vanish. A geodesic triangle on the unit sphere with three right angles has angle excess $\pi/2$ and area $\pi/2$, matching $\int K\,dA=\pi/2$.
 

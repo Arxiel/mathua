@@ -14,15 +14,15 @@ To derive the one-risky-asset weight, maximize $f(w)=r_f+w(\mu-r_f)-\frac{1}{2}A
 
 ## Markowitz mean-variance optimization: worked example and boundary cases
 
-Take two risky assets with volatilities $20$ percent and $30$ percent and zero correlation. The minimum-variance weight on asset 1 is
+Take two risky assets with volatilities 20 percent and 30 percent and zero correlation. The minimum-variance weight on asset 1 is
 $$w_1^*=\frac{30^2}{20^2+30^2}=\frac{900}{1300}=0.6923,$$
-so the portfolio holds $69.23$ percent in asset 1 and $30.77$ percent in asset 2. Its volatility is
+so the portfolio holds 69.23 percent in asset 1 and 30.77 percent in asset 2. Its volatility is
 $$\sigma_{\min}=\sqrt{(0.6923\times 20)^2+(0.3077\times 30)^2}=16.64\text{ percent}.$$
-For comparison, the equal-weight portfolio has volatility $\sqrt{0.25(400)+0.25(900)}=18.03$ percent, so the minimum-variance portfolio is safer. As a boundary case, when the two assets have equal volatility the minimum-variance weight is $50$ percent when correlation is zero, and if correlation is one the variance quadratic becomes linear and every portfolio has the same volatility weighted average.
+For comparison, the equal-weight portfolio has volatility $\sqrt{0.25(400)+0.25(900)}=18.03$ percent, so the minimum-variance portfolio is safer. As a boundary case, when the two assets have equal volatility the minimum-variance weight is 50 percent when correlation is zero, and if correlation is one the variance quadratic becomes linear and every portfolio has the same volatility weighted average.
 
 ## Counterexample and common pitfalls
 
-The claim that equal weights always minimize variance is false when volatilities differ. With volatilities $10$ percent and $30$ percent and zero correlation, equal weights give $\sigma_p=\sqrt{0.25(100)+0.25(900)}\approx 15.81$ percent, while the minimum-variance weight $w_1^*=30^2/(10^2+30^2)=0.90$ gives $\sigma_p=\sqrt{0.81(100)+0.01(900)}=\sqrt{90}\approx 9.49$ percent. Both portfolios are feasible and long-only, so equal weighting is not optimal.
+The claim that equal weights always minimize variance is false when volatilities differ. With volatilities 10 percent and 30 percent and zero correlation, equal weights give $\sigma_p=\sqrt{0.25(100)+0.25(900)}\approx 15.81$ percent, while the minimum-variance weight $w_1^*=30^2/(10^2+30^2)=0.90$ gives $\sigma_p=\sqrt{0.81(100)+0.01(900)}=\sqrt{90}\approx 9.49$ percent. Both portfolios are feasible and long-only, so equal weighting is not optimal.
 
 ### Common mistake
 

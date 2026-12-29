@@ -22,7 +22,7 @@ To operate the policy, at each review compute inventory position $x$. If $x \ge 
 
 Worked example. An inventory system uses $s = 80$ and $S = 200$. A demand review finds inventory position $x = 55$. Because $55 < 80$, the policy orders
 $$q = S - x = 200 - 55 = 145 \text{ units}.$$
-If inventory position were $x = 95$, the policy would order $0$ units because $95 \ge 80$.
+If inventory position were $x = 95$, the policy would order 0 units because $95 \ge 80$.
 
 For a reorder point calculation, suppose demand is $d = 20$ units per period, lead time is $L = 3$ periods and safety stock is $ss = 15$ units. Then
 $$s = dL + ss = 20 \times 3 + 15 = 75 \text{ units}.$$

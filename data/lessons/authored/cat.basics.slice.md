@@ -26,7 +26,7 @@ In a slice category, morphisms are commuting triangles over $c$. If the ambient 
 
 ## Worked example
 
-In the chain category with $n=6$ objects, the slice over the $4$-th object is a chain with $4$ objects and has $4\cdot5/2=10$ morphisms. The coslice under the $2$-nd object has $6-2+1=5$ objects and has $5\cdot6/2=15$ morphisms. For a general finite category with $5$ objects, $3$ endomorphisms at each object and $2$ morphisms from each other object into a fixed $c$, the slice over $c$ has $3+4\cdot2=11$ objects.
+In the chain category with $n=6$ objects, the slice over the 4-th object is a chain with 4 objects and has $4\cdot5/2=10$ morphisms. The coslice under the 2-nd object has $6-2+1=5$ objects and has $5\cdot6/2=15$ morphisms. For a general finite category with 5 objects, 3 endomorphisms at each object and 2 morphisms from each other object into a fixed $c$, the slice over $c$ has $3+4\cdot2=11$ objects.
 
 ## Counterexample and common mistake
 

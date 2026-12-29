@@ -4,17 +4,17 @@ Backward induction solves finite perfect-information games by starting at the la
 
 ## Backward induction at terminal decision nodes
 
-At a final decision node the mover has no future choices to anticipate and simply selects the largest available continuation payoff. If the two terminal payoffs at the node are $u$ and $v$, backward induction replaces the node with $\max(u,v)$. For example if the final mover can end with $30$ or $47$, the node value is $47$. This replacement step is the base case of the rollback algorithm.
+At a final decision node the mover has no future choices to anticipate and simply selects the largest available continuation payoff. If the two terminal payoffs at the node are $u$ and $v$, backward induction replaces the node with $\max(u,v)$. For example if the final mover can end with 30 or 47, the node value is 47. This replacement step is the base case of the rollback algorithm.
 
 ## Rollback across stages
 
 Rolling back a two-stage game requires evaluating each subgame from the bottom up. Suppose player 1 can stop for payoff $u_1$ or move to a node where player 2 chooses between payoffs $u_2$ and $u_3$ for player 1 while player 2 minimizes player 1's payoff. Player 2 chooses $\min(u_2,u_3)$ at that node, and player 1 then chooses
 $$\max\bigl(u_1,\min(u_2,u_3)\bigr).$$
-For $u_1=5$, $u_2=8$, $u_3=3$ the continuation value is $3$ and player 1 chooses $5$. The order of operations matters: evaluate the later node first.
+For $u_1=5$, $u_2=8$, $u_3=3$ the continuation value is 3 and player 1 chooses 5. The order of operations matters: evaluate the later node first.
 
 ## Take-away games and winning positions
 
-Backward induction also solves combinatorial games. In a take-away game where players alternately remove $1$ or $2$ tokens and the player taking the last token wins, a pile of $0$ tokens is losing for the player to move because the opponent just took the last token. Working upward shows that multiples of $3$ are losing positions: from a multiple of $3$ any removal leaves a non-multiple, while from any non-multiple the mover can remove the remainder modulo $3$ to leave a multiple of $3$. For $n=14$ the first player removes $2$ tokens to leave $12$.
+Backward induction also solves combinatorial games. In a take-away game where players alternately remove 1 or 2 tokens and the player taking the last token wins, a pile of 0 tokens is losing for the player to move because the opponent just took the last token. Working upward shows that multiples of 3 are losing positions: from a multiple of 3 any removal leaves a non-multiple, while from any non-multiple the mover can remove the remainder modulo 3 to leave a multiple of 3. For $n=14$ the first player removes 2 tokens to leave 12.
 
 ## Definition
 
@@ -26,11 +26,11 @@ Prove by induction on the height of a node that backward induction yields a subg
 
 ## Worked example
 
-In a market-entry tree, player 1 chooses Out for payoff $4$ or In. After In, player 2 chooses Fight or Accommodate. Fight gives player 1 payoff $0$ and player 2 payoff $-2$, while Accommodate gives player 1 payoff $6$ and player 2 payoff $3$. Working backward, player 2 prefers Accommodate because $3>-2$. Thus In leads to payoff $6$ for player 1, and at the root player 1 compares Out's $4$ with $6$ and chooses In. The subgame-perfect outcome is $(6,3)$.
+In a market-entry tree, player 1 chooses Out for payoff 4 or In. After In, player 2 chooses Fight or Accommodate. Fight gives player 1 payoff 0 and player 2 payoff $-2$, while Accommodate gives player 1 payoff 6 and player 2 payoff 3. Working backward, player 2 prefers Accommodate because $3>-2$. Thus In leads to payoff 6 for player 1, and at the root player 1 compares Out's 4 with 6 and chooses In. The subgame-perfect outcome is $(6,3)$.
 
 ## Counterexample
 
-A noncredible threat can change the normal-form Nash set but not the backward-induction outcome. Suppose player 2 announces that after In it will play Fight even though Accommodate gives $3$ rather than $-2$. The profile (Out, Fight) can be a Nash equilibrium of the strategic form if player 2's fight threat deters entry, but it is not subgame perfect because at player 2's node Fighting is strictly worse than Accommodating. Backward induction rejects the threat.
+A noncredible threat can change the normal-form Nash set but not the backward-induction outcome. Suppose player 2 announces that after In it will play Fight even though Accommodate gives 3 rather than $-2$. The profile (Out, Fight) can be a Nash equilibrium of the strategic form if player 2's fight threat deters entry, but it is not subgame perfect because at player 2's node Fighting is strictly worse than Accommodating. Backward induction rejects the threat.
 
 ### Common mistake
 

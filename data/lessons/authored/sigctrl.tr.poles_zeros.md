@@ -8,7 +8,7 @@ Write a rational transfer function in factored form $H(s)=K\frac{\prod_{i}(s-z_i
 
 ## Geometric distance to real poles and zeros
 
-For a first-order low-pass $H(s)=K/(s+p)$ with $p>0$, the distance from $j\omega$ to the pole at $-p$ is $\sqrt{p^2+\omega^2}$. Hence $|H(j\omega)|=K/\sqrt{p^2+\omega^2}$. At zero frequency the gain is $K/p$; at the corner frequency $\omega=p$ it is $K/(p\sqrt2)$, which is $3$ dB below the DC gain.
+For a first-order low-pass $H(s)=K/(s+p)$ with $p>0$, the distance from $j\omega$ to the pole at $-p$ is $\sqrt{p^2+\omega^2}$. Hence $|H(j\omega)|=K/\sqrt{p^2+\omega^2}$. At zero frequency the gain is $K/p$; at the corner frequency $\omega=p$ it is $K/(p\sqrt2)$, which is 3 dB below the DC gain.
 
 ## Lead network magnitude from zero and pole distances
 

@@ -26,7 +26,7 @@ A morphism of presheaves is a natural transformation. On the discrete category w
 
 ## Worked example
 
-For a discrete category on $3$ objects, choosing a subset of a fixed $2$-element set at each object gives $(2^2)^3=4^3=64$ presheaves. The number of presheaves from a chain of $3$ elements to a chain of $4$ elements is $\binom{3+4-1}{3}=\binom{6}{3}=20$. On a discrete category on $2$ objects, presheaves with $2$-element values and $3$-element values have $(3^2)^2=81$ natural transformations between them.
+For a discrete category on 3 objects, choosing a subset of a fixed 2-element set at each object gives $(2^2)^3=4^3=64$ presheaves. The number of presheaves from a chain of 3 elements to a chain of 4 elements is $\binom{3+4-1}{3}=\binom{6}{3}=20$. On a discrete category on 2 objects, presheaves with 2-element values and 3-element values have $(3^2)^2=81$ natural transformations between them.
 
 ## Counterexample and common mistake
 

@@ -4,7 +4,7 @@ A broadcast channel sends one signal from a single transmitter to several receiv
 
 ## Broadcast channel and degraded order
 
-In a two-receiver broadcast channel the transmitter sends a common input $X$ and receivers observe $Y_1$ and $Y_2$ through conditional laws $p(y_1,y_2\mid x)$. The channel is degraded when there is an ordering, say receiver $1$ is stronger, such that $X-Y_1-Y_2$ forms a Markov chain. Equivalently receiver $1$ can simulate receiver $2$'s observation through additional noiseless processing. In a degraded Gaussian broadcast channel the receivers see $Y_1=X+Z_1$ and $Y_2=X+Z_2$ with independent Gaussian noises satisfying $N_1<N_2$, so receiver $1$ has the cleaner channel and receiver $2$ is the weaker user.
+In a two-receiver broadcast channel the transmitter sends a common input $X$ and receivers observe $Y_1$ and $Y_2$ through conditional laws $p(y_1,y_2\mid x)$. The channel is degraded when there is an ordering, say receiver 1 is stronger, such that $X-Y_1-Y_2$ forms a Markov chain. Equivalently receiver 1 can simulate receiver 2's observation through additional noiseless processing. In a degraded Gaussian broadcast channel the receivers see $Y_1=X+Z_1$ and $Y_2=X+Z_2$ with independent Gaussian noises satisfying $N_1<N_2$, so receiver 1 has the cleaner channel and receiver 2 is the weaker user.
 
 ## Superposition coding for degraded channels
 
@@ -27,7 +27,7 @@ Take a degraded Gaussian broadcast channel with noise variances $N_1=1$, $N_2=4$
 $$R_1=\tfrac12\log_2\left(1+\frac{2}{1}\right)=\tfrac12\log_2 3=0.792481\text{ bits per use}.$$
 The weak common rate is
 $$R_2=\tfrac12\log_2\left(1+\frac{2}{4+2}\right)=\tfrac12\log_2\frac43=0.207519\text{ bits per use}.$$
-Their sum is exactly $1.000000$ bit per use, while the strong receiver's capability to decode the common stream is $\tfrac12\log_2(1+2/3)=0.368483$ bits, comfortably above $R_2$. With $\alpha=1$ the strong user alone would achieve $\tfrac12\log_2 5=1.160964$ bits and the weak user zero, so the power split trades some strong-user rate for weak-user service.
+Their sum is exactly 1.000000 bit per use, while the strong receiver's capability to decode the common stream is $\tfrac12\log_2(1+2/3)=0.368483$ bits, comfortably above $R_2$. With $\alpha=1$ the strong user alone would achieve $\tfrac12\log_2 5=1.160964$ bits and the weak user zero, so the power split trades some strong-user rate for weak-user service.
 
 ## Counterexample
 

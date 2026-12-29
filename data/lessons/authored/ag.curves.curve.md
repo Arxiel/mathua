@@ -20,11 +20,11 @@ Smoothness is essential: adjunction requires $C$ to be a smooth Cartier divisor,
 
 ## Worked example and failure modes
 
-**Worked example.** A smooth plane cubic $C=V_h(F)$ of degree $3$ over $\mathbb{C}$ has genus
+**Worked example.** A smooth plane cubic $C=V_h(F)$ of degree 3 over $\mathbb{C}$ has genus
 $$g=\frac{(3-1)(3-2)}{2}=\frac{2\cdot1}{2}=1.$$
-Its canonical divisor degree is $2g-2=0$, and the degree of the restriction of the cubic is $3$ times the line intersection count. The Fermat cubic $F=x_0^3+x_1^3+x_2^3$ is smooth because its partial derivatives $3x_i^2$ vanish simultaneously only at the origin, which is not a projective point, provided the characteristic is not $3$. It has genus one and is an elliptic curve once a rational point is chosen as origin.
+Its canonical divisor degree is $2g-2=0$, and the degree of the restriction of the cubic is 3 times the line intersection count. The Fermat cubic $F=x_0^3+x_1^3+x_2^3$ is smooth because its partial derivatives $3x_i^2$ vanish simultaneously only at the origin, which is not a projective point, provided the characteristic is not 3. It has genus one and is an elliptic curve once a rational point is chosen as origin.
 
-**Counterexample.** The singular plane cubic $C=V_h(y^2z-x^3)$ has the arithmetic genus formula value $(3-1)(3-2)/2=1$, yet its normalization is $\mathbb{P}^1$ of genus $0$. The formula applies only to smooth plane curves, or to the arithmetic genus of the singular model. Here the cusp at $[0:0:1]$ drops the geometric genus by one, so using the plane degree formula without checking smoothness reports the wrong genus.
+**Counterexample.** The singular plane cubic $C=V_h(y^2z-x^3)$ has the arithmetic genus formula value $(3-1)(3-2)/2=1$, yet its normalization is $\mathbb{P}^1$ of genus 0. The formula applies only to smooth plane curves, or to the arithmetic genus of the singular model. Here the cusp at $[0:0:1]$ drops the geometric genus by one, so using the plane degree formula without checking smoothness reports the wrong genus.
 
 **Common mistake.** Students often treat the affine part of a plane curve as the whole curve and forget points at infinity. The affine curve $y^2=x^3-x$ misses its point at infinity. Homogenizing with coordinates $[z:x:y]$ gives $y^2z=x^3-xz^2$; setting $z=0$ forces $x=0$, so $[0:0:1]$ is the unique point at infinity. Projective closure is required before applying Bezout and genus formulas.
 

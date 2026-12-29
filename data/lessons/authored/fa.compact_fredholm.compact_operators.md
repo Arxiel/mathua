@@ -8,7 +8,7 @@ Let $T:X\to Y$ be a bounded linear operator between Banach spaces. Then $T$ is *
 
 ## Singular values and best rank-k approximations
 
-In a Hilbert space the compact diagonal operator with singular values $\sigma_n=a/n$ has best rank-$k$ approximation error equal to the next singular value $\sigma_{k+1}=a/(k+1)$. With $a=6$ and $k=2$ the error is $6/3=2$. For singular values $a/n^2$ the value at index $n$ is $a/n^2$; with $a=12$ and $n=7$ this is $12/49$, which rounds to $0.24$.
+In a Hilbert space the compact diagonal operator with singular values $\sigma_n=a/n$ has best rank-$k$ approximation error equal to the next singular value $\sigma_{k+1}=a/(k+1)$. With $a=6$ and $k=2$ the error is $6/3=2$. For singular values $a/n^2$ the value at index $n$ is $a/n^2$; with $a=12$ and $n=7$ this is $12/49$, which rounds to 0.24.
 
 ## Theorem
 
@@ -24,7 +24,7 @@ A compact diagonal operator with singular values $a/n$ has only finitely many si
 
 ## Worked example
 
-The inequality $a/n>a/d$ is equivalent to $n<d$, so the number of singular values strictly greater than $a/d$ is $d-1$; for $d=12$ this gives $11$. In general the singular values of a compact operator satisfy $\sigma_n\to0$, so for each $\varepsilon>0$ only finitely many satisfy $\sigma_n\ge\varepsilon$. This decay is exactly what makes the finite-rank truncations converge in operator norm and what forces the nonzero spectrum of a compact operator to consist of isolated eigenvalues of finite multiplicity. The compactness of $D$ itself follows from the same tail calculation $\|D-D_N\|=\sup_{n>N}|a/n|\to0$. Compactness is a strict condition: a bounded diagonal operator with entries not tending to zero fails to be compact.
+The inequality $a/n>a/d$ is equivalent to $n<d$, so the number of singular values strictly greater than $a/d$ is $d-1$; for $d=12$ this gives 11. In general the singular values of a compact operator satisfy $\sigma_n\to0$, so for each $\varepsilon>0$ only finitely many satisfy $\sigma_n\ge\varepsilon$. This decay is exactly what makes the finite-rank truncations converge in operator norm and what forces the nonzero spectrum of a compact operator to consist of isolated eigenvalues of finite multiplicity. The compactness of $D$ itself follows from the same tail calculation $\|D-D_N\|=\sup_{n>N}|a/n|\to0$. Compactness is a strict condition: a bounded diagonal operator with entries not tending to zero fails to be compact.
 
 ## Counterexample
 

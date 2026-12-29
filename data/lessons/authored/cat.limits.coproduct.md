@@ -26,7 +26,7 @@ In a thin category a coproduct of two objects is their least upper bound or join
 
 ## Worked example
 
-In $\mathbf{Set}$ a coproduct of $4$ sets each of size $3$ has $4\cdot3=12$ elements. The number of functions from this coproduct into a $2$-element set is $2^{12}=4096$. In the thin category of a chain with $5$ objects, the number of ordered pairs whose coproduct is the $3$-rd object is $2\cdot3-1=5$.
+In $\mathbf{Set}$ a coproduct of 4 sets each of size 3 has $4\cdot3=12$ elements. The number of functions from this coproduct into a 2-element set is $2^{12}=4096$. In the thin category of a chain with 5 objects, the number of ordered pairs whose coproduct is the 3-rd object is $2\cdot3-1=5$.
 
 ## Counterexample and common mistake
 

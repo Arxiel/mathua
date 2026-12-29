@@ -42,7 +42,7 @@ The EPQ formula also fails if production rate does not exceed demand rate. If $p
 
 ## Common mistakes
 
-Students confuse the EPQ factor and write $1/p$ or $1 - p/d$ instead of $1 - d/p$. Since $p > d$, only $1 - d/p$ lies in $(0,1)$ and reduces holding cost relative to EOQ. Another mistake treats a holding rate in percent as a dollar amount, forgetting to multiply by unit price $P$ and divide by $100$.
+Students confuse the EPQ factor and write $1/p$ or $1 - p/d$ instead of $1 - d/p$. Since $p > d$, only $1 - d/p$ lies in $(0,1)$ and reduces holding cost relative to EOQ. Another mistake treats a holding rate in percent as a dollar amount, forgetting to multiply by unit price $P$ and divide by 100.
 
 With discounts, a common error compares only the unit prices across breaks instead of total annual cost. Students also apply the EOQ formula unchanged when price changes with quantity or compare an incremental discount as if it applied to all units when the schedule is all-units.
 

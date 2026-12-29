@@ -26,7 +26,7 @@ Forming a map from a set $X$ into a product of $n$ sets each of size $k$ is equi
 
 ## Worked example
 
-In $\mathbf{Set}$ the product of $3$ sets each of size $4$ has $4^3=64$ elements. A product of $3$ sets each of size $4$ has $3\cdot4=12$ elements as a coproduct. The number of maps from a $2$-element set into the product is $64^2=4^6=4096$, while the number of maps from the coproduct into a $5$-element set is $5^{12}$.
+In $\mathbf{Set}$ the product of 3 sets each of size 4 has $4^3=64$ elements. A product of 3 sets each of size 4 has $3\cdot4=12$ elements as a coproduct. The number of maps from a 2-element set into the product is $64^2=4^6=4096$, while the number of maps from the coproduct into a 5-element set is $5^{12}$.
 
 ## Counterexample and common mistake
 

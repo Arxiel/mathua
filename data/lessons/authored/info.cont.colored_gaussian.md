@@ -16,7 +16,7 @@ with $\nu$ chosen so that the positive part integrates to $P$. Frequencies where
 
 ## White versus colored noise examples
 
-For three subchannels with noise variances $N=(1,2,3)$ and total power $P=6$ all three are active because the water level $\nu=(P+\sum N_i)/3=4$ exceeds the largest noise variance $3$. The allocations are $P=(3,2,1)$ and capacity is $1.707519$ bits per use. If $P$ is small some subchannels are inactive, for example with $N=(1,3)$ and $P=1$ the noise variance $3$ is above the water level and all power goes to the quieter channel. Treating the noise as white with average variance underestimates the benefit of favoring quiet bands.
+For three subchannels with noise variances $N=(1,2,3)$ and total power $P=6$ all three are active because the water level $\nu=(P+\sum N_i)/3=4$ exceeds the largest noise variance 3. The allocations are $P=(3,2,1)$ and capacity is 1.707519 bits per use. If $P$ is small some subchannels are inactive, for example with $N=(1,3)$ and $P=1$ the noise variance 3 is above the water level and all power goes to the quieter channel. Treating the noise as white with average variance underestimates the benefit of favoring quiet bands.
 
 ## Derivation
 
@@ -28,11 +28,11 @@ Take three parallel colored-noise subchannels with variances $N_1=1$, $N_2=2$, $
 $$\nu=\frac{P+N_1+N_2+N_3}{3}=\frac{6+1+2+3}{3}=\frac{12}{3}=4.$$
 Since $4>3$ all three channels are active with powers $P_1=3$, $P_2=2$, $P_3=1$. The capacity is
 $$C=\tfrac12\log_2\left(1+\frac31\right)+\tfrac12\log_2\left(1+\frac22\right)+\tfrac12\log_2\left(1+\frac13\right)=\tfrac12\log_2 4+\tfrac12\log_2 2+\tfrac12\log_2\frac43.$$
-Numerically this is $1+0.5+0.207519=1.707519$ bits per use. For comparison, equal powers $P_i=2$ give $\tfrac12(\log_2 3+\log_2 2+\log_2 5/3)=1.660964$ bits, lower by $0.046555$ bits per use.
+Numerically this is $1+0.5+0.207519=1.707519$ bits per use. For comparison, equal powers $P_i=2$ give $\tfrac12(\log_2 3+\log_2 2+\log_2 5/3)=1.660964$ bits, lower by 0.046555 bits per use.
 
 ## Counterexample
 
-Using the average noise variance as if the noise were white is not optimal. For $N=(1,2,3)$ and $P=6$ the average noise variance is $2$, and allocating $P_i=2$ per subchannel based on that average gives capacity $1.660964$ bits per use. The true water-filling capacity is $1.707519$ bits per use. Conversely, pretending that all bands are as quiet as the best band would overestimate capacity and assign impossible simultaneous power to every frequency.
+Using the average noise variance as if the noise were white is not optimal. For $N=(1,2,3)$ and $P=6$ the average noise variance is 2, and allocating $P_i=2$ per subchannel based on that average gives capacity 1.660964 bits per use. The true water-filling capacity is 1.707519 bits per use. Conversely, pretending that all bands are as quiet as the best band would overestimate capacity and assign impossible simultaneous power to every frequency.
 
 ### Common mistake
 

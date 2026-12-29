@@ -27,7 +27,7 @@ Expanding $\langle(x_1 - x_2)^2\rangle = \langle x_1^2\rangle + \langle x_2^2\ra
 
 Place $N = 3$ non-interacting identical particles in a 1D infinite well ($E_n = n^2 E_1$, $E_1 = 2.0\,\mathrm{eV}$); also count microstates for $N = 3, g = 5$.
 
-1. Bosons: $3$ in $n = 1 \implies 6.0\,\mathrm{eV}$. Unpolarized spin-1/2 fermions: $2$ in $n = 1$ plus $1$ in $n = 2 \implies 12.0\,\mathrm{eV}$. Spin-polarized fermions: $n = 1, 2, 3 \implies (1 + 4 + 9)(2.0) = 28.0\,\mathrm{eV}$.
+1. Bosons: 3 in $n = 1 \implies 6.0\,\mathrm{eV}$. Unpolarized spin-1/2 fermions: 2 in $n = 1$ plus 1 in $n = 2 \implies 12.0\,\mathrm{eV}$. Spin-polarized fermions: $n = 1, 2, 3 \implies (1 + 4 + 9)(2.0) = 28.0\,\mathrm{eV}$.
 2. Microstates ($N = 3, g = 5$): $\Omega_{\text{boson}} = \binom{7}{3} = 35$ and $\Omega_{\text{fermion}} = \binom{5}{3} = 10$.
 
 ## Limiting cases and validity

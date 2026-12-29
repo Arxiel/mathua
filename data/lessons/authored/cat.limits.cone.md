@@ -26,11 +26,11 @@ The limit of a discrete diagram of $n$ sets each of cardinality $k$ is their pro
 
 ## Worked example
 
-In $\mathbf{Set}$ a cone from a $2$-element apex into a discrete diagram of $3$ sets each of size $4$ has $(4^2)^3=4^6=4096$ choices. A cone from a singleton into a cospan with $3$ base points and fibers of sizes $2$ and $5$ has $3\cdot2\cdot5=30$ choices. The limit of a discrete diagram of $4$ sets each of size $3$ has $3^4=81$ elements.
+In $\mathbf{Set}$ a cone from a 2-element apex into a discrete diagram of 3 sets each of size 4 has $(4^2)^3=4^6=4096$ choices. A cone from a singleton into a cospan with 3 base points and fibers of sizes 2 and 5 has $3\cdot2\cdot5=30$ choices. The limit of a discrete diagram of 4 sets each of size 3 has $3^4=81$ elements.
 
 ## Counterexample and common mistake
 
-Not every cone is a limiting cone. For a discrete diagram of $2$ sets each with $3$ elements, a cone from a singleton is a pair of elements, of which there are $9$. These singleton cones are the elements of the product, but only the projection cone from the $9$-element product is the limit; choosing a particular pair as the apex gives a cone that is not universal because most other pairs do not factor through it.
+Not every cone is a limiting cone. For a discrete diagram of 2 sets each with 3 elements, a cone from a singleton is a pair of elements, of which there are 9. These singleton cones are the elements of the product, but only the projection cone from the 9-element product is the limit; choosing a particular pair as the apex gives a cone that is not universal because most other pairs do not factor through it.
 
 ### Common mistake
 

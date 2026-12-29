@@ -18,13 +18,13 @@ The exterior derivative satisfies $d^2=0$ and $d(\alpha\wedge\beta)=d\alpha\wedg
 
 ## Worked example
 
-On $\mathbb R^4$ the space of $2$-forms has basis size $\binom42=6$. On $\mathbb R^3$ take $\alpha=2\,dx+3\,dy$ and $\beta=4\,dx+5\,dy$. Then
+On $\mathbb R^4$ the space of 2-forms has basis size $\binom42=6$. On $\mathbb R^3$ take $\alpha=2\,dx+3\,dy$ and $\beta=4\,dx+5\,dy$. Then
 $$\alpha\wedge\beta=(2\cdot5-3\cdot4)\,dx\wedge dy=(10-12)\,dx\wedge dy=-2\,dx\wedge dy.$$
 The coefficient is the determinant of the $2\times2$ coefficient matrix.
 
 ## Counterexample
 
-The tensor $dx\otimes dx$ is a nonzero symmetric $2$-tensor, whereas $dx\wedge dx=0$ because forms are alternating. Also $dx^1\wedge dx^2=-dx^2\wedge dx^1$, so treating the wedge product as commutative is wrong. A $k$-form with $k>n$ is identically zero.
+The tensor $dx\otimes dx$ is a nonzero symmetric 2-tensor, whereas $dx\wedge dx=0$ because forms are alternating. Also $dx^1\wedge dx^2=-dx^2\wedge dx^1$, so treating the wedge product as commutative is wrong. A $k$-form with $k>n$ is identically zero.
 
 ## Common misconceptions
 

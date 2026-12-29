@@ -22,9 +22,9 @@ In dimension two $\operatorname{Ric}=K g$. The contracted second Bianchi identit
 
 ## Worked example
 
-On a round sphere $S^4$ of radius $1$ the sectional curvature is $K=1$. For a unit tangent vector $v$ and an orthonormal completion $v,e_2,e_3,e_4$,
+On a round sphere $S^4$ of radius 1 the sectional curvature is $K=1$. For a unit tangent vector $v$ and an orthonormal completion $v,e_2,e_3,e_4$,
 $$\operatorname{Ric}(v,v)=K(v,e_2)+K(v,e_3)+K(v,e_4)=3\cdot1=3.$$
-Indeed $(n-1)K=(4-1)\cdot1=3$. On a round sphere of radius $R=2$ in dimension $3$, the Ricci value is $(3-1)/R^2=2/4=1/2$ on every unit vector.
+Indeed $(n-1)K=(4-1)\cdot1=3$. On a round sphere of radius $R=2$ in dimension 3, the Ricci value is $(3-1)/R^2=2/4=1/2$ on every unit vector.
 
 ## Counterexample
 

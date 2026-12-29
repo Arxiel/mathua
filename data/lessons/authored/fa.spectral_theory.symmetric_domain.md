@@ -12,7 +12,7 @@ Let $T$ be a closed symmetric operator with dense domain. Its **deficiency indic
 
 ## Theorem
 
-The von Neumann decomposition of $\operatorname{dom}T^*$ gives $\dim(\operatorname{dom}T^*/\operatorname{dom}T)=m+n$, and $T$ has a self-adjoint extension if and only if $m=n$. In particular $T$ is self-adjoint exactly when $m=n=0$. With $m=5$ and $n=7$ the quotient $\operatorname{dom}T^*/\operatorname{dom}T$ has dimension $12$, and no self-adjoint extension exists because the indices differ. The numbers $m$ and $n$ are stable under taking closures: replacing $T$ by its closure does not change the deficiency indices of a symmetric operator.
+The von Neumann decomposition of $\operatorname{dom}T^*$ gives $\dim(\operatorname{dom}T^*/\operatorname{dom}T)=m+n$, and $T$ has a self-adjoint extension if and only if $m=n$. In particular $T$ is self-adjoint exactly when $m=n=0$. With $m=5$ and $n=7$ the quotient $\operatorname{dom}T^*/\operatorname{dom}T$ has dimension 12, and no self-adjoint extension exists because the indices differ. The numbers $m$ and $n$ are stable under taking closures: replacing $T$ by its closure does not change the deficiency indices of a symmetric operator.
 
 ### Proof sketch
 
@@ -24,7 +24,7 @@ When a closed symmetric operator has equal deficiency indices $m=n=p$, its self-
 
 ## Worked example
 
-If the total deficiency index is written as a sum of two boundary pieces $p=m+n$, the extension parameter space has real dimension $(m+n)^2$; with $m=6$ and $n=2$ we get $p=8$ and dimension $64$. For the minimal first-order derivative on an interval the deficiency indices are $(1,1)$ and the self-adjoint extensions are the momentum operators with periodic or quasi-periodic boundary conditions, corresponding to $U(1)$ phases on the unit circle. Choosing the domain is therefore as important as choosing the differential expression: the same expression $d/dx$ is symmetric on different domains but self-adjoint on only a specific family.
+If the total deficiency index is written as a sum of two boundary pieces $p=m+n$, the extension parameter space has real dimension $(m+n)^2$; with $m=6$ and $n=2$ we get $p=8$ and dimension 64. For the minimal first-order derivative on an interval the deficiency indices are $(1,1)$ and the self-adjoint extensions are the momentum operators with periodic or quasi-periodic boundary conditions, corresponding to $U(1)$ phases on the unit circle. Choosing the domain is therefore as important as choosing the differential expression: the same expression $d/dx$ is symmetric on different domains but self-adjoint on only a specific family.
 
 ## Counterexample
 

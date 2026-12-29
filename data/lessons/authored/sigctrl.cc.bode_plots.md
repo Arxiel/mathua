@@ -4,15 +4,15 @@ Bode plots display logarithmic magnitude and phase of a frequency response on li
 
 ## Definition
 
-For a transfer function $H(s)$, the Bode magnitude is $|H(j\omega)|$ expressed in decibels as $20\log_{10}|H(j\omega)|$ and the Bode phase is $\arg H(j\omega)$ in degrees, both plotted against $\omega$ on a logarithmic axis. A real pole factor $(1+s/\omega_c)^{-1}$ contributes $0$ dB asymptotically below $\omega_c$ and $-20$ dB per decade above it, with exact magnitude $1/\sqrt{1+(\omega/\omega_c)^2}$ and phase $-\arctan(\omega/\omega_c)$. A zero contributes the reciprocal magnitude factor and positive phase. A constant gain $K$ contributes $20\log_{10}K$ dB over all frequencies.
+For a transfer function $H(s)$, the Bode magnitude is $|H(j\omega)|$ expressed in decibels as $20\log_{10}|H(j\omega)|$ and the Bode phase is $\arg H(j\omega)$ in degrees, both plotted against $\omega$ on a logarithmic axis. A real pole factor $(1+s/\omega_c)^{-1}$ contributes 0 dB asymptotically below $\omega_c$ and $-20$ dB per decade above it, with exact magnitude $1/\sqrt{1+(\omega/\omega_c)^2}$ and phase $-\arctan(\omega/\omega_c)$. A zero contributes the reciprocal magnitude factor and positive phase. A constant gain $K$ contributes $20\log_{10}K$ dB over all frequencies.
 
 ## First-order exact magnitude in decibels
 
-For $H(s)=K/(1+s/\omega_c)$ the exact magnitude at $\omega=r\omega_c$ is $K/\sqrt{1+r^2}$. Converting to decibels gives $20\log_{10}K-10\log_{10}(1+r^2)$. At $r=1$ this is $3.01$ dB below the low-frequency level, and at $r=2$ the factor is $1/\sqrt5\approx0.4472$, which is about $6.99$ dB below the DC value.
+For $H(s)=K/(1+s/\omega_c)$ the exact magnitude at $\omega=r\omega_c$ is $K/\sqrt{1+r^2}$. Converting to decibels gives $20\log_{10}K-10\log_{10}(1+r^2)$. At $r=1$ this is 3.01 dB below the low-frequency level, and at $r=2$ the factor is $1/\sqrt5\approx0.4472$, which is about 6.99 dB below the DC value.
 
 ## Straight-line high-frequency asymptote
 
-For $r\ge1$ the straight-line asymptote replaces $1/\sqrt{1+r^2}$ by $1/r$. In decibels the asymptotic magnitude is $20\log_{10}(K/r)$. At the corner $r=1$ the asymptote predicts $0$ dB correction relative to DC while the exact response is $3.01$ dB lower. At $r=4$ the asymptote is within about $0.26$ dB of exact because the denominator term dominates $1$.
+For $r\ge1$ the straight-line asymptote replaces $1/\sqrt{1+r^2}$ by $1/r$. In decibels the asymptotic magnitude is $20\log_{10}(K/r)$. At the corner $r=1$ the asymptote predicts 0 dB correction relative to DC while the exact response is 3.01 dB lower. At $r=4$ the asymptote is within about 0.26 dB of exact because the denominator term dominates 1.
 
 ## Phase transition at the corner
 
@@ -28,11 +28,11 @@ For $H(s)=20/(1+s/\omega_c)$ at $\omega=2\omega_c$, exact magnitude is $20/\sqrt
 
 ## Counterexample
 
-Using the asymptotic magnitude at the corner frequency as if it were exact predicts the same dB value as at DC, but the true response at $\omega=\omega_c$ is $1/\sqrt2$ times the DC value, a drop of $20\log_{10}\sqrt2\approx3.01$ dB. For a cascade of several coincident poles the error at the corner grows accordingly, so corner-frequency estimates must include the $3.01$ dB per pole correction for accurate gain-margin readings.
+Using the asymptotic magnitude at the corner frequency as if it were exact predicts the same dB value as at DC, but the true response at $\omega=\omega_c$ is $1/\sqrt2$ times the DC value, a drop of $20\log_{10}\sqrt2\approx3.01$ dB. For a cascade of several coincident poles the error at the corner grows accordingly, so corner-frequency estimates must include the 3.01 dB per pole correction for accurate gain-margin readings.
 
 ### Common mistake
 
-The usual errors are to treat the frequency axis as linear, to add slopes in the wrong direction for poles versus zeros and to forget the factor $20$ rather than $10$ for magnitude decibels. Another is to apply an asymptotic corner value without the $3$ dB correction and to confuse a phase lead from a left-half-plane zero with the phase lag from a right-half-plane zero.
+The usual errors are to treat the frequency axis as linear, to add slopes in the wrong direction for poles versus zeros and to forget the factor 20 rather than 10 for magnitude decibels. Another is to apply an asymptotic corner value without the 3 dB correction and to confuse a phase lead from a left-half-plane zero with the phase lag from a right-half-plane zero.
 
 ## Related concepts
 

@@ -20,7 +20,7 @@ is defined invariantly by $\theta_{(p,\alpha)}(v)=\alpha(d\pi_{(p,\alpha)}v)$. I
 
 On $T^*\mathbb R^2$ with coordinates $(x,y,p_x,p_y)$ the Liouville form is $\theta=p_x\,dx+p_y\,dy$. At the point $(0,0,3,-1)$ apply $\theta$ to the tangent vector $v=(2,4,5,6)$. Since $d\pi(v)=(2,4)$,
 $$\theta(v)=p_x\cdot2+p_y\cdot4=3\cdot2+(-1)\cdot4=2.$$
-The momentum components $5$ and $6$ do not contribute because $\theta$ vanishes on vertical vectors.
+The momentum components 5 and 6 do not contribute because $\theta$ vanishes on vertical vectors.
 
 ## Counterexample
 

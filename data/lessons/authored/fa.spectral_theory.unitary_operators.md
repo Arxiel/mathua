@@ -16,7 +16,7 @@ For a unitary $U$ we have $\langle Ux,Uy\rangle=\langle x,U^*Uy\rangle=\langle x
 
 ## Worked example
 
-For the vector $x=s(p,q)$ with scale $s=10$ and Pythagorean legs $p=9$, $q=40$ of hypotenuse $41$, the norm is $10\cdot41=410$ and $\|Ux\|=410$ for every unitary $U$.
+For the vector $x=s(p,q)$ with scale $s=10$ and Pythagorean legs $p=9$, $q=40$ of hypotenuse 41, the norm is $10\cdot41=410$ and $\|Ux\|=410$ for every unitary $U$.
 
 The spectrum of a unitary operator lies on the unit circle $\{\lambda\in\mathbb{C}:|\lambda|=1\}$: if $Ux=\lambda x$ with $x\ne0$ then $\|x\|=\|Ux\|=|\lambda|\|x\|$, and the spectral theorem extends the conclusion to the whole spectrum.
 
@@ -26,7 +26,7 @@ The unitary operators on a Hilbert space form a group under composition with ide
 
 ## Fixed spaces and moving subspaces
 
-Let $U$ be unitary on $\mathbb{C}^n$ and suppose the eigenvalue $1$ has multiplicity $m$. The fixed subspace $\ker(U-I)$ then has dimension $m$. Because $U-I$ is normal and the space is finite-dimensional, its range is the orthogonal complement of its kernel, so $\operatorname{ran}(U-I)=(\ker(U-I))^\perp$ and $\dim\operatorname{ran}(U-I)=n-m$. With $n=29$ and $m=19$ the dimension of the range of $U-I$ is $10$. More generally the spectral projections of a unitary operator are orthogonal, distinct eigenspaces are orthogonal and the sum of all spectral projections on the unit circle is the identity. The Cayley transform $U=(I-iA)^{-1}(I+iA)$ maps self-adjoint operators with no eigenvalue $1$ to unitaries and explains why unitaries and self-adjoint operators have parallel spectral theories.
+Let $U$ be unitary on $\mathbb{C}^n$ and suppose the eigenvalue 1 has multiplicity $m$. The fixed subspace $\ker(U-I)$ then has dimension $m$. Because $U-I$ is normal and the space is finite-dimensional, its range is the orthogonal complement of its kernel, so $\operatorname{ran}(U-I)=(\ker(U-I))^\perp$ and $\dim\operatorname{ran}(U-I)=n-m$. With $n=29$ and $m=19$ the dimension of the range of $U-I$ is 10. More generally the spectral projections of a unitary operator are orthogonal, distinct eigenspaces are orthogonal and the sum of all spectral projections on the unit circle is the identity. The Cayley transform $U=(I-iA)^{-1}(I+iA)$ maps self-adjoint operators with no eigenvalue 1 to unitaries and explains why unitaries and self-adjoint operators have parallel spectral theories.
 
 ## Counterexample
 

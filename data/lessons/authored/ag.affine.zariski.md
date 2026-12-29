@@ -22,7 +22,7 @@ When $k=\mathbb{F}_q$ is finite, the polynomial $x^q-x$ vanishes at every elemen
 
 ## Worked example and failure modes
 
-**Worked example.** Over $\mathbb{F}_5$ the affine line has five points. Every subset of those five points is finite and hence occurs as the zero set of a product of linear factors, so every subset is closed. The number of closed subsets is $2^5=32$. For the polynomial $f(x)=x^2-1$ the roots in $\mathbb{F}_5$ are $1$ and $4=-1$, so $V(f)=\{1,4\}$ and the principal open $D(f)$ contains the remaining $3$ points $0,2,3$.
+**Worked example.** Over $\mathbb{F}_5$ the affine line has five points. Every subset of those five points is finite and hence occurs as the zero set of a product of linear factors, so every subset is closed. The number of closed subsets is $2^5=32$. For the polynomial $f(x)=x^2-1$ the roots in $\mathbb{F}_5$ are 1 and $4=-1$, so $V(f)=\{1,4\}$ and the principal open $D(f)$ contains the remaining 3 points 0,2,3.
 
 **Counterexample.** The claim that every irreducible topological space is Hausdorff fails dramatically for the Zariski topology on $\mathbb{A}^1_{\mathbb{C}}$. The space is irreducible because the intersection of two nonempty open sets is nonempty, yet distinct points cannot be separated by disjoint open neighborhoods.
 

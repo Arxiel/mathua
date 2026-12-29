@@ -6,7 +6,7 @@ The entropy rate measures the average uncertainty per symbol in a long stationar
 
 For a stationary discrete-time stochastic process $\{X_n\}$ the entropy rate is
 $$H(\mathcal X)=\lim_{n\to\infty}\frac1n H(X_1,\dots,X_n),$$
-and by subadditivity the limit exists and equals $\lim_{n\to\infty}H(X_n\mid X^{n-1})$. Stationarity makes the conditional entropy nonincreasing in $n$ because conditioning on more past variables cannot increase entropy. For a finite-state process the rate lies between $0$ and $\log_2|\mathcal X|$ bits per symbol.
+and by subadditivity the limit exists and equals $\lim_{n\to\infty}H(X_n\mid X^{n-1})$. Stationarity makes the conditional entropy nonincreasing in $n$ because conditioning on more past variables cannot increase entropy. For a finite-state process the rate lies between 0 and $\log_2|\mathcal X|$ bits per symbol.
 
 ## Entropy rate of iid and Markov sources
 
@@ -26,11 +26,11 @@ By the chain rule $H(X_1,\dots,X_n)=\sum_{i=1}^n H(X_i\mid X^{i-1})$. For a stat
 
 Consider a stationary binary Markov chain with $P(1\mid 0)=1/4$ and $P(0\mid 1)=1/2$. The stationary probabilities solve $\pi_0=2\pi_1$ together with $\pi_0+\pi_1=1$, giving $\pi_0=2/3$ and $\pi_1=1/3$. The row entropies are $h_2(1/4)=0.811278$ and $h_2(1/2)=1$. The entropy rate is therefore
 $$H(\mathcal X)=\tfrac23(0.811278)+\tfrac13(1)=0.540852+0.333333=0.874185\text{ bits per symbol}.$$
-A uniform average of the two rows would give $0.905639$ bits and would be wrong because the chain spends twice as much time in state $0$.
+A uniform average of the two rows would give 0.905639 bits and would be wrong because the chain spends twice as much time in state 0.
 
 ## Counterexample
 
-Entropy rate is not equal to the entropy of a single symbol. A deterministic two-state chain that always flips, so $a=b=1$, has stationary uniform marginals with $H(X_1)=1$ bit but conditional entropy $h_2(1)=0$, hence entropy rate $0$. Conversely an iid source over the same states has rate $1$ bit. Reporting $H(X_1)$ in place of the rate overstates the information per symbol.
+Entropy rate is not equal to the entropy of a single symbol. A deterministic two-state chain that always flips, so $a=b=1$, has stationary uniform marginals with $H(X_1)=1$ bit but conditional entropy $h_2(1)=0$, hence entropy rate 0. Conversely an iid source over the same states has rate 1 bit. Reporting $H(X_1)$ in place of the rate overstates the information per symbol.
 
 ### Common mistake
 

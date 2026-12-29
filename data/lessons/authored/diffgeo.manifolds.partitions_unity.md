@@ -4,7 +4,7 @@ Smooth partitions of unity convert local constructions into global ones. They ex
 
 ## Definition
 
-Let $\{U_\alpha\}$ be an open cover of a smooth manifold $M$. A smooth partition of unity subordinate to the cover is a family of smooth functions $\rho_i:M\to[0,1]$ such that the supports $\operatorname{supp}\rho_i=\{x:\rho_i(x)\ne0\}$ form a locally finite family, each support lies in some $U_\alpha$, and $\sum_i\rho_i(x)=1$ for every $x\in M$. On a compact manifold or compact subset the sum may be taken finite. Smooth bump functions on Euclidean space vanish outside a compact ball and equal $1$ on a smaller ball.
+Let $\{U_\alpha\}$ be an open cover of a smooth manifold $M$. A smooth partition of unity subordinate to the cover is a family of smooth functions $\rho_i:M\to[0,1]$ such that the supports $\operatorname{supp}\rho_i=\{x:\rho_i(x)\ne0\}$ form a locally finite family, each support lies in some $U_\alpha$, and $\sum_i\rho_i(x)=1$ for every $x\in M$. On a compact manifold or compact subset the sum may be taken finite. Smooth bump functions on Euclidean space vanish outside a compact ball and equal 1 on a smaller ball.
 
 ## Theorem and proof
 
@@ -22,7 +22,7 @@ Then $\rho_1+\rho_2=1$. Along a tangent vector $\rho_1'+\rho_2'=0$, so in a thre
 
 ## Counterexample
 
-On $\mathbb R$ define $\rho(x)=0$ for $x\le0$ and $\rho(x)=1$ for $x>0$. This is not continuous at $0$, so it cannot be part of a smooth partition. An infinite family that is not locally finite can also fail because infinitely many nonzero bumps near one point make the sum undefined.
+On $\mathbb R$ define $\rho(x)=0$ for $x\le0$ and $\rho(x)=1$ for $x>0$. This is not continuous at 0, so it cannot be part of a smooth partition. An infinite family that is not locally finite can also fail because infinitely many nonzero bumps near one point make the sum undefined.
 
 ## Common misconceptions
 

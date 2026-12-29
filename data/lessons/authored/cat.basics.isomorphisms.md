@@ -26,7 +26,7 @@ In a groupoid every morphism is an isomorphism. For a disjoint union of $n$ copi
 
 ## Worked example
 
-In $\mathbf{Set}$ take $|X|=2$ and $|Y|=4$. The injections $i:X\to Y$ number $4\cdot 3=12$. For each injection the two remaining points of $Y$ each choose one of the $2$ points of $X$ as their image under $r$, giving $2^2=4$ retractions. Thus there are $12\cdot 4=48$ split-retraction pairs. In a cyclic group of order $6$, inversion fixes the two elements of order at most $2$ and pairs the other $4$ elements into $2$ pairs, giving $4$ unordered inverse pairs or $12$ across three disjoint copies.
+In $\mathbf{Set}$ take $|X|=2$ and $|Y|=4$. The injections $i:X\to Y$ number $4\cdot 3=12$. For each injection the two remaining points of $Y$ each choose one of the 2 points of $X$ as their image under $r$, giving $2^2=4$ retractions. Thus there are $12\cdot 4=48$ split-retraction pairs. In a cyclic group of order 6, inversion fixes the two elements of order at most 2 and pairs the other 4 elements into 2 pairs, giving 4 unordered inverse pairs or 12 across three disjoint copies.
 
 ## Counterexample and common mistake
 

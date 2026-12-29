@@ -18,11 +18,11 @@ If $f$ is a diffeomorphism then $df_p$ is an isomorphism for every $p$; if $df_p
 
 Define $F:\mathbb R^2\to\mathbb R^2$ by $F(x,y)=(e^x\cos y,e^x\sin y)$. Its Jacobian is
 $$DF(x,y)=\begin{pmatrix}e^x\cos y&-e^x\sin y\\e^x\sin y&e^x\cos y\end{pmatrix}.$$
-The determinant is $e^{2x}(\cos^2y+\sin^2y)=e^{2x}>0$. At $(0,0)$ the determinant is $1$, so $F$ is a local diffeomorphism near every point. It is not a global diffeomorphism because $F(x,y+2\pi)=F(x,y)$.
+The determinant is $e^{2x}(\cos^2y+\sin^2y)=e^{2x}>0$. At $(0,0)$ the determinant is 1, so $F$ is a local diffeomorphism near every point. It is not a global diffeomorphism because $F(x,y+2\pi)=F(x,y)$.
 
 ## Counterexample
 
-The map $f(x)=x^3$ on $\mathbb R$ is smooth and bijective, but $f'(0)=0$ and the inverse $f^{-1}(y)=y^{1/3}$ is not differentiable at $0$. Thus a smooth bijection need not be a diffeomorphism.
+The map $f(x)=x^3$ on $\mathbb R$ is smooth and bijective, but $f'(0)=0$ and the inverse $f^{-1}(y)=y^{1/3}$ is not differentiable at 0. Thus a smooth bijection need not be a diffeomorphism.
 
 ## Common misconceptions
 

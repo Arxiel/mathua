@@ -23,7 +23,7 @@ $$W_{\text{net}} = \Delta K = \frac{1}{2}m v_2^2 - \frac{1}{2}m v_1^2.$$
 
 In an inertial frame, take the dot product of $\mathbf{F}_{\text{net}} = m\,d\mathbf{v}/dt$ with $d\mathbf{r} = \mathbf{v}\,dt$:
 $$\mathbf{F}_{\text{net}}\cdot d\mathbf{r} = m\frac{d\mathbf{v}}{dt}\cdot\mathbf{v}\,dt = \frac{1}{2}m\frac{d}{dt}(\mathbf{v}\cdot\mathbf{v})\,dt = d\!\left(\frac{1}{2}m v^2\right).$$
-Integrating from state $1$ to state $2$ yields $W_{\text{net}} = \frac{1}{2}m v_2^2 - \frac{1}{2}m v_1^2 = \Delta K$.
+Integrating from state 1 to state 2 yields $W_{\text{net}} = \frac{1}{2}m v_2^2 - \frac{1}{2}m v_1^2 = \Delta K$.
 
 ## Worked example
 

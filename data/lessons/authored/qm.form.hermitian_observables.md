@@ -12,7 +12,7 @@ By the spectral theorem, $\hat{A} = \sum_n a_n \hat{P}_n$ with orthogonal eigenp
 
 ## Post-measurement projection and repeated measurements
 
-After an ideal measurement returns $a_n$, the state updates to $|\psi'\rangle = \hat{P}_n|\psi\rangle/\sqrt{\langle\psi|\hat{P}_n|\psi\rangle}$. Repeating the same measurement immediately returns $a_n$ with probability $1$.
+After an ideal measurement returns $a_n$, the state updates to $|\psi'\rangle = \hat{P}_n|\psi\rangle/\sqrt{\langle\psi|\hat{P}_n|\psi\rangle}$. Repeating the same measurement immediately returns $a_n$ with probability 1.
 
 ## Definition
 

@@ -20,7 +20,7 @@ When $h[n]$ is supported on $0\le n\le L-1$ and the input is the step $x[n]=Au[n
 
 ## Derivation
 
-Write the convolution output $y(t)=\int h(\tau)x(t-\tau)\,d\tau$. Causality of $h$ means $h(\tau)=0$ for $\tau<0$, so the integral runs from $0$ to $\infty$ instead of over all real numbers. If $x(t)=0$ for $t<t_d$, then $x(t-\tau)=0$ whenever $t-\tau<t_d$, that is $\tau>t-t_d$. Intersecting this with $\tau\ge0$ gives the effective upper limit $t-t_d$ and hence the delayed first-order response.
+Write the convolution output $y(t)=\int h(\tau)x(t-\tau)\,d\tau$. Causality of $h$ means $h(\tau)=0$ for $\tau<0$, so the integral runs from 0 to $\infty$ instead of over all real numbers. If $x(t)=0$ for $t<t_d$, then $x(t-\tau)=0$ whenever $t-\tau<t_d$, that is $\tau>t-t_d$. Intersecting this with $\tau\ge0$ gives the effective upper limit $t-t_d$ and hence the delayed first-order response.
 
 ## Worked example
 

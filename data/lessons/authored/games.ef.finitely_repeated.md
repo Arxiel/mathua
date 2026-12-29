@@ -4,15 +4,15 @@ Finite repetition allows players to condition current play on past actions, but 
 
 ## Stage payoffs over a finite horizon
 
-If a stage game is played for $T$ periods and yields payoff $u$ in every period, total payoff is $Tu$. For example $T=8$ and $u=6$ give $48$. When payoffs vary across periods, total payoff is the sum $u_1+u_2+\dots+u_T$ rather than the product. Repetition with observable past actions enlarges the strategy space because a player's action can depend on the history of play.
+If a stage game is played for $T$ periods and yields payoff $u$ in every period, total payoff is $Tu$. For example $T=8$ and $u=6$ give 48. When payoffs vary across periods, total payoff is the sum $u_1+u_2+\dots+u_T$ rather than the product. Repetition with observable past actions enlarges the strategy space because a player's action can depend on the history of play.
 
 ## Unraveling and backward induction
 
-Suppose a stage game has a unique Nash equilibrium payoff $d$ and mutual cooperation would pay $c>d$. In the final period cooperation cannot be sustained because it is the last chance and the stage Nash action is dominant there. Knowing the final period yields $d$, the penultimate period also has no future reward for cooperation and therefore yields $d$, and induction unravels cooperation across all $T$ periods. The unique subgame-perfect equilibrium payoff is $Td$. For example with $T=5$ and $d=3$ total payoff is $15$ even if cooperation would pay $5$ per period.
+Suppose a stage game has a unique Nash equilibrium payoff $d$ and mutual cooperation would pay $c>d$. In the final period cooperation cannot be sustained because it is the last chance and the stage Nash action is dominant there. Knowing the final period yields $d$, the penultimate period also has no future reward for cooperation and therefore yields $d$, and induction unravels cooperation across all $T$ periods. The unique subgame-perfect equilibrium payoff is $Td$. For example with $T=5$ and $d=3$ total payoff is 15 even if cooperation would pay 5 per period.
 
 ## Last-period deviation incentives
 
-In the final period there is no continuation payoff to punish or reward play, so a player compares immediate deviation payoff $t$ with cooperation payoff $c$. The one-period gain from deviating is $t-c$. For example if cooperation pays $4$ and deviation pays $9$, the final-period gain is $5$. In earlier periods this gain can be offset by future punishment, but with a sure end date backward induction removes that offset period by period.
+In the final period there is no continuation payoff to punish or reward play, so a player compares immediate deviation payoff $t$ with cooperation payoff $c$. The one-period gain from deviating is $t-c$. For example if cooperation pays 4 and deviation pays 9, the final-period gain is 5. In earlier periods this gain can be offset by future punishment, but with a sure end date backward induction removes that offset period by period.
 
 ## Definition
 
@@ -24,7 +24,7 @@ Prove by induction on the number of remaining periods that the stage-game Nash e
 
 ## Worked example
 
-A prisoner's dilemma stage game pays $3$ under mutual cooperation, $5$ for unilateral defection against a cooperator, $2$ under mutual defection and $0$ for being exploited. The unique stage Nash equilibrium is mutual defection with payoff $2$ each. In a game repeated $T=7$ times, backward induction says both defect in every period, so total payoff is $7\cdot2=14$ each. In the last period alone, deviating from cooperation would gain $5-3=2$ immediately with no future loss.
+A prisoner's dilemma stage game pays 3 under mutual cooperation, 5 for unilateral defection against a cooperator, 2 under mutual defection and 0 for being exploited. The unique stage Nash equilibrium is mutual defection with payoff 2 each. In a game repeated $T=7$ times, backward induction says both defect in every period, so total payoff is $7\cdot2=14$ each. In the last period alone, deviating from cooperation would gain $5-3=2$ immediately with no future loss.
 
 ## Counterexample
 

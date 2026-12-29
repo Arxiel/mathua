@@ -4,7 +4,7 @@ Rubinstein's alternating-offer model explains how two bargainers share a surplus
 
 ## Equilibrium division with equal discount factors
 
-If both players have discount factor $\delta$ and bargain over a pie of size $1$, the first proposer offers the responder $\delta/(1+\delta)$ and keeps $1/(1+\delta)$. For a pie of size $P$ the first proposer receives
+If both players have discount factor $\delta$ and bargain over a pie of size 1, the first proposer offers the responder $\delta/(1+\delta)$ and keeps $1/(1+\delta)$. For a pie of size $P$ the first proposer receives
 $$\frac{P}{1+\delta}=\frac{qP}{p+q}\quad\text{when }\delta=\frac{p}{q}.$$
 For example with $\delta=3/4$ and $P=70$, the first proposer receives $70/(1+3/4)=40$. The responder accepts because $\delta/(1+\delta)\cdot P$ equals the discounted value of becoming proposer after a rejection.
 
@@ -16,7 +16,7 @@ If agreement on surplus $S$ is reached after $k$ periods rather than immediately
 
 If bargaining ends between periods with probability $q$, or equivalently survives with probability $1-q$, a constant payoff $u$ received today and after each surviving round has expected present value
 $$\sum_{t=0}^{\infty}(1-q)^t u=\frac{u}{q}.$$
-For example if breakdown probability is $5$ percent and each surviving round pays $10$, the expected value is $10/0.05=200$. Risk of breakdown makes current agreement more valuable in the same way a discount factor does.
+For example if breakdown probability is 5 percent and each surviving round pays 10, the expected value is $10/0.05=200$. Risk of breakdown makes current agreement more valuable in the same way a discount factor does.
 
 ## Definition
 
@@ -28,7 +28,7 @@ With equal discount factors $\delta$, let $x$ be the share the current proposer 
 
 ## Worked example
 
-Two players bargain over a pie of size $P=90$ and both discount future payoffs by $\delta=2/3$. The first proposer offers the responder $\delta/(1+\delta)$ of the pie, which is $(2/3)/(5/3)=2/5$, or $36$. The first proposer keeps $90-36=54$. If the responder rejects, next period the responder becomes proposer and can keep $54$ of the pie, discounted to $(2/3)(54)=36$, exactly equal to the current offer, so the responder accepts.
+Two players bargain over a pie of size $P=90$ and both discount future payoffs by $\delta=2/3$. The first proposer offers the responder $\delta/(1+\delta)$ of the pie, which is $(2/3)/(5/3)=2/5$, or 36. The first proposer keeps $90-36=54$. If the responder rejects, next period the responder becomes proposer and can keep 54 of the pie, discounted to $(2/3)(54)=36$, exactly equal to the current offer, so the responder accepts.
 
 ## Counterexample
 

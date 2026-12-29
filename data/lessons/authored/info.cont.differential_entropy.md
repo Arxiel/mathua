@@ -32,9 +32,9 @@ For a uniform variable on $[a,b]$ the constant density $1/(b-a)$ gives $h=\log_2
 
 Take three continuous variables. A uniform variable on $[0,8]$ has differential entropy
 $$h=\log_2 8=3\text{ bits}.$$
-An exponential variable with mean $2$ has $h=\log_2(2e)=1+\log_2 e=2.442695$ bits. A Gaussian variable with variance $4$ has
+An exponential variable with mean 2 has $h=\log_2(2e)=1+\log_2 e=2.442695$ bits. A Gaussian variable with variance 4 has
 $$h=\tfrac12\log_2(2\pi e\cdot4)=\tfrac12\log_2(8\pi e)=3.047096\text{ bits}.$$
-If the uniform variable on $[0,8]$ is rescaled by $1/2$ to $[0,4]$, its differential entropy drops by $\log_2 2=1$ bit to $2$ bits, exactly as the scaling rule predicts. These values show that differential entropy is not simply the logarithm of support size or variance alone.
+If the uniform variable on $[0,8]$ is rescaled by $1/2$ to $[0,4]$, its differential entropy drops by $\log_2 2=1$ bit to 2 bits, exactly as the scaling rule predicts. These values show that differential entropy is not simply the logarithm of support size or variance alone.
 
 ## Counterexample
 

@@ -4,7 +4,7 @@ The Frobenius theorem characterizes when a smooth subbundle of the tangent bundl
 
 ## Definition
 
-A rank-$k$ distribution $D$ on a smooth $n$-manifold $M$ is a smooth rank-$k$ subbundle of $TM$. A local frame $X_1,\dots,X_k$ spans $D$. The distribution is involutive if $[X_i,X_j]\in\Gamma(D)$ for all $i,j$ for every local frame. An integral manifold $L$ satisfies $T_pL=D_p$ for all $p\in L$. If $D$ is the common kernel of independent $1$-forms $\omega^1,\dots,\omega^{n-k}$, the Pfaffian condition is
+A rank-$k$ distribution $D$ on a smooth $n$-manifold $M$ is a smooth rank-$k$ subbundle of $TM$. A local frame $X_1,\dots,X_k$ spans $D$. The distribution is involutive if $[X_i,X_j]\in\Gamma(D)$ for all $i,j$ for every local frame. An integral manifold $L$ satisfies $T_pL=D_p$ for all $p\in L$. If $D$ is the common kernel of independent 1-forms $\omega^1,\dots,\omega^{n-k}$, the Pfaffian condition is
 $$d\omega^a\wedge\omega^1\wedge\cdots\wedge\omega^{n-k}=0.$$
 
 ## Theorem and proof
@@ -29,7 +29,7 @@ A local frame is $\partial_y$ and $\partial_x+y\partial_z$; their bracket is $\p
 
 ## Common misconceptions
 
-A smooth nonzero $1$-form does not always define surfaces; the Pfaffian condition involves $d\omega$. Also, checking brackets for one frame pair is insufficient: every pair of sections of $D$ must close up.
+A smooth nonzero 1-form does not always define surfaces; the Pfaffian condition involves $d\omega$. Also, checking brackets for one frame pair is insufficient: every pair of sections of $D$ must close up.
 
 ## Related concepts
 

@@ -6,7 +6,7 @@ A normal shock is a thin discontinuity across which a supersonic flow decelerate
 
 For a calorically perfect gas with ratio of specific heats $\gamma$, the downstream Mach number $M_2$ behind a normal shock is related to upstream $M_1 > 1$ by
 $$M_2^2 = \frac{1 + \frac{\gamma-1}{2}M_1^2}{\gamma M_1^2 - \frac{\gamma-1}{2}}.$$
-With $\gamma = 1.4$ and $M_1 = 2.00$, the numerator is $1 + 0.2(4) = 1.8$ and the denominator is $1.4(4) - 0.2 = 5.4$, so $M_2^2 = 0.3333$ and $M_2 = 0.577$. The downstream flow is always subsonic for a finite upstream Mach number; as $M_1 \to \infty$, $M_2 \to \sqrt{(\gamma-1)/(2\gamma)}$, about $0.378$ for air. As $M_1 \to 1$, $M_2 \to 1$ and the shock becomes a weak acoustic wave.
+With $\gamma = 1.4$ and $M_1 = 2.00$, the numerator is $1 + 0.2(4) = 1.8$ and the denominator is $1.4(4) - 0.2 = 5.4$, so $M_2^2 = 0.3333$ and $M_2 = 0.577$. The downstream flow is always subsonic for a finite upstream Mach number; as $M_1 \to \infty$, $M_2 \to \sqrt{(\gamma-1)/(2\gamma)}$, about 0.378 for air. As $M_1 \to 1$, $M_2 \to 1$ and the shock becomes a weak acoustic wave.
 
 ## Rankine-Hugoniot pressure ratio
 

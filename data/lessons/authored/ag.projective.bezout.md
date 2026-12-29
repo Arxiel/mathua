@@ -20,11 +20,11 @@ The multiplicity at a transverse intersection is one, while tangency increases t
 
 ## Worked example and failure modes
 
-**Worked example.** In $\mathbb{P}^2_{\mathbb{C}}$ let $L=V(x_1)$ be the line degree $1$ and let $C=V(x_0^2+x_1^2-x_2^2)$ be a smooth conic degree $2$. Setting $x_1=0$ in the conic equation gives $x_0^2-x_2^2=0$, so $x_0=x_2$ or $x_0=-x_2$. The two distinct intersection points are $[1:0:1]$ and $[1:0:-1]$, each transverse with multiplicity one, and their total is $1\cdot 2=2$, matching Bezout's theorem.
+**Worked example.** In $\mathbb{P}^2_{\mathbb{C}}$ let $L=V(x_1)$ be the line degree 1 and let $C=V(x_0^2+x_1^2-x_2^2)$ be a smooth conic degree 2. Setting $x_1=0$ in the conic equation gives $x_0^2-x_2^2=0$, so $x_0=x_2$ or $x_0=-x_2$. The two distinct intersection points are $[1:0:1]$ and $[1:0:-1]$, each transverse with multiplicity one, and their total is $1\cdot 2=2$, matching Bezout's theorem.
 
-**Counterexample.** Two affine lines $y=0$ and $y=1$ of degree $1$ each have no common point in $\mathbb{A}^2$, so the naive affine count $1\cdot1=1$ fails. Their projective closures in $\mathbb{P}^2$ are $x_1=0$ and $x_1=x_0$, which intersect at the single point at infinity $[0:1:0]$ with multiplicity one. Conversely if the two curves share a component, as the two lines in $V(x_0x_1)$ and $V(x_0x_2)$ share $V(x_0)$, the intersection is infinite and Bezout's finite sum formula does not apply.
+**Counterexample.** Two affine lines $y=0$ and $y=1$ of degree 1 each have no common point in $\mathbb{A}^2$, so the naive affine count $1\cdot1=1$ fails. Their projective closures in $\mathbb{P}^2$ are $x_1=0$ and $x_1=x_0$, which intersect at the single point at infinity $[0:1:0]$ with multiplicity one. Conversely if the two curves share a component, as the two lines in $V(x_0x_1)$ and $V(x_0x_2)$ share $V(x_0)$, the intersection is infinite and Bezout's finite sum formula does not apply.
 
-**Common mistake.** Students often assert that two curves of degrees $m$ and $n$ meet in exactly $mn$ distinct points. The theorem counts intersection multiplicity, so tangency contributes a higher multiple point. The line at infinity $x_0=0$ meets the parabola $x_1^2-x_0x_2=0$ only at $[0:0:1]$, with intersection multiplicity $2$, while $m n=2$. Thus distinct intersection points can be fewer than $mn$.
+**Common mistake.** Students often assert that two curves of degrees $m$ and $n$ meet in exactly $mn$ distinct points. The theorem counts intersection multiplicity, so tangency contributes a higher multiple point. The line at infinity $x_0=0$ meets the parabola $x_1^2-x_0x_2=0$ only at $[0:0:1]$, with intersection multiplicity 2, while $m n=2$. Thus distinct intersection points can be fewer than $mn$.
 
 ## Related concepts
 

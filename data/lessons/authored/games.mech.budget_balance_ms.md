@@ -6,11 +6,11 @@ Myerson and Satterthwaite proved that no mechanism can simultaneously achieve ef
 
 If a buyer values an object at $b$ and a seller's cost of transferring it is $s$, trade creates total surplus
 $$b-s$$
-when $b>s$. For example with buyer value $240$ and seller cost $150$, the total gains from trade are $240-150=90$. Trade is efficient exactly when $b>s$; when $b<s$ transferring the object destroys value. Any feasible trade price must lie between the seller's cost and the buyer's value if both parties are to gain.
+when $b>s$. For example with buyer value 240 and seller cost 150, the total gains from trade are $240-150=90$. Trade is efficient exactly when $b>s$; when $b<s$ transferring the object destroys value. Any feasible trade price must lie between the seller's cost and the buyer's value if both parties are to gain.
 
 ## Price, buyer surplus and seller surplus
 
-If trade occurs at price $p$ with $s\le p\le b$, the buyer's surplus is $b-p$ and the seller's surplus is $p-s$. Their sum equals total surplus $b-s$. For example with buyer value $240$, seller cost $150$ and trade price $190$, the buyer receives $240-190=50$ and the seller receives $190-150=40$, summing to $90$. Changing the price redistributes surplus but does not change total gains from trade.
+If trade occurs at price $p$ with $s\le p\le b$, the buyer's surplus is $b-p$ and the seller's surplus is $p-s$. Their sum equals total surplus $b-s$. For example with buyer value 240, seller cost 150 and trade price 190, the buyer receives $240-190=50$ and the seller receives $190-150=40$, summing to 90. Changing the price redistributes surplus but does not change total gains from trade.
 
 ## Expected gains under uniform private values
 

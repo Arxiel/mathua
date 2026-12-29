@@ -36,7 +36,7 @@ Equal power allocation $P_1=P_2=3$ instead gives $\tfrac12\log_2 4+\tfrac12\log_
 
 ## Counterexample
 
-Equal power allocation is not generally capacity-achieving. With the same noises $N_1=1$, $N_2=4$ and power $6$, equal powers give capacity $1.403678$ bits per use while water-filling gives $1.459432$ bits. The difference is $0.055754$ bits per use, obtained by moving power from the noisier second channel to the quieter first channel. Conversely pouring all power into one channel also loses because diminishing returns limit its logarithmic capacity.
+Equal power allocation is not generally capacity-achieving. With the same noises $N_1=1$, $N_2=4$ and power 6, equal powers give capacity 1.403678 bits per use while water-filling gives 1.459432 bits. The difference is 0.055754 bits per use, obtained by moving power from the noisier second channel to the quieter first channel. Conversely pouring all power into one channel also loses because diminishing returns limit its logarithmic capacity.
 
 ### Common mistake
 

@@ -26,7 +26,7 @@ Taking $F=\operatorname{Hom}(B,-)$ gives $\operatorname{Nat}(\operatorname{Hom}(
 
 ## Worked example
 
-In $\mathbf{Set}$ let $F(X)=X^2$ and let $A$ have $5$ elements. Then $F(A)$ has $5^2=25$ elements, so there are $25$ natural transformations from $\operatorname{Hom}(A,-)$ to $F$. For the presheaf of $2$-tuples of subsets, with $A$ a $3$-element set, $F(A)$ has $(2^3)^2=64$ elements, so there are $64$ natural transformations from $\operatorname{Hom}(-,A)$ to $F$. Natural transformations from $\operatorname{Hom}(A,-)$ to $\operatorname{Hom}(B,-)$ number $4^3=64$ when $|A|=4$ and $|B|=3$.
+In $\mathbf{Set}$ let $F(X)=X^2$ and let $A$ have 5 elements. Then $F(A)$ has $5^2=25$ elements, so there are 25 natural transformations from $\operatorname{Hom}(A,-)$ to $F$. For the presheaf of 2-tuples of subsets, with $A$ a 3-element set, $F(A)$ has $(2^3)^2=64$ elements, so there are 64 natural transformations from $\operatorname{Hom}(-,A)$ to $F$. Natural transformations from $\operatorname{Hom}(A,-)$ to $\operatorname{Hom}(B,-)$ number $4^3=64$ when $|A|=4$ and $|B|=3$.
 
 ## Counterexample and common mistake
 

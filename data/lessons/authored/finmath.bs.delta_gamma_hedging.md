@@ -18,9 +18,9 @@ because the delta term cancels the Brownian shock. The remaining term is proport
 
 ## Dynamic delta and delta-gamma hedging: worked example and boundary cases
 
-Suppose a portfolio has delta $100.00$ shares and gamma $400.00$. A hedge option has delta $30.00$ shares per contract and gamma $50.00$ per contract. To make gamma zero, choose
+Suppose a portfolio has delta 100.00 shares and gamma 400.00. A hedge option has delta 30.00 shares per contract and gamma 50.00 per contract. To make gamma zero, choose
 $$n=-\frac{\Gamma_p}{\Gamma_h}=-\frac{400.00}{50.00}=-8.00\text{ contracts},$$
-so the investor shorts $8$ option contracts. The option position contributes $n\Delta_h=-8.00\times 30.00=-240.00$ shares to delta, leaving a residual delta of
+so the investor shorts 8 option contracts. The option position contributes $n\Delta_h=-8.00\times 30.00=-240.00$ shares to delta, leaving a residual delta of
 $$\Delta_p+n\Delta_h=100.00-240=-140.00\text{ shares}.$$
 To complete the hedge the investor buys $y=-(\Delta_p+n\Delta_h)=140.00$ shares of the underlying. If the hedge option had $\Gamma_h=0$, the gamma equation $-400/0$ would be undefined: a linear instrument such as the underlying or a forward has gamma zero and cannot change a portfolio's gamma, so a second option with nonzero gamma is required. Once both equations are solved, a small stock move changes value only at third order; a large move still leaves gamma and vega risk because the hedge Greeks change.
 

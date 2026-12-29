@@ -18,11 +18,11 @@ with the Zariski topology whose closed sets are intersections with zero sets of 
 
 ## Worked example and failure modes
 
-**Worked example.** The projective line $\mathbb{P}^1_k\subset\mathbb{P}^1_k$ is defined by the zero ideal and has dimension $1$. A single point $P=[1:0:1]\in\mathbb{P}^2_k$ is the projective variety cut out by the two independent homogeneous linear forms $x_1=0$ and $x_0-x_2=0$, whose common zero locus has dimension $2-2=0$. In homogeneous coordinates the point satisfies $x_1=0$ and $x_0=x_2$, so every representative is a nonzero multiple of $(1,0,1)$.
+**Worked example.** The projective line $\mathbb{P}^1_k\subset\mathbb{P}^1_k$ is defined by the zero ideal and has dimension 1. A single point $P=[1:0:1]\in\mathbb{P}^2_k$ is the projective variety cut out by the two independent homogeneous linear forms $x_1=0$ and $x_0-x_2=0$, whose common zero locus has dimension $2-2=0$. In homogeneous coordinates the point satisfies $x_1=0$ and $x_0=x_2$, so every representative is a nonzero multiple of $(1,0,1)$.
 
 **Counterexample.** The affine line $\mathbb{A}^1_k$ is not a projective variety in the naive sense of being a closed subset of some $\mathbb{P}^n$ isomorphic to $\mathbb{A}^1$. Any closed subset of $\mathbb{P}^1$ is either finite or all of $\mathbb{P}^1$ because every nonzero homogeneous polynomial in two variables has only finitely many projective roots. The missing point at infinity cannot be restored inside $\mathbb{P}^1$, so $\mathbb{A}^1$ is not complete in the same way as a projective variety.
 
-**Common mistake.** Students often announce that the dimension of a projective curve defined by one homogeneous equation in $\mathbb{P}^2$ is $2$ because the coordinate ring has three variables before imposing one relation. The affine cone has dimension $3-1=2$, but the projective curve has dimension $1$ after projectivization. Always subtract one from the affine cone dimension, so a plane curve in $\mathbb{P}^2$ is one-dimensional.
+**Common mistake.** Students often announce that the dimension of a projective curve defined by one homogeneous equation in $\mathbb{P}^2$ is 2 because the coordinate ring has three variables before imposing one relation. The affine cone has dimension $3-1=2$, but the projective curve has dimension 1 after projectivization. Always subtract one from the affine cone dimension, so a plane curve in $\mathbb{P}^2$ is one-dimensional.
 
 ## Related concepts
 

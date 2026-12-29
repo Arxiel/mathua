@@ -29,11 +29,11 @@ An unpolarized beam of $N_0 = 8000$ silver atoms passes through three SG filters
 
 1. Unpolarized to $|+z\rangle$: $N_1 = 8000 \times 0.50 = 4000$.
 2. $+z \to +60^\circ$: $N_2 = 4000\cos^2(30^\circ) = 4000(0.75) = 3000$.
-3. $+60^\circ \to -z$ ($\theta = 120^\circ$): $N_3 = 3000\cos^2(60^\circ) = 3000(0.25) = 750$ atoms (versus $0$ without Stage 2).
+3. $+60^\circ \to -z$ ($\theta = 120^\circ$): $N_3 = 3000\cos^2(60^\circ) = 3000(0.25) = 750$ atoms (versus 0 without Stage 2).
 
 ## Limiting cases and validity
 
-For $\theta = 0$, $\cos^2(0) = 1$ (repeatable measurement); for $\theta = \pi$, $\cos^2(\pi/2) = 0$. Using $N$ intermediate analyzers stepping from $0$ to $\pi$ by $\pi/N$ yields $[\cos^2(\pi/(2N))]^N \to 1$ as $N \to \infty$ (quantum Zeno steering). Stern-Gerlach applies to neutral atoms because Lorentz forces overwhelm dipole forces on free electrons.
+For $\theta = 0$, $\cos^2(0) = 1$ (repeatable measurement); for $\theta = \pi$, $\cos^2(\pi/2) = 0$. Using $N$ intermediate analyzers stepping from 0 to $\pi$ by $\pi/N$ yields $[\cos^2(\pi/(2N))]^N \to 1$ as $N \to \infty$ (quantum Zeno steering). Stern-Gerlach applies to neutral atoms because Lorentz forces overwhelm dipole forces on free electrons.
 
 ### Common mistake
 

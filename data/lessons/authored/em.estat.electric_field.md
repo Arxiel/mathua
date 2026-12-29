@@ -27,7 +27,7 @@ Its SI unit is newton per coulomb ($\text{N/C}$), identically equal to volt per 
 
 ## Derivation
 
-Partition a uniformly charged ring of radius $R$ and linear charge density $\lambda = Q/(2\pi R)$ into infinitesimal arcs of length $ds = R\,d\phi$ carrying charge $dq = \lambda\,ds$. Each element lies at distance $r = \sqrt{z^2 + R^2}$ from the axial point $(0, 0, z)$ and contributes field magnitude $dE = k_e\,dq/(z^2 + R^2)$. Because every arc element at angle $\phi$ pairs with an opposite element at $\phi + \pi$, horizontal components perpendicular to the axis cancel identically. The axial component is $dE_z = dE\cos\alpha$, where $\cos\alpha = z/\sqrt{z^2 + R^2}$. Integrating $\phi$ from $0$ to $2\pi$ multiplies by $2\pi R$ and yields
+Partition a uniformly charged ring of radius $R$ and linear charge density $\lambda = Q/(2\pi R)$ into infinitesimal arcs of length $ds = R\,d\phi$ carrying charge $dq = \lambda\,ds$. Each element lies at distance $r = \sqrt{z^2 + R^2}$ from the axial point $(0, 0, z)$ and contributes field magnitude $dE = k_e\,dq/(z^2 + R^2)$. Because every arc element at angle $\phi$ pairs with an opposite element at $\phi + \pi$, horizontal components perpendicular to the axis cancel identically. The axial component is $dE_z = dE\cos\alpha$, where $\cos\alpha = z/\sqrt{z^2 + R^2}$. Integrating $\phi$ from 0 to $2\pi$ multiplies by $2\pi R$ and yields
 $$E_z(z) = \int_0^{2\pi} k_e \frac{\lambda R\,d\phi}{z^2 + R^2}\frac{z}{\sqrt{z^2 + R^2}} = \frac{k_e Q z}{(z^2 + R^2)^{3/2}}.$$
 
 ## Worked example

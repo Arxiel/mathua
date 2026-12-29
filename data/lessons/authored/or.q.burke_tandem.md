@@ -21,7 +21,7 @@ Because stage 2 receives a Poisson stream at rate $\lambda$ independent of its o
 
 ## Algorithm and worked example
 
-Check stability at every stage, $\lambda < \mu_i$. Treat each stage as an independent $M/M/1$ queue with arrival rate $\lambda$ and its own service rate $\mu_i$. Compute each stage's utilization $\rho_i$, empty probability $1-\rho_i$, mean system length $\rho_i/(1-\rho_i)$ and mean sojourn time $1/(\mu_i-\lambda)$. Sum lengths for total system inventory and sum times for total sojourn time; if rates are per hour, convert time to minutes by multiplying by $60$.
+Check stability at every stage, $\lambda < \mu_i$. Treat each stage as an independent $M/M/1$ queue with arrival rate $\lambda$ and its own service rate $\mu_i$. Compute each stage's utilization $\rho_i$, empty probability $1-\rho_i$, mean system length $\rho_i/(1-\rho_i)$ and mean sojourn time $1/(\mu_i-\lambda)$. Sum lengths for total system inventory and sum times for total sojourn time; if rates are per hour, convert time to minutes by multiplying by 60.
 
 Worked example. External arrivals enter a two-stage tandem at $\lambda = 6$ customers per hour. Stage service rates are $\mu_1 = 10$ and $\mu_2 = 12$ per hour. Both stages are stable because $6 < 10$ and $6 < 12$. Utilizations are $\rho_1 = 6/10 = 0.60$ and $\rho_2 = 6/12 = 0.50$. The probability that the second queue is empty is
 $$P_{0,2} = 1 - 0.50 = 0.50.$$

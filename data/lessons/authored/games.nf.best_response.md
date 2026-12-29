@@ -36,7 +36,7 @@ which is affine in $p$, so it changes sign at most once and the threshold formul
 
 In the game
 $$\begin{pmatrix}9&1\\3&7\end{pmatrix}$$
-the row player faces the left column with payoffs $9$ and $3$, so the best response is row 1 with payoff $9$. Against a mixed column playing left with probability $60$ percent, row 1 yields $(60\cdot9+40\cdot1)/100=5.8$ and row 2 yields $(60\cdot3+40\cdot7)/100=4.6$, so row 1 remains the unique best response. The threshold where they tie solves $60(9-3)+(40)(1-7)$ after dividing by $100$: $p(6)+(100-p)(-6)=0$ gives $p=50$ percent.
+the row player faces the left column with payoffs 9 and 3, so the best response is row 1 with payoff 9. Against a mixed column playing left with probability 60 percent, row 1 yields $(60\cdot9+40\cdot1)/100=5.8$ and row 2 yields $(60\cdot3+40\cdot7)/100=4.6$, so row 1 remains the unique best response. The threshold where they tie solves $60(9-3)+(40)(1-7)$ after dividing by 100: $p(6)+(100-p)(-6)=0$ gives $p=50$ percent.
 
 ## Counterexample
 

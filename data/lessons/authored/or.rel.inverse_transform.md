@@ -33,7 +33,7 @@ For inverse-transform, draw $U$ from the uniform generator, evaluate $F^{-1}(U)$
 Worked example. For an exponential distribution with rate $\lambda = 2$ and uniform draw $U = 0.25$, the inverse-transform variate is
 $$X = -\frac{\ln(0.25)}{2} = \frac{1.3863}{2} \approx 0.6931.$$
 
-For discrete uniform sampling on integers $1$ through $20$ with $U = 0.37$, the generated value is
+For discrete uniform sampling on integers 1 through 20 with $U = 0.37$, the generated value is
 $$X = \lceil 20 \times 0.37 \rceil = \lceil 7.40 \rceil = 8.$$
 
 For acceptance-rejection with acceptance probability $p = 25$ percent and a requirement of $r = 5$ accepted samples, expected proposals are

@@ -12,7 +12,7 @@ The bosonic geometric series converges if and only if $\mu < \varepsilon_s$ for 
 
 Applying $\langle n_s \rangle = k_B T (\partial \ln \Xi_s / \partial \mu)$ yields both quantum distributions in one unified formula ($+1$ for fermions, $-1$ for bosons):
 $$\langle n_s \rangle = \frac{1}{e^{\beta(\varepsilon_s - \mu)} \pm 1}.$$
-Fermions always satisfy $0 \le \langle n_s \rangle \le 1$; bosons satisfy $\langle n_s \rangle \ge 0$ and can exceed $1$ without bound as $\mu \to \varepsilon_s^-$.
+Fermions always satisfy $0 \le \langle n_s \rangle \le 1$; bosons satisfy $\langle n_s \rangle \ge 0$ and can exceed 1 without bound as $\mu \to \varepsilon_s^-$.
 
 ## Classical Maxwell-Boltzmann limit and fugacity criterion
 

@@ -21,7 +21,7 @@ with terminal payoff $V(S,v,T)=\max(S-K,0)$ or $(K-S)^+$ and appropriate boundar
 
 ## Stochastic volatility and the Heston model: worked example and boundary cases
 
-Suppose a Heston model has initial variance $v_0=0.04$ (corresponding to initial volatility $20$ percent), long-run variance $\theta=0.09$ (long-run volatility $30$ percent), mean-reversion speed $\kappa=0.5$ and volatility of variance $\xi=0.30$. After $t=2$ years the expected variance is
+Suppose a Heston model has initial variance $v_0=0.04$ (corresponding to initial volatility 20 percent), long-run variance $\theta=0.09$ (long-run volatility 30 percent), mean-reversion speed $\kappa=0.5$ and volatility of variance $\xi=0.30$. After $t=2$ years the expected variance is
 $$E[v_2]=0.09+(0.04-0.09)e^{-0.5\times 2}=0.09-0.05e^{-1}=0.07.$$
 The Feller ratio is
 $$\frac{2\kappa\theta}{\xi^2}=\frac{2(0.5)(0.09)}{0.09}=1.00,$$

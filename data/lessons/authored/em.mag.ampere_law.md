@@ -12,7 +12,7 @@ where $I_{\text{enc}} = \int_S \mathbf{J}\cdot d\mathbf{A}$ is the algebraic sum
 
 Consider an infinitely long cylindrical conductor of radius $R$ carrying steady current $I$ uniformly across its cross section ($J = I/(\pi R^2)$). Choosing a concentric circular Amperian loop of radius $r < R$ encloses current $I_{\text{enc}} = I(r^2/R^2)$, giving
 $$B(r)(2\pi r) = \mu_0 I \frac{r^2}{R^2} \implies B(r) = \frac{\mu_0 I r}{2\pi R^2} \qquad (r \le R).$$
-Inside the wire, $B$ rises linearly from $0$ at the axis to its peak $\mu_0 I/(2\pi R)$ at the surface $r = R$, then falls as $1/r$ outside.
+Inside the wire, $B$ rises linearly from 0 at the axis to its peak $\mu_0 I/(2\pi R)$ at the surface $r = R$, then falls as $1/r$ outside.
 
 ## Magnetic field inside an ideal solenoid and toroid
 

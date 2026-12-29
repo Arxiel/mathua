@@ -12,13 +12,13 @@ For example with $n=4$ bidders and $V=1000$, expected revenue is $(3/5)(1000)=60
 
 In any efficient symmetric auction with participation value zero at the lowest type, a bidder with value $v$ who wins with probability $\Pi(v)$ and has expected payment $M(v)$ receives expected utility
 $$u(v)=\Pi(v)v-M(v).$$
-For example if a bidder wins with probability $60$ percent, has value $200$ and expected payment $80$, expected utility is $0.6(200)-80=40$. Revenue equivalence pins down $M(v)$ once the allocation rule $\Pi(v)$ is fixed, so different payment schemes that implement the same allocation yield the same expected payments.
+For example if a bidder wins with probability 60 percent, has value 200 and expected payment 80, expected utility is $0.6(200)-80=40$. Revenue equivalence pins down $M(v)$ once the allocation rule $\Pi(v)$ is fixed, so different payment schemes that implement the same allocation yield the same expected payments.
 
 ## Reserve prices and seller revenue
 
 A reserve price $r$ means the seller will not sell below $r$. In a second-price auction with reserve $r$, highest bid $h$ and second-highest bid $s$, a sale occurs only if $h\ge r$, and the price paid is
 $$p=\max(r,s).$$
-For example with reserve $150$, highest bid $300$ and second-highest bid $120$, the winner pays $150$ rather than $120$. If the second-highest bid exceeded the reserve, say $180$, the price would be $180$. A reserve can raise revenue when the second-highest value is low but risks no sale when all bids fall below it.
+For example with reserve 150, highest bid 300 and second-highest bid 120, the winner pays 150 rather than 120. If the second-highest bid exceeded the reserve, say 180, the price would be 180. A reserve can raise revenue when the second-highest value is low but risks no sale when all bids fall below it.
 
 ## Definition
 
@@ -32,7 +32,7 @@ Let $U(v)$ be the equilibrium expected utility of a bidder with value $v$ and le
 
 Suppose $n=3$ bidders have independent values uniform on $[0,1]$ and the seller uses an efficient auction with no reserve. Revenue equivalence predicts expected revenue
 $$\frac{3-1}{3+1}\cdot1=\frac12.$$
-In a second-price auction the seller receives the second-highest of three uniform draws, whose expectation is $1/2$. In a symmetric first-price auction each bidder uses the bidding function $b(v)=2v/3$, and the same expected payment $1/2$ results. If the seller sets a reserve of $0.4$, the price paid is the maximum of the reserve and the second-highest bid, which changes the revenue calculation because the allocation is no longer the same in all states.
+In a second-price auction the seller receives the second-highest of three uniform draws, whose expectation is $1/2$. In a symmetric first-price auction each bidder uses the bidding function $b(v)=2v/3$, and the same expected payment $1/2$ results. If the seller sets a reserve of 0.4, the price paid is the maximum of the reserve and the second-highest bid, which changes the revenue calculation because the allocation is no longer the same in all states.
 
 ## Counterexample
 

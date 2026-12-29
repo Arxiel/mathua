@@ -50,7 +50,7 @@ Unit check: $(\text{C/m}^3)\cdot\text{m} = \text{C/m}^2$.
 
 ### Common mistake
 
-Dropping the minus sign in $\rho_b = -\nabla\cdot\mathbf{P}$ or forgetting that $\nabla\cdot(r\hat{\mathbf{r}}) = 3$ in three dimensions (not $1$), which breaks the exact cancellation between volume and surface bound charges.
+Dropping the minus sign in $\rho_b = -\nabla\cdot\mathbf{P}$ or forgetting that $\nabla\cdot(r\hat{\mathbf{r}}) = 3$ in three dimensions (not 1), which breaks the exact cancellation between volume and surface bound charges.
 
 ## Related concepts
 

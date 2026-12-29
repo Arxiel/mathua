@@ -52,7 +52,7 @@ Consider a periodic 1D Ising chain of $N = 4$ spins at $h = 0$ with $\beta J = \
 $$T = \begin{pmatrix} 2 & 1/2 \\ 1/2 & 2 \end{pmatrix}.$$
 Its eigenvalues are $\lambda_+ = 2 + 1/2 = 2.5$ and $\lambda_- = 2 - 1/2 = 1.5$. The exact periodic partition function is
 $$Z_4^{\mathrm{per}} = \lambda_+^4 + \lambda_-^4 = (2.5)^4 + (1.5)^4 = 39.0625 + 5.0625 = 44.125.$$
-The ratio is $\tanh(\ln 2) = \frac{\lambda_-}{\lambda_+} = \frac{1.5}{2.5} = 0.6$, so in the infinite chain the distance-$3$ correlation is $\langle \sigma_0 \sigma_3 \rangle = (0.6)^3 = 0.216$.
+The ratio is $\tanh(\ln 2) = \frac{\lambda_-}{\lambda_+} = \frac{1.5}{2.5} = 0.6$, so in the infinite chain the distance-3 correlation is $\langle \sigma_0 \sigma_3 \rangle = (0.6)^3 = 0.216$.
 
 ## Counterexample
 
