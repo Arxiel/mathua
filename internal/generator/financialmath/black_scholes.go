@@ -129,7 +129,7 @@ func genBSClosedFormKP2(cid string, kp int) generator.Problem {
 
 func genBSClosedFormKP3(cid string, kp int) generator.Problem {
 	s, k, rPct, sigmaPct, t, r, sigma := bsParams()
-	d1, _ := d1d2(float64(s), float64(k), r, sigma, float64(t))
+	d1 := d1Value(float64(s), float64(k), r, sigma, float64(t))
 	ans := fmt4(d1)
 	q := fmt.Sprintf("A stock trades at %d dollars and a European option has strike %d dollars, %d years to expiry, risk-free rate %d percent and volatility %d percent. What is the Black-Scholes parameter d1, rounded to 4 decimal places?", s, k, t, rPct, sigmaPct)
 	ex := fmt.Sprintf("$d_1 = \\frac{\\ln(%d/%d)+(%d/100+\\frac{1}{2}(%d/100)^2)\\times %d}{%d/100\\times\\sqrt{%d}} = %s$.", s, k, rPct, sigmaPct, t, sigmaPct, t, ans)
@@ -184,7 +184,7 @@ func genGirsanovKP3(cid string, kp int) generator.Problem {
 
 func genDeltaGammaKP1(cid string, kp int) generator.Problem {
 	s, k, rPct, sigmaPct, t, r, sigma := bsParams()
-	d1, _ := d1d2(float64(s), float64(k), r, sigma, float64(t))
+	d1 := d1Value(float64(s), float64(k), r, sigma, float64(t))
 	delta := normCDF(d1)
 	ans := fmt4(delta)
 	q := fmt.Sprintf("A European call is written on a stock trading at %d dollars with strike %d dollars, %d years to expiry, risk-free rate %d percent and volatility %d percent. What is its Black-Scholes delta, rounded to 4 decimal places?", s, k, t, rPct, sigmaPct)
@@ -196,7 +196,7 @@ func genDeltaGammaKP1(cid string, kp int) generator.Problem {
 
 func genDeltaGammaKP2(cid string, kp int) generator.Problem {
 	s, k, rPct, sigmaPct, t, r, sigma := bsParams()
-	d1, _ := d1d2(float64(s), float64(k), r, sigma, float64(t))
+	d1 := d1Value(float64(s), float64(k), r, sigma, float64(t))
 	gamma := normPDF(d1) / (float64(s) * sigma * math.Sqrt(float64(t)))
 	ans := fmt4(gamma)
 	q := fmt.Sprintf("A European call is written on a stock trading at %d dollars with strike %d dollars, %d years to expiry, risk-free rate %d percent and volatility %d percent. What is its Black-Scholes gamma, rounded to 4 decimal places?", s, k, t, rPct, sigmaPct)
@@ -208,7 +208,7 @@ func genDeltaGammaKP2(cid string, kp int) generator.Problem {
 
 func genDeltaGammaKP3(cid string, kp int) generator.Problem {
 	s, k, rPct, sigmaPct, t, r, sigma := bsParams()
-	d1, _ := d1d2(float64(s), float64(k), r, sigma, float64(t))
+	d1 := d1Value(float64(s), float64(k), r, sigma, float64(t))
 	delta := normCDF(d1) - 1.0
 	ans := fmt4(delta)
 	q := fmt.Sprintf("A European put is written on a stock trading at %d dollars with strike %d dollars, %d years to expiry, risk-free rate %d percent and volatility %d percent. What is its Black-Scholes delta, rounded to 4 decimal places?", s, k, t, rPct, sigmaPct)
@@ -222,7 +222,7 @@ func genDeltaGammaKP3(cid string, kp int) generator.Problem {
 
 func genVegaThetaRhoKP1(cid string, kp int) generator.Problem {
 	s, k, rPct, sigmaPct, t, r, sigma := bsParams()
-	d1, _ := d1d2(float64(s), float64(k), r, sigma, float64(t))
+	d1 := d1Value(float64(s), float64(k), r, sigma, float64(t))
 	vega := float64(s) * normPDF(d1) * math.Sqrt(float64(t))
 	ans := fmt2(vega)
 	q := fmt.Sprintf("A European call is written on a stock trading at %d dollars with strike %d dollars, %d years to expiry, risk-free rate %d percent and volatility %d percent. What is its Black-Scholes vega per unit volatility in dollars, rounded to 2 decimal places?", s, k, t, rPct, sigmaPct)
@@ -246,7 +246,7 @@ func genVegaThetaRhoKP2(cid string, kp int) generator.Problem {
 
 func genVegaThetaRhoKP3(cid string, kp int) generator.Problem {
 	s, k, rPct, sigmaPct, t, r, sigma := bsParams()
-	_, d2 := d1d2(float64(s), float64(k), r, sigma, float64(t))
+	d2 := d2Value(float64(s), float64(k), r, sigma, float64(t))
 	rho := float64(k) * float64(t) * math.Exp(-r*float64(t)) * normCDF(d2)
 	ans := fmt2(rho)
 	q := fmt.Sprintf("A European call is written on a stock trading at %d dollars with strike %d dollars, %d years to expiry, risk-free rate %d percent and volatility %d percent. What is its Black-Scholes rho per unit rate in dollars, rounded to 2 decimal places?", s, k, t, rPct, sigmaPct)
@@ -356,7 +356,7 @@ func genFeynmanKacKP1(cid string, kp int) generator.Problem {
 
 func genFeynmanKacKP2(cid string, kp int) generator.Problem {
 	s, k, rPct, sigmaPct, t, r, sigma := bsParams()
-	_, d2 := d1d2(float64(s), float64(k), r, sigma, float64(t))
+	d2 := d2Value(float64(s), float64(k), r, sigma, float64(t))
 	price := math.Exp(-r*float64(t)) * normCDF(d2)
 	ans := fmt4(price)
 	q := fmt.Sprintf("A stock trades at %d dollars. A cash-or-nothing digital call pays 1 dollar if the stock finishes above strike %d dollars after %d years. The risk-free rate is %d percent and volatility is %d percent. What is the digital call price in dollars, rounded to 4 decimal places?", s, k, t, rPct, sigmaPct)

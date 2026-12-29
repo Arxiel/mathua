@@ -305,16 +305,22 @@ func genJacksonOpen(kp int) generator.Problem {
 	}
 }
 
-func mvaTwoNode(N, s1, s2 int) (throughput, q1, q2 float64) {
-	q1, q2 = 0, 0
+type mvaMetrics struct {
+	throughput float64
+	q1         float64
+	q2         float64
+}
+
+func mvaTwoNode(N, s1, s2 int) mvaMetrics {
+	var m mvaMetrics
 	for n := 1; n <= N; n++ {
-		r1 := float64(s1) * (1.0 + q1)
-		r2 := float64(s2) * (1.0 + q2)
-		throughput = float64(n) / (r1 + r2)
-		q1 = throughput * r1
-		q2 = throughput * r2
+		r1 := float64(s1) * (1.0 + m.q1)
+		r2 := float64(s2) * (1.0 + m.q2)
+		m.throughput = float64(n) / (r1 + r2)
+		m.q1 = m.throughput * r1
+		m.q2 = m.throughput * r2
 	}
-	return throughput, q1, q2
+	return m
 }
 
 func genClosedGordonNewell(kp int) generator.Problem {
@@ -323,7 +329,7 @@ func genClosedGordonNewell(kp int) generator.Problem {
 		N := limit(1, 10)
 		s1 := limit(1, 8)
 		s2 := limit(1, 8)
-		X, _, _ := mvaTwoNode(N, s1, s2)
+		X := mvaTwoNode(N, s1, s2).throughput
 		q := fmt.Sprintf("A closed queueing network has %d customers circulating between two single-server nodes with mean service times %d and %d minutes. Using mean-value analysis, compute the system throughput $X(%d)$ in customers per minute.", N, s1, s2, N)
 		ex := fmt.Sprintf("Mean-value analysis iterates $R_i(n) = s_i(1+Q_i(n-1))$, $X(n) = n/(R_1(n)+R_2(n))$ and $Q_i(n)=X(n)R_i(n)$ for n = 1 through %d. The final throughput is %.3f customers per minute.", N, X)
 		return mkF3("gn_mva_throughput", kp, q, X, ex, map[string]int{"N": N, "s1": s1, "s2": s2}, "customers per minute")
@@ -331,7 +337,7 @@ func genClosedGordonNewell(kp int) generator.Problem {
 		N := limit(1, 10)
 		s1 := limit(1, 8)
 		s2 := limit(1, 8)
-		_, q1, _ := mvaTwoNode(N, s1, s2)
+		q1 := mvaTwoNode(N, s1, s2).q1
 		q := fmt.Sprintf("A closed network has %d circulating customers and two single-server nodes with mean service times %d and %d minutes. Apply mean-value analysis to compute the mean number of customers at node 1, $Q_1(%d)$.", N, s1, s2, N)
 		ex := fmt.Sprintf("Running the MVA recursion for n = 1 through %d gives $Q_1(%d) = %.2f$ customers.", N, N, q1)
 		return mkF2("gn_mva_node_queue", kp, q, q1, ex, map[string]int{"N": N, "s1": s1, "s2": s2}, "customers")

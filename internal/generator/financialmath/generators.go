@@ -175,8 +175,15 @@ func normPDF(x float64) float64 {
 	return math.Exp(-0.5*x*x) / math.Sqrt(2*math.Pi)
 }
 
-func d1d2(s, k, r, sigma, t float64) (float64, float64) {
+func d1Value(s, k, r, sigma, t float64) float64 {
 	vol := sigma * math.Sqrt(t)
-	d1 := (math.Log(s/k) + (r+0.5*sigma*sigma)*t) / vol
-	return d1, d1 - vol
+	return (math.Log(s/k) + (r+0.5*sigma*sigma)*t) / vol
+}
+
+func d2Value(s, k, r, sigma, t float64) float64 {
+	return d1Value(s, k, r, sigma, t) - sigma*math.Sqrt(t)
+}
+
+func d1d2(s, k, r, sigma, t float64) (float64, float64) {
+	return d1Value(s, k, r, sigma, t), d2Value(s, k, r, sigma, t)
 }
