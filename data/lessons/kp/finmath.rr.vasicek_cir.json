@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Short-rate models: Vasicek and Cox-Ingersoll-Ross: definitions and notation",
+    "label": "Definitions of Vasicek and CIR processes",
+    "section": "Vasicek and CIR short-rate models: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Short-rate models: Vasicek and Cox-Ingersoll-Ross",
-      "Identify the variables, constraints and hypotheses in Short-rate models: Vasicek and Cox-Ingersoll-Ross",
-      "Write a finite instance using the notation"
+      "Write the Vasicek and CIR stochastic differential equations with their parameter domains",
+      "State the Feller condition 2 kappa theta >= sigma squared and its boundary interpretation",
+      "Write the conditional mean and variance of the short rate and the affine bond price ansatz"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Short-rate models: Vasicek and Cox-Ingersoll-Ross: core result",
+    "label": "SDE solution and Feller condition derivation",
+    "section": "Vasicek and CIR short-rate models: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Short-rate models: Vasicek and Cox-Ingersoll-Ross in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Solve the mean ODE to derive the expected short rate for both models",
+      "Solve the linear SDE explicitly to obtain the Vasicek variance and Gaussian distribution",
+      "Explain how the square-root diffusion and Feller condition control the zero boundary in CIR"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Short-rate models: Vasicek and Cox-Ingersoll-Ross: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Vasicek and CIR short-rate models: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Short-rate models: Vasicek and Cox-Ingersoll-Ross",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute expected short rate at a future time for given Vasicek parameters",
+      "Compute the CIR Feller ratio and determine whether the origin is inaccessible",
+      "Check the zero-time and zero-mean-reversion boundary behavior of the expectation formula"
     ]
   }
 ]

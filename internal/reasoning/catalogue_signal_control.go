@@ -12,7 +12,7 @@ var signalControlCatalogue = []Exercise{
 		ConceptLabel: "Linearity, time invariance and memory",
 		Domain:       "signal_control",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Superposition for linear systems",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a discrete-time system $T$ to be linear and time-invariant.",
 		Origin: Provenance{
@@ -42,7 +42,7 @@ var signalControlCatalogue = []Exercise{
 		ConceptLabel: "BIBO stability and absolute summability",
 		Domain:       "signal_control",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Absolute integrability for continuous systems",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a discrete-time LTI system with impulse response $h[n]$ to be bounded-input bounded-output stable.",
 		Origin: Provenance{
@@ -72,7 +72,7 @@ var signalControlCatalogue = []Exercise{
 		ConceptLabel: "Causality and impulse-response support",
 		Domain:       "signal_control",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Delayed inputs and outputs",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every causal LTI system is bounded-input bounded-output stable. Choose one causal system whose impulse response is not absolutely summable.",
 		Origin: Provenance{
@@ -101,7 +101,7 @@ var signalControlCatalogue = []Exercise{
 		ConceptLabel: "Continuous and discrete signals, energy and power",
 		Domain:       "signal_control",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Average power of periodic signals",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every finite-power signal has finite energy. Choose one signal that has finite average power and infinite total energy.",
 		Origin: Provenance{
@@ -131,7 +131,7 @@ var signalControlCatalogue = []Exercise{
 		ConceptLabel:     "Continuous and discrete signals, energy and power",
 		Domain:           "signal_control",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Energy and power classification",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove the sum of two nonnegative signal energies is nonnegative.",
 		Origin: Provenance{
@@ -159,7 +159,7 @@ var signalControlCatalogue = []Exercise{
 		ConceptLabel:     "Unit impulse, unit step and sifting property",
 		Domain:           "signal_control",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Causality and initial-value conventions",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that show discrete convolution of a signal $x$ with the unit impulse $\\delta$ equals $x$.",
 		Origin: Provenance{

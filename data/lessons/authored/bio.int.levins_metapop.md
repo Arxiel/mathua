@@ -1,45 +1,37 @@
 # Levins metapopulation patch dynamics
 
-Patch occupancy evolves by colonization of empty habitats minus local extinction, persisting globally only when colonization rate exceeds extinction rate. This lesson develops Levins metapopulation patch dynamics by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+In a fragmented landscape a species occupies some patches and leaves others empty. The Levins model treats the fraction of occupied patches as one state variable: empty patches are colonized at a rate proportional to occupancy and empty space while occupied patches go extinct at a constant per-patch rate. The model predicts a positive equilibrium occupancy when colonization exceeds extinction and regional extinction otherwise.
 
-## Levins metapopulation patch dynamics: definitions and notation
+## Model assumptions
 
-Patch occupancy evolves by colonization of empty habitats minus local extinction, persisting globally only when colonization rate exceeds extinction rate. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
-
-## Levins metapopulation patch dynamics: core result
-
-The central claim for Levins metapopulation patch dynamics is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Patch occupancy evolves by colonization of empty habitats minus local extinction, persisting globally only when colonization rate exceeds extinction rate. The derivation below records the structural reason this works.
-
-## Levins metapopulation patch dynamics: worked patterns
-
-Practice for Levins metapopulation patch dynamics varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Levins metapopulation patch dynamics: Patch occupancy evolves by colonization of empty habitats minus local extinction, persisting globally only when colonization rate exceeds extinction rate.
-
-## Theorem
-
-Under the definitions of Levins metapopulation patch dynamics, every finite instance satisfies the characterization summarized here: Patch occupancy evolves by colonization of empty habitats minus local extinction, persisting globally only when colonization rate exceeds extinction rate.
+Let $p(t)\in[0,1]$ be the fraction of habitat patches occupied at time $t$. Let $c>0$ be the colonization rate parameter and $e>0$ the extinction rate per occupied patch. The Levins equation is $\frac{dp}{dt}=cp(1-p)-ep$. Patches are identical and well mixed through dispersal, extinctions are independent and there is no rescue effect or explicit patch area. The state space is the closed interval $[0,1]$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+### Levins metapopulation equation
+
+The equation $\frac{dp}{dt}=cp(1-p)-ep$ balances colonization $cp(1-p)$ against extinction $ep$. Colonization requires both an occupied source patch (factor $p$) and an empty target patch (factor $1-p$). Extinction is proportional to occupied patches (factor $p$). Rewriting $\frac{dp}{dt}=p[c(1-p)-e]$ shows that $p=0$ is always an equilibrium and for $c>e$ there is a second equilibrium $p^*=1-e/c$. The per-patch turnover rate in the occupied fraction is $e$ while the maximum colonization rate per unit occupied patch occurs at small $p$. At $p=0$ the derivative is $c-e$, so the empty state is unstable exactly when $c>e$.
+
+## Equilibrium patch occupancy
+
+For $c>e$ the nonzero equilibrium is $p^*=1-\frac{e}{c}=\frac{c-e}{c}$. The empty fraction at equilibrium is $1-p^*=\frac{e}{c}$. Stability follows from $f'(p)=c(1-2p)-e$ evaluated at $p^*$: $f'(p^*)=c(1-2+2e/c)-e=-c+2e-e=-(c-e)<0$, so $p^*$ is locally stable. At $p=0$ the derivative is $c-e>0$, so empty habitat is unstable. If $c\le e$ the only biologically valid equilibrium in $[0,1]$ is $p=0$ and it is globally attracting on $[0,1]$ because $dp/dt=p[c(1-p)-e]\le p(c-e)\le 0$. Increasing colonization rate raises occupancy toward one; increasing extinction lowers it.
+
+## Persistence threshold and turnover
+
+The threshold $c=e$ is a transcritical bifurcation where the nonzero equilibrium collides with zero and disappears into the extinction state. At equilibrium the number of colonizations per unit time equals the number of extinctions: $cp^*(1-p^*)=ep^*$. Each occupied patch has mean lifetime $1/e$ and each empty patch is colonized at rate $cp^*$. The net rate of change at an arbitrary occupancy $p$ is $dp/dt=(c-e)p-cp^2$, a logistic form with carrying occupancy $1-e/c$ and effective low-density growth rate $c-e$. A useful conservation interpretation is that the metapopulation persists as a dynamic turnover even though every individual patch may eventually go extinct.
 
 ## Worked example
 
-A model for Levins metapopulation patch dynamics has 20 degrees of freedom and 3 independent constraints are imposed. How many remain?
+Take $c=0.6$ per year and $e=0.2$ per year. Then $p^*=1-0.2/0.6=2/3\approx 0.6667$, so about 66.67 percent of patches are occupied and 33.33 percent are empty. At $p=0.4$ the rate is $dp/dt=0.6\cdot 0.4\cdot 0.6-0.2\cdot 0.4=0.144-0.08=0.064$ per year, so occupancy increases toward $2/3$. If habitat management reduces $c$ to 0.15 while $e=0.2$, then $c<e$ and occupancy declines to zero because $dp/dt\le 0$ for all $p\in[0,1]$.
 
-The answer is **17**. Each independent constraint removes one degree of freedom, so 20 minus 3 = 17 remains.
+## Counterexample and limitations
 
-## Counterexample
-
-A counterexample to an overbroad version of Levins metapopulation patch dynamics drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The Levins model assumes an infinite number of identical patches, so it cannot describe extinction when only a few patches exist; a finite-patch stochastic model is needed there. It also ignores the rescue effect, spatial correlation and patch area heterogeneity. Setting $p^*=1-e/c$ with $c<e$ gives a negative fraction, which is not a biological equilibrium. Finally, the model ignores the Allee effect in colonization: at very low occupancy, a threshold below which colonization fails can produce an extinction threshold even when $c>e$ in the linear model.
 
 ### Common mistake
 
-A common mistake in Levins metapopulation patch dynamics is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often interpret $p^*$ as the probability that a specific patch is occupied forever rather than a snapshot fraction in a turnover equilibrium. In the deterministic model a particular patch identity is not tracked; only the ensemble fraction is. Another error is to call $c$ the number of patches colonized per year; $c$ has units per time and is multiplied by $p(1-p)$. Finally, they may think $c=e$ gives $p=1/2$, but that follows only from a particular form; here $c=e$ gives $p^*=0$.
 
 ## Related concepts
 
-This lesson builds on Logistic growth and carrying capacity. It provides the foundation for Habitat loss and extinction debt in metapopulations.
+This lesson builds on logistic-type quadratic dynamics. It leads to habitat destruction, extinction debt and spatial metapopulation extensions.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Generalized coordinates and virtual work: definitions and notation",
+    "label": "Independent generalized coordinates and velocity mapping",
+    "section": "Independent generalized coordinates and velocity mapping",
     "subgoals": [
-      "State the definitions and notation for Generalized coordinates and virtual work",
-      "Identify the variables, constraints and hypotheses in Generalized coordinates and virtual work",
-      "Write a finite instance using the notation"
+      "Select a minimal set of n independent generalized coordinates for a constrained mechanism",
+      "Express particle kinetic energy in terms of generalized coordinates and generalized velocities",
+      "Count degrees of freedom and verify coordinate transformations satisfy holonomic constraints"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Generalized coordinates and virtual work: core result",
+    "label": "Generalized forces and dimensional matching",
+    "section": "Generalized forces and dimensional matching",
     "subgoals": [
-      "Explain the central statement for Generalized coordinates and virtual work in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute generalized force Q_j = sum F_alpha dot partial r_alpha / partial q_j",
+      "Evaluate conservative generalized force Q_j = -partial U / partial q_j including angular torques",
+      "Check that the product Q_j delta q_j always has dimensions of energy in joules"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Generalized coordinates and virtual work: worked patterns",
+    "label": "Principle of virtual work for static equilibrium",
+    "section": "Principle of virtual work for static equilibrium",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Generalized coordinates and virtual work",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve static equilibrium of coupled blocks, levers or scissor lifts via delta W = 0",
+      "Verify that ideal tension and normal forces drop out of virtual work equations",
+      "Compute equilibrium angles or counterweights by setting Q_j = 0"
     ]
   }
 ]

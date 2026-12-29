@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Perfect Bayesian equilibrium and belief updating: definitions and notation",
+    "label": "Bayes rule and posterior beliefs",
+    "section": "Bayes rule and posterior beliefs",
     "subgoals": [
-      "State the definitions and notation for Perfect Bayesian equilibrium and belief updating",
-      "Identify the variables, constraints and hypotheses in Perfect Bayesian equilibrium and belief updating",
-      "Write a finite instance using the notation"
+      "Apply Bayes' rule to update a prior after a signal",
+      "Compute posterior probabilities from joint type counts",
+      "Interpret a posterior as the fraction of signalers of each type"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Perfect Bayesian equilibrium and belief updating: core result",
+    "label": "Sequential rationality given beliefs",
+    "section": "Sequential rationality given beliefs",
     "subgoals": [
-      "Explain the central statement for Perfect Bayesian equilibrium and belief updating in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate receiver expected payoff from a posterior belief",
+      "Choose the sequentially rational receiver action",
+      "Connect posterior beliefs to equilibrium actions on the path"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Perfect Bayesian equilibrium and belief updating: worked patterns",
+    "label": "Off-path beliefs and sequential rationality thresholds",
+    "section": "Off-path beliefs and sequential rationality thresholds",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Perfect Bayesian equilibrium and belief updating",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the belief threshold for sequential rationality",
+      "Explain why off-path beliefs are not pinned by Bayes' rule",
+      "Check whether a proposed PBE action is supported by some belief"
     ]
   }
 ]

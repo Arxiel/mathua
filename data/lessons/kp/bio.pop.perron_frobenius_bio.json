@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Stable age distribution and net reproductive rate: definitions and notation",
+    "label": "Perron-Frobenius theorem for Leslie matrices",
+    "section": "Perron-Frobenius theorem for Leslie matrices",
     "subgoals": [
-      "State the definitions and notation for Stable age distribution and net reproductive rate",
-      "Identify the variables, constraints and hypotheses in Stable age distribution and net reproductive rate",
-      "Write a finite instance using the notation"
+      "State the Perron-Frobenius conclusions for a primitive Leslie matrix",
+      "Explain the roles of the right and left eigenvectors",
+      "Give a biological condition under which the Leslie matrix is primitive"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Stable age distribution and net reproductive rate: core result",
+    "label": "Net reproductive rate R0",
+    "section": "Net reproductive rate R0",
     "subgoals": [
-      "Explain the central statement for Stable age distribution and net reproductive rate in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute R0 as sum of l_x m_x for a two-age life table",
+      "Relate the sign of R0-1 to cohort growth or decline",
+      "Explain why R0 and the dominant eigenvalue differ when ages are timed"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Stable age distribution and net reproductive rate: worked patterns",
+    "label": "Generation time and intrinsic rate of increase",
+    "section": "Generation time and intrinsic rate of increase",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Stable age distribution and net reproductive rate",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute generation time as an age-weighted average of maternity",
+      "Obtain r=ln lambda from the dominant eigenvalue",
+      "Contrast exact matrix growth with the approximation r=ln R0/T"
     ]
   }
 ]

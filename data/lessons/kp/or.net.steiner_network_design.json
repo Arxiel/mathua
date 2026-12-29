@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Fixed-charge network design and cut inequalities: definitions and notation",
+    "label": "Fixed-charge and cut definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Fixed-charge network design and cut inequalities",
-      "Identify the variables, constraints and hypotheses in Fixed-charge network design and cut inequalities",
-      "Write a finite instance using the notation"
+      "Define binary arc-opening variables, fixed charges, capacities and linking constraints",
+      "Write the capacity cut inequality for a source-sink cut",
+      "State the difference between uncapacitated network design and Steiner tree connectivity"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Fixed-charge network design and cut inequalities: core result",
+    "label": "Cut separation and LP relaxation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Fixed-charge network design and cut inequalities in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the cut capacity inequality by summing flow conservation over a node subset",
+      "Explain why y=x/U relaxation underprices fixed capacity",
+      "Determine the minimum number of identical arcs needed from demand and arc capacity"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Fixed-charge network design and cut inequalities: worked patterns",
+    "label": "Network design cost calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Fixed-charge network design and cut inequalities",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute total fixed plus variable cost for a two-arc design",
+      "Count crossing edges in a complete graph cut from partition sizes",
+      "Calculate minimum opening cost for parallel capacity arcs meeting a demand"
     ]
   }
 ]

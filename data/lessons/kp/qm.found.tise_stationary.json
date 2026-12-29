@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Stationary states and the time-independent Schrodinger equation: definitions and notation",
+    "label": "Separation of variables and stationary states",
+    "section": "Separation of variables and stationary states",
     "subgoals": [
-      "State the definitions and notation for Stationary states and the time-independent Schrodinger equation",
-      "Identify the variables, constraints and hypotheses in Stationary states and the time-independent Schrodinger equation",
-      "Write a finite instance using the notation"
+      "Reconstruct stationary wavefunction Psi(x,t) = psi(x) e^(-i E t / hbar) from spatial eigenfunction and energy E",
+      "Verify that energy expectation value and variance satisfy <H> = E and sigma_E = 0 in a stationary state",
+      "Extract potential V(x) or eigenvalue E by applying -hbar^2/(2m) d^2/dx^2 to a given spatial eigenfunction"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Stationary states and the time-independent Schrodinger equation: core result",
+    "label": "Curvature, turning points and nodes",
+    "section": "Curvature, turning points and nodes",
     "subgoals": [
-      "Explain the central statement for Stationary states and the time-independent Schrodinger equation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute local wavenumber k = sqrt(2m(E - V))/hbar in allowed regions and decay constant kappa = sqrt(2m(V - E))/hbar in forbidden regions",
+      "Locate classical turning points where E = V(x) and inflection points where psi''(x) = 0",
+      "Order 1D bound eigenstates by counting interior zeros (nodes)"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Stationary states and the time-independent Schrodinger equation: worked patterns",
+    "label": "Boundary matching and discrete energy spectra",
+    "section": "Boundary matching and discrete energy spectra",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Stationary states and the time-independent Schrodinger equation",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply continuity of psi and psi' across finite potential steps to match piecewise solutions",
+      "Use the lower bound E > V_min to reject unphysical trial eigenvalues immediately",
+      "Distinguish discrete bound-state energies (E < V(infinity)) from continuous scattering states (E > V(infinity))"
     ]
   }
 ]

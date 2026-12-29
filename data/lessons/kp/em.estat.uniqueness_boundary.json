@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Uniqueness theorems for electrostatic potentials: definitions and notation",
+    "label": "Mean-value property of harmonic potentials",
+    "section": "Mean-value property of harmonic potentials",
     "subgoals": [
-      "State the definitions and notation for Uniqueness theorems for electrostatic potentials",
-      "Identify the variables, constraints and hypotheses in Uniqueness theorems for electrostatic potentials",
-      "Write a finite instance using the notation"
+      "Evaluate the center potential of a charge-free sphere or circle from its boundary average",
+      "Identify why strict local maxima or minima cannot occur inside a harmonic region",
+      "Verify harmonic boundary averages on symmetric discrete or polynomial potentials"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Uniqueness theorems for electrostatic potentials: core result",
+    "label": "Dirichlet potential inside a conducting cavity with fixed boundary",
+    "section": "Dirichlet potential inside a conducting cavity with fixed boundary",
     "subgoals": [
-      "Explain the central statement for Uniqueness theorems for electrostatic potentials in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Match a trial harmonic solution to Dirichlet potentials on concentric boundaries",
+      "Invoke the first uniqueness theorem to conclude the matched potential is exact",
+      "Deduce constant potential inside an empty closed conducting cavity"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Uniqueness theorems for electrostatic potentials: worked patterns",
+    "label": "Neumann flux consistency and scaling with total conductor charge",
+    "section": "Neumann flux consistency and scaling with total conductor charge",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Uniqueness theorems for electrostatic potentials",
-      "Identify a boundary case where a hypothesis fails"
+      "Relate the closed-surface integral of normal potential derivative to enclosed charge",
+      "Verify uniqueness of the electric field when total conductor charges are fixed",
+      "Explain why Neumann boundary conditions fix potential only up to an additive constant"
     ]
   }
 ]

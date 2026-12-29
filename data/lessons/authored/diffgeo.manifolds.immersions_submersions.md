@@ -1,45 +1,31 @@
 # Immersions and submersions
 
-An immersion has injective differential at every point, a submersion has surjective differential and has local coordinate sections by the submersion theorem. This lesson develops Immersions and submersions by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Immersions and submersions: definitions and notation
-
-An immersion has injective differential at every point, a submersion has surjective differential and has local coordinate sections by the submersion theorem. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Immersions and submersions: core result
-
-The central claim for Immersions and submersions is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. An immersion has injective differential at every point, a submersion has surjective differential and has local coordinate sections by the submersion theorem. The proof below records the structural reason this works.
-
-## Immersions and submersions: worked patterns
-
-Practice for Immersions and submersions varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Immersions and submersions are constant-rank smooth maps. The constant rank theorem straightens an immersion into an inclusion and a submersion into a projection.
 
 ## Definition
 
-Immersions and submersions: An immersion has injective differential at every point, a submersion has surjective differential and has local coordinate sections by the submersion theorem.
+A smooth map $f:M^m\to N^n$ is an immersion if $df_p$ is injective for every $p\in M$, which forces $m\le n$. It is a submersion if $df_p$ is surjective for every $p\in M$, which forces $m\ge n$. A value $c\in N$ is regular if every $p\in f^{-1}(c)$ satisfies surjectivity of $df_p$. An embedding is an injective immersion that is a homeomorphism onto its image with the subspace topology.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Immersions and submersions, every finite instance satisfies the characterization summarized here: An immersion has injective differential at every point, a submersion has surjective differential and has local coordinate sections by the submersion theorem.
+**Theorem.** If $f$ has constant rank $r$ near $p$, there are charts in which
+$$f(x_1,\dots,x_m)=(x_1,\dots,x_r,0,\dots,0).$$
+Hence an immersion is locally an embedding and a submersion is locally a projection. If $c$ is a regular value of $f:M^m\to N^n$, then $f^{-1}(c)$ is an embedded submanifold of dimension $m-n$ with tangent space $\ker df_p$.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** Rearrange coordinates so an $r\times r$ minor of $df_p$ is invertible and apply the inverse function theorem to straighten the first $r$ coordinate functions. The remaining $m-r$ variables are killed. For a regular value translate $c$ to 0; the last $n$ coordinates form a submersion onto $\mathbb R^n$, so its fibers are coordinate slices of dimension $m-n$. Curves in the fiber have zero derivative in the normal directions, giving the tangent space.
 
 ## Worked example
 
-A finite linear map in Immersions and submersions has domain dimension 9 and kernel dimension 2. What is its rank?
-
-The answer is **7**. Rank equals domain dimension minus kernel dimension, so 9 minus 2 = 7.
+Let $F:\mathbb R^3\to\mathbb R$ be $F(x,y,z)=x^2+y^2+z^2$. Its differential at $p=(x,y,z)$ is the row $(2x,2y,2z)$, which is nonzero whenever $F(p)=1$. Thus 1 is a regular value and $S^2=F^{-1}(1)$ is an embedded submanifold of dimension $3-1=2$. At $p=(1,0,0)$ the tangent space is the plane $v_x=0$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Immersions and submersions drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The curve $\gamma(t)=(t^2,t^3)$ has $\gamma'(0)=(0,0)$, so it is not an immersion at $t=0$. The figure-eight curve $\beta(t)=(\sin2t,\sin t)$ is an immersion everywhere but $\beta(0)=\beta(\pi)=(0,0)$, so it is not an embedding. Immersion alone does not force injectivity.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Immersions and submersions is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+An immersion need not be an embedding because self-intersections can occur. Also, not every level set is a submanifold: for $F(x,y)=x^2-y^2$ the value 0 is critical at $(0,0)$ and $F^{-1}(0)$ is two crossing lines.
 
 ## Related concepts
 
-This lesson builds on Tangent maps and differentials, The inverse function theorem and Transversality. It provides the foundation for Embedded submanifolds and level sets and Second fundamental form.
+Builds on tangent maps and the inverse function theorem, with transversality as a related prerequisite. It leads to embedded submanifolds and the second fundamental form.

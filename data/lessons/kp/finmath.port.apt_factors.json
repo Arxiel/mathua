@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Arbitrage pricing theory and linear factor models: definitions and notation",
+    "label": "Definitions of factor models and APT",
+    "section": "Arbitrage pricing theory and factor models: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Arbitrage pricing theory and linear factor models",
-      "Identify the variables, constraints and hypotheses in Arbitrage pricing theory and linear factor models",
-      "Write a finite instance using the notation"
+      "Write the linear factor return model with loadings, factor realizations and idiosyncratic shocks",
+      "State the APT expected return equation and the no-arbitrage and well-diversified portfolio assumptions",
+      "Define a factor-neutral portfolio through its zero factor exposures"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Arbitrage pricing theory and linear factor models: core result",
+    "label": "No-arbitrage derivation and portfolio beta",
+    "section": "Arbitrage pricing theory and factor models: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Arbitrage pricing theory and linear factor models in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Construct a zero-cost portfolio with identical factor exposures to argue expected return must be linear in betas",
+      "Derive portfolio factor beta as the weighted average of asset betas",
+      "Solve for the weight that makes a two-asset portfolio neutral to one factor"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Arbitrage pricing theory and linear factor models: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Arbitrage pricing theory and factor models: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Arbitrage pricing theory and linear factor models",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute a two-factor APT expected return from factor risk premiums and loadings",
+      "Construct a factor-neutral long-short pair of assets with distinct betas",
+      "Check the zero-beta boundary and the single-market-factor CAPM reduction"
     ]
   }
 ]

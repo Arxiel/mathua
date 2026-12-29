@@ -12,7 +12,7 @@ var actuarialMath = []Exercise{
 		ConceptLabel: "Future lifetime random variable and survival probabilities",
 		Domain:       "actuarial_math",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Survival function and t-year survival probability",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a function $S(t)$ to be the survival function of a lifetime random variable.",
 		Origin: Provenance{
@@ -42,7 +42,7 @@ var actuarialMath = []Exercise{
 		ConceptLabel: "Curtate future lifetime and life expectancy",
 		Domain:       "actuarial_math",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Temporary curtate life expectancy as a survival sum",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for curtate life expectancy to equal $\\sum_{k \\ge 1} P(T \\ge k)$ for a nonnegative integer-valued lifetime $T$.",
 		Origin: Provenance{
@@ -72,7 +72,7 @@ var actuarialMath = []Exercise{
 		ConceptLabel: "Future lifetime random variable and survival probabilities",
 		Domain:       "actuarial_math",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Deferred survival and failure probability",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: doubling the age always halves the survival probability for every lifetime distribution. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -101,7 +101,7 @@ var actuarialMath = []Exercise{
 		ConceptLabel: "Force of mortality and hazard integration",
 		Domain:       "actuarial_math",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Integrating the hazard to recover survival",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: the force of mortality is constant for every lifetime distribution. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -131,7 +131,7 @@ var actuarialMath = []Exercise{
 		ConceptLabel:     "Future lifetime random variable and survival probabilities",
 		Domain:           "actuarial_math",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Complete life expectancy and survival moments",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that show survival probabilities decrease with time.",
 		Origin: Provenance{
@@ -159,7 +159,7 @@ var actuarialMath = []Exercise{
 		ConceptLabel:     "Force of mortality and hazard integration",
 		Domain:           "actuarial_math",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Relating constant force to annual survival",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that recover the survival drop from the force of mortality.",
 		Origin: Provenance{

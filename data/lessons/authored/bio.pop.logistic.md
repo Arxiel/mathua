@@ -1,45 +1,37 @@
 # Logistic growth and carrying capacity
 
-Density-dependent crowding slows per-capita growth linearly toward zero at carrying capacity K, producing S-shaped trajectories with maximum growth at K/2. This lesson develops Logistic growth and carrying capacity by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Resources cannot support indefinite exponential growth. The logistic equation adds a density-dependent penalty proportional to population size so that growth slows as the population approaches a carrying capacity. The model produces a sigmoid curve and introduces the carrying capacity as an attracting equilibrium for positive initial populations.
 
-## Logistic growth and carrying capacity: definitions and notation
+## Model assumptions
 
-Density-dependent crowding slows per-capita growth linearly toward zero at carrying capacity K, producing S-shaped trajectories with maximum growth at K/2. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+The logistic model assumes a closed population with per-capita growth rate $r(N)=r(1-N/K)$, where the intrinsic rate $r>0$ and carrying capacity $K>0$ are constant. The state $N(t)$ is nonnegative and time is continuous. The per-capita rate decreases linearly with density, becomes zero at $N=K$ and is negative above $K$. No time delay, Allee effect or stochasticity is included.
 
-## Logistic growth and carrying capacity: core result
+## Logistic equation and carrying capacity
 
-The central claim for Logistic growth and carrying capacity is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Density-dependent crowding slows per-capita growth linearly toward zero at carrying capacity K, producing S-shaped trajectories with maximum growth at K/2. The derivation below records the structural reason this works.
+The equation is $\frac{dN}{dt}=rN\left(1-\frac{N}{K}\right)$. Its equilibria solve $rN(1-N/K)=0$, giving $N=0$ and $N=K$. For $0<N<K$ the derivative is positive; for $N>K$ it is negative. Linearizing $f(N)=rN(1-N/K)$ gives $f'(N)=r(1-2N/K)$. At $N=0$ the eigenvalue is $r>0$, so extinction is unstable. At $N=K$ the eigenvalue is $-r<0$, so the carrying capacity is locally asymptotically stable. The per-capita growth rate $r(1-N/K)$ is maximal at low density and declines to zero at $K$.
 
-## Logistic growth and carrying capacity: worked patterns
+## Closed-form logistic solution
 
-Practice for Logistic growth and carrying capacity varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Logistic growth and carrying capacity: Density-dependent crowding slows per-capita growth linearly toward zero at carrying capacity K, producing S-shaped trajectories with maximum growth at K/2.
-
-## Theorem
-
-Under the definitions of Logistic growth and carrying capacity, every finite instance satisfies the characterization summarized here: Density-dependent crowding slows per-capita growth linearly toward zero at carrying capacity K, producing S-shaped trajectories with maximum growth at K/2.
+Separate variables in $\frac{dN}{N(1-N/K)}=r\,dt$ and use partial fractions $\frac{K}{N(K-N)}=\frac{1}{N}+\frac{1}{K-N}$. Integration gives $\ln\frac{N}{K-N}=rt+C$. Imposing $N(0)=N_0$ with $0<N_0<K$ yields $N(t)=\frac{K}{1+A e^{-rt}}$ where $A=\frac{K-N_0}{N_0}>0$. As $t\to\infty$ the term $A e^{-rt}\to 0$ and $N(t)\to K$. The inflection point occurs at $N=K/2$, where absolute growth $dN/dt$ is maximized at $rK/4$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+### Time to a target fraction and density dependence
+
+To find when $N$ reaches a fraction $f$ of carrying capacity solve $f=\frac{1}{1+A e^{-rt}}$. Rearrangement gives $e^{rt}=A\frac{f}{1-f}$ and therefore $t=\frac{1}{r}\ln\left(\frac{K-N_0}{N_0}\frac{f}{1-f}\right)$. The expression requires $N_0 < fK$, otherwise the population is already above the target and no positive solution exists. The instantaneous growth rate at density $N$ is $rN(1-N/K)$, which vanishes at $K$ and is negative above $K$. Density dependence is the source of self-regulation and of the sensitivity of recovery time to $r$.
 
 ## Worked example
 
-A quadratic model for Logistic growth and carrying capacity has value 4 times the square of a parameter plus 10. What is the value when the parameter equals 10?
+Let $K=1000$, $N_0=100$ and $r=0.5$ per day. Then $A=(1000-100)/100=9$ and $N(t)=1000/(1+9e^{-0.5t})$. After 4 days, $N(4)=1000/(1+9e^{-2})\approx 1000/(1+1.218)=450.8$. To reach 75 percent of carrying capacity, $t=\frac{1}{0.5}\ln\left(9\cdot \frac{0.75}{0.25}\right)=2\ln 27\approx 6.59$ days. At $N=500$ the growth rate is $0.5\cdot 500\cdot 0.5=125$ individuals per day, which equals $rK/4=125$.
 
-The answer is **410**. Substitute the parameter 10: 4 times 10 squared plus 10 = 410.
+## Counterexample and limitations
 
-## Counterexample
-
-A counterexample to an overbroad version of Logistic growth and carrying capacity drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The logistic model predicts recovery from any positive initial population, so it cannot describe a strong Allee effect where small populations decline to extinction. It also assumes that $r$ and $K$ stay constant and that density dependence acts without delay; delayed density dependence can generate cycles or chaos. Using $N(t)=K/(1+A e^{-rt})$ with $N_0>K$ is invalid because $A$ becomes negative and the expression has a singularity at finite time if extended carelessly. For $N_0>K$ the same algebraic form still works with $A=(K-N_0)/N_0\in(-1,0)$ and the solution declines monotonically toward $K$ without any finite-time singularity.
 
 ### Common mistake
 
-A common mistake in Logistic growth and carrying capacity is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often think the logistic growth rate $dN/dt$ is maximized at $N=K/2$ regardless of the initial condition; this is true for the symmetric logistic curve, but the maximum sustainable harvest per unit time is $rK/4$ only when harvest keeps the stock near $K/2$. Another mistake is to interpret $K$ as a ceiling that instantaneously stops growth rather than an attracting equilibrium approached asymptotically. Finally, confusing the intrinsic rate $r$ with the realized per-capita rate $r(1-N/K)$ leads to wrong doubling times away from low density.
 
 ## Related concepts
 
-This lesson builds on Exponential population growth and doubling time and The logistic equation. It provides the foundation for Allee effect and extinction thresholds, Harvesting, maximum sustainable yield and saddle-node tipping, Discrete-time Ricker and Beverton-Holt models, Lotka-Volterra competition and competitive exclusion, Levins metapopulation patch dynamics, SIS dynamics and endemic equilibria and Fisher-KPP reaction-diffusion traveling waves.
+This lesson builds on exponential population growth. It underpins harvesting models, the Allee effect, Lotka-Volterra competition and the Fisher-KPP reaction-diffusion equation.

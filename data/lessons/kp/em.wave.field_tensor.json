@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Relativistic electromagnetic field tensor: definitions and notation",
+    "label": "Antisymmetric Faraday tensor components from E and B",
+    "section": "Antisymmetric Faraday tensor components from E and B",
     "subgoals": [
-      "State the definitions and notation for Relativistic electromagnetic field tensor",
-      "Identify the variables, constraints and hypotheses in Relativistic electromagnetic field tensor",
-      "Write a finite instance using the notation"
+      "Map electric and magnetic field components into the antisymmetric 4x4 Faraday tensor",
+      "Verify that every component of F^(mu nu) shares SI units of teslas via E/c",
+      "Relate F^(mu nu) = partial^mu A^nu - partial^nu A^mu to electrodynamic potentials"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Relativistic electromagnetic field tensor: core result",
+    "label": "Lorentz transformation of transverse electric and magnetic fields",
+    "section": "Lorentz transformation of transverse electric and magnetic fields",
     "subgoals": [
-      "Explain the central statement for Relativistic electromagnetic field tensor in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute transformed transverse electric field E'_perp = gamma(E_perp + v x B)",
+      "Compute transformed transverse magnetic field B'_perp = gamma(B_perp - (v/c^2) x E)",
+      "Check the low-speed limit recovering motional electric field v x B"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Relativistic electromagnetic field tensor: worked patterns",
+    "label": "Invariant longitudinal fields along the boost axis",
+    "section": "Invariant longitudinal fields along the boost axis",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Relativistic electromagnetic field tensor",
-      "Identify a boundary case where a hypothesis fails"
+      "Identify that E_parallel and B_parallel remain invariant under boosts along the field axis",
+      "Compute the Lorentz factor gamma = 1/sqrt(1 - beta^2) for a given boost speed",
+      "Combine transformed longitudinal and transverse components into total boosted field magnitudes"
     ]
   }
 ]

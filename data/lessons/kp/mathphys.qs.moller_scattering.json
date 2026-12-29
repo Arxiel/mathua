@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Scattering theory, Moller wave operators and S-matrix: definitions and notation",
+    "label": "Moller wave operators and intertwining",
+    "section": "Moller wave operators and intertwining",
     "subgoals": [
-      "State the definitions and notation for Scattering theory, Moller wave operators and S-matrix",
-      "Identify the variables, constraints and hypotheses in Scattering theory, Moller wave operators and S-matrix",
-      "Write a finite instance using the notation"
+      "Verify the isometry identity Omega* Omega = I and intertwining relation e^(-isH) Omega = Omega e^(-isH_0)",
+      "Show orthogonality of Ran(Omega_+/-) to the pure-point bound-state subspace",
+      "Interpret incoming and outgoing asymptotic states through the strong limit e^(itH) e^(-itH_0)"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Scattering theory, Moller wave operators and S-matrix: core result",
+    "label": "Cook's method and short-range existence",
+    "section": "Cook's method and short-range existence",
     "subgoals": [
-      "Explain the central statement for Scattering theory, Moller wave operators and S-matrix in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Test whether a power-law potential V(r) ~ r^(-alpha) satisfies Cook's short-range condition alpha > 1",
+      "Estimate dispersive decay rates of free wavepackets in Cook's integral",
+      "Explain why the Coulomb 1/r tail breaks ordinary Moller limits and needs a logarithmic phase"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Scattering theory, Moller wave operators and S-matrix: worked patterns",
+    "label": "Asymptotic completeness, S-matrix unitarity and phase shifts",
+    "section": "Asymptotic completeness, S-matrix unitarity and phase shifts",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Scattering theory, Moller wave operators and S-matrix",
-      "Identify a boundary case where a hypothesis fails"
+      "Check S-matrix unitarity S*S = I and flux conservation |r|^2 + |t|^2 = 1",
+      "Compute partial-wave cross sections (4pi/k^2)(2l+1) sin^2(delta_l) from scattering phase shifts",
+      "Relate asymptotic completeness Ran(Omega_+) = Ran(Omega_-) to unitarity of S"
     ]
   }
 ]

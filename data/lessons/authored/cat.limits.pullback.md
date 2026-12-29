@@ -1,46 +1,41 @@
 # Pullbacks
 
-A pullback combines a pair of morphisms over a common object and represents pairs of compatible morphisms, equivalently a product followed by an equalizer. This lesson develops Pullbacks by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A pullback is a limit of a cospan $X\to Z\leftarrow Y$; in sets it is the fiber product consisting of pairs of points with the same image in $Z$. Pullbacks generalize products and equalizers and encode base change and intersection. This lesson defines pullbacks, computes their cardinalities in sets and in thin categories and studies pullback along an inclusion.
 
-## Pullbacks: definitions and notation
+## Definition and notation
 
-A pullback combines a pair of morphisms over a common object and represents pairs of compatible morphisms, equivalently a product followed by an equalizer. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+In a category $\mathcal{C}$, a **pullback** of morphisms $f:X\to Z$ and $g:Y\to Z$ is an object $P$ with morphisms $p_1:P\to X$ and $p_2:P\to Y$ satisfying $f\circ p_1=g\circ p_2$, universal among such commutative squares: for every $Q$ with $q_1:Q\to X$ and $q_2:Q\to Y$ satisfying $f\circ q_1=g\circ q_2$, there is a unique $u:Q\to P$ with $p_1\circ u=q_1$ and $p_2\circ u=q_2$.
 
-## Pullbacks: core result
+## Pullbacks as fiber products
 
-The central claim for Pullbacks is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A pullback combines a pair of morphisms over a common object and represents pairs of compatible morphisms, equivalently a product followed by an equalizer. The proof below records the structural reason this works.
+In $\mathbf{Set}$ the pullback is $X\times_Z Y=\{(x,y):f(x)=g(y)\}$. If $f$ and $g$ map into a $c$-element set and the fiber over each base point has size $p$ for $f$ and size $q$ for $g$, then over each of the $c$ base points there are $p\cdot q$ pairs, so the pullback has $cpq$ elements.
 
-## Pullbacks: worked patterns
+## Pullbacks in thin categories
 
-Practice for Pullbacks varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+In a thin category a pullback of two arrows into $Z$ is simply their meet when it exists, because the universal property asks for the greatest object mapping to both. In a chain with $n$ objects a pullback of two objects is their minimum. The number of ordered pairs of objects with minimum equal to the $c$-th object is $(n-c+1)^2-(n-c)^2=2(n-c)+1$.
 
-## Definition
+## Pullbacks along inclusions
 
-Pullbacks: A pullback combines a pair of morphisms over a common object and represents pairs of compatible morphisms, equivalently a product followed by an equalizer.
+If $f:X\to Z$ is a map whose fiber over every point of a set $Z$ with $m$ elements has size $f_0$ and $Y\subseteq Z$ has $y$ elements, then the pullback of $f$ along the inclusion $Y\hookrightarrow Z$ is the preimage $f^{-1}(Y)\subseteq X$. It has $y$ base points each contributing a fiber of size $f_0$, so its cardinality is $f_0 y$.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Pullbacks, every finite instance satisfies the characterization summarized here: A pullback combines a pair of morphisms over a common object and represents pairs of compatible morphisms, equivalently a product followed by an equalizer.
+**Proposition.** Pullbacks are unique up to unique isomorphism and the pullback of two maps $f:X\to Z$ and $g:Y\to Z$ can be constructed as the equalizer of $f\circ\pi_1$ and $g\circ\pi_2$ on $X\times Y$ when products exist.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Given a product $X\times Y$ with projections $\pi_1,\pi_2$, define two maps $X\times Y\to Z$ by $f\circ\pi_1$ and $g\circ\pi_2$. Their equalizer $e:P\to X\times Y$ gives maps $p_1=\pi_1\circ e$ and $p_2=\pi_2\circ e$ satisfying $f\circ p_1=g\circ p_2$. Any pair $q_1:Q\to X$, $q_2:Q\to Y$ with $f\circ q_1=g\circ q_2$ gives a unique map $Q\to X\times Y$ with components $q_1,q_2$ and the condition says this map equalizes $f\circ\pi_1$ and $g\circ\pi_2$, so it factors uniquely through $P$. Uniqueness of pullbacks follows from the general uniqueness of limits.
 
 ## Worked example
 
-In the category of sets, two maps for Pullbacks have fiber sizes 2 and 2 over each of 3 base points. What is the cardinality of their pullback?
+In $\mathbf{Set}$ let $Z$ have 3 elements and let both maps have fibers of size 2 over every point. The pullback has $3\cdot2\cdot2=12$ elements. In a chain with 10 objects, the number of ordered pairs whose pullback is the 3-rd object is $2(10-3)+1=15$. If a map $f:X\to Z$ with $|Z|=6$ has fibers of size 3 and $Y\subseteq Z$ has 4 elements, the pullback of $f$ along $Y\hookrightarrow Z$ has $3\cdot4=12$ elements.
 
-The answer is **12**. Over each of the 3 base points the fiber sizes 2 and 2 form 2 times 2 pairs, and summing over the base gives 3 times 2 times 2 = 12.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Pullbacks drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Pullbacks do not generally commute with coproducts or with quotients and in categories of topological spaces the underlying set of a pullback need not carry the subspace topology in the naive way. Also a pullback square need not be a pushout square; the dual notion of a pushout glues rather than intersects.
 
 ### Common mistake
 
-A common mistake in Pullbacks is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to assume a pullback exists in every category. The category of sets has all pullbacks, but other categories may fail to have them or may have pullbacks only for certain maps. Even when a pullback exists, its elements cannot be read from underlying sets unless the category is concrete and the forgetful functor preserves pullbacks.
 
 ## Related concepts
 
-This lesson builds on Categorical products and Equalizers. It provides the foundation for Pushouts.
-
+This lesson builds on products and equalizers. It leads to base change, fiber products of schemes, pullback squares and the pasting lemma for pullbacks.

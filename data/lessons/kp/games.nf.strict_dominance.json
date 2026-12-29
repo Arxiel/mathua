@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Strict dominance and dominant-strategy equilibria: definitions and notation",
+    "label": "Strictly dominant strategies",
+    "section": "Strictly dominant strategies",
     "subgoals": [
-      "State the definitions and notation for Strict dominance and dominant-strategy equilibria",
-      "Identify the variables, constraints and hypotheses in Strict dominance and dominant-strategy equilibria",
-      "Write a finite instance using the notation"
+      "Check strict dominance column by column",
+      "Find the threshold payoff for one strategy to dominate another",
+      "Explain why a strictly dominant strategy is a best response to every belief"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Strict dominance and dominant-strategy equilibria: core result",
+    "label": "Elimination of strictly dominated strategies",
+    "section": "Elimination of strictly dominated strategies",
     "subgoals": [
-      "Explain the central statement for Strict dominance and dominant-strategy equilibria in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Delete strictly dominated rows and columns from a matrix",
+      "Count surviving profiles after elimination rounds",
+      "Use order independence of strict dominance deletion"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Strict dominance and dominant-strategy equilibria: worked patterns",
+    "label": "Dominant-strategy equilibria and payoff gaps",
+    "section": "Dominant-strategy equilibria and payoff gaps",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Strict dominance and dominant-strategy equilibria",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute payoffs of a dominating strategy from payoff gaps",
+      "Distinguish a dominant-strategy equilibrium from a Nash equilibrium",
+      "Verify that a dominant-strategy equilibrium is unique"
     ]
   }
 ]

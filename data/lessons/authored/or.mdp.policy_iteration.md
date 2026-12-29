@@ -1,45 +1,54 @@
 # Policy evaluation and Howard policy iteration
 
-Alternating exact linear policy evaluation with greedy policy improvement strictly improves value at each step and terminates in finitely many iterations. This lesson develops Policy evaluation and Howard policy iteration by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Policy iteration solves discounted Markov decision processes by alternating two steps: evaluate the exact value of the current stationary policy by solving a linear system, then improve the policy greedily with respect to that value. Because only finitely many deterministic stationary policies exist, Howard's policy iteration terminates in finitely many improvements and returns an optimal policy.
 
-## Policy evaluation and Howard policy iteration: definitions and notation
+## Definition and notation
 
-Alternating exact linear policy evaluation with greedy policy improvement strictly improves value at each step and terminates in finitely many iterations. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For a discounted MDP with state set $S$, action set $A(s)$, transition probabilities $P(s' \mid s,a)$, rewards $r(s,a)$ and discount factor $0 \le \beta < 1$, a stationary deterministic policy $\pi$ chooses one action $\pi(s) \in A(s)$ per state. Policy evaluation for $\pi$ computes the unique solution $V^\pi$ of the linear system
+$$V^\pi(s) = r(s,\pi(s)) + \beta \sum_{s' \in S} P(s' \mid s, \pi(s)) V^\pi(s'), \qquad s \in S,$$
+or in matrix form $V^\pi = (I - \beta P_\pi)^{-1} r_\pi$. Given $V^\pi$, define action values
+$$Q^\pi(s,a) = r(s,a) + \beta \sum_{s'} P(s' \mid s,a) V^\pi(s').$$
+Policy improvement sets $\pi'(s) \in \arg\max_{a \in A(s)} Q^\pi(s,a)$ for every state. If no action achieves a strict improvement over $\pi(s)$, then $V^\pi = V^*$ and $\pi$ is optimal. The advantage of action $a$ over current policy action is $A^\pi(s,a) = Q^\pi(s,a) - V^\pi(s) \ge 0$ for the improved candidate comparison.
 
-## Policy evaluation and Howard policy iteration: core result
+The number of deterministic stationary policies is $|A|^{|S|}$ when every state has the same number of actions $|A|$; this is an upper bound on the number of policy evaluations before termination.
 
-The central claim for Policy evaluation and Howard policy iteration is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Alternating exact linear policy evaluation with greedy policy improvement strictly improves value at each step and terminates in finitely many iterations. The derivation below records the structural reason this works.
+## Assumptions and derivation
 
-## Policy evaluation and Howard policy iteration: worked patterns
+The method assumes finite states and actions, bounded rewards, $0 \le \beta < 1$, known transition model and ability to solve linear systems exactly. It assumes stationary deterministic policies suffice, which holds for discounted MDPs. It does not require that transitions be acyclic; cycles and self-loops are handled by the matrix inverse $(I-\beta P_\pi)^{-1}$.
 
-Practice for Policy evaluation and Howard policy iteration varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Invertibility of $I - \beta P_\pi$ follows because $P_\pi$ is a stochastic matrix with spectral radius one, so $\beta P_\pi$ has spectral radius at most $\beta < 1$. The Neumann series $\sum_{k=0}^{\infty} \beta^k P_\pi^k = (I-\beta P_\pi)^{-1}$ converges and equals the expected discounted occupancy kernel, so the solution $V^\pi$ is the expected discounted reward starting from each state.
 
-## Definition
+For policy improvement, suppose $\pi'$ chooses actions satisfying $Q^\pi(s,\pi'(s)) \ge V^\pi(s) = Q^\pi(s,\pi(s))$ for all states with strict inequality in at least one state. Then
+$$T_{\pi'} V^\pi \ge V^\pi,$$
+where $T_{\pi'}$ is policy backup operator. Because $T_{\pi'}$ is a monotone $\beta$-contraction, iterating gives $V^{\pi'} \ge V^\pi$, with strict improvement in at least one state when there is a strict action advantage. Since there are finitely many deterministic policies, the sequence of policy values strictly increases until no improving action remains. At termination, $T V^\pi = V^\pi$, so $V^\pi$ satisfies Bellman optimality and $\pi$ is optimal.
 
-Policy evaluation and Howard policy iteration: Alternating exact linear policy evaluation with greedy policy improvement strictly improves value at each step and terminates in finitely many iterations.
+## Algorithm and worked example
 
-## Theorem
+Initialize any stationary deterministic policy $\pi_0$. Repeat: evaluate $V^\pi$ by solving $(I-\beta P_\pi)V = r_\pi$, compute $Q^\pi(s,a)$ for all state-action pairs, set $\pi'(s)$ to a maximizing action and stop if $\pi' = \pi$. Ties can be broken by keeping the current action to avoid unnecessary switching, though discounted Howard improvement still converges with consistent tie-breaking.
 
-Under the definitions of Policy evaluation and Howard policy iteration, every finite instance satisfies the characterization summarized here: Alternating exact linear policy evaluation with greedy policy improvement strictly improves value at each step and terminates in finitely many iterations.
+Worked example. A one-state discounted MDP has immediate reward $r = 40$, self-loop probability $p = 0.8$ under the current policy and discount factor $\beta = 0.5$. Policy evaluation solves
+$$V = 40 + 0.5 \times 0.8 V = 40 + 0.4V,$$
+so $0.6V = 40$ and $V = 40/0.6 \approx 66.67$.
 
-## Derivation
+For a policy-improvement comparison, action A gives reward 15 and next value 40, while action B gives reward 10 and next value 30, with $\beta = 0.5$. Then
+$$Q_A = 15 + 0.5 \times 40 = 35, \qquad Q_B = 10 + 0.5 \times 30 = 25,$$
+so the advantage of A over B is $35 - 25 = 10$ and A is selected.
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A finite array in a model for Policy evaluation and Howard policy iteration has 8 rows and 8 columns. How many entries does it contain?
-
-The answer is **64**. The array fills 8 rows of 8 entries, giving 8 times 8 = 64 entries.
+For a finite MDP with $S = 4$ states and $A = 3$ actions per state, the number of deterministic stationary policies is
+$$3^4 = 81.$$
 
 ## Counterexample
 
-A counterexample to an overbroad version of Policy evaluation and Howard policy iteration drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+In average-reward or undiscounted multichain MDPs, naive policy iteration can cycle or fail to converge because different states may have different long-run average gains and comparison of biases is subtle. Discounted MDPs avoid this pathology because $I-\beta P_\pi$ is always invertible and policy improvement strictly increases a bounded value vector. Thus the finite termination guarantee is specific to the discounted setting or requires extra structure in average-reward methods.
 
-### Common mistake
+A second failure is performing policy improvement without exact policy evaluation, for example using only one-step lookahead values. One-step greedy choices without solving the evaluation equations can oscillate between policies and are not Howard policy iteration. Exact evaluation of $V^\pi$ is needed to guarantee monotone improvement.
 
-A common mistake in Policy evaluation and Howard policy iteration is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+## Common mistakes
+
+Students often update the policy inside the evaluation solve or use old action values after changing only some states. Policy iteration requires a complete evaluation of the current policy before computing improvements for all states. Another common error solves $(I-\beta P_\pi)V = r_\pi$ with wrong sign or omits $\beta$ on transitions; the matrix has ones on the diagonal minus $\beta P_\pi$, not plus.
+
+A frequent mistake forgets that policy evaluation value includes rewards starting at the current state with the current action, so the first reward is not discounted by $\beta$ in the standard convention. Finally, counting policies as $|A| \times |S|$ instead of $|A|^{|S|}$ misses independent action choices per state.
 
 ## Related concepts
 
-This lesson builds on Infinite-horizon discounted Markov decision processes and Solving systems with matrices. It provides the foundation for Average-reward MDPs and relative value iteration.
+Policy iteration is an alternative to value iteration for discounted MDPs and relies on linear systems and the Bellman optimality equation. It connects to the simplex method for linear programming through the primal-dual structure of the LP formulation and its greedy improvement step reappears in reinforcement learning and average-reward policy iteration.

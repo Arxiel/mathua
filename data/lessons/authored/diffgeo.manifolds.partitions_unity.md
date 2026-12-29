@@ -1,45 +1,33 @@
 # Smooth partitions of unity
 
-A partition of unity subordinates smooth local constructions to a locally finite open cover and assembles local objects into global ones. This lesson develops Smooth partitions of unity by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Smooth partitions of unity: definitions and notation
-
-A partition of unity subordinates smooth local constructions to a locally finite open cover and assembles local objects into global ones. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Smooth partitions of unity: core result
-
-The central claim for Smooth partitions of unity is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A partition of unity subordinates smooth local constructions to a locally finite open cover and assembles local objects into global ones. The proof below records the structural reason this works.
-
-## Smooth partitions of unity: worked patterns
-
-Practice for Smooth partitions of unity varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Smooth partitions of unity convert local constructions into global ones. They exist on smooth manifolds and are normalized bump functions summing to one.
 
 ## Definition
 
-Smooth partitions of unity: A partition of unity subordinates smooth local constructions to a locally finite open cover and assembles local objects into global ones.
+Let $\{U_\alpha\}$ be an open cover of a smooth manifold $M$. A smooth partition of unity subordinate to the cover is a family of smooth functions $\rho_i:M\to[0,1]$ such that the supports $\operatorname{supp}\rho_i=\{x:\rho_i(x)\ne0\}$ form a locally finite family, each support lies in some $U_\alpha$, and $\sum_i\rho_i(x)=1$ for every $x\in M$. On a compact manifold or compact subset the sum may be taken finite. Smooth bump functions on Euclidean space vanish outside a compact ball and equal 1 on a smaller ball.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Smooth partitions of unity, every finite instance satisfies the characterization summarized here: A partition of unity subordinates smooth local constructions to a locally finite open cover and assembles local objects into global ones.
+**Theorem.** Every open cover of a smooth manifold admits a smooth subordinate partition of unity. If locally defined positive semidefinite $(0,2)$-tensors $g_\alpha$ are given on the cover, then
+$$g=\sum_i\rho_i\,g_{\alpha(i)}$$
+defines a smooth positive semidefinite global tensor, and it is positive definite if at least one summand is positive definite at each point. Local sums are finite because of local finiteness.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** Take a locally finite refinement by coordinate balls whose closures lie in the original open sets. Put a smooth bump function around each ball that is positive on a smaller ball still covering $M$. The global sum $S=\sum_i\psi_i$ is locally finite, smooth and strictly positive. Set $\rho_i=\psi_i/S$; smoothness of $S>0$ preserves smoothness of each $\rho_i$, and the weights sum to one. Local finiteness makes every point see only finitely many nonzero terms.
 
 ## Worked example
 
-In a finite chart model for Smooth partitions of unity, a set has 11 open sets. How many subsets does it have?
-
-The answer is **2048**. Each of the 11 open sets is either included or excluded, so there are 2 to the 11 = 2048 subsets.
+Cover $S^1$ by two overlapping arcs $U_1$ and $U_2$. Choose smooth bumps $\psi_1$ supported in $U_1$ and $\psi_2$ supported in $U_2$ with $\psi_1+\psi_2>0$ everywhere. At a point where $\psi_1=2/3$ and $\psi_2=1/3$ define
+$$\rho_1=\frac{2/3}{2/3+1/3}=\frac23,\qquad \rho_2=\frac{1/3}{2/3+1/3}=\frac13.$$
+Then $\rho_1+\rho_2=1$. Along a tangent vector $\rho_1'+\rho_2'=0$, so in a three-function partition the third derivative is the negative sum of the other two derivative terms.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Smooth partitions of unity drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+On $\mathbb R$ define $\rho(x)=0$ for $x\le0$ and $\rho(x)=1$ for $x>0$. This is not continuous at 0, so it cannot be part of a smooth partition. An infinite family that is not locally finite can also fail because infinitely many nonzero bumps near one point make the sum undefined.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Smooth partitions of unity is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+A partition of unity on a noncompact manifold is locally finite but not necessarily finite. Also, the bump functions must be normalized by their positive sum; unnormalized bumps do not sum to one.
 
 ## Related concepts
 
-This lesson builds on Smooth atlases and transition maps, Tubular neighbourhoods and Compact sets.
+Builds on smooth atlases, tubular neighborhoods and compactness. It is used to construct Riemannian metrics, connections and Haar measures on Lie groups.

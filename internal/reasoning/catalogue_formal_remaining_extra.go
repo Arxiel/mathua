@@ -261,7 +261,7 @@ var formalRemainingExtraCatalogue = []Exercise{
 		ConceptLabel:     "Mixed strategies and expected payoffs",
 		Domain:           "game_theory",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Uniform mixing and average payoffs",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove the weighted average identity $p r + (100 - p) s = 100 s + p(r - s)$ for integer weights.",
 		Origin: Provenance{
@@ -292,7 +292,7 @@ var formalRemainingExtraCatalogue = []Exercise{
 		ConceptLabel:     "Spanning-tree bases and network simplex",
 		Domain:           "operations_research",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Basis bookkeeping and pivot example",
 		Kind:             KindFormalProof,
 		Prompt:           "For a tree on $n \\ge 1$ vertices, prove that adding one edge restores the vertex count $(n - 1) + 1 = n$.",
 		Origin: Provenance{
@@ -354,7 +354,7 @@ var formalRemainingExtraCatalogue = []Exercise{
 		ConceptLabel:     "Present value, annuities and net present value",
 		Domain:           "financial_math",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Worked example and boundaries",
 		Kind:             KindFormalProof,
 		Prompt:           "A future cash flow of 110 at a 10 percent rate has present value 100; prove $(100 * 11) / 10 = 110$.",
 		Origin: Provenance{
@@ -385,7 +385,7 @@ var formalRemainingExtraCatalogue = []Exercise{
 		ConceptLabel:     "Force of mortality and hazard integration",
 		Domain:           "actuarial_math",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Relating constant force to annual survival",
 		Kind:             KindFormalProof,
 		Prompt:           "If survival at a later age $s_1$ is at most earlier survival $s_0$, prove $0 \\le s_0 - s_1$.",
 		Origin: Provenance{
@@ -417,7 +417,7 @@ var formalRemainingExtraCatalogue = []Exercise{
 		ConceptLabel:     "Finite and infinitesimal strain tensors",
 		Domain:           "continuum_fluid_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Principal strains and invariants",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove that the symmetric and antisymmetric parts of a scalar velocity gradient sum back to the gradient.",
 		Origin: Provenance{
@@ -481,7 +481,7 @@ var formalRemainingExtraCatalogue = []Exercise{
 		ConceptLabel:     "Logistic growth and carrying capacity",
 		Domain:           "math_biology",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Time to a target fraction and density dependence",
 		Kind:             KindFormalProof,
 		Prompt:           "If a population $n$ equals carrying capacity $k$, prove $r n (k - n) = 0$ for the logistic growth factor.",
 		Origin: Provenance{
@@ -609,7 +609,7 @@ var formalRemainingExtraCatalogue = []Exercise{
 		ConceptLabel:     "Unit impulse, unit step and sifting property",
 		Domain:           "signal_control",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Causality and initial-value conventions",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove that the two-point signal convolved with a unit impulse at index zero returns its first sample: $x_0 \\cdot 1 + x_1 \\cdot 0 = x_0$.",
 		Origin: Provenance{
@@ -641,7 +641,7 @@ var formalRemainingExtraCatalogue = []Exercise{
 		ConceptLabel:     "Kullback-Leibler divergence and Gibbs' inequality",
 		Domain:           "information_theory",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Chain rule and information projections",
 		Kind:             KindFormalProof,
 		Prompt:           "Prove that the squared divergence surrogate $0 \\le (p - q)^2$ is nonnegative for all real distributions $p$ and $q$.",
 		Origin: Provenance{

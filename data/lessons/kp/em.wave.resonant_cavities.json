@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Electromagnetic resonant cavities and quality factor: definitions and notation",
+    "label": "Rectangular cavity resonant mode frequencies",
+    "section": "Rectangular cavity resonant mode frequencies",
     "subgoals": [
-      "State the definitions and notation for Electromagnetic resonant cavities and quality factor",
-      "Identify the variables, constraints and hypotheses in Electromagnetic resonant cavities and quality factor",
-      "Write a finite instance using the notation"
+      "Evaluate cavity mode frequency f_mnp = (v/2) sqrt((m/a)^2 + (n/b)^2 + (p/d)^2)",
+      "Identify valid index combinations for TE and TM resonant modes",
+      "Determine the lowest fundamental resonant mode from cavity side lengths"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Electromagnetic resonant cavities and quality factor: core result",
+    "label": "Quality factor, stored energy and power dissipation",
+    "section": "Quality factor, stored energy and power dissipation",
     "subgoals": [
-      "Explain the central statement for Electromagnetic resonant cavities and quality factor in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute quality factor Q = omega_0 U / P_loss from stored energy and wall loss power",
+      "Solve for wall power dissipation given resonant frequency, energy and Q",
+      "Relate cavity Q geometrically to volume divided by skin depth times wall area"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Electromagnetic resonant cavities and quality factor: worked patterns",
+    "label": "Resonance bandwidth and energy decay time",
+    "section": "Resonance bandwidth and energy decay time",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Electromagnetic resonant cavities and quality factor",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute FWHM resonance bandwidth delta-f = f_0 / Q for a high-Q cavity",
+      "Evaluate exponential energy ring-down time tau_E = Q / omega_0",
+      "Distinguish energy decay time tau_E from field-amplitude decay time 2 tau_E"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Discrete dividends and early-exercise boundaries: definitions and notation",
+    "label": "Definitions of discrete dividend conventions",
+    "section": "Discrete dividends and early exercise: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Discrete dividends and early-exercise boundaries",
-      "Identify the variables, constraints and hypotheses in Discrete dividends and early-exercise boundaries",
-      "Write a finite instance using the notation"
+      "Define a known cash dividend amount and ex-dividend date and its present value",
+      "Write forward pricing and put-call parity with a discrete dividend term",
+      "State the no-tax, no-friction and known-dividend assumptions of the relations"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Discrete dividends and early-exercise boundaries: core result",
+    "label": "Dividend-adjusted parity and early exercise",
+    "section": "Discrete dividends and early exercise: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Discrete dividends and early-exercise boundaries in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compare stock-plus-put and call-plus-bond portfolios when the stock pays a dividend before expiry",
+      "Derive the forward price reduction of the dividend present value and the parity adjustment",
+      "Explain the early-exercise trade-off for an American call just before an ex-dividend date"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Discrete dividends and early-exercise boundaries: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Discrete dividends and early exercise: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Discrete dividends and early-exercise boundaries",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute a dividend-adjusted European call price from put-call parity",
+      "Compute a one-year forward price with a dividend paid at maturity",
+      "Check the zero-dividend boundary and construct an early-exercise call example with a large dividend"
     ]
   }
 ]

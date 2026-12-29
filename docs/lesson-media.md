@@ -61,7 +61,7 @@ so the tiers below do not treat it as evidence either way.
 | `teaching/ratio.ops.proportion.md` | 120 | The figure shows | <table class="unnumbered unstyled" data-id="eip-id1168469699712" data-label="" data-summary="The figure shows the steps to finding the cross products of the proportion 17.5 is to 37.5 as 7 is to 15. T |
 | `teaching/ratio.ops.scale.md` | 94 | The figure shows | <table class="unnumbered unstyled" data-id="eip-id1168468703669" data-label="" data-summary="The figure shows the steps to finding the cross products of the proportion 4 is to 9 as 12 is to 28. The cr |
 | `teaching/ratio.ops.scale.md` | 118 | The figure shows | <table class="unnumbered unstyled" data-id="eip-id1168469699712" data-label="" data-summary="The figure shows the steps to finding the cross products of the proportion 17.5 is to 37.5 as 7 is to 15. T |
-| `authored/ml.causal.dag.md` | 23 | the graph above | That last rule is the one most often stated backwards. In the graph above, \(T \to K \leftarrow Y\) is blocked while \(K\) is left alone, and adjusting for \(K\) creates association between \(T\) and  |
+| `authored/ml.causal.dag.md` | 23 | the graph above | That last rule is the one most often stated backwards. In the graph above, \(T \to K \leftarrow Y\) is blocked while \(K\) is left alone; adjusting for \(K\) creates association between \(T\) and  |
 
 ## C. Shipped but unreferenced
 

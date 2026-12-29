@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Saint-Venant strain compatibility conditions: definitions and notation",
+    "label": "Saint-Venant compatibility residual in two dimensions",
+    "section": "Saint-Venant compatibility residual in two dimensions",
     "subgoals": [
-      "State the definitions and notation for Saint-Venant strain compatibility conditions",
-      "Identify the variables, constraints and hypotheses in Saint-Venant strain compatibility conditions",
-      "Write a finite instance using the notation"
+      "Differentiate a polynomial plane strain field twice to form the compatibility residual",
+      "Identify a strain field as compatible only when the residual vanishes identically",
+      "Explain why compatibility is required for single-valued displacement"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Saint-Venant strain compatibility conditions: core result",
+    "label": "Axisymmetric strain and compatibility",
+    "section": "Axisymmetric strain and compatibility",
     "subgoals": [
-      "Explain the central statement for Saint-Venant strain compatibility conditions in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Express radial and hoop strains in terms of axisymmetric radial displacement",
+      "Verify the axisymmetric compatibility relation by differentiation",
+      "Check the domain restriction at r = 0 for a 1/r displacement term"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Saint-Venant strain compatibility conditions: worked patterns",
+    "label": "Strain field from a compatible displacement",
+    "section": "Strain field from a compatible displacement",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Saint-Venant strain compatibility conditions",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute normal and engineering shear strains from a polynomial displacement field",
+      "Evaluate engineering shear strain at a specified point",
+      "Explain why strain fields constructed from displacements are automatically compatible"
     ]
   }
 ]

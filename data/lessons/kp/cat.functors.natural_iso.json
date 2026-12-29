@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Natural isomorphisms: definitions and notation",
+    "label": "Natural isomorphisms have invertible components",
+    "section": "Natural isomorphisms have invertible components",
     "subgoals": [
-      "State the definitions and notation for Natural isomorphisms",
-      "Identify the objects, morphisms and hypotheses in Natural isomorphisms",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in natural isomorphisms have invertible components",
+      "Compute the finite count or construction in natural isomorphisms have invertible components",
+      "Test a boundary case or counterexample for natural isomorphisms have invertible components"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Natural isomorphisms: core result",
+    "label": "Natural isomorphisms into thin categories",
+    "section": "Natural isomorphisms into thin categories",
     "subgoals": [
-      "Explain the central statement for Natural isomorphisms in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in natural isomorphisms into thin categories",
+      "Compute the finite count or construction in natural isomorphisms into thin categories",
+      "Test a boundary case or counterexample for natural isomorphisms into thin categories"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Natural isomorphisms: worked patterns",
+    "label": "Natural isomorphisms of representable functors",
+    "section": "Natural isomorphisms of representable functors",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Natural isomorphisms",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in natural isomorphisms of representable functors",
+      "Compute the finite count or construction in natural isomorphisms of representable functors",
+      "Test a boundary case or counterexample for natural isomorphisms of representable functors"
     ]
   }
 ]

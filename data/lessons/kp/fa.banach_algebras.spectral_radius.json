@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Spectral radius formula: definitions and notation",
+    "label": "Spectral radius definition and Gelfand formula",
+    "section": "Spectral radius definition and Gelfand formula",
     "subgoals": [
-      "State the definitions and notation for Spectral radius formula",
-      "Identify the spaces, equations and hypotheses in Spectral radius formula",
-      "Write a finite instance using the notation"
+      "Define the spectral radius as the supremum of spectral moduli",
+      "State Gelfand's formula with its limit and infimum",
+      "Outline the submultiplicativity and resolvent-series proof"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Spectral radius formula: core result",
+    "label": "Spectral radius of powers and norm limits",
+    "section": "Spectral radius of powers and norm limits",
     "subgoals": [
-      "Explain the central statement for Spectral radius formula in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute rho(A^k) from rho(A)",
+      "Evaluate an nth root of ||A^n|| as a candidate spectral radius",
+      "Distinguish asymptotic convergence from the first norm term"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Spectral radius formula: worked patterns",
+    "label": "Triangular matrices and off-diagonal independence",
+    "section": "Triangular matrices and off-diagonal independence",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Spectral radius formula",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the spectral radius of a triangular matrix",
+      "Show off-diagonal entries do not affect eigenvalues",
+      "Construct a nilpotent matrix whose norm exceeds its spectral radius"
     ]
   }
 ]

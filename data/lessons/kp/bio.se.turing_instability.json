@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Two-species reaction-diffusion and Turing patterns: definitions and notation",
+    "label": "Two-species reaction-diffusion linearization",
+    "section": "Two-species reaction-diffusion linearization",
     "subgoals": [
-      "State the definitions and notation for Two-species reaction-diffusion and Turing patterns",
-      "Identify the variables, constraints and hypotheses in Two-species reaction-diffusion and Turing patterns",
-      "Write a finite instance using the notation"
+      "Linearize a two-species reaction-diffusion system around a uniform steady state",
+      "Derive the mode matrix J-k^2 D",
+      "State the reaction stability conditions trace<0 and determinant>0"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Two-species reaction-diffusion and Turing patterns: core result",
+    "label": "Turing instability conditions",
+    "section": "Turing instability conditions",
     "subgoals": [
-      "Explain the central statement for Two-species reaction-diffusion and Turing patterns in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Expand det(J-k^2 D) as a quadratic in y=k^2",
+      "Locate the wavenumber minimizing the determinant",
+      "Derive the condition a Dv - d Du > 2 sqrt(Du Dv Delta)"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Two-species reaction-diffusion and Turing patterns: worked patterns",
+    "label": "Critical diffusivity ratio and patterns",
+    "section": "Critical diffusivity ratio and patterns",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Two-species reaction-diffusion and Turing patterns",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve a r - d = 2 sqrt(r Delta) for the critical ratio r_c",
+      "Identify the unstable band of wavenumbers around k^2=y*",
+      "Explain why the inhibitor usually must diffuse faster than the activator"
     ]
   }
 ]

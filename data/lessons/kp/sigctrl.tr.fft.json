@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Cooley-Tukey fast Fourier transform complexity: definitions and notation",
+    "label": "Radix-2 decomposition and butterfly count",
+    "section": "Radix-2 decomposition and butterfly count",
     "subgoals": [
-      "State the definitions and notation for Cooley-Tukey fast Fourier transform complexity",
-      "Identify the variables, constraints and hypotheses in Cooley-Tukey fast Fourier transform complexity",
-      "Write a finite instance using the notation"
+      "Count total radix-2 butterflies for length 2^m",
+      "Multiply per-transform butterfly count by a frame batch size",
+      "Identify stages and butterflies per stage in a decimation-in-time diagram"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Cooley-Tukey fast Fourier transform complexity: core result",
+    "label": "Complex multiplication savings over direct DFT",
+    "section": "Complex multiplication savings over direct DFT",
     "subgoals": [
-      "Explain the central statement for Cooley-Tukey fast Fourier transform complexity in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute N^2 direct multiplications and (N/2)m FFT multiplications",
+      "Find the difference between direct and FFT multiplication counts",
+      "Scale saved operations by the number of processed frames"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Cooley-Tukey fast Fourier transform complexity: worked patterns",
+    "label": "Addition count and operation budget",
+    "section": "Addition count and operation budget",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Cooley-Tukey fast Fourier transform complexity",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute N log2 N complex additions for one transform",
+      "Relate two complex additions per butterfly to the total",
+      "Allocate operation budgets across multiple frames"
     ]
   }
 ]

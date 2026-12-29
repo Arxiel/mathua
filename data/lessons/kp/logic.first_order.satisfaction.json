@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Tarski satisfaction and truth: definitions and notation",
+    "label": "Recursive Tarski clauses for atomic and Boolean formulas",
+    "section": "Recursive Tarski clauses for atomic and Boolean formulas",
     "subgoals": [
-      "State the definitions and domain for Tarski satisfaction and truth",
-      "Identify every hypothesis and quantifier in Tarski satisfaction and truth",
-      "Write a finite instance using the notation"
+      "Evaluate atomic equality and relation formulas in a finite structure under a specified assignment",
+      "Count satisfying assignments for Boolean combinations of atomic formulas over a finite domain",
+      "Verify that Tarski recursion is well-defined using unique readability of formulas"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Tarski satisfaction and truth: core result",
+    "label": "Quantifier clauses and truth of sentences",
+    "section": "Quantifier clauses and truth of sentences",
     "subgoals": [
-      "Explain the central statement for Tarski satisfaction and truth in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Determine the truth value of a first-order sentence in a finite graph, order or modular structure",
+      "Apply the Coincidence Theorem to prove that sentence truth does not depend on the ambient assignment",
+      "Distinguish universal validity of an open formula from truth of a closed sentence"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Tarski satisfaction and truth: worked patterns",
+    "label": "Satisfaction sets and quantifier alternation on finite models",
+    "section": "Satisfaction sets and quantifier alternation on finite models",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Tarski satisfaction and truth",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the cardinality of the satisfaction set of a relational or arithmetic formula in a finite model",
+      "Contrast the witness dependence of forall-exists sentences against exists-forall sentences",
+      "Apply the Formula Substitution Theorem while verifying the free-for side condition"
     ]
   }
 ]

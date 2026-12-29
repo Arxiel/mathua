@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "IIR filters: Butterworth, Chebyshev and bilinear transform: definitions and notation",
+    "label": "Butterworth attenuation and order",
+    "section": "Butterworth attenuation and order",
     "subgoals": [
-      "State the definitions and notation for IIR filters: Butterworth, Chebyshev and bilinear transform",
-      "Identify the variables, constraints and hypotheses in IIR filters: Butterworth, Chebyshev and bilinear transform",
-      "Write a finite instance using the notation"
+      "Evaluate 10 log10(1 + r^(2N)) for a stated order and frequency ratio",
+      "Check the 3 dB attenuation at the cutoff frequency",
+      "Explain how filter order changes stopband slope"
     ]
   },
   {
-    "label": "Core result",
-    "section": "IIR filters: Butterworth, Chebyshev and bilinear transform: core result",
+    "label": "Chebyshev passband ripple parameter",
+    "section": "Chebyshev passband ripple parameter",
     "subgoals": [
-      "Explain the central statement for IIR filters: Butterworth, Chebyshev and bilinear transform in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Convert passband ripple in dB to epsilon",
+      "Use the squared magnitude relation 10^(R/10) minus one",
+      "Contrast Chebyshev ripple with maximally flat Butterworth response"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "IIR filters: Butterworth, Chebyshev and bilinear transform: worked patterns",
+    "label": "Bilinear prewarping",
+    "section": "Bilinear prewarping",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for IIR filters: Butterworth, Chebyshev and bilinear transform",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply fa = (fs/pi) tan(pi fd/fs) to a stated cutoff ratio",
+      "Compute the quarter-sample-rate tangent value of one",
+      "Explain why bilinear mapping compresses frequency toward Nyquist"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Competitive and noncompetitive enzyme inhibition: definitions and notation",
+    "label": "Competitive inhibition",
+    "section": "Competitive inhibition",
     "subgoals": [
-      "State the definitions and notation for Competitive and noncompetitive enzyme inhibition",
-      "Identify the variables, constraints and hypotheses in Competitive and noncompetitive enzyme inhibition",
-      "Write a finite instance using the notation"
+      "Derive competitive velocity with apparent Km=Km(1+I/Ki)",
+      "Show Vmax is unchanged at saturating substrate",
+      "Explain why a higher substrate concentration relieves competitive inhibition"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Competitive and noncompetitive enzyme inhibition: core result",
+    "label": "Noncompetitive inhibition",
+    "section": "Noncompetitive inhibition",
     "subgoals": [
-      "Explain the central statement for Competitive and noncompetitive enzyme inhibition in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive pure noncompetitive velocity with Vmax reduced by 1+I/Ki",
+      "Show Km is unchanged by noncompetitive inhibition",
+      "Explain why raising substrate does not restore Vmax"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Competitive and noncompetitive enzyme inhibition: worked patterns",
+    "label": "Apparent kinetic constants",
+    "section": "Apparent kinetic constants",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Competitive and noncompetitive enzyme inhibition",
-      "Identify a boundary case where a hypothesis fails"
+      "Write K_m^app and V_max^app for competitive and noncompetitive inhibition",
+      "Distinguish mechanisms from whether high substrate restores Vmax",
+      "Identify mixed inhibition as unequal binding constants for E and ES"
     ]
   }
 ]

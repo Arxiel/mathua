@@ -1,45 +1,35 @@
 # Minimal submanifolds and mean curvature
 
-Mean curvature is the metric trace of the second fundamental form, and a minimal submanifold has zero mean curvature as a critical point of volume. This lesson develops Minimal submanifolds and mean curvature by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Minimal submanifolds and mean curvature: definitions and notation
-
-Mean curvature is the metric trace of the second fundamental form, and a minimal submanifold has zero mean curvature as a critical point of volume. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Minimal submanifolds and mean curvature: core result
-
-The central claim for Minimal submanifolds and mean curvature is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Mean curvature is the metric trace of the second fundamental form, and a minimal submanifold has zero mean curvature as a critical point of volume. The proof below records the structural reason this works.
-
-## Minimal submanifolds and mean curvature: worked patterns
-
-Practice for Minimal submanifolds and mean curvature varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Minimal submanifolds are critical points of area. For a surface in Euclidean space their mean curvature vanishes, so principal curvatures occur in opposite pairs and Gaussian curvature is nonpositive.
 
 ## Definition
 
-Minimal submanifolds and mean curvature: Mean curvature is the metric trace of the second fundamental form, and a minimal submanifold has zero mean curvature as a critical point of volume.
+A smooth submanifold $\Sigma^k\subseteq M^n$ is minimal if its mean curvature vector
+$$H=\frac1k\operatorname{tr}_g\mathrm{II}=\frac1k\sum_{a=1}^k\mathrm{II}(e_a,e_a)$$
+vanishes at every point, where $e_1,\dots,e_k$ is an orthonormal tangent frame. For a hypersurface this is equivalent to $\operatorname{tr}S=\sum k_i=0$. Equivalently, for every compactly supported smooth normal variation $V$, the first variation of area satisfies $\delta A(V)=0$. Minimality is a local condition on the second fundamental form; global minimality of area is a different property.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Minimal submanifolds and mean curvature, every finite instance satisfies the characterization summarized here: Mean curvature is the metric trace of the second fundamental form, and a minimal submanifold has zero mean curvature as a critical point of volume.
+**Theorem.** A submanifold is minimal if and only if the first variation of area vanishes for all compactly supported normal variations. For a minimal surface in Euclidean space with principal curvatures $k_1,k_2$ one has $k_2=-k_1$, hence $K=k_1k_2=-k_1^2\le0$. The catenoid and the helicoid are minimal surfaces in $\mathbb R^3$. A minimal hypersurface in $\mathbb R^n$ has the sum of its $n-1$ principal curvatures equal to zero.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** Let $F(t,s)$ be a normal variation with variation field $V$ compactly supported. Differentiating the area integrand with respect to $t$ at $t=0$ gives
+$$\frac d{dt}\Big|_{t=0}A(F_t)=-\int_\Sigma\langle H,V\rangle\,dA.$$
+The integrand comes from the variation of the volume element and the mean curvature term; the divergence term integrates to zero because $V$ has compact support. Thus the first variation vanishes for all $V$ exactly when $H=0$. For a surface, $H=(k_1+k_2)/2=0$ forces $k_2=-k_1$, so $K=\det S=-k_1^2$. For a hypersurface of dimension $k$, the trace condition is the sum of the $k=n-1$ principal curvatures.
 
 ## Worked example
 
-A finite chart index sum in Minimal submanifolds and mean curvature adds the integers from 1 through 25. What is the total?
-
-The answer is **325**. The arithmetic sum formula gives 25 times 25 plus 1 divided by 2 = 325.
+The catenoid with waist parameter $a$ has parametrization
+$$X(u,v)=(a\cosh(v/a)\cos u,\ a\cosh(v/a)\sin u,\ v).$$
+Its principal curvatures are $\pm1/(a\cosh^2(v/a))$. At the waist $v=0$ with $a=2$ they are $1/2$ and $-1/2$, so the mean curvature is 0, the Gaussian curvature is $K=(1/2)(-1/2)=-1/4$, and the squared norm of the second fundamental form is $(1/2)^2+(-1/2)^2=1/2$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Minimal submanifolds and mean curvature drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The round sphere of radius $R$ has principal curvatures $1/R$ and $1/R$, so its mean curvature is $1/R\ne0$ and it is not minimal. The cylinder of radius $R$ has principal curvatures $1/R$ and 0, so its mean curvature is $1/(2R)\ne0$; its Gaussian curvature is zero but it is not a minimal surface. Thus zero Gaussian curvature and minimality are different conditions.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Minimal submanifolds and mean curvature is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Minimal does not mean flat: the catenoid has nonzero negative Gaussian curvature and is minimal. Conversely a cylinder is flat but not minimal. For a minimal hypersurface of dimension at least three, principal curvatures need not occur in opposite pairs; only their sum vanishes.
 
 ## Related concepts
 
-This lesson builds on Second fundamental form and Minimal surfaces.
+Builds on the second fundamental form and the minimal surface equation. It leads to stability of minimal surfaces, the Plateau problem and calibrated geometry.

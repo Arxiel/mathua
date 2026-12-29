@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Opposite categories: definitions and notation",
+    "label": "Duality and the opposite category",
+    "section": "Duality and the opposite category",
     "subgoals": [
-      "State the definitions and notation for Opposite categories",
-      "Identify the objects, morphisms and hypotheses in Opposite categories",
-      "Write a finite instance using the notation"
+      "Define the objects and morphisms involved in duality and the opposite category",
+      "Apply the stated property in duality and the opposite category to a finite configuration",
+      "Check a boundary case or counterexample for duality and the opposite category"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Opposite categories: core result",
+    "label": "Monomorphisms and epimorphisms dualize",
+    "section": "Monomorphisms and epimorphisms dualize",
     "subgoals": [
-      "Explain the central statement for Opposite categories in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Define the objects and morphisms involved in monomorphisms and epimorphisms dualize",
+      "Apply the stated property in monomorphisms and epimorphisms dualize to a finite configuration",
+      "Check a boundary case or counterexample for monomorphisms and epimorphisms dualize"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Opposite categories: worked patterns",
+    "label": "Composition in the opposite category",
+    "section": "Composition in the opposite category",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Opposite categories",
-      "Identify a boundary case where a hypothesis fails"
+      "Define the objects and morphisms involved in composition in the opposite category",
+      "Apply the stated property in composition in the opposite category to a finite configuration",
+      "Check a boundary case or counterexample for composition in the opposite category"
     ]
   }
 ]

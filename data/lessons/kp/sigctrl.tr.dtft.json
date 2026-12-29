@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Discrete-time Fourier transform and spectral periodicity: definitions and notation",
+    "label": "Periodicity and finite sequences",
+    "section": "Periodicity and finite sequences",
     "subgoals": [
-      "State the definitions and notation for Discrete-time Fourier transform and spectral periodicity",
-      "Identify the variables, constraints and hypotheses in Discrete-time Fourier transform and spectral periodicity",
-      "Write a finite instance using the notation"
+      "Sum a finite constant sequence at zero frequency",
+      "Reduce an angle modulo 2pi before evaluating the DTFT",
+      "Explain why the DTFT repeats with period 2pi"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Discrete-time Fourier transform and spectral periodicity: core result",
+    "label": "Geometric sequences on the unit circle",
+    "section": "Geometric sequences on the unit circle",
     "subgoals": [
-      "Explain the central statement for Discrete-time Fourier transform and spectral periodicity in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate a causal geometric DTFT at Omega equal to pi",
+      "Compare alternating and DC sums of the same geometric sequence",
+      "State the convergence condition absolute value of r less than one"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Discrete-time Fourier transform and spectral periodicity: worked patterns",
+    "label": "Delay phase and quadrature superposition",
+    "section": "Delay phase and quadrature superposition",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Discrete-time Fourier transform and spectral periodicity",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the phase factor of a one-sample delay",
+      "Form the complex sum of two delayed impulses",
+      "Calculate the magnitude of a quadrature pair at Omega equal to pi over two"
     ]
   }
 ]

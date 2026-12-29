@@ -1,44 +1,45 @@
 # Poisson-gamma mixing and compound negative binomial
 
-Mixing a Poisson frequency parameter over a gamma prior captures unobserved policyholder heterogeneity and yields an overdispersed negative binomial claim count. This lesson develops Poisson-gamma mixing and compound negative binomial by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The compound negative binomial model arises when Poisson claim frequency is mixed with a gamma-distributed random rate. The resulting negative binomial frequency has variance greater than its mean, capturing overdispersion relative to Poisson. Mixing Poisson with gamma is the conjugate Bayesian mechanism behind the negative binomial distribution, and it extends naturally to aggregate loss moments and zero-claim probabilities.
 
-## Poisson-gamma mixing and compound negative binomial: definitions and notation
+## Variance of Poisson-gamma mixed frequency
 
-Mixing a Poisson frequency parameter over a gamma prior captures unobserved policyholder heterogeneity and yields an overdispersed negative binomial claim count. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Let $\Lambda$ follow a gamma distribution with shape $\alpha>0$ and scale $\theta>0$, so $\mathrm{E}[\Lambda]=\alpha\theta$ and $\operatorname{Var}(\Lambda)=\alpha\theta^2$. Conditional on $\Lambda=\lambda$, claim count $N$ is Poisson with mean $\lambda$. By the law of total expectation, $\mathrm{E}[N]=\mathrm{E}[\Lambda]=\alpha\theta$. By the law of total variance, $\operatorname{Var}(N)=\mathrm{E}[\Lambda]+\operatorname{Var}(\Lambda)=\alpha\theta+\alpha\theta^2=\alpha\theta(1+\theta)$. With $\alpha=5$ and $\theta=0.4$, mean is 2 and variance is $5(0.4)(1.4)=2.8$, exceeding the mean by 0.8.
 
-## Poisson-gamma mixing and compound negative binomial: core result
+## Aggregate variance under compound negative binomial frequency
 
-The central claim for Poisson-gamma mixing and compound negative binomial is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Mixing a Poisson frequency parameter over a gamma prior captures unobserved policyholder heterogeneity and yields an overdispersed negative binomial claim count. The derivation below records the structural reason this works.
+For aggregate loss $S=\sum_{i=1}^N X_i$ with independent severity mean $\mu$ and variance $\sigma^2$, the law of total variance uses frequency mean $m=\alpha\theta$ and frequency variance $v=\alpha\theta(1+\theta)$: $\operatorname{Var}(S)=m\sigma^2+v\mu^2=\alpha\theta\sigma^2+\alpha\theta(1+\theta)\mu^2$. With $\alpha=5$, $\theta=0.4$, $\mu=1{,}000$ and $\sigma=500$, this is $2(250{,}000)+2.8(1{,}000{,}000)=500{,}000+2{,}800{,}000=3{,}300{,}000$. The extra frequency variance term compared with compound Poisson is $\alpha\theta^2\mu^2$.
 
-## Poisson-gamma mixing and compound negative binomial: worked patterns
+## Zero-claim probability under Poisson-gamma mixing
 
-Practice for Poisson-gamma mixing and compound negative binomial varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Zero-claim probabilities follow from averaging the Poisson zero probability over the gamma mixing distribution: $\Pr(N=0)=\mathrm{E}[e^{-\Lambda}]=(1+\theta)^{-\alpha}$ using the gamma Laplace transform. With $\alpha=3$ and $\theta=0.5$, $\Pr(N=0)=1.5^{-3}=1/3.375=0.296296$. This probability is generally larger than the Poisson value $e^{-\alpha\theta}=e^{-1.5}=0.223130$ because gamma mixing places probability on small rates of $\Lambda$, producing more zero-claim periods as well as more high-claim periods.
 
-## Definition
+## Definition and notation
 
-Poisson-gamma mixing and compound negative binomial: Mixing a Poisson frequency parameter over a gamma prior captures unobserved policyholder heterogeneity and yields an overdispersed negative binomial claim count.
+In the Poisson-gamma mixture, $\Lambda\sim\text{Gamma}(\alpha,\text{scale }\theta)$ with mean $\alpha\theta$ and variance $\alpha\theta^2$, and $N\mid\Lambda\sim\text{Poisson}(\Lambda)$. Then $N$ has negative binomial distribution with $\mathrm{E}[N]=\alpha\theta$ and $\operatorname{Var}(N)=\alpha\theta(1+\theta)$, and $\Pr(N=0)=(1+\theta)^{-\alpha}$. For aggregate loss $S=\sum_{i=1}^N X_i$ with independent severity mean $\mu$ and variance $\sigma^2$, $\mathrm{E}[S]=\alpha\theta\mu$ and $\operatorname{Var}(S)=\alpha\theta\sigma^2+\alpha\theta(1+\theta)\mu^2$. The parameters must satisfy $\alpha>0$ and $\theta>0$; the scale parameterization fixes the variance formulas above.
 
-## Theorem
+## Assumptions and scope
 
-Under the definitions of Poisson-gamma mixing and compound negative binomial, every finite instance satisfies the characterization summarized here: Mixing a Poisson frequency parameter over a gamma prior captures unobserved policyholder heterogeneity and yields an overdispersed negative binomial claim count.
+- The mixing variable $\Lambda$ follows a gamma distribution with positive shape $\alpha$ and scale $\theta$, and conditional on $\Lambda$ the claim count is Poisson with mean $\Lambda$.
+- Given the claim count, individual severities are i.i.d. and independent of the count, with finite first and second moments when variance is computed.
+- The gamma mixing distribution is the conjugate prior for a Poisson rate, which makes the negative binomial marginal distribution exact.
+- Zero-claim probability equals $(1+\theta)^{-\alpha}$ under the scale parameterization; a rate parameterization changes $\theta$ to its reciprocal and must be handled consistently.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Condition on $\Lambda$. E[N]=E[E[N|\Lambda]]=E[\Lambda]=\alpha\theta$. The law of total variance gives Var(N)=E[Var(N|\Lambda)]+Var(E[N|\Lambda])=E[\Lambda]+\operatorname{Var}(\Lambda)=\alpha\theta+\alpha\theta^2$. For S, condition on both N and severity: E[S]=E[N]\mu=\alpha\theta\mu$, and Var(S)=E[N]\sigma^2+\operatorname{Var}(N)\mu^2=\alpha\theta\sigma^2+\alpha\theta(1+\theta)\mu^2$. For the zero probability, $\Pr(N=0\mid\Lambda)=e^{-\Lambda}$, so integrating against the Gamma density gives $\int_0^\infty e^{-\lambda}\lambda^{\alpha-1}e^{-\lambda/\theta}/(\Gamma(\alpha)\theta^\alpha)\,d\lambda=(1+\theta)^{-\alpha}$ by recognizing the normalizing constant of a Gamma($\alpha$, scale $\theta/(1+\theta)$) density.
 
 ## Worked example
 
-A finite set in Poisson-gamma mixing and compound negative binomial has 14 labeled elements. How many subsets of size 3 does it contain?
-
-The answer is **364**. Choosing 3 elements from 14 gives the binomial coefficient 14 choose 3, which is 364.
+Take gamma shape $\alpha=5$, scale $\theta=0.4$, severity mean $\mu=1{,}000$ and severity variance $\sigma^2=250{,}000$. The frequency mean is $\alpha\theta=5(0.4)=2$ and frequency variance is $\alpha\theta(1+\theta)=2(1.4)=2.8$. Aggregate mean is $2(1{,}000)=2{,}000$. Aggregate variance is $\alpha\theta\sigma^2+\alpha\theta(1+\theta)\mu^2=2(250{,}000)+2.8(1{,}000{,}000)=500{,}000+2{,}800{,}000=3{,}300{,}000$. For the zero-claim probability with $\alpha=3$ and $\theta=0.5$, $(1+0.5)^{-3}=1.5^{-3}=0.296296$, compared with the Poisson value $e^{-1.5}=0.223130$ at the same mean 1.5.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Poisson-gamma mixing and compound negative binomial drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+If the mixing distribution is not gamma, the negative binomial formulas for mean, variance and zero probability do not hold. For example, if $\Lambda$ is lognormal with the same mean and variance as a gamma, the marginal count is not negative binomial and its zero probability is not $(1+\theta)^{-\alpha}$. Another failure is to use the rate and scale parameterizations interchangeably. If a gamma has rate $\beta=1/\theta$, then the variance is $\alpha/\beta^2$, and the variance formula becomes $\alpha\theta(1+\theta)$ only when $\theta$ is the scale; substituting rate for scale gives the wrong overdispersion. Finally, the formulas require a finite gamma mixing variance; using a heavy-tailed mixing distribution can make count variance infinite.
 
-### Common mistake
+## Common mistake
 
-A common mistake in Poisson-gamma mixing and compound negative binomial is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to apply the compound Poisson variance $\lambda\mathrm{E}[X^2]$ to negative binomial frequency. That omits the frequency variance excess term $\operatorname{Var}(N)-\mathrm{E}[N]=\alpha\theta^2$, which contributes $\alpha\theta^2\mu^2$ to aggregate variance. Another error is to treat the negative binomial as a sum of independent Poisson variables with a fixed rate; the extra variance comes precisely from the random rate. Learners also confuse the zero probability $(1+\theta)^{-\alpha}$ with the Poisson $e^{-\alpha\theta}$ or use $e^{-\alpha\theta}$ for the negative binomial.
 
 ## Related concepts
 

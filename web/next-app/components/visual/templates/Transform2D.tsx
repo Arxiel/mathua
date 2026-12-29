@@ -197,7 +197,7 @@ export default function Transform2D({ params, title, caption }: TemplateProps) {
         'The dashed outline is the polygon you build, the filled outline is its image. Add or drag a vertex to make a shape, then transform it: an isometry keeps every side length, a dilation does not.'
       }
       onReset={reset}
-      hint="Drag a vertex to reshape the polygon, drag empty space to change the transformation, or use the controls."
+      hint="Drag a vertex to reshape the polygon, drag empty space to change the transformation or use the controls."
       readout={[
         { label: 'matrix', value: matrixText },
         ...(kind === 'translation' ? [{ label: 'offset', value: fmtVec(offset) }] : []),

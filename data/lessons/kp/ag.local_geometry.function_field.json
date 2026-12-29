@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Function fields of varieties: definitions and notation",
+    "label": "Function field and transcendence degree",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Function fields of varieties",
-      "Identify the spaces, equations and hypotheses in Function fields of varieties",
-      "Write a finite instance using the notation"
+      "Define k(X) as the fraction field of the coordinate ring",
+      "Define transcendence degree of a field extension",
+      "State birational invariance of the function field"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Function fields of varieties: core result",
+    "label": "Dimension equals transcendence degree theorem",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Function fields of varieties in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply Noether normalization to prove dimension equals trdeg",
+      "Explain going-up and going-down for integral extensions",
+      "Show finite extensions of k(t) describe curves"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Function fields of varieties: worked patterns",
+    "label": "Parabola field computation and cusp birationality",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Function fields of varieties",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the function field of the parabola as k(x)",
+      "Verify that k(x) contains rational functions not in k[x]",
+      "Compare the cusp function field with k[t] and note non-isomorphism"
     ]
   }
 ]

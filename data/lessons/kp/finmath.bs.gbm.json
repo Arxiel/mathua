@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Geometric Brownian motion and lognormal returns: definitions and notation",
+    "label": "Definitions of the GBM process",
+    "section": "Geometric Brownian motion and lognormal returns: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Geometric Brownian motion and lognormal returns",
-      "Identify the variables, constraints and hypotheses in Geometric Brownian motion and lognormal returns",
-      "Write a finite instance using the notation"
+      "Write the geometric Brownian motion SDE and identify the arithmetic drift and volatility parameters",
+      "State the constant-parameter, continuous-trading and Brownian-motion assumptions",
+      "Write the lognormal solution and its normal log-return distribution"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Geometric Brownian motion and lognormal returns: core result",
+    "label": "Ito derivation and moments",
+    "section": "Geometric Brownian motion and lognormal returns: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Geometric Brownian motion and lognormal returns in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply Ito's formula to the logarithm of the price to derive the log-return dynamics",
+      "Integrate the log-return SDE and exponentiate to obtain the closed-form price",
+      "Derive the expected price and median price using the normal moment-generating function"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Geometric Brownian motion and lognormal returns: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Geometric Brownian motion and lognormal returns: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Geometric Brownian motion and lognormal returns",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute expected price, median price and expected log return for given drift and volatility",
+      "Compare expected log price with log expected price using Jensen's inequality",
+      "Check the zero-volatility boundary where the process becomes deterministic exponential growth"
     ]
   }
 ]

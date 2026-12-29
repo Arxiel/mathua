@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Coherent sheaves: definitions and notation",
+    "label": "Quasi-coherent and coherent sheaves on affine schemes",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Coherent sheaves",
-      "Identify the spaces, equations and hypotheses in Coherent sheaves",
-      "Write a finite instance using the notation"
+      "Define quasi-coherent and coherent O_X-modules locally",
+      "Relate modules over A to sheaves on Spec A",
+      "Identify line bundles and ideal sheaves as coherent examples"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Coherent sheaves: core result",
+    "label": "Equivalence with modules and cohomology of line bundles",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Coherent sheaves in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove the affine module-sheaf equivalence preserves kernels and cokernels",
+      "Compute global sections of O(n) on P^1",
+      "Use additivity on direct sums of coherent sheaves"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Coherent sheaves: worked patterns",
+    "label": "Direct sum twist count and skyscraper non-free example",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Coherent sheaves",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute h^0 of O(2) direct sum O(-1) as three",
+      "Show the skyscraper sheaf at the origin is coherent",
+      "Explain why the skyscraper sheaf is not locally free at the origin"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Adjoint operators: definitions and notation",
+    "label": "Adjoint operators and the inner product identity",
+    "section": "Adjoint operators and the inner product identity",
     "subgoals": [
-      "State the definitions and notation for Adjoint operators",
-      "Identify the spaces, equations and hypotheses in Adjoint operators",
-      "Write a finite instance using the notation"
+      "State the adjoint defining identity for all x and y",
+      "Prove boundedness of the adjoint from the identity",
+      "Verify the identity on a 2 by 2 matrix example"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Adjoint operators: core result",
+    "label": "Kernels, ranges and annihilators",
+    "section": "Kernels, ranges and annihilators",
     "subgoals": [
-      "Explain the central statement for Adjoint operators in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove ker T* equals the orthogonal complement of ran T",
+      "Relate range and kernel dimensions for a finite matrix",
+      "Explain why a closure is needed in the range formula"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Adjoint operators: worked patterns",
+    "label": "Norm, double adjoint and positivity",
+    "section": "Norm, double adjoint and positivity",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Adjoint operators",
-      "Identify a boundary case where a hypothesis fails"
+      "Prove ||T*||=||T|| using double adjunction",
+      "Prove ||T*T||=||T||^2 from the inner product",
+      "Compute a norm square example"
     ]
   }
 ]

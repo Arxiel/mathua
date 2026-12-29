@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Burke's theorem and tandem exponential queues: definitions and notation",
+    "label": "Tandem queue definitions and Burke conditions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Burke's theorem and tandem exponential queues",
-      "Identify the variables, constraints and hypotheses in Burke's theorem and tandem exponential queues",
-      "Write a finite instance using the notation"
+      "Define tandem arrival rate, stage service rates and stage utilizations",
+      "State the Burke output theorem and its independence property",
+      "Write stage empty probability, total system length and total sojourn time formulas"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Burke's theorem and tandem exponential queues: core result",
+    "label": "Reversibility derivation of Burke's theorem",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Burke's theorem and tandem exponential queues in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Explain the time-reversal argument turning forward departures into reversed arrivals",
+      "Show why stage two is an M/M/1 queue with the original arrival rate",
+      "State the infinite-buffer and exponential-service conditions for the theorem"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Burke's theorem and tandem exponential queues: worked patterns",
+    "label": "Tandem exponential queue calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Burke's theorem and tandem exponential queues",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute second-stage empty probability from arrival and service rates",
+      "Calculate total expected number in both queues from stage utilizations",
+      "Calculate total mean sojourn time in minutes across both stages"
     ]
   }
 ]

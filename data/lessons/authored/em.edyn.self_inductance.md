@@ -1,44 +1,59 @@
 # Self-inductance and magnetic field energy
 
-Self-inductance relates a circuit's flux linkage to its own current, storing magnetic energy proportional to inductance times current squared. This lesson develops Self-inductance and magnetic field energy by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Any electric circuit carrying current $I$ creates a magnetic field whose flux threads the circuit itself. Because $\mathbf{B}$ is proportional to $I$ in vacuum or linear media, this self-flux linkage is proportional to $I$, with geometric proportionality constant $L$ called the **self-inductance**. Whenever current tries to change, Faraday's law generates a self-induced back EMF $\mathcal{E}_L = -L\,dI/dt$ opposing the change—giving current a kind of electromagnetic inertia. Building a steady current against this back EMF requires external work, which is stored reversibly in the surrounding magnetic field at local energy density $u_B = B^2/(2\mu_0)$.
 
-## Self-inductance and magnetic field energy: definitions and notation
+## Self-inductance of a solenoid and back EMF
 
-Self-inductance relates a circuit's flux linkage to its own current, storing magnetic energy proportional to inductance times current squared. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For a long ideal solenoid of length $\ell$, cross-sectional area $A$, total turns $N$ (turn density $n = N/\ell$) and core relative permeability $\mu_r$, the uniform field $B = \mu_0\mu_r(N/\ell)I$ produces flux linkage $N\Phi_B = N B A = (\mu_0\mu_r N^2 A/\ell)I$, giving
+$$L = \frac{\mu_0 \mu_r N^2 A}{\ell}, \qquad \mathcal{E}_L = -L \frac{dI}{dt}.$$
+Notice $L$ scales quadratically with the number of turns $N^2$ and depends purely on coil geometry and core permeability, not on the current.
 
-## Self-inductance and magnetic field energy: core result
+## Stored magnetic energy in an inductor and RL time constant
 
-The central claim for Self-inductance and magnetic field energy is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Self-inductance relates a circuit's flux linkage to its own current, storing magnetic energy proportional to inductance times current squared. The derivation below records the structural reason this works.
+Ramping current through an inductor $L$ from 0 to $I$ stores total magnetic energy
+$$U_B = \frac{1}{2} L I^2.$$
+When an inductor $L$ is wired in series with resistance $R$ and a DC supply $\mathcal{E}$, current approaches steady state $\mathcal{E}/R$ exponentially with inductive **RL time constant**
+$$\tau_L = \frac{L}{R}, \qquad I(t) = \frac{\mathcal{E}}{R}\bigl(1 - e^{-t/\tau_L}\bigr).$$
+Increasing resistance *shortens* the RL time constant (opposite to RC circuits where $\tau = RC$ grows with $R$).
 
-## Self-inductance and magnetic field energy: worked patterns
+## Magnetic field energy density in vacuum and linear cores
 
-Practice for Self-inductance and magnetic field energy varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Just as electrostatic energy resides in the electric field at $u_E = \frac{1}{2}\varepsilon_0 E^2$, magnetostatic energy is stored locally wherever $\mathbf{B}$ exists with volumetric energy density
+$$u_B = \frac{B^2}{2\mu_0} \quad (\text{vacuum}), \qquad u_B = \frac{B^2}{2\mu_0\mu_r} = \frac{1}{2}\mathbf{B}\cdot\mathbf{H} \quad (\text{linear medium}).$$
+Inside a uniform field region of volume $\mathcal{V}$, the stored magnetic energy is $U_B = u_B \mathcal{V}$.
 
 ## Definition
 
-Self-inductance and magnetic field energy: Self-inductance relates a circuit's flux linkage to its own current, storing magnetic energy proportional to inductance times current squared.
-
-## Theorem
-
-Under the definitions of Self-inductance and magnetic field energy, every finite instance satisfies the characterization summarized here: Self-inductance relates a circuit's flux linkage to its own current, storing magnetic energy proportional to inductance times current squared.
+Self-inductance $L = N\Phi_B / I$ has SI unit henry ($\text{H} = \text{Wb/A} = \text{V}\cdot\text{s/A} = \Omega\cdot\text{s}$, dimension $\text{M}\cdot\text{L}^2\cdot\text{T}^{-2}\cdot\text{I}^{-2}$). Magnetic energy $U_B$ has unit joule ($\text{J}$), magnetic energy density $u_B$ has unit $\text{J/m}^3$ and time constant $\tau_L = L/R$ has unit second ($\text{s}$). Sign convention: passive inductor voltage drop in the direction of current $I$ is $V_L = +L\,dI/dt$, whereas the opposing back EMF is $\mathcal{E}_L = -L\,dI/dt$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+To ramp current $i(t)$ through an ideal inductor $L$ against its back EMF $\mathcal{E}_L = -L\,di/dt$, an external source must supply instantaneous power $P = i(L\,di/dt)$. Integrating from $i = 0$ to final current $I$ gives
+$$U_B = \int_0^I L i\,di = \frac{1}{2} L I^2.$$
+Applying this to a long air-core solenoid of volume $\mathcal{V} = A\ell$, where $L = \mu_0 n^2 A\ell$ and $B = \mu_0 n I \implies I = B/(\mu_0 n)$:
+$$U_B = \frac{1}{2}(\mu_0 n^2 A\ell)\left(\frac{B}{\mu_0 n}\right)^2 = \frac{B^2}{2\mu_0}(A\ell) \implies u_B = \frac{U_B}{\mathcal{V}} = \frac{B^2}{2\mu_0}.$$
+In general magnetostatics, transforming $U_B = \frac{1}{2}\int \mathbf{J}\cdot\mathbf{A}\,d\tau$ using $\mathbf{J} = (\nabla\times\mathbf{B})/\mu_0$ and integrating by parts confirms $U_B = \int \frac{B^2}{2\mu_0}\,d\tau$ for any localized current distribution.
 
 ## Worked example
 
-A quadratic model for Self-inductance and magnetic field energy has value 4 times the square of a parameter plus 10. What is the value when the parameter equals 10?
+An air-core solenoid of length $\ell = 0.40\text{ m}$, cross-sectional area $A = 5.0 \times 10^{-3}\text{ m}^2$ and $N = 1000$ turns carries steady current $I = 4.0\text{ A}$. Compute its self-inductance $L$, its stored magnetic energy $U_B$ and the back EMF magnitude if the current drops uniformly to zero in $\Delta t = 0.020\text{ s}$.
 
-The answer is **410**. Substitute the parameter 10: 4 times 10 squared plus 10 = 410.
+1. Self-inductance ($\mu_0 = 4\pi \times 10^{-7}\text{ H/m}$):
+$$L = \frac{\mu_0 N^2 A}{\ell} = \frac{(4\pi \times 10^{-7})(10^6)(5.0 \times 10^{-3})}{0.40} = 5\pi \times 10^{-3}\text{ H} \approx 15.71\text{ mH}.$$
+2. Stored magnetic energy:
+$$U_B = \frac{1}{2} L I^2 = \frac{1}{2}(0.015708\text{ H})(4.0\text{ A})^2 = 0.1257\text{ J} = 125.7\text{ mJ}.$$
+3. Back EMF magnitude ($|dI/dt| = 4.0 / 0.020 = 200\text{ A/s}$):
+$$|\mathcal{E}_L| = L \left|\frac{dI}{dt}\right| = (0.015708\text{ H})(200\text{ A/s}) = 3.14\text{ V}.$$
+Unit check: $(\text{H/m})\cdot\text{m}^2/\text{m} = \text{H}$, $\text{H}\cdot\text{A}^2 = \text{J}$ and $\text{H}\cdot(\text{A/s}) = \text{V}$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Self-inductance and magnetic field energy drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+- **Abrupt switch opening ($dI/dt \to -\infty$):** Attempting to interrupt inductor current instantaneously generates huge voltage spikes ($-L\,dI/dt$) capable of arcing across switches unless a flyback diode or snubber path carries the decaying current.
+- **Short-solenoid and skin-effect limits:** $L = \mu_0 N^2 A/\ell$ assumes $\ell \gg \sqrt{A}$ (negligible end fringing) and steady or low-frequency uniform current distribution across the wire cross section.
 
 ### Common mistake
 
-A common mistake in Self-inductance and magnetic field energy is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Scaling solenoid self-inductance linearly with $N$ instead of $N^2$ (forgetting that $N$ multiplies both the magnetic field $B \propto N$ and the flux linkage $N\Phi_B$), or writing the RL time constant as $R L$ by analogy with $R C$ instead of $L/R$.
 
 ## Related concepts
 

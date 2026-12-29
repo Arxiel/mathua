@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Bose-Einstein statistics and chemical potential bounds: definitions and notation",
+    "label": "Bose-Einstein occupation and chemical potential bound",
+    "section": "Bose-Einstein occupation and chemical potential bound",
     "subgoals": [
-      "State the definitions and notation for Bose-Einstein statistics and chemical potential bounds",
-      "Identify the variables, constraints and hypotheses in Bose-Einstein statistics and chemical potential bounds",
-      "Write a finite instance using the notation"
+      "Evaluate n_BE(E) = 1 / (exp((E - mu)/(k_B T)) - 1) with strict bound mu < E_0",
+      "Compute fugacity z = exp(beta mu) in (0, 1] for non-negative ground energy E_0 = 0",
+      "Solve for chemical potential mu from a given ground-state occupancy N_0 = z / (1 - z)"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Bose-Einstein statistics and chemical potential bounds: core result",
+    "label": "Low-energy enhancement and thermal phonon-like modes",
+    "section": "Low-energy enhancement and thermal phonon-like modes",
     "subgoals": [
-      "Explain the central statement for Bose-Einstein statistics and chemical potential bounds in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply the high-temperature or low-energy limit n_BE approx k_B T / (E - mu)",
+      "Compute occupation numbers for massless zero-chemical-potential modes (mu = 0)",
+      "Compare bosonic bunching against classical Maxwell-Boltzmann occupancy"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Bose-Einstein statistics and chemical potential bounds: worked patterns",
+    "label": "Quantum degeneracy threshold n lambda_T^3",
+    "section": "Quantum degeneracy threshold n lambda_T^3",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Bose-Einstein statistics and chemical potential bounds",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate the dimensionless phase-space density n lambda_T^3 for an ideal Bose gas",
+      "Relate n lambda_T^3 = g_{3/2}(z) to the Bose-Einstein integral and Riemann zeta(3/2) approx 2.612",
+      "Determine whether a Bose gas is classical (n lambda_T^3 << 1) or degenerate (n lambda_T^3 >= 2.612)"
     ]
   }
 ]

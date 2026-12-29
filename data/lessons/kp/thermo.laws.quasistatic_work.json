@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Quasistatic work and indicator diagrams: definitions and notation",
+    "label": "Isobaric expansion and compression work",
+    "section": "Isobaric expansion and compression work",
     "subgoals": [
-      "State the definitions and notation for Quasistatic work and indicator diagrams",
-      "Identify the variables, constraints and hypotheses in Quasistatic work and indicator diagrams",
-      "Write a finite instance using the notation"
+      "Calculate boundary work W = P(V_2 - V_1) for constant-pressure processes",
+      "Assign positive work to expansion and negative work to compression",
+      "Verify that isochoric processes perform zero mechanical boundary work"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Quasistatic work and indicator diagrams: core result",
+    "label": "Linear path work on a P-V indicator diagram",
+    "section": "Linear path work on a P-V indicator diagram",
     "subgoals": [
-      "Explain the central statement for Quasistatic work and indicator diagrams in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate the work integral W = int P dV as the signed area under a curve",
+      "Compute trapezoidal work W = (1/2)(P_1 + P_2)(V_2 - V_1) along straight paths",
+      "Demonstrate path dependence by comparing two routes connecting the same endpoints"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Quasistatic work and indicator diagrams: worked patterns",
+    "label": "Cyclic net work from closed indicator loops",
+    "section": "Cyclic net work from closed indicator loops",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Quasistatic work and indicator diagrams",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute net work per cycle as the enclosed area of a closed P-V loop",
+      "Determine the sign of net cyclic work from clockwise versus counterclockwise orientation",
+      "Evaluate rectangular and triangular indicator cycles in joules"
     ]
   }
 ]

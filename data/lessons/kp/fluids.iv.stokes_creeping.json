@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Low-Reynolds Stokes flow and Stokes drag: definitions and notation",
+    "label": "Stokes drag on a sphere",
+    "section": "Stokes drag on a sphere",
     "subgoals": [
-      "State the definitions and notation for Low-Reynolds Stokes flow and Stokes drag",
-      "Identify the variables, constraints and hypotheses in Low-Reynolds Stokes flow and Stokes drag",
-      "Write a finite instance using the notation"
+      "Compute Stokes drag force on a sphere from viscosity, radius and speed",
+      "Explain why Stokes drag is linear in speed unlike high-Re form drag",
+      "Check dimensional consistency of N in the drag formula"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Low-Reynolds Stokes flow and Stokes drag: core result",
+    "label": "Terminal settling velocity",
+    "section": "Terminal settling velocity",
     "subgoals": [
-      "Explain the central statement for Low-Reynolds Stokes flow and Stokes drag in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive terminal settling speed from balance of weight, buoyancy and Stokes drag",
+      "Compute settling speed from radius, density excess and viscosity",
+      "State the isolated-sphere and low-Reynolds validity conditions"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Low-Reynolds Stokes flow and Stokes drag: worked patterns",
+    "label": "Creeping flow around a sphere",
+    "section": "Creeping flow around a sphere",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Low-Reynolds Stokes flow and Stokes drag",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate radial velocity in Stokes flow past a sphere",
+      "Check no-penetration at the sphere surface and uniform-flow far field",
+      "Explain why creeping flow streamlines are fore-aft symmetric about the sphere"
     ]
   }
 ]

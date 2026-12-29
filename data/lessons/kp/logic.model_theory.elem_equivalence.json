@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Elementary equivalence: definitions and notation",
+    "label": "Complete theories and elementary equivalence",
+    "section": "Complete theories and elementary equivalence",
     "subgoals": [
-      "State the definitions and domain for Elementary equivalence",
-      "Identify every hypothesis and quantifier in Elementary equivalence",
-      "Write a finite instance using the notation"
+      "Verify that elementary equivalence partitions structures by their complete first-order theories",
+      "Check whether a specific first-order sentence distinguishes two given relational or ordered structures",
+      "Contrast isomorphism with elementary equivalence on infinite structures of different cardinalities"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Elementary equivalence: core result",
+    "label": "Finite structures: isomorphism equals elementary equivalence",
+    "section": "Finite structures: isomorphism equals elementary equivalence",
     "subgoals": [
-      "Explain the central statement for Elementary equivalence in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Count the atomic conjuncts needed in the complete character sentence of a finite relational structure",
+      "Explain why finite structures that are elementarily equivalent must be isomorphic",
+      "Count non-isomorphic structures versus labeled structures on a small finite universe"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Elementary equivalence: worked patterns",
+    "label": "Quantifier rank and Ehrenfeucht-Fraisse equivalence",
+    "section": "Quantifier rank and Ehrenfeucht-Fraisse equivalence",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Elementary equivalence",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the exact quantifier rank of a compound first-order formula from its syntax tree",
+      "Apply the 2^k - 1 threshold to decide whether two finite linear orders are k-elementarily equivalent",
+      "Relate agreement on rank-k sentences to winning strategies in k-round Ehrenfeucht-Fraisse games"
     ]
   }
 ]

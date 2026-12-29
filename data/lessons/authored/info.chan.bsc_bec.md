@@ -1,45 +1,41 @@
 # Binary symmetric and binary erasure channels
 
-The binary symmetric channel flips bits with probability p and the binary erasure channel erases bits with probability e, providing benchmark closed-form capacities. This lesson develops Binary symmetric and binary erasure channels by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The binary symmetric channel corrupts bits by random flips while the binary erasure channel either delivers a bit perfectly or marks it as erased. Their capacities have exact closed forms that reveal how the location of uncertainty affects reliable communication.
 
-## Binary symmetric and binary erasure channels: definitions and notation
+## Binary symmetric channel capacity
 
-The binary symmetric channel flips bits with probability p and the binary erasure channel erases bits with probability e, providing benchmark closed-form capacities. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+A binary symmetric channel with crossover probability $\epsilon\in[0,1]$ outputs the transmitted bit with probability $1-\epsilon$ and its complement with probability $\epsilon$. Its capacity in bits per use is
+$$C_{\mathrm{BSC}}(\epsilon)=1-h_2(\epsilon),$$
+attained by the uniform input distribution. The proof evaluates $I(X;Y)=H(Y)-H(Y\mid X)$: for any input, $H(Y\mid X)=h_2(\epsilon)$ is fixed and $H(Y)\le 1$ with equality when the output is uniform, which uniform input achieves. The capacity is zero at $\epsilon=1/2$ and approaches one as $\epsilon\to 0$ or $\epsilon\to1$.
 
-## Binary symmetric and binary erasure channels: core result
+## Binary erasure channel capacity
 
-The central claim for Binary symmetric and binary erasure channels is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The binary symmetric channel flips bits with probability p and the binary erasure channel erases bits with probability e, providing benchmark closed-form capacities. The derivation below records the structural reason this works.
+A binary erasure channel has input $\{0,1\}$ and output $\{0,1,e\}$ and erases the input symbol with probability $\epsilon$. Its capacity is
+$$C_{\mathrm{BEC}}(\epsilon)=1-\epsilon\text{ bits per use}.$$
+The uniform input gives output distribution $(1-\epsilon)/2$ on each of 0 and 1 and $\epsilon$ on the erasure symbol, giving capacity $1-\epsilon$. For the upper bound reveal the erasure positions to the receiver as genie side information; conditioned on the erasure pattern each unerased position carries at most one bit and each erased position carries no information, so the conditional mutual information is at most the expected number of unerased positions $(1-\epsilon)n$.
 
-## Binary symmetric and binary erasure channels: worked patterns
+## Comparing erasure and error channels
 
-Practice for Binary symmetric and binary erasure channels varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Binary symmetric and binary erasure channels: The binary symmetric channel flips bits with probability p and the binary erasure channel erases bits with probability e, providing benchmark closed-form capacities.
-
-## Theorem
-
-Under the definitions of Binary symmetric and binary erasure channels, every finite instance satisfies the characterization summarized here: The binary symmetric channel flips bits with probability p and the binary erasure channel erases bits with probability e, providing benchmark closed-form capacities.
+Erasures are easier than errors because the receiver knows where uncertainty occurred. For the same parameter $\epsilon\in[0,1/2]$ the capacity gap is
+$$C_{\mathrm{BEC}}(\epsilon)-C_{\mathrm{BSC}}(\epsilon)=(1-\epsilon)-(1-h_2(\epsilon))=h_2(\epsilon)-\epsilon\ge 0.$$
+At $\epsilon=1/4$ the BEC delivers 0.75 bits per use while the BSC delivers 0.188722 bits per use, a gap of 0.561278 bits. At $\epsilon=1/2$ the BSC capacity is zero while the BEC still sends 0.5 bit per use.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For a binary symmetric channel with crossover $\epsilon$, $H(Y\mid X)=h_2(\epsilon)$ is independent of the input law, so $I(X;Y)=H(Y)-h_2(\epsilon)\le 1-h_2(\epsilon)$ because $H(Y)\le 1$. Uniform input makes $Y$ uniform and attains equality, giving $C_{\mathrm{BSC}}(\epsilon)=1-h_2(\epsilon)$. For the binary erasure channel, revealing the erasure positions bounds the information by $(1-\epsilon)n$ bits, and uniform input attains $C_{\mathrm{BEC}}(\epsilon)=1-\epsilon$; subtracting gives the gap $h_2(\epsilon)-\epsilon\ge 0$.
 
 ## Worked example
 
-A finite model for Binary symmetric and binary erasure channels has 12 independent binary choices. How many total configurations are possible?
-
-The answer is **4096**. Each of the 12 choices is selected or not, so there are 2 to the 12 = 4096 configurations.
+Take $\epsilon=1/4$. For the BSC the binary entropy is $h_2(1/4)=0.811278$ bits, so capacity is $1-0.811278=0.188722$ bits per use. For the BEC capacity is $1-1/4=0.75$ bits per use. The gap is $0.75-0.188722=0.561278$ bits. As a check, the BEC capacity formula at $\epsilon=1/2$ gives 0.5 bit per use while the BSC capacity at $\epsilon=1/2$ is $1-h_2(1/2)=0$, consistent with an output that becomes independent of the input when every bit is equally likely to flip.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Binary symmetric and binary erasure channels drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The BEC capacity is not $1-h_2(\epsilon)$. At $\epsilon=1/4$ that mistaken formula would give 0.188722 bits instead of the true 0.75 bits. The erasure channel has output entropy at most $h_2(\epsilon)+(1-\epsilon)$ and its erasure symbol is deterministic given the erasure event, so the uncertainty is concentrated in a known position rather than in undetectable flips.
 
 ### Common mistake
 
-A common mistake in Binary symmetric and binary erasure channels is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to treat erasures as errors and substitute $\epsilon$ into the BSC formula, or to apply the BEC formula to a channel where corrupted bits are not flagged. Another error is to believe capacity is negative for $\epsilon>1/2$ in the BSC; flipping the output labels reduces $\epsilon$ to $1-\epsilon$ and restores the same capacity $1-h_2(\epsilon)$.
 
 ## Related concepts
 
-This lesson builds on Discrete memoryless channels and transition matrices. It provides the foundation for Information channel capacity optimization.
+This lesson builds on discrete memoryless channels and leads to general channel capacity, symmetric channels and feedback invariance.

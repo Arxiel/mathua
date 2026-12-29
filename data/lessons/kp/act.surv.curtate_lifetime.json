@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Curtate future lifetime and life expectancy: definitions and notation",
+    "label": "Curtate lifetime probability mass function",
+    "section": "Curtate lifetime probability mass function",
     "subgoals": [
-      "State the definitions and notation for Curtate future lifetime and life expectancy",
-      "Identify the variables, constraints and hypotheses in Curtate future lifetime and life expectancy",
-      "Write a finite instance using the notation"
+      "Derive $\\Pr(K_x=k)={}_k p_x q_{x+k}$ from completed-year survival",
+      "Compute a geometric curtate mass $p^k(1-p)$ for specified $p$ and $k$",
+      "Verify that the geometric masses sum to one"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Curtate future lifetime and life expectancy: core result",
+    "label": "Temporary curtate life expectancy as a survival sum",
+    "section": "Temporary curtate life expectancy as a survival sum",
     "subgoals": [
-      "Explain the central statement for Curtate future lifetime and life expectancy in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Use $e_x=\\sum_{k\\ge1}{}_k p_x$ and evaluate the geometric mean",
+      "Truncate the survival sum to obtain $e_{x:\\overline{n}|}$",
+      "Contrast curtate and complete expectations"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Curtate future lifetime and life expectancy: worked patterns",
+    "label": "Variance of the curtate lifetime",
+    "section": "Variance of the curtate lifetime",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Curtate future lifetime and life expectancy",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the geometric second moment and subtract the mean squared",
+      "Compute $\\mathrm{Var}(K)=p/(1-p)^2$ and explain its growth near $p=1$",
+      "Identify a nonconstant-mortality case where geometric formulas fail"
     ]
   }
 ]

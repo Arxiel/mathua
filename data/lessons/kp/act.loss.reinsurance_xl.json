@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Quota-share and excess-of-loss reinsurance: definitions and notation",
+    "label": "Quota-share reinsurer expected loss",
+    "section": "Quota-share reinsurer expected loss",
     "subgoals": [
-      "State the definitions and notation for Quota-share and excess-of-loss reinsurance",
-      "Identify the variables, constraints and hypotheses in Quota-share and excess-of-loss reinsurance",
-      "Write a finite instance using the notation"
+      "Compute reinsurer expected loss $q\\mathrm{E}[S]$ under quota share",
+      "Find the retained share $(1-q)\\mathrm{E}[S]$",
+      "Explain how quota share scales expected loss and variance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Quota-share and excess-of-loss reinsurance: core result",
+    "label": "Excess-of-loss layer expected recovery",
+    "section": "Excess-of-loss layer expected recovery",
     "subgoals": [
-      "Explain the central statement for Quota-share and excess-of-loss reinsurance in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Write per-loss XL payment as $(X-a)_+-(X-a-L)_+$",
+      "Evaluate expected recovery $\\theta(e^{-a/\\theta}-e^{-(a+L)/\\theta})$",
+      "Multiply by expected claim count for aggregate recovery"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Quota-share and excess-of-loss reinsurance: worked patterns",
+    "label": "Quota share ceded on an excess-of-loss layer",
+    "section": "Quota share ceded on an excess-of-loss layer",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Quota-share and excess-of-loss reinsurance",
-      "Identify a boundary case where a hypothesis fails"
+      "Scale an XL layer expectation by quota-share fraction $q$",
+      "Compute quota-share reinsurer expected payment on a layer",
+      "Identify when order of quota share and XL contracts matters"
     ]
   }
 ]

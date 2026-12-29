@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Distributional derivatives: definitions and notation",
+    "label": "Definition and the derivative of a step function",
+    "section": "Definition and the derivative of a step function",
     "subgoals": [
-      "State the definitions and notation for Distributional derivatives",
-      "Identify the spaces, equations and hypotheses in Distributional derivatives",
-      "Write a finite instance using the notation"
+      "Define the distributional derivative by transferring derivatives to test functions",
+      "Prove that the derivative of the Heaviside function is delta",
+      "Evaluate a derivative of a shifted Heaviside function on a polynomial"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Distributional derivatives: core result",
+    "label": "Piecewise smooth functions and jumps",
+    "section": "Piecewise smooth functions and jumps",
     "subgoals": [
-      "Explain the central statement for Distributional derivatives in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the jump formula for the distributional derivative of a piecewise C1 function",
+      "Show that the second derivative of absolute value is twice delta",
+      "Evaluate the second derivative on a polynomial test function"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Distributional derivatives: worked patterns",
+    "label": "Product rule and computations with delta",
+    "section": "Product rule and computations with delta",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Distributional derivatives",
-      "Identify a boundary case where a hypothesis fails"
+      "Prove the product rule for smooth multipliers of distributions",
+      "Apply the product rule to f times delta",
+      "Distinguish the actions of delta and delta prime on a test function"
     ]
   }
 ]

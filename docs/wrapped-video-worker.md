@@ -151,7 +151,7 @@ The runtime image is Arch Linux based so the pinned Bloodshot and
 `project_render` binaries match their glibc and FFmpeg sonames. It installs
 Python, FFmpeg, the font stack, DejaVu fonts for Fontconfig and software Vulkan
 (lavapipe) so rendering also works on machines without a GPU. The image runs as
-the unprivileged `wrapped` user, bakes all `MATHUA_FILM_*` paths, and creates
+the unprivileged `wrapped` user, bakes all `MATHUA_FILM_*` paths and creates
 `/data/blobs` for local artifact storage.
 
 Run one job against Postgres with an S3-compatible artifact store or a mounted

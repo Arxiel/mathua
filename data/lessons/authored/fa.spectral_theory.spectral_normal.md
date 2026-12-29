@@ -1,45 +1,39 @@
 # Spectral theorem for normal operators
 
-The spectral theorem for normal operators represents them as multiplication by a bounded measurable function on an L2 space, with spectrum equal to the essential range. This lesson develops Spectral theorem for normal operators by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The spectral theorem for normal operators replaces the real-line spectral measure of a self-adjoint operator by a projection-valued measure on the complex plane. Normality gives orthogonal spectral projections, a functional calculus for continuous functions on the spectrum and a Hilbert-Schmidt trace formula in finite dimensions.
 
-## Spectral theorem for normal operators: definitions and notation
+## Spectral theorem for normal operators
 
-The spectral theorem for normal operators represents them as multiplication by a bounded measurable function on an L2 space, with spectrum equal to the essential range. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
-
-## Spectral theorem for normal operators: core result
-
-The central claim for Spectral theorem for normal operators is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The spectral theorem for normal operators represents them as multiplication by a bounded measurable function on an L2 space, with spectrum equal to the essential range. The proof below records the structural reason this works.
-
-## Spectral theorem for normal operators: worked patterns
-
-Practice for Spectral theorem for normal operators varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Spectral theorem for normal operators: The spectral theorem for normal operators represents them as multiplication by a bounded measurable function on an L2 space, with spectrum equal to the essential range.
+Let $H$ be a complex Hilbert space and let $T\in B(H)$ be normal, so $TT^*=T^*T$.
 
 ## Theorem
 
-Under the definitions of Spectral theorem for normal operators, every finite instance satisfies the characterization summarized here: The spectral theorem for normal operators represents them as multiplication by a bounded measurable function on an L2 space, with spectrum equal to the essential range.
+There is a unique projection-valued measure $E$ on the Borel subsets of $\mathbb{C}$ supported on the compact spectrum $\sigma(T)$ such that $T=\int_{\mathbb{C}}\lambda\,dE(\lambda)$. The spectral theorem is equivalent to the existence of a unitary equivalence between $T$ and multiplication by a bounded Borel function on a direct sum of measure spaces. For every continuous function $f:\sigma(T)\to\mathbb{C}$ the functional calculus satisfies $\|f(T)\|=\sup_{\lambda\in\sigma(T)}|f(\lambda)|$ and $\sigma(f(T))=f(\sigma(T))$. The operator norm is the largest spectral modulus: $\|T\|=\sup_{\lambda\in\sigma(T)}|\lambda|$. For a normal diagonal operator with eigenvalues $a=-8$, $b=14$ and $c=-5$ the norm is $\max(8,14,5)=14$.
 
-## Proof
+### Proof sketch
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch:** write $T=A+iB$ with $A=(T+T^*)/2$ and $B=(T-T^*)/(2i)$ self-adjoint and commuting; commuting self-adjoint operators have a joint spectral measure in the plane, and polynomial approximation on $\sigma(T)$ extends to continuous functions.
+
+## Polynomial and functional calculus norms
+
+For a normal operator the identity $\|f(T)\|=\sup_{\lambda\in\sigma(T)}|f(\lambda)|$ turns every norm computation into a supremum over the spectrum. In particular $\|T^k\|=\|T\|^k$ and $\|p(T)\|=\sup_{\lambda\in\sigma(T)}|p(\lambda)|$ for every polynomial $p$.
 
 ## Worked example
 
-A finite map associated with Spectral theorem for normal operators has domain size 4 and codomain size 4. How many functions are there?
+For a real-eigenvalue example with eigenvalues $a=5$ and $b=3$ and $p(z)=d z^2+c$ with $d=5$ and $c=9$, the values are $p(5)=5\cdot25+9=134$ and $p(3)=5\cdot9+9=54$, so the norm is 134. Over $\mathbb{C}$ the same formula uses the modulus $|p(\lambda)|$ at complex spectral points. Normality is necessary for this isometric functional calculus: a non-normal Jordan block can have a large off-diagonal entry that is invisible to eigenvalues. For bounded Borel functions the functional calculus extends from continuous functions by strong-operator limits.
 
-The answer is **256**. Each of the 4 inputs chooses one of 4 outputs independently, giving 4 to the 4 = 256 functions.
+## Frobenius norms and spectral diagonalization
+
+In finite dimensions a normal operator is unitarily diagonalizable: there is an orthonormal basis of eigenvectors and $T=U\Lambda U^*$ with $U$ unitary and $\Lambda$ diagonal. Unitary conjugation preserves the Frobenius (Hilbert-Schmidt) norm, so $\|T\|_{HS}^2=\sum_i|\lambda_i|^2$, and it preserves the trace, so $\operatorname{tr}(T)=\sum_i\lambda_i$. For a normal operator with eigenvalues $a=7$, $b=-12$ and $c=-7$ the sum of squared moduli is $49+144+49=242$. Distinct eigenspaces are orthogonal, and the spectral projection onto an eigenvalue is the orthogonal projection onto its eigenspace. This finite-dimensional picture is the model for the general spectral theorem, where integrals replace finite sums and orthogonal spectral projections replace coordinate projections.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Spectral theorem for normal operators drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Let $T=[[1,1],[0,1]]$ on $\mathbb{C}^2$. Its only eigenvalue is 1, so its spectrum is $\{1\}$ and the spectral radius is 1. However $T^*T=[[1,1],[1,2]]$ and $TT^*=[[2,1],[1,1]]$ differ, so $T$ is not normal, and $\|T\|=1$ but $T^2=[[1,2],[0,1]]$ has norm larger than 1. Thus the normal spectral norm formula $\|T^k\|=\|T\|^k$ fails for a non-normal matrix even though all eigenvalues are real.
 
 ### Common mistake
 
-A common mistake in Spectral theorem for normal operators is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Thinking that every matrix with real eigenvalues is normal, or that the spectral theorem for normal operators applies to all bounded operators. Also forgetting that a normal operator may have complex eigenvalues anywhere in a compact subset of the complex plane, not only on the real line or unit circle.
 
 ## Related concepts
 
-This lesson builds on Normal operators.
+This lesson builds on Normal operators, Spectral theorem for bounded self-adjoint operators and functional calculus. It prepares Unitary operators, Stone's theorem and the spectral theory of both normal and non-normal operators.

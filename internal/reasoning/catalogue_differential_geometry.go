@@ -9,7 +9,7 @@ var differentialGeometryCatalogue = []Exercise{
 		ConceptLabel: "Tangent maps and differentials",
 		Domain:       "differential_geometry",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Definition and hypotheses",
 		Kind:         KindAssumption,
 		Prompt:       "Select every hypothesis needed to prove that a function $f : \\mathbb{R} \\to \\mathbb{R}$ with the epsilon-delta linear approximation at $x$ is continuous at $x$.",
 		Origin: Provenance{
@@ -37,7 +37,7 @@ var differentialGeometryCatalogue = []Exercise{
 		ConceptLabel: "Riemannian metrics",
 		Domain:       "differential_geometry",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Definition and hypotheses",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a real two-by-two bilinear form at a tangent space to define a Riemannian metric tensor whose quadratic form is positive definite.",
 		Origin: Provenance{
@@ -67,7 +67,7 @@ var differentialGeometryCatalogue = []Exercise{
 		ConceptLabel: "Smooth maps and diffeomorphisms",
 		Domain:       "differential_geometry",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Theorem and proof",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: if $f$ has derivative $0$ at $0$, then $f$ is constant on some neighborhood of $0$. Choose one function that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -95,7 +95,7 @@ var differentialGeometryCatalogue = []Exercise{
 		ConceptLabel: "Riemannian metrics",
 		Domain:       "differential_geometry",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Theorem and proof",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every symmetric bilinear form on $\\mathbb{R}^2$ is positive definite. Choose one quadratic form that is symmetric and not positive definite.",
 		Origin: Provenance{
@@ -124,7 +124,7 @@ var differentialGeometryCatalogue = []Exercise{
 		ConceptLabel:     "Tangent maps and differentials",
 		Domain:           "differential_geometry",
 		KPOrdinal:        2,
-		KPLabel:          "Core result",
+		KPLabel:          "Theorem and proof",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove a derivation $D$ at a point sends the constant function $1$ to $0$.",
 		Origin: Provenance{
@@ -152,7 +152,7 @@ var differentialGeometryCatalogue = []Exercise{
 		ConceptLabel:     "Smooth atlases and transition maps",
 		Domain:           "differential_geometry",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Worked example and pitfalls",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove the composition of the affine charts $x \\mapsto b x + c$ and $y \\mapsto a y + d$ is affine with slope $ab$ and intercept $ac + d$.",
 		Origin: Provenance{

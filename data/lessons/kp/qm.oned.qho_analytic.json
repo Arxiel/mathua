@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Quantum harmonic oscillator analytic eigenfunctions: definitions and notation",
+    "label": "Characteristic length scale and dimensionless TISE",
+    "section": "Characteristic length scale and dimensionless TISE",
     "subgoals": [
-      "State the definitions and notation for Quantum harmonic oscillator analytic eigenfunctions",
-      "Identify the variables, constraints and hypotheses in Quantum harmonic oscillator analytic eigenfunctions",
-      "Write a finite instance using the notation"
+      "Compute oscillator length x_0 = sqrt(hbar / (m omega)) from particle mass and angular frequency",
+      "Verify dimensional units of x_0, dimensionless coordinate xi = x / x_0 and energy E / (hbar omega)",
+      "Compute ground-state probability density ratio |psi_0(x)|^2 / |psi_0(0)|^2 = exp(-(x/x_0)^2)"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Quantum harmonic oscillator analytic eigenfunctions: core result",
+    "label": "Hermite polynomials, nodes and parity",
+    "section": "Hermite polynomials, nodes and parity",
     "subgoals": [
-      "Explain the central statement for Quantum harmonic oscillator analytic eigenfunctions in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Locate the exact real nodes of H_1(xi), H_2(xi) and H_3(xi) and convert them to physical coordinates x",
+      "Assign parity (-1)^n and interior node count n to harmonic oscillator eigenstates",
+      "Evaluate normalized ground and low-lying wavefunctions at specified positions"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Quantum harmonic oscillator analytic eigenfunctions: worked patterns",
+    "label": "Equally spaced spectrum and turning points",
+    "section": "Equally spaced spectrum and turning points",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Quantum harmonic oscillator analytic eigenfunctions",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate energy eigenvalues E_n = (n + 1/2) hbar omega and transition energies (n_i - n_f) hbar omega",
+      "Compute classical turning points x_tp = x_0 sqrt(2n + 1) and position spread sigma_x = x_0 sqrt(n + 1/2)",
+      "Compute ground-state and excited-state potential and kinetic expectation values via the virial theorem"
     ]
   }
 ]

@@ -433,10 +433,22 @@ func TestFactorAndPrimeFactAnswerFormatsAndGrader(t *testing.T) {
 	if res := pg.Grade("37", "37"); !res.Correct {
 		t.Fatalf("Grade(37, 37) = %+v, want correct", res)
 	}
+	if res := pg.Grade("43", "43.0"); !res.Correct {
+		t.Fatalf("Grade(43, 43.0) = %+v, want correct for integer with trailing zero", res)
+	}
+	if res := pg.Grade("43", "43.5"); res.Correct {
+		t.Fatalf("Grade(43, 43.5) = %+v, want rejected for non-integer decimal", res)
+	}
+	if res := pg.Grade("37", "1.0,37"); res.Correct || !strings.Contains(strings.ToLower(res.Feedback), "1 is not prime") {
+		t.Fatalf("Grade(37, 1.0,37) = %+v, want rejected with '1 is not prime' feedback", res)
+	}
 	if res := pg.Grade("2,2,3", "2, 2, 3"); !res.Correct {
 		t.Fatalf("Grade(2,2,3, 2, 2, 3) = %+v, want correct", res)
 	}
 	if res := pg.Grade("2,2,3", "2,6"); res.Correct {
 		t.Fatalf("Grade(2,2,3, 2,6) = %+v, want rejected", res)
+	}
+	if res := pg.Grade("2,2,3", "2.0,6.0"); res.Correct {
+		t.Fatalf("Grade(2,2,3, 2.0,6.0) = %+v, want rejected for composite factor", res)
 	}
 }

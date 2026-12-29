@@ -107,7 +107,7 @@ export default function GraphNetwork({ params, title, caption }: TemplateProps) 
       hint="Change the algorithm and the start node. The highlighted edges are the ones the algorithm actually keeps, and the labels are its own order, distance or flow values."
       caption={
         caption ??
-        'A graph is a set of vertices and weighted edges. Traversal grows in layers or follows one branch, Dijkstra keeps the cheapest distance, Kruskal adds the lightest edge that does not make a cycle, a topological sort removes zero-indegree vertices, maximum flow saturates a cut, a bipartition separates the two sides of an even cycle, and a greedy colouring never gives adjacent vertices the same colour.'
+        'A graph is a set of vertices and weighted edges. Traversal grows in layers or follows one branch, Dijkstra keeps the cheapest distance, Kruskal adds the lightest edge that does not make a cycle, a topological sort removes zero-indegree vertices, maximum flow saturates a cut, a bipartition separates the two sides of an even cycle, while a greedy colouring never gives adjacent vertices the same colour.'
       }
       onReset={reset}
       readout={[

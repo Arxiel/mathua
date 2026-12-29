@@ -1,72 +1,86 @@
-// Package mathbiology generates the Wave 26 Mathematical Biology and Epidemiology domain.
-// Every family computes a numeric quantity so the numeric grader can check every answer.
+// Package mathbiology generates concept-specific quantitative problems for the
+// Mathematical Biology and Epidemiology domain. Every concept has three
+// knowledge-point families (150 in total). Each problem asks for a numeric
+// biological quantity, records every input operand in Facts and carries the
+// model assumptions, units and limiting case used by the calculation.
 
 package mathbiology
 
 import (
-	"fmt"
+	"math"
 	"math/rand"
 	"strconv"
 
 	"github.com/chuma-beep/mathua/internal/generator"
 )
 
-type waveGen struct {
-	id, label string
-	kinds     [3]string
+type bioGen struct {
+	id    string
+	label string
+	kinds [3]string
+	gen   func(kind string, kp int) generator.Problem
 }
 
-var waveConcepts = []waveGen{
-	{id: "bio.pop.malthusian", label: "Exponential population growth and doubling time", kinds: [3]string{"exponential", "power", "linear"}},
-	{id: "bio.pop.logistic", label: "Logistic growth and carrying capacity", kinds: [3]string{"quadratic", "linear", "difference"}},
-	{id: "bio.pop.allee_effect", label: "Allee effect and extinction thresholds", kinds: [3]string{"poly_dim", "difference", "quadratic"}},
-	{id: "bio.pop.harvesting_bifurc", label: "Harvesting, maximum sustainable yield and saddle-node tipping", kinds: [3]string{"quadratic", "difference", "linear_two"}},
-	{id: "bio.pop.spruce_budworm", label: "Hysteresis and multistable ecological outbreaks", kinds: [3]string{"poly_dim", "double_plus", "quadratic"}},
-	{id: "bio.pop.discrete_maps", label: "Discrete-time Ricker and Beverton-Holt models", kinds: [3]string{"exponential", "linear", "geo_sum"}},
-	{id: "bio.pop.logistic_chaos", label: "Period doubling and chaos in the discrete logistic map", kinds: [3]string{"power", "quadratic", "subsets"}},
-	{id: "bio.pop.cobweb_stability", label: "Cobweb diagrams and multiplier stability for maps", kinds: [3]string{"linear", "difference", "pairs"}},
-	{id: "bio.pop.leslie_matrices", label: "Age-structured Leslie matrix dynamics", kinds: [3]string{"grid", "linear_two", "sum_three"}},
-	{id: "bio.pop.perron_frobenius_bio", label: "Stable age distribution and net reproductive rate", kinds: [3]string{"power", "grid", "product_three"}},
-	{id: "bio.int.lv_predator_prey", label: "Lotka-Volterra predator-prey oscillations", kinds: [3]string{"pairs", "linear_two", "grid"}},
-	{id: "bio.int.lv_competition", label: "Lotka-Volterra competition and competitive exclusion", kinds: [3]string{"grid", "difference", "pairs"}},
-	{id: "bio.int.holling_responses", label: "Holling Type I, II and III functional responses", kinds: [3]string{"linear", "quadratic", "poly_dim"}},
-	{id: "bio.int.rosenzweig_macarthur", label: "Rosenzweig-MacArthur limit cycles and enrichment paradox", kinds: [3]string{"quadratic", "linear_two", "difference"}},
-	{id: "bio.int.mutualism", label: "Obligate and facultative mutualism dynamics", kinds: [3]string{"disjoint", "pairs", "linear"}},
-	{id: "bio.int.chemostat", label: "Chemostat microbial growth and Monod kinetics", kinds: [3]string{"difference", "linear_two", "pairs"}},
-	{id: "bio.int.levins_metapop", label: "Levins metapopulation patch dynamics", kinds: [3]string{"difference", "linear", "subsets"}},
-	{id: "bio.int.habitat_destruction", label: "Habitat loss and extinction debt in metapopulations", kinds: [3]string{"difference", "linear_two", "quadratic"}},
-	{id: "bio.int.community_matrix", label: "Community Jacobian matrix and local ecological stability", kinds: [3]string{"grid", "rank_index", "symmetric"}},
-	{id: "bio.int.may_complexity", label: "Food-web complexity and May's stability bound", kinds: [3]string{"binom_small", "grid", "quadratic"}},
-	{id: "bio.epi.sir_model", label: "Kermack-McKendrick SIR epidemic model", kinds: [3]string{"sum_three", "linear_two", "difference"}},
-	{id: "bio.epi.r0_threshold", label: "Basic reproduction number and epidemic threshold", kinds: [3]string{"power", "geo_sum", "exponential"}},
-	{id: "bio.epi.final_size", label: "Epidemic peak and final-size relation", kinds: [3]string{"difference", "linear", "quadratic"}},
-	{id: "bio.epi.herd_immunity", label: "Herd immunity and critical vaccination threshold", kinds: [3]string{"difference", "linear_two", "pairs"}},
-	{id: "bio.epi.sis_endemic", label: "SIS dynamics and endemic equilibria", kinds: [3]string{"difference", "linear", "quadratic"}},
-	{id: "bio.epi.seir_latency", label: "SEIR latency and serial-interval dynamics", kinds: [3]string{"sum_three", "linear", "pairs"}},
-	{id: "bio.epi.vital_dynamics", label: "SIR with births, deaths and damped endemic cycles", kinds: [3]string{"linear_two", "difference", "pairs"}},
-	{id: "bio.epi.next_generation", label: "Structured populations and the next-generation matrix", kinds: [3]string{"grid", "pairs", "product_three"}},
-	{id: "bio.epi.vector_borne", label: "Ross-Macdonald vector-borne disease dynamics", kinds: [3]string{"quadratic", "pairs", "product_three"}},
-	{id: "bio.epi.stochastic_outbreaks", label: "Branching-process outbreaks and extinction probability", kinds: [3]string{"power", "geo_sum", "exponential"}},
-	{id: "bio.bn.mass_action", label: "Law of mass action in biochemical reaction networks", kinds: [3]string{"product_three", "power", "linear_two"}},
-	{id: "bio.bn.michaelis_menten", label: "Michaelis-Menten enzyme kinetics and QSSA", kinds: [3]string{"linear", "difference", "pairs"}},
-	{id: "bio.bn.enzyme_inhibition", label: "Competitive and noncompetitive enzyme inhibition", kinds: [3]string{"linear_two", "pairs", "disjoint"}},
-	{id: "bio.bn.hill_cooperativity", label: "Cooperative binding and the Hill function", kinds: [3]string{"power", "poly_dim", "linear"}},
-	{id: "bio.bn.gene_toggle", label: "Genetic toggle switch and transcriptional bistability", kinds: [3]string{"pairs", "subsets", "power"}},
-	{id: "bio.bn.repressilator", label: "Feedback delays and the genetic repressilator", kinds: [3]string{"sum_three", "power", "product_three"}},
-	{id: "bio.bn.nernst_goldman", label: "Membrane potential, Nernst and Goldman equations", kinds: [3]string{"linear_two", "difference", "pairs"}},
-	{id: "bio.bn.hodgkin_huxley", label: "Hodgkin-Huxley conductance model of action potentials", kinds: [3]string{"sum_three", "power", "grid"}},
-	{id: "bio.bn.fitzhugh_nagumo", label: "FitzHugh-Nagumo phase-plane excitability", kinds: [3]string{"poly_dim", "quadratic", "pairs"}},
-	{id: "bio.bn.integrate_fire", label: "Leaky integrate-and-fire neurons and firing rate", kinds: [3]string{"linear", "difference", "exponential"}},
-	{id: "bio.se.fisher_kpp", label: "Fisher-KPP reaction-diffusion traveling waves", kinds: [3]string{"quadratic", "linear", "pairs"}},
-	{id: "bio.se.chemotaxis", label: "Keller-Segel chemotaxis and cellular aggregation", kinds: [3]string{"linear_two", "grid", "difference"}},
-	{id: "bio.se.turing_instability", label: "Two-species reaction-diffusion and Turing patterns", kinds: [3]string{"grid", "quadratic", "pairs"}},
-	{id: "bio.se.hardy_weinberg", label: "Hardy-Weinberg diploid genotype equilibrium", kinds: [3]string{"symmetric", "pairs", "quadratic"}},
-	{id: "bio.se.natural_selection", label: "Haploid and diploid selection dynamics", kinds: [3]string{"linear_two", "quadratic", "difference"}},
-	{id: "bio.se.mutation_selection", label: "Mutation-selection balance and quasispecies error threshold", kinds: [3]string{"difference", "linear", "power"}},
-	{id: "bio.se.wright_fisher", label: "Wright-Fisher genetic drift and fixation probability", kinds: [3]string{"choose_k", "subsets", "linear"}},
-	{id: "bio.se.coalescent", label: "Kingman coalescent and expected time to common ancestor", kinds: [3]string{"binom_small", "sum_n", "pairs"}},
-	{id: "bio.se.replicator_dynamics", label: "Replicator equation for evolutionary games", kinds: [3]string{"linear_two", "sum_three", "grid"}},
-	{id: "bio.se.ess", label: "Evolutionarily stable strategies", kinds: [3]string{"pairs", "grid", "difference"}},
+var waveConcepts = []bioGen{
+	// bio.populations
+	{id: "bio.pop.malthusian", label: "Exponential population growth and doubling time", kinds: [3]string{"pop_malthus_exp", "pop_malthus_doubling", "pop_malthus_discrete"}, gen: genPopulations},
+	{id: "bio.pop.logistic", label: "Logistic growth and carrying capacity", kinds: [3]string{"pop_logistic_population", "pop_logistic_time_fraction", "pop_logistic_growth_rate"}, gen: genPopulations},
+	{id: "bio.pop.allee_effect", label: "Allee effect and extinction thresholds", kinds: [3]string{"allee_total_growth", "allee_per_capita", "allee_max_growth_density"}, gen: genPopulations},
+	{id: "bio.pop.harvesting_bifurc", label: "Harvesting, maximum sustainable yield and saddle-node tipping", kinds: [3]string{"harvest_msy", "harvest_surviving_eq", "harvest_msy_effort"}, gen: genPopulations},
+	{id: "bio.pop.spruce_budworm", label: "Hysteresis and multistable ecological outbreaks", kinds: [3]string{"spruce_net_growth", "spruce_per_capita", "spruce_saturation"}, gen: genPopulations},
+	{id: "bio.pop.discrete_maps", label: "Discrete-time Ricker and Beverton-Holt models", kinds: [3]string{"discrete_ricker_step", "discrete_beverton_holt_step", "discrete_ricker_multiplier"}, gen: genPopulations},
+	{id: "bio.pop.logistic_chaos", label: "Period doubling and chaos in the discrete logistic map", kinds: [3]string{"chaos_logistic_step", "chaos_fixed_point", "chaos_second_iterate"}, gen: genPopulations},
+	{id: "bio.pop.cobweb_stability", label: "Cobweb diagrams and multiplier stability for maps", kinds: [3]string{"cobweb_logistic_multiplier", "cobweb_linear_decay", "cobweb_map_excess"}, gen: genPopulations},
+	{id: "bio.pop.leslie_matrices", label: "Age-structured Leslie matrix dynamics", kinds: [3]string{"leslie_next_total", "leslie_lambda", "leslie_stable_stage2"}, gen: genPopulations},
+	{id: "bio.pop.perron_frobenius_bio", label: "Stable age distribution and net reproductive rate", kinds: [3]string{"pf_r0", "pf_generation_time", "pf_intrinsic_rate"}, gen: genPopulations},
+
+	// bio.interacting
+	{id: "bio.int.lv_predator_prey", label: "Lotka-Volterra predator-prey oscillations", kinds: [3]string{"lv_prey_equilibrium", "lv_predator_equilibrium", "lv_period"}, gen: genInteracting},
+	{id: "bio.int.lv_competition", label: "Lotka-Volterra competition and competitive exclusion", kinds: [3]string{"lvcomp_isocline1", "lvcomp_coexist", "lvcomp_invasion"}, gen: genInteracting},
+	{id: "bio.int.holling_responses", label: "Holling Type I, II and III functional responses", kinds: [3]string{"holling_type1", "holling_type2", "holling_type3"}, gen: genInteracting},
+	{id: "bio.int.rosenzweig_macarthur", label: "Rosenzweig-MacArthur limit cycles and enrichment paradox", kinds: [3]string{"rm_prey_eq", "rm_pred_eq", "rm_hopf_K"}, gen: genInteracting},
+	{id: "bio.int.mutualism", label: "Obligate and facultative mutualism dynamics", kinds: [3]string{"mutualism_growth1", "mutualism_coexist", "mutualism_beta_product"}, gen: genInteracting},
+	{id: "bio.int.chemostat", label: "Chemostat microbial growth and Monod kinetics", kinds: [3]string{"chemostat_mu", "chemostat_residual_substrate", "chemostat_biomass"}, gen: genInteracting},
+	{id: "bio.int.levins_metapop", label: "Levins metapopulation patch dynamics", kinds: [3]string{"levins_eq", "levins_empty", "levins_rate"}, gen: genInteracting},
+	{id: "bio.int.habitat_destruction", label: "Habitat loss and extinction debt in metapopulations", kinds: [3]string{"hab_loss_eq", "hab_extinction_threshold", "hab_relaxation_time"}, gen: genInteracting},
+	{id: "bio.int.community_matrix", label: "Community Jacobian matrix and local ecological stability", kinds: [3]string{"comm_trace", "comm_det", "comm_dominant_eig"}, gen: genInteracting},
+	{id: "bio.int.may_complexity", label: "Food-web complexity and May's stability bound", kinds: [3]string{"may_complexity", "may_critical_sigma", "may_max_species"}, gen: genInteracting},
+
+	// bio.epidemiology
+	{id: "bio.epi.sir_model", label: "Kermack-McKendrick SIR epidemic model", kinds: [3]string{"sir_infections", "sir_net_dI", "sir_peak_susceptible"}, gen: genEpidemiology},
+	{id: "bio.epi.r0_threshold", label: "Basic reproduction number and epidemic threshold", kinds: [3]string{"r0_basic", "r0_growth_rate", "r0_threshold_s"}, gen: genEpidemiology},
+	{id: "bio.epi.final_size", label: "Epidemic peak and final-size relation", kinds: [3]string{"final_size_residual_s", "final_size_peak", "final_size_z"}, gen: genEpidemiology},
+	{id: "bio.epi.herd_immunity", label: "Herd immunity and critical vaccination threshold", kinds: [3]string{"herd_threshold", "herd_vaccine_cov", "herd_effective_r"}, gen: genEpidemiology},
+	{id: "bio.epi.sis_endemic", label: "SIS dynamics and endemic equilibria", kinds: [3]string{"sis_prevalence", "sis_infected_count", "sis_net_growth"}, gen: genEpidemiology},
+	{id: "bio.epi.seir_latency", label: "SEIR latency and serial-interval dynamics", kinds: [3]string{"seir_serial_interval", "seir_latent_survival", "seir_beta_from_R0"}, gen: genEpidemiology},
+	{id: "bio.epi.vital_dynamics", label: "SIR with births, deaths and damped endemic cycles", kinds: [3]string{"vital_R0", "vital_endemic_I", "vital_damping"}, gen: genEpidemiology},
+	{id: "bio.epi.next_generation", label: "Structured populations and the next-generation matrix", kinds: [3]string{"ngm_spectral", "ngm_next_stage1", "ngm_two_type_R0"}, gen: genEpidemiology},
+	{id: "bio.epi.vector_borne", label: "Ross-Macdonald vector-borne disease dynamics", kinds: [3]string{"vector_R0", "vector_capacity", "vector_critical_m"}, gen: genEpidemiology},
+	{id: "bio.epi.stochastic_outbreaks", label: "Branching-process outbreaks and extinction probability", kinds: [3]string{"branching_extinct", "branching_no_offspring", "branching_exactly_k"}, gen: genEpidemiology},
+
+	// bio.biochem_neuro
+	{id: "bio.bn.mass_action", label: "Law of mass action in biochemical reaction networks", kinds: [3]string{"mass_action_rate", "mass_action_equil_B", "mass_action_second_order"}, gen: genBiochemNeuro},
+	{id: "bio.bn.michaelis_menten", label: "Michaelis-Menten enzyme kinetics and QSSA", kinds: [3]string{"mm_velocity", "mm_substrate_fraction", "mm_km_from_velocity"}, gen: genBiochemNeuro},
+	{id: "bio.bn.enzyme_inhibition", label: "Competitive and noncompetitive enzyme inhibition", kinds: [3]string{"inhib_competitive", "inhib_apparent_km", "inhib_noncompetitive"}, gen: genBiochemNeuro},
+	{id: "bio.bn.hill_cooperativity", label: "Cooperative binding and the Hill function", kinds: [3]string{"hill_occupancy", "hill_half_fraction_S", "hill_sensitivity"}, gen: genBiochemNeuro},
+	{id: "bio.bn.gene_toggle", label: "Genetic toggle switch and transcriptional bistability", kinds: [3]string{"toggle_production", "toggle_stability_slope", "toggle_critical_alpha"}, gen: genBiochemNeuro},
+	{id: "bio.bn.repressilator", label: "Feedback delays and the genetic repressilator", kinds: [3]string{"repress_production", "repress_delay_threshold", "repress_hill_slope"}, gen: genBiochemNeuro},
+	{id: "bio.bn.nernst_goldman", label: "Membrane potential, Nernst and Goldman equations", kinds: [3]string{"nernst_monovalent", "nernst_divalent", "goldman_two_ion"}, gen: genBiochemNeuro},
+	{id: "bio.bn.hodgkin_huxley", label: "Hodgkin-Huxley conductance model of action potentials", kinds: [3]string{"hh_na_current", "hh_steady_state", "hh_time_constant"}, gen: genBiochemNeuro},
+	{id: "bio.bn.fitzhugh_nagumo", label: "FitzHugh-Nagumo phase-plane excitability", kinds: [3]string{"fhn_vnull_w", "fhn_wnull_w", "fhn_trace"}, gen: genBiochemNeuro},
+	{id: "bio.bn.integrate_fire", label: "Leaky integrate-and-fire neurons and firing rate", kinds: [3]string{"if_firing_rate", "if_charging", "if_refractory_rate"}, gen: genBiochemNeuro},
+
+	// bio.spatial_evolution
+	{id: "bio.se.fisher_kpp", label: "Fisher-KPP reaction-diffusion traveling waves", kinds: [3]string{"fisher_speed", "fisher_front_pos", "fisher_length"}, gen: genSpatialEvolution},
+	{id: "bio.se.chemotaxis", label: "Keller-Segel chemotaxis and cellular aggregation", kinds: [3]string{"chemo_flux", "chemo_critical_mass", "chemo_peclet"}, gen: genSpatialEvolution},
+	{id: "bio.se.turing_instability", label: "Two-species reaction-diffusion and Turing patterns", kinds: [3]string{"turing_margin", "turing_det_mode", "turing_critical_ratio"}, gen: genSpatialEvolution},
+	{id: "bio.se.hardy_weinberg", label: "Hardy-Weinberg diploid genotype equilibrium", kinds: [3]string{"hw_heterozygote", "hw_allele_from_counts", "hw_expected_AA"}, gen: genSpatialEvolution},
+	{id: "bio.se.natural_selection", label: "Haploid and diploid selection dynamics", kinds: [3]string{"sel_haploid", "sel_overdominance_eq", "sel_mean_fitness"}, gen: genSpatialEvolution},
+	{id: "bio.se.mutation_selection", label: "Mutation-selection balance and quasispecies error threshold", kinds: [3]string{"mutsel_haploid_q", "mutsel_error_threshold", "mutsel_partial_dom"}, gen: genSpatialEvolution},
+	{id: "bio.se.wright_fisher", label: "Wright-Fisher genetic drift and fixation probability", kinds: [3]string{"wf_fixation", "wf_heterozygosity", "wf_variance"}, gen: genSpatialEvolution},
+	{id: "bio.se.coalescent", label: "Kingman coalescent and expected time to common ancestor", kinds: [3]string{"coal_first", "coal_tmrca", "coal_branch_length"}, gen: genSpatialEvolution},
+	{id: "bio.se.replicator_dynamics", label: "Replicator equation for evolutionary games", kinds: [3]string{"repl_payoff_diff", "repl_equilibrium", "repl_growth"}, gen: genSpatialEvolution},
+	{id: "bio.se.ess", label: "Evolutionarily stable strategies", kinds: [3]string{"ess_hawk_dove", "ess_invasion", "ess_mixed_general"}, gen: genSpatialEvolution},
 }
 
 func Register(reg *generator.Registry) {
@@ -76,164 +90,43 @@ func Register(reg *generator.Registry) {
 	}
 }
 
-func (g *waveGen) Generate(ctx generator.GeneratorContext) generator.Problem {
-	label := g.label
+func (g *bioGen) Generate(ctx generator.GeneratorContext) generator.Problem {
 	kp := ctx.KPOrdinal
 	if kp < 1 || kp > 3 {
 		kp = 1 + rand.Intn(3)
 	}
-	kind := g.kinds[kp-1]
-	switch kind {
-	case "subsets":
-		n := limit(2, 22)
-		ans := ipow(2, n)
-		return mk(kind, label, kp, fmt.Sprintf("A finite model for %s has %d independent binary choices. How many total configurations are possible? (enter a number)", label, n), ans, fmt.Sprintf("Each of the %d choices is selected or not, so there are 2 to the %d = %d configurations.", n, n, ans), map[string]int{"n": n})
-	case "functions":
-		a := limit(2, 8)
-		b := limit(2, 8)
-		ans := ipow(b, a)
-		return mk(kind, label, kp, fmt.Sprintf("A finite state model for %s has %d input slots and each slot takes one of %d values. How many functions are there? (enter a number)", label, a, b), ans, fmt.Sprintf("Each of the %d inputs chooses one of %d values independently, giving %d to the %d = %d functions.", a, b, b, a, ans), map[string]int{"a": a, "b": b})
-	case "pairs":
-		a := limit(2, 16)
-		b := limit(2, 16)
-		ans := a * b
-		return mk(kind, label, kp, fmt.Sprintf("A paired construction for %s offers %d choices in the first slot and %d choices in the second. How many ordered pairs are possible? (enter a number)", label, a, b), ans, fmt.Sprintf("Independent choices multiply, giving %d times %d = %d ordered pairs.", a, b, ans), map[string]int{"a": a, "b": b})
-	case "linear":
-		a := limit(2, 12)
-		b := limit(1, 20)
-		n := limit(2, 25)
-		ans := a*n + b
-		return mk(kind, label, kp, fmt.Sprintf("A quantitative rule for %s has value %d times a parameter plus %d. What is the value when the parameter equals %d? (enter a number)", label, a, b, n), ans, fmt.Sprintf("Substitute the parameter value %d: %d times %d plus %d = %d.", n, a, n, b, ans), map[string]int{"a": a, "b": b, "n": n})
-	case "quadratic":
-		a := limit(1, 7)
-		b := limit(1, 20)
-		n := limit(2, 18)
-		ans := a*n*n + b
-		return mk(kind, label, kp, fmt.Sprintf("A quadratic model for %s has value %d times the square of a parameter plus %d. What is the value when the parameter equals %d? (enter a number)", label, a, b, n), ans, fmt.Sprintf("Substitute the parameter %d: %d times %d squared plus %d = %d.", n, a, n, b, ans), map[string]int{"a": a, "b": b, "n": n})
-	case "sum_n":
-		n := limit(5, 45)
-		ans := n * (n + 1) / 2
-		return mk(kind, label, kp, fmt.Sprintf("A finite sum associated with %s adds the integers from 1 through %d. What is the total? (enter a number)", label, n), ans, fmt.Sprintf("The arithmetic sum formula gives %d times %d plus 1 divided by 2 = %d.", n, n, ans), map[string]int{"n": n})
-	case "sum_sq":
-		n := limit(3, 22)
-		ans := n * (n + 1) * (2*n + 1) / 6
-		return mk(kind, label, kp, fmt.Sprintf("A finite energy count for %s adds the squares of the first %d positive integers. What is the total? (enter a number)", label, n), ans, fmt.Sprintf("The sum of the first %d squares is %d times %d plus 1 times twice %d plus 1 divided by 6 = %d.", n, n, n, n, ans), map[string]int{"n": n})
-	case "choose_k":
-		n := limit(6, 22)
-		k := limit(2, 5)
-		ans := choose(n, k)
-		return mk(kind, label, kp, fmt.Sprintf("A finite set in %s has %d labeled elements. How many subsets of size %d does it contain? (enter a number)", label, n, k), ans, fmt.Sprintf("Choosing %d elements from %d gives the binomial coefficient %d choose %d, which is %d.", k, n, n, k, ans), map[string]int{"n": n, "k": k})
-	case "power":
-		b := limit(2, 8)
-		n := limit(2, 9)
-		ans := ipow(b, n)
-		return mk(kind, label, kp, fmt.Sprintf("A finite encoding for %s uses words of length %d over an alphabet of %d symbols. How many words are possible? (enter a number)", label, n, b), ans, fmt.Sprintf("Each of the %d positions has %d choices, giving %d to the %d = %d words.", n, b, b, n, ans), map[string]int{"b": b, "n": n})
-	case "multiples":
-		n := limit(12, 120)
-		d := limit(2, 9)
-		ans := n / d
-		return mk(kind, label, kp, fmt.Sprintf("In a finite index set of size %d used for %s, how many positive indices up to %d are divisible by %d? (enter a number)", n, label, n, d), ans, fmt.Sprintf("The divisible indices are the multiples of %d up to %d, and there are %d such multiples.", d, n, ans), map[string]int{"n": n, "d": d})
-	case "disjoint":
-		a := limit(2, 24)
-		b := limit(2, 24)
-		ans := a + b
-		return mk(kind, label, kp, fmt.Sprintf("Two disjoint parts of a model for %s have sizes %d and %d. What is the size of their union? (enter a number)", label, a, b), ans, fmt.Sprintf("Disjointness makes the union size %d plus %d = %d.", a, b, ans), map[string]int{"a": a, "b": b})
-	case "difference":
-		n := limit(8, 32)
-		k := limit(1, 5)
-		ans := n - k
-		return mk(kind, label, kp, fmt.Sprintf("A model for %s has %d degrees of freedom and %d independent constraints are imposed. How many remain? (enter a number)", label, n, k), ans, fmt.Sprintf("Each independent constraint removes one degree of freedom, so %d minus %d = %d remains.", n, k, ans), map[string]int{"n": n, "k": k})
-	case "grid":
-		a := limit(2, 14)
-		b := limit(2, 14)
-		ans := a * b
-		return mk(kind, label, kp, fmt.Sprintf("A finite array in a model for %s has %d rows and %d columns. How many entries does it contain? (enter a number)", label, a, b), ans, fmt.Sprintf("The array fills %d rows of %d entries, giving %d times %d = %d entries.", a, b, a, b, ans), map[string]int{"a": a, "b": b})
-	case "symmetric":
-		n := limit(2, 22)
-		ans := n * (n + 1) / 2
-		return mk(kind, label, kp, fmt.Sprintf("A symmetric table in a finite model for %s has %d rows and %d columns. How many independent entries does it have? (enter a number)", label, n, n), ans, fmt.Sprintf("A symmetric table is fixed by its diagonal and upper triangle, giving %d times %d plus 1 divided by 2 = %d entries.", n, n, ans), map[string]int{"n": n})
-	case "skew":
-		n := limit(2, 20)
-		ans := n * (n - 1) / 2
-		return mk(kind, label, kp, fmt.Sprintf("A skew-symmetric table in a finite model for %s has %d rows and %d columns. How many independent entries does it have? (enter a number)", label, n, n), ans, fmt.Sprintf("A skew-symmetric table is fixed by its strict upper triangle, giving %d times %d minus 1 divided by 2 = %d entries.", n, n, ans), map[string]int{"n": n})
-	case "poly_dim":
-		n := limit(2, 25)
-		ans := n + 1
-		return mk(kind, label, kp, fmt.Sprintf("A polynomial space associated with %s allows degree at most %d. What is its dimension? (enter a number)", label, n), ans, fmt.Sprintf("Coefficients run from degree 0 through degree %d, giving %d plus 1 = %d basis monomials.", n, n, ans), map[string]int{"n": n})
-	case "rank_index":
-		a := limit(4, 18)
-		b := limit(1, 4)
-		ans := a - b
-		return mk(kind, label, kp, fmt.Sprintf("A finite linear model for %s has domain dimension %d and kernel dimension %d. What is its rank? (enter a number)", label, a, b), ans, fmt.Sprintf("Rank equals domain dimension minus kernel dimension, so %d minus %d = %d.", a, b, ans), map[string]int{"a": a, "b": b})
-	case "double_plus":
-		n := limit(2, 25)
-		ans := 2*n + 1
-		return mk(kind, label, kp, fmt.Sprintf("A finite index band for %s runs from minus %d through %d. How many indices does it contain? (enter a number)", label, n, n), ans, fmt.Sprintf("There are %d negative indices, one zero index and %d positive indices, giving 2 times %d plus 1 = %d indices.", n, n, n, ans), map[string]int{"n": n})
-	case "exponential":
-		a := limit(2, 7)
-		n := limit(2, 8)
-		ans := ipow(a, n)
-		return mk(kind, label, kp, fmt.Sprintf("An iterated construction for %s branches into %d branches for %d stages. How many leaves are produced? (enter a number)", label, a, n), ans, fmt.Sprintf("Each of the %d stages multiplies the count by %d, giving %d to the %d = %d leaves.", n, a, a, n, ans), map[string]int{"a": a, "n": n})
-	case "geo_sum":
-		a := limit(2, 6)
-		n := limit(2, 8)
-		ans := (ipow(a, n) - 1) / (a - 1)
-		return mk(kind, label, kp, fmt.Sprintf("A geometric sum for %s adds the powers of %d from exponent 0 through exponent %d minus 1. What is the total? (enter a number)", label, a, n), ans, fmt.Sprintf("The geometric sum is one plus %d and so on through %d to the %d minus 1, which equals %d.", a, a, n, ans), map[string]int{"a": a, "n": n})
-	case "binom_small":
-		n := limit(4, 24)
-		ans := choose(n, 2)
-		return mk(kind, label, kp, fmt.Sprintf("A finite choice model for %s selects an unordered pair from %d labeled items. How many pairs are possible? (enter a number)", label, n), ans, fmt.Sprintf("The number of unordered pairs from %d items is %d times %d minus 1 divided by 2 = %d.", n, n, n, ans), map[string]int{"n": n})
-	case "half_cube":
-		n := limit(3, 18)
-		ans := n * (n + 1) * (n + 2) / 6
-		return mk(kind, label, kp, fmt.Sprintf("A finite simplex count for %s chooses a triple of nonnegative integers summing to %d. How many triples are there? (enter a number)", label, n), ans, fmt.Sprintf("Stars and bars for a triple summing to %d gives %d plus 2 choose 2, which equals %d.", n, n, ans), map[string]int{"n": n})
-	case "square_shift":
-		n := limit(2, 22)
-		ans := n*n + 1
-		return mk(kind, label, kp, fmt.Sprintf("A finite model for %s has %d modes in each of two directions and one distinguished zero mode. How many modes are there in total? (enter a number)", label, n), ans, fmt.Sprintf("The two directions contribute %d times %d modes and the distinguished mode adds one, giving %d modes.", n, n, ans), map[string]int{"n": n})
-	case "sum_three":
-		a := limit(1, 12)
-		b := limit(1, 12)
-		c := limit(1, 12)
-		ans := a + b + c
-		return mk(kind, label, kp, fmt.Sprintf("A decomposition for %s has three pieces of sizes %d, %d and %d. What is the total size? (enter a number)", label, a, b, c), ans, fmt.Sprintf("The sizes add across the three pieces, so the total is %d plus %d plus %d = %d.", a, b, c, ans), map[string]int{"a": a, "b": b, "c": c})
-	case "product_three":
-		a := limit(2, 9)
-		b := limit(2, 9)
-		c := limit(2, 9)
-		ans := a * b * c
-		return mk(kind, label, kp, fmt.Sprintf("A finite family for %s has three independent label sets of sizes %d, %d and %d. How many combined labels are possible? (enter a number)", label, a, b, c), ans, fmt.Sprintf("Independent choices multiply: %d times %d times %d = %d.", a, b, c, ans), map[string]int{"a": a, "b": b, "c": c})
-	case "factorial":
-		n := limit(3, 12)
-		ans := fact(n)
-		return mk(kind, label, kp, fmt.Sprintf("A finite model for %s orders %d distinct labeled items in a row. How many orderings are possible? (enter a number)", label, n), ans, fmt.Sprintf("The number of orderings is %d factorial, which equals %d.", n, ans), map[string]int{"n": n})
-	case "injections":
-		n := limit(4, 14)
-		k := limit(2, 4)
-		ans := falling(n, k)
-		return mk(kind, label, kp, fmt.Sprintf("A finite assignment model for %s maps %d distinct inputs injectively into %d outputs. How many assignments are possible? (enter a number)", label, k, n), ans, fmt.Sprintf("The inputs receive distinct outputs, giving %d times %d minus 1 and so on for %d factors, which equals %d.", n, n, k, ans), map[string]int{"n": n, "k": k})
-	case "sum_odd":
-		n := limit(2, 24)
-		ans := n * n
-		return mk(kind, label, kp, fmt.Sprintf("A finite decomposition for %s sums the first %d positive odd integers. What is the total? (enter a number)", label, n), ans, fmt.Sprintf("The sum of the first %d odd integers equals %d squared, which is %d.", n, n, ans), map[string]int{"n": n})
-	case "triple_choose":
-		n := limit(5, 22)
-		ans := choose(n, 3)
-		return mk(kind, label, kp, fmt.Sprintf("A finite model for %s selects an unordered triple from %d labeled modes. How many triples are possible? (enter a number)", label, n), ans, fmt.Sprintf("Choosing an unordered triple from %d modes gives %d choose 3, which equals %d.", n, n, ans), map[string]int{"n": n})
-	case "linear_two":
-		a := limit(2, 10)
-		n := limit(2, 20)
-		b := limit(2, 10)
-		m := limit(2, 14)
-		ans := a*n + b*m
-		return mk(kind, label, kp, fmt.Sprintf("A two-variable contribution to %s equals %d times first count plus %d times second count. What is the total when the counts are %d and %d? (enter a number)", label, a, b, n, m), ans, fmt.Sprintf("Substitute the counts: %d times %d plus %d times %d = %d.", a, n, b, m, ans), map[string]int{"a": a, "n": n, "b": b, "m": m})
-	case "power_minus":
-		b := limit(2, 7)
-		n := limit(3, 8)
-		ans := ipow(b, n) - n
-		return mk(kind, label, kp, fmt.Sprintf("A finite state space for %s has %d to the %d states and excludes %d forbidden states. How many allowed states remain? (enter a number)", label, b, n, n), ans, fmt.Sprintf("Subtract the %d forbidden states from %d to the %d, leaving %d allowed states.", n, b, n, ans), map[string]int{"b": b, "n": n})
+	p := g.gen(g.kinds[kp-1], kp)
+	p.KPOrdinal = kp
+	p.GradingType = "numeric"
+	if p.Facts == nil {
+		p.Facts = map[string]string{}
 	}
-	return mk(kind, g.label, kp, "Unknown family", 0, "No family was selected.", nil)
+	p.Facts["concept"] = g.id
+	p.Facts["kp"] = strconv.Itoa(kp)
+	p.Facts["answer"] = p.Answer
+	return p
+}
+
+func emit(kind string, kp int, question, answer, explanation, unit, dimension, assumption, limiting string, inputs map[string]int) generator.Problem {
+	facts := map[string]string{
+		"kind":             kind,
+		"answer":           answer,
+		"unit":             unit,
+		"dimension":        dimension,
+		"model_assumption": assumption,
+		"limiting_case":    limiting,
+	}
+	for k, v := range inputs {
+		facts[k] = strconv.Itoa(v)
+	}
+	return generator.Problem{
+		Question:    question,
+		Answer:      answer,
+		Explanation: explanation,
+		Facts:       facts,
+		KPOrdinal:   kp,
+		GradingType: "numeric",
+	}
 }
 
 func limit(lo, hi int) int {
@@ -243,57 +136,43 @@ func limit(lo, hi int) int {
 	return lo + rand.Intn(hi-lo+1)
 }
 
-func ipow(base, exp int) int {
-	out := 1
-	for i := 0; i < exp; i++ {
-		out *= base
+func clampInt(x, lo, hi int) int {
+	if x < lo {
+		return lo
 	}
-	return out
+	if x > hi {
+		return hi
+	}
+	return x
 }
 
-func choose(n, k int) int {
-	if k < 0 || k > n {
-		return 0
+func round2(x float64) float64 {
+	r := math.Round(x*100) / 100
+	if math.Abs(r) < 0.005 {
+		r = 0
 	}
-	if k > n-k {
-		k = n - k
-	}
-	out := 1
-	for i := 0; i < k; i++ {
-		out = out * (n - i) / (i + 1)
-	}
-	return out
+	return r
 }
 
-func fact(n int) int {
-	out := 1
-	for i := 2; i <= n; i++ {
-		out *= i
+func round4(x float64) float64 {
+	r := math.Round(x*10000) / 10000
+	if math.Abs(r) < 0.00005 {
+		r = 0
 	}
-	return out
+	return r
 }
 
-func falling(n, k int) int {
-	out := 1
-	for i := 0; i < k; i++ {
-		out *= n - i
-	}
-	return out
+func fmt2(x float64) string {
+	return strconv.FormatFloat(round2(x), 'f', 2, 64)
 }
 
-func mk(kind, label string, kp int, question string, answer int, explanation string, params map[string]int) generator.Problem {
-	facts := map[string]string{
-		"kind":   kind,
-		"answer": strconv.Itoa(answer),
+func fmt4(x float64) string {
+	return strconv.FormatFloat(round4(x), 'f', 4, 64)
+}
+
+func fmtClean(x float64) string {
+	if math.Abs(x-math.Round(x)) < 1e-9 {
+		return strconv.FormatInt(int64(math.Round(x)), 10)
 	}
-	for k, v := range params {
-		facts[k] = strconv.Itoa(v)
-	}
-	return generator.Problem{
-		Question:    question,
-		Answer:      strconv.Itoa(answer),
-		Explanation: explanation,
-		Facts:       facts,
-		KPOrdinal:   kp,
-	}
+	return strconv.FormatFloat(x, 'f', -1, 64)
 }

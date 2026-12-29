@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Transferable-utility coalitional games: definitions and notation",
+    "label": "Characteristic function values",
+    "section": "Characteristic function values",
     "subgoals": [
-      "State the definitions and notation for Transferable-utility coalitional games",
-      "Identify the variables, constraints and hypotheses in Transferable-utility coalitional games",
-      "Write a finite instance using the notation"
+      "Evaluate a characteristic function on a coalition",
+      "Count members and pairs in a coalition",
+      "Interpret synergy terms in a TU characteristic function"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Transferable-utility coalitional games: core result",
+    "label": "Cost games and coalition cost savings",
+    "section": "Cost games and coalition cost savings",
     "subgoals": [
-      "Explain the central statement for Transferable-utility coalitional games in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute cost savings from forming a coalition",
+      "Distinguish fixed costs from marginal costs in a cost game",
+      "Explain why cooperation saves the duplicated fixed cost"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Transferable-utility coalitional games: worked patterns",
+    "label": "Coalitions and the power set",
+    "section": "Coalitions and the power set",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Transferable-utility coalitional games",
-      "Identify a boundary case where a hypothesis fails"
+      "Count coalitions containing a specified group of players",
+      "Use the power set to enumerate feasible coalitions",
+      "Relate coalition counts to the number of cooperative agreements"
     ]
   }
 ]

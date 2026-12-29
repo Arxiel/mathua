@@ -1,6 +1,6 @@
 # Wave 9 proposal
 
-Status: approved and authoring complete on 2026-11-10. The allocation was approved, the first ten concepts passed review, and the remaining forty were authored after that approval. The corpus is now 1,950 concepts.
+Status: approved and authoring complete on 2026-11-10. The allocation was approved; the first ten concepts passed review; the remaining forty were authored after that approval. The corpus is now 1,950 concepts.
 
 Wave 8 closed at 1,900 concepts. The remaining 100 concepts are unevenly distributed. This proposal recommends a Wave 9 split of 50 that closes every bridge domain and leaves a clean 50-concept Wave 10.
 
@@ -27,7 +27,7 @@ This split also keeps the final wave manageable. Wave 10 would contain prealgebr
 
 ## Alternatives considered
 
-**School-first wave.** Prealgebra 18, geometry 17, fractions 3, graph theory 7 and machine learning 5 would reach 50. It would close all school content and leave all bridge work for Wave 10. It is attractive because school foundations are computationally straightforward. It loses the chance to concentrate the bridge overlap audit now, and Wave 10 would carry all 45 bridge concepts plus five machine-learning concepts.
+**School-first wave.** Prealgebra 18, geometry 17, fractions 3, graph theory 7 and machine learning 5 would reach 50. It would close all school content and leave all bridge work for Wave 10. It is attractive because school foundations are computationally straightforward. It loses the chance to concentrate the bridge overlap audit now; Wave 10 would carry all 45 bridge concepts plus five machine-learning concepts.
 
 **Mixed bridge and school wave.** Precalculus 23, Calculus I 14, Calculus II 8 and five school concepts would also reach 50. It spreads the remaining school work across both waves. It makes the Wave 10 allocation less clean and does not improve the bridge audit.
 
@@ -40,7 +40,7 @@ The recommendation is the first table: bridge closure, fractions closure and two
 Before authoring the first ten, the candidate ledger must record an audit for every proposed concept:
 
 1. **Duplicate identity.** Does another domain already teach the same label or the same mathematical object? Normalized label collisions and semantic overlaps are both checked.
-2. **Genuine advancement.** Is the concept actually beyond the existing Algebra II, precalculus, Calculus I or Calculus II treatment, or is it a renamed prerequisite?
+2. **Genuine advancement.** Is the concept actually beyond the existing Algebra II, precalculus, Calculus I or Calculus II treatment? Or is it a renamed prerequisite?
 3. **Prerequisite honesty.** Did the concept introduce a dependency that should already exist? Every new edge must point to an existing concept or another same-wave candidate.
 4. **Independent mastery objective.** Can the concept be mastered separately from its neighbours? A concept that is only a second worked example of an existing one is not a new concept.
 5. **Family fit.** Do the three question families measure the stated objective, or do they test the title rather than the mathematics?

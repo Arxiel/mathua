@@ -802,7 +802,7 @@ export default function LearnStepper({ conceptId, returnStack = [] }: Props) {
 
       {/* The reference layer, in the flow.
           This replaces the "Reference" link the done card used to carry to `/study`: the same
-          material, reachable without leaving the questions, and impossible to wander off in, 
+          material, reachable without leaving the questions and impossible to wander off in,
           there is nothing in it that navigates. Collapsed by default, so it never stands between
           a learner and the first question; the worked example above it is the intended first
           read. It renders no mastery state and awards nothing, which is the point: reading

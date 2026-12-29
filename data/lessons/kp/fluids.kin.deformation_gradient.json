@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Deformation gradient and Jacobian volume change: definitions and notation",
+    "label": "Material line stretch under a deformation gradient",
+    "section": "Material line stretch under a deformation gradient",
     "subgoals": [
-      "State the definitions and notation for Deformation gradient and Jacobian volume change",
-      "Identify the variables, constraints and hypotheses in Deformation gradient and Jacobian volume change",
-      "Write a finite instance using the notation"
+      "Compute the current image of a material vector using F",
+      "Calculate the stretch of a line in a given material direction",
+      "Explain why rigid rotations have unit stretch in every direction"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Deformation gradient and Jacobian volume change: core result",
+    "label": "Jacobian determinant and volume ratio",
+    "section": "Jacobian determinant and volume ratio",
     "subgoals": [
-      "Explain the central statement for Deformation gradient and Jacobian volume change in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the Jacobian determinant of a 2D or 3D deformation gradient",
+      "Relate J to local area or volume change relative to the reference state",
+      "Test whether a deformation is admissible from the sign of J"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Deformation gradient and Jacobian volume change: worked patterns",
+    "label": "Cauchy-Green tensor and finite strain",
+    "section": "Cauchy-Green tensor and finite strain",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Deformation gradient and Jacobian volume change",
-      "Identify a boundary case where a hypothesis fails"
+      "Form the Cauchy-Green tensor from a deformation gradient",
+      "Compute an off-diagonal entry of C = F^T F",
+      "Explain why F and C differ under rigid rotation"
     ]
   }
 ]

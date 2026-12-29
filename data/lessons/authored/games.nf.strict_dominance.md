@@ -1,44 +1,46 @@
 # Strict dominance and dominant-strategy equilibria
 
-A strategy strictly dominates another when it yields a strictly higher payoff against every opponent profile, eliminating dominated choices from rational play. This lesson develops Strict dominance and dominant-strategy equilibria by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Strict dominance is the strongest justification for choosing one strategy without knowing anything about opponents. When a strategy yields a strictly larger payoff than another against every possible opponent profile, no belief about opponents can make the worse strategy optimal. Iterated deletion of strictly dominated strategies then sharpens the prediction of a game without requiring equilibrium beliefs.
 
-## Strict dominance and dominant-strategy equilibria: definitions and notation
+## Strictly dominant strategies
 
-A strategy strictly dominates another when it yields a strictly higher payoff against every opponent profile, eliminating dominated choices from rational play. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Player $i$'s strategy $s_i$ strictly dominates $s_i'$ when
+$$u_i(s_i,s_{-i})>u_i(s_i',s_{-i})\quad\text{for every }s_{-i}\in S_{-i}.$$
+In the two-column case, if $B$ pays $b_1$ on the left and $b_2$ on the right, a constant strategy $A$ with payoff $x$ strictly dominates $B$ precisely when $x>\max(b_1,b_2)$. The smallest integer $x$ is then $\max(b_1,b_2)+1$. A strategy that strictly dominates every other strategy is strictly dominant.
 
-## Strict dominance and dominant-strategy equilibria: core result
+## Elimination of strictly dominated strategies
 
-The central claim for Strict dominance and dominant-strategy equilibria is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A strategy strictly dominates another when it yields a strictly higher payoff against every opponent profile, eliminating dominated choices from rational play. The derivation below records the structural reason this works.
+If a strategy is strictly dominated it can never be part of a best response, so removing it does not remove any pure or mixed Nash equilibrium. After removing one strictly dominated row and one strictly dominated column from an $m\times n$ game, the reduced game has $(m-1)(n-1)$ pure profiles. Iterating this operation is called iterated elimination of strictly dominated strategies. Under finiteness the surviving set does not depend on the order in which strictly dominated strategies are removed.
 
-## Strict dominance and dominant-strategy equilibria: worked patterns
+## Dominant-strategy equilibria and payoff gaps
 
-Practice for Strict dominance and dominant-strategy equilibria varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+A profile $s^*$ is a dominant-strategy equilibrium if each $s_i^*$ is a dominant strategy, not merely a best response to $s_{-i}^*$. Suppose row $B$ pays $b_1$ on the left and $b_2$ on the right, while row $A$ pays exactly $d_1$ more on the left and $d_2$ more on the right. Then $A$'s two payoffs are $b_1+d_1$ and $b_2+d_2$, and their sum is $b_1+b_2+d_1+d_2$. A dominant-strategy equilibrium, when it exists, survives every elimination order and is unique.
 
 ## Definition
 
-Strict dominance and dominant-strategy equilibria: A strategy strictly dominates another when it yields a strictly higher payoff against every opponent profile, eliminating dominated choices from rational play.
-
-## Theorem
-
-Under the definitions of Strict dominance and dominant-strategy equilibria, every finite instance satisfies the characterization summarized here: A strategy strictly dominates another when it yields a strictly higher payoff against every opponent profile, eliminating dominated choices from rational play.
+For player $i$, strategy $s_i\in S_i$ strictly dominates $s_i'\in S_i$ if for all $s_{-i}\in S_{-i}$,
+$$u_i(s_i,s_{-i})>u_i(s_i',s_{-i}).$$
+Strategy $s_i$ is strictly dominant if it strictly dominates every other strategy in $S_i$. A pure strategy profile $s^*$ is a dominant-strategy equilibrium when each $s_i^*$ is strictly dominant for player $i$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Fix a strategy $s_i'$ and let $s_i$ satisfy $u_i(s_i,s_{-i})\ge u_i(s_i',s_{-i})$ for every $s_{-i}$ with strict inequality at least once. For any mixed strategy $\sigma_{-i}$ with full support, taking expectations preserves the strict inequality, so $s_i$ yields strictly higher expected payoff than $s_i'$. Hence no best response can put positive probability on $s_i'$. Repeating this argument for every strictly dominated strategy proves that deleting them preserves all equilibria and all rationalizable strategies.
 
 ## Worked example
 
-A model for Strict dominance and dominant-strategy equilibria has 20 degrees of freedom and 3 independent constraints are imposed. How many remain?
-
-The answer is **17**. Each independent constraint removes one degree of freedom, so 20 minus 3 = 17 remains.
+In the game
+$$\begin{pmatrix}6&5\\2&3\end{pmatrix}$$
+for the row player, row 1 strictly dominates row 2 because $6>2$ and $5>3$. The row player therefore chooses row 1 without knowing the column player's action. If instead row 2 paid $b_1=2$ and $b_2=3$ and row 1 paid $d_1=4$ more on the left and $d_2=2$ more on the right, then row 1 would pay 6 and 5, whose sum is 11, and row 1 would strictly dominate row 2.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Strict dominance and dominant-strategy equilibria drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Two strategies can each be a best response to some opponent action without either dominating the other. In
+$$\begin{pmatrix}4&0\\0&3\end{pmatrix}$$
+for the row player, row 1 is best after left while row 2 is best after right, so neither row dominates the other. Also weak dominance does not justify the same strict deletion: if a strategy is only at least as good and equal on some columns, deleting it can remove equilibria.
 
 ### Common mistake
 
-A common mistake in Strict dominance and dominant-strategy equilibria is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often declare a strategy dominant after checking it against only one opponent action, or confuse a Nash equilibrium with a dominant-strategy equilibrium. Dominance requires comparison against every possible opponent profile, while Nash equilibrium only requires being a best response to the equilibrium profile of the others.
 
 ## Related concepts
 

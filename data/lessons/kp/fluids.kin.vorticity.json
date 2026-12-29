@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Vorticity field and irrotational flow: definitions and notation",
+    "label": "Vorticity of a planar velocity field",
+    "section": "Vorticity of a planar velocity field",
     "subgoals": [
-      "State the definitions and notation for Vorticity field and irrotational flow",
-      "Identify the variables, constraints and hypotheses in Vorticity field and irrotational flow",
-      "Write a finite instance using the notation"
+      "Compute the z-component of vorticity from planar velocity derivatives",
+      "Determine rotation sense from the sign of vorticity",
+      "Distinguish vorticity from the rate-of-strain tensor"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Vorticity field and irrotational flow: core result",
+    "label": "Vorticity in polar coordinates",
+    "section": "Vorticity in polar coordinates",
     "subgoals": [
-      "Explain the central statement for Vorticity field and irrotational flow in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute vorticity for an axisymmetric swirl velocity",
+      "Differentiate r v_theta to find the axial vorticity",
+      "Recognise the irrotational free vortex away from its singular core"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Vorticity field and irrotational flow: worked patterns",
+    "label": "Vorticity of a three-dimensional field",
+    "section": "Vorticity of a three-dimensional field",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Vorticity field and irrotational flow",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate all three components of the curl of a 3D velocity field",
+      "Compute vorticity magnitude from its components",
+      "Test irrotationality by checking every component of the curl"
     ]
   }
 ]

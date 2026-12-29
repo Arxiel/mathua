@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Minimal submanifolds and mean curvature: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Minimal submanifolds and mean curvature",
-      "Identify the spaces, equations and hypotheses in Minimal submanifolds and mean curvature",
-      "Write a finite instance using the notation"
+      "State the definition of Minimal submanifolds and mean curvature using zero mean curvature and the first variation of area",
+      "Identify the ambient space, dimension and edge conditions in zero mean curvature and the first variation of area",
+      "Distinguish the intrinsic notion in Minimal submanifolds and mean curvature from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Minimal submanifolds and mean curvature: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Minimal submanifolds and mean curvature in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Minimal submanifolds and mean curvature with every hypothesis on zero mean curvature and the first variation of area",
+      "Reconstruct the proof step for zero mean curvature and the first variation of area in Minimal submanifolds and mean curvature",
+      "Locate where each hypothesis on zero mean curvature and the first variation of area is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Minimal submanifolds and mean curvature: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Minimal submanifolds and mean curvature",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Minimal submanifolds and mean curvature step by step",
+      "Test a limiting case or counterexample for zero mean curvature and the first variation of area",
+      "Correct the misconception about zero mean curvature and the first variation of area with explicit conditions"
     ]
   }
 ]

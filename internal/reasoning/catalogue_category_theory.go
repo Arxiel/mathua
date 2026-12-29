@@ -9,7 +9,7 @@ var categoryTheoryCatalogue = []Exercise{
 		ConceptLabel: "Isomorphisms and split morphisms",
 		Domain:       "category_theory",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Isomorphisms and two-sided inverses",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for arrows $f : X \\to Y$ and $g : Y \\to X$ to witness that $f$ is an isomorphism.",
 		Origin: Provenance{
@@ -37,7 +37,7 @@ var categoryTheoryCatalogue = []Exercise{
 		ConceptLabel: "Monomorphisms and epimorphisms",
 		Domain:       "category_theory",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Epimorphisms and right cancellation",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every monomorphism in a category is an isomorphism. In the one-object category whose endomorphisms are functions $\\mathbb{N} \\to \\mathbb{N}$ under composition, choose one arrow that is a monomorphism and is not an isomorphism.",
 		Origin: Provenance{
@@ -66,7 +66,7 @@ var categoryTheoryCatalogue = []Exercise{
 		ConceptLabel:     "Categories and composition",
 		Domain:           "category_theory",
 		KPOrdinal:        2,
-		KPLabel:          "Core result",
+		KPLabel:          "Composition and associativity",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove an endomorphism $e$ at $X$ equals the identity arrow of $X$ when $e$ is both a left and a right identity.",
 		Origin: Provenance{
@@ -94,7 +94,7 @@ var categoryTheoryCatalogue = []Exercise{
 		ConceptLabel:     "Isomorphisms and split morphisms",
 		Domain:           "category_theory",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Inverse pairs in finite groupoids",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove two inverses $g$ and $h$ of the same arrow $f$ are equal.",
 		Origin: Provenance{
@@ -123,7 +123,7 @@ var categoryTheoryCatalogue = []Exercise{
 		ConceptLabel: "Monomorphisms and epimorphisms",
 		Domain:       "category_theory",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Monomorphisms and left cancellation",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition used by the standard proof that a composite of arrows $f : W \\to X$ and $g : X \\to Y$ is a monomorphism.",
 		Origin: Provenance{
@@ -151,7 +151,7 @@ var categoryTheoryCatalogue = []Exercise{
 		ConceptLabel: "Monomorphisms and epimorphisms",
 		Domain:       "category_theory",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Epimorphisms and right cancellation",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: if the composite of $f : W \\to X$ and $g : X \\to Y$ is a monomorphism, then $g$ is a monomorphism. In the one-object category of functions $\\mathbb{N} \\to \\mathbb{N}$ under composition, choose one pair that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{

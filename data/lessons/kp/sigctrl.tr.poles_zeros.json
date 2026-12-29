@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Poles, zeros and geometric frequency response: definitions and notation",
+    "label": "Geometric distance to real poles and zeros",
+    "section": "Geometric distance to real poles and zeros",
     "subgoals": [
-      "State the definitions and notation for Poles, zeros and geometric frequency response",
-      "Identify the variables, constraints and hypotheses in Poles, zeros and geometric frequency response",
-      "Write a finite instance using the notation"
+      "Compute a first-order low-pass magnitude from pole distance",
+      "Compare DC and corner-frequency gain of a real pole",
+      "State the pole location corresponding to a given corner frequency"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Poles, zeros and geometric frequency response: core result",
+    "label": "Lead network magnitude from zero and pole distances",
+    "section": "Lead network magnitude from zero and pole distances",
     "subgoals": [
-      "Explain the central statement for Poles, zeros and geometric frequency response in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate numerator and denominator distances at a test frequency",
+      "Combine zero and pole distances with the gain K",
+      "Describe high-frequency gain limit of a lead network"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Poles, zeros and geometric frequency response: worked patterns",
+    "label": "Discrete-time magnitude on the unit circle",
+    "section": "Discrete-time magnitude on the unit circle",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Poles, zeros and geometric frequency response",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate 1/(1-r e^{-j Omega}) at Omega equal to pi",
+      "Compute the distance from the unit circle point -1 to a real pole r",
+      "Compare magnitudes at DC and Nyquist for a stable real pole"
     ]
   }
 ]

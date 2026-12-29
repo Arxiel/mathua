@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Torque and angular momentum of a particle: definitions and notation",
+    "label": "Cross-product torque and lever arm",
+    "section": "Cross-product torque and lever arm",
     "subgoals": [
-      "State the definitions and notation for Torque and angular momentum of a particle",
-      "Identify the variables, constraints and hypotheses in Torque and angular momentum of a particle",
-      "Write a finite instance using the notation"
+      "Compute planar torque tau_z = x F_y - y F_x or r F sin phi with right-hand sign",
+      "Identify zero torque when the line of action of a force passes through the pivot",
+      "Calculate required force magnitude from a target torque and perpendicular lever arm"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Torque and angular momentum of a particle: core result",
+    "label": "Particle angular momentum and impact parameter",
+    "section": "Particle angular momentum and impact parameter",
     "subgoals": [
-      "Explain the central statement for Torque and angular momentum of a particle in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate L_z = m(x v_y - y v_x) for a particle in Cartesian coordinates",
+      "Compute angular momentum magnitude L = m b v from mass, speed and impact parameter b",
+      "Relate polar angular momentum m r^2 theta-dot to areal sweep rate"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Torque and angular momentum of a particle: worked patterns",
+    "label": "Rotational second law and angular momentum conservation",
+    "section": "Rotational second law and angular momentum conservation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Torque and angular momentum of a particle",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply tau = dL/dt to compute angular momentum change over a time interval",
+      "Use conservation of L = m r v_perp for a particle pulled inward on a frictionless table",
+      "Predict kinetic energy increase when radial tension shortens the orbit radius at fixed L"
     ]
   }
 ]

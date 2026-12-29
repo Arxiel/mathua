@@ -1,45 +1,47 @@
 # Step potentials, reflection and transmission
 
-Matching wavefunction and derivative across a potential step produces partial quantum reflection even above the step and evanescent decay below it. This lesson develops Step potentials, reflection and transmission by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+When a classical particle meets a sharp potential step of height $V_0$, its outcome is binary: $100\%$ transmission if $E > V_0$ and $100\%$ reflection if $E < V_0$. Quantum matter waves behave differently. Even when $E > V_0$, the abrupt wavenumber mismatch causes partial reflection—just like light partially reflecting at glass. When $E < V_0$, steady reflection reaches $100\%$ while the wavefunction still penetrates an evanescent skin depth $1/\kappa$ into the forbidden step with a measurable phase shift.
 
-## Step potentials, reflection and transmission: definitions and notation
+## Above-step reflection and transmission ($E > V_0$)
 
-Matching wavefunction and derivative across a potential step produces partial quantum reflection even above the step and evanescent decay below it. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+An incident wave of energy $E > V_0$ crossing from $V = 0$ ($k_1 = \sqrt{2mE}/\hbar$) into $V = V_0$ ($k_2 = \sqrt{2m(E - V_0)}/\hbar$) obeys $r = (k_1 - k_2)/(k_1 + k_2)$ and $t = 2 k_1/(k_1 + k_2)$, yielding $R = (k_1 - k_2)^2/(k_1 + k_2)^2$ and $T = 4 k_1 k_2/(k_1 + k_2)^2$.
 
-## Step potentials, reflection and transmission: core result
+## Flux conservation and velocity-ratio factor
 
-The central claim for Step potentials, reflection and transmission is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Matching wavefunction and derivative across a potential step produces partial quantum reflection even above the step and evanescent decay below it. The derivation below records the structural reason this works.
+Because the transmitted wave slows to $v_2 = \hbar k_2/m$, transmission probability is $T = J_{\text{trans}}/J_{\text{inc}} = (k_2/k_1)|t|^2$, NOT $|t|^2$. Multiplying by the speed ratio $k_2/k_1$ guarantees exact flux conservation $R + T = 1$.
 
-## Step potentials, reflection and transmission: worked patterns
+## Below-step total reflection and evanescent penetration ($E < V_0$)
 
-Practice for Step potentials, reflection and transmission varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+For $0 < E < V_0$, the wave decays as $t e^{-\kappa x}$ ($\kappa = \sqrt{2m(V_0 - E)}/\hbar$). Matching gives $r = (k_1 - i\kappa)/(k_1 + i\kappa)$ with $|r|^2 = 1$ ($R = 1, T = 0$), reflected phase shift $\delta = -2\arctan(\kappa/k_1)$ and probability decay depth $1/(2\kappa)$.
 
 ## Definition
 
-Step potentials, reflection and transmission: Matching wavefunction and derivative across a potential step produces partial quantum reflection even above the step and evanescent decay below it.
-
-## Theorem
-
-Under the definitions of Step potentials, reflection and transmission, every finite instance satisfies the characterization summarized here: Matching wavefunction and derivative across a potential step produces partial quantum reflection even above the step and evanescent decay below it.
+For $V(x) = 0$ ($x < 0$) and $V(x) = V_0 > 0$ ($x \ge 0$), with $k_1 = \sqrt{2mE}/\hbar$, $k_2 = \sqrt{2m(E - V_0)}/\hbar$ ($E > V_0$) and $\kappa = \sqrt{2m(V_0 - E)}/\hbar$ ($E < V_0$) in $\mathrm{m^{-1}}$, the dimensionless reflection and transmission probabilities ($R, T \in [0, 1]$) are
+$$R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2, \qquad T = \frac{4 k_1 k_2}{(k_1 + k_2)^2} \quad (E > V_0),$$
+and $R = 1$, $T = 0$ for $0 < E < V_0$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Write $\psi = e^{ik_1 x} + r e^{-ik_1 x}$ ($x < 0$) and $\psi = t e^{ik_2 x}$ ($x > 0$). Continuity of $\psi$ and $\psi'$ at $x = 0$ gives $1 + r = t$ and $k_1(1 - r) = k_2 t$, solving to
+$$r = \frac{k_1 - k_2}{k_1 + k_2}, \qquad t = \frac{2 k_1}{k_1 + k_2}.$$
+Using probability currents $J_{\text{inc}} = \hbar k_1/m$, $J_{\text{refl}} = -(\hbar k_1/m)|r|^2$ and $J_{\text{trans}} = (\hbar k_2/m)|t|^2$ gives $R = |r|^2$ and $T = (k_2/k_1)|t|^2 = 4 k_1 k_2/(k_1 + k_2)^2$. Substituting $k_2 \to i\kappa$ for $E < V_0$ yields $|r|^2 = 1$ and $J_{\text{trans}} = 0$.
 
 ## Worked example
 
-A paired construction for Step potentials, reflection and transmission offers 9 choices in the first slot and 9 choices in the second. How many ordered pairs are possible?
+Electrons with $E = 16\,\mathrm{eV}$ strike a potential step $V_0 = 12\,\mathrm{eV}$. Find $k_2/k_1$, $R$ and $T$.
 
-The answer is **81**. Independent choices multiply, giving 9 times 9 = 81 ordered pairs.
+1. Wavenumber ratio: $k_2/k_1 = \sqrt{(16 - 12)/16} = \sqrt{0.25} = 0.50$. Unit check: dimensionless.
+2. Reflection: $R = [(1 - 0.5)/(1 + 0.5)]^2 = (1/3)^2 = 1/9 \approx 0.111$.
+3. Transmission: $T = 4(1)(0.5)/(1.5)^2 = 8/9 \approx 0.889$. Flux check: $R + T = 1$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Step potentials, reflection and transmission drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+As $E \gg V_0$, $k_2/k_1 \to 1$ so $R \to 0$ and $T \to 1$ (classical limit). As $E \to V_0^+$, $k_2 \to 0$ gives $R \to 1$ and $T \to 0$ continuously. The same formulas apply to a downward step ($V_0 < 0$), showing quantum partial reflection even off a potential drop; smooth ramps of width $w \gg 1/k_1$ suppress reflection exponentially.
 
 ### Common mistake
 
-A common mistake in Step potentials, reflection and transmission is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A classic mistake is setting $T = |t|^2 = 4 k_1^2/(k_1 + k_2)^2$, which exceeds 1 whenever $k_1 > k_2$ and violates flux conservation. Always multiply $|t|^2$ by $k_2/k_1$ when asymptotic potentials differ.
 
 ## Related concepts
 
-This lesson builds on Probability current and local conservation and Finite square well and bound-state parity. It provides the foundation for Potential barriers and quantum tunneling.
+This lesson builds on Probability current and local conservation and Finite square well and bound-state parity. It leads directly to Potential barriers and quantum tunneling.

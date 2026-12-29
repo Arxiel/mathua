@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Canonical divisors and differentials: definitions and notation",
+    "label": "Rational differentials, orders and canonical divisors",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Canonical divisors and differentials",
-      "Identify the spaces, equations and hypotheses in Canonical divisors and differentials",
-      "Write a finite instance using the notation"
+      "Write a rational differential locally as f(t) dt",
+      "Define order and divisor of a differential",
+      "Define holomorphic differentials as those with nonnegative orders everywhere"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Canonical divisors and differentials: core result",
+    "label": "Canonical degree, holomorphic dimension and residue theorem",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Canonical divisors and differentials in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove canonical divisor degree equals 2g minus 2",
+      "Identify holomorphic differential space with H^0 of canonical sheaf of dimension g",
+      "Express Riemann-Roch using canonical divisor"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Canonical divisors and differentials: worked patterns",
+    "label": "dt on P1 pole order and nonholomorphic polynomial differential",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Canonical divisors and differentials",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the divisor of dt on P^1 as minus two times infinity",
+      "Invert the local coordinate at infinity to verify the pole order",
+      "Show t dt has a pole of order three at infinity"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Compactness theorem: definitions and notation",
+    "label": "Finite satisfiability and the compactness principle",
+    "section": "Finite satisfiability and the compactness principle",
     "subgoals": [
-      "State the definitions and domain for Compactness theorem",
-      "Identify every hypothesis and quantifier in Compactness theorem",
-      "Write a finite instance using the notation"
+      "Count finite subsets of a given size or bounded cardinality tested during a finite-satisfiability verification",
+      "Deduce compactness from finiteness of formal proofs together with soundness and completeness",
+      "Reformulate semantic entailment from infinite premises as entailment from a finite subset"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Compactness theorem: core result",
+    "label": "Constructing non-standard models and infinite models",
+    "section": "Constructing non-standard models and infinite models",
     "subgoals": [
-      "Explain the central statement for Compactness theorem in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Determine the minimum finite model size needed to satisfy a finite collection of lower-bound sentences sigma_{>= n}",
+      "Count pairwise inequality conjuncts in the first-order cardinality sentence asserting at least n elements",
+      "Construct a finitely satisfiable constant expansion proving the existence of non-standard arithmetic or graph models"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Compactness theorem: worked patterns",
+    "label": "Expressive limitations of first-order logic",
+    "section": "Expressive limitations of first-order logic",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Compactness theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Prove that finiteness, graph connectivity and Archimedean order are not first-order axiomatizable",
+      "Distinguish existence of an infinite model from truth in all infinite models",
+      "Explain why infinitary disjunctions or standard second-order quantifiers break compactness"
     ]
   }
 ]

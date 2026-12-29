@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Electromagnetic waves in conductors and skin depth: definitions and notation",
+    "label": "Good-conductor skin depth from frequency and conductivity",
+    "section": "Good-conductor skin depth from frequency and conductivity",
     "subgoals": [
-      "State the definitions and notation for Electromagnetic waves in conductors and skin depth",
-      "Identify the variables, constraints and hypotheses in Electromagnetic waves in conductors and skin depth",
-      "Write a finite instance using the notation"
+      "Compute skin depth delta = sqrt(2/(omega mu sigma)) = 1/sqrt(pi f mu sigma)",
+      "Predict inverse-square-root scaling of skin depth with frequency and conductivity",
+      "Check SI unit cancellation verifying meters for skin depth"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Electromagnetic waves in conductors and skin depth: core result",
+    "label": "Exponential field and power attenuation into a conductor",
+    "section": "Exponential field and power attenuation into a conductor",
     "subgoals": [
-      "Explain the central statement for Electromagnetic waves in conductors and skin depth in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate field decay E(z) = E_0 exp(-z/delta) inside a flat conductor",
+      "Evaluate intensity attenuation I(z) = I_0 exp(-2z/delta) across metallic shields",
+      "Solve for minimum shield thickness required to achieve a target attenuation factor"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Electromagnetic waves in conductors and skin depth: worked patterns",
+    "label": "Conductor crossover frequency and phase velocity",
+    "section": "Conductor crossover frequency and phase velocity",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Electromagnetic waves in conductors and skin depth",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate the crossover frequency f_c = sigma / (2 pi epsilon) separating dielectric and metallic regimes",
+      "Compute slowed phase velocity v_p = omega delta and wavelength 2 pi delta inside a metal",
+      "Explain the 45-degree phase lag of B behind E inside a good ohmic conductor"
     ]
   }
 ]

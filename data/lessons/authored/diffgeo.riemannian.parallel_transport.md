@@ -1,45 +1,33 @@
 # Parallel transport
 
-Parallel transport moves tangent vectors along a curve while keeping their covariant derivative zero, producing linear isometries between tangent spaces. This lesson develops Parallel transport by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Parallel transport: definitions and notation
-
-Parallel transport moves tangent vectors along a curve while keeping their covariant derivative zero, producing linear isometries between tangent spaces. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Parallel transport: core result
-
-The central claim for Parallel transport is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Parallel transport moves tangent vectors along a curve while keeping their covariant derivative zero, producing linear isometries between tangent spaces. The proof below records the structural reason this works.
-
-## Parallel transport: worked patterns
-
-Practice for Parallel transport varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Parallel transport moves fiber vectors along a curve while keeping the covariant derivative zero. Metric compatibility preserves inner products, and holonomy measures the failure of transport to be path-independent.
 
 ## Definition
 
-Parallel transport: Parallel transport moves tangent vectors along a curve while keeping their covariant derivative zero, producing linear isometries between tangent spaces.
+Let $\gamma:[a,b]\to M$ be a piecewise smooth curve in a Riemannian manifold and let $V$ be a vector field along $\gamma$. Then $V$ is parallel along $\gamma$ if $\nabla_{\gamma'}V=0$. In a local frame the components satisfy
+$$\frac{dV^k}{dt}+\sum_{i,j}\Gamma^k_{ij}\gamma'^iV^j=0.$$
+Parallel transport from $\gamma(a)$ to $\gamma(b)$ is the resulting linear map $P_\gamma:T_{\gamma(a)}M\to T_{\gamma(b)}M$. If $\gamma$ is a loop based at $p$, the composition around the loop is the holonomy transformation at $p$.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Parallel transport, every finite instance satisfies the characterization summarized here: Parallel transport moves tangent vectors along a curve while keeping their covariant derivative zero, producing linear isometries between tangent spaces.
+**Theorem.** For every piecewise smooth curve $\gamma$ and initial vector $V(a)$, there is a unique parallel vector field along $\gamma$. Parallel transport is a linear isometry between tangent spaces: if $V$ and $W$ are parallel then $g(V,W)$ is constant along $\gamma$. On a simply connected manifold, parallel transport is path-independent exactly when the curvature tensor vanishes.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** In a local trivialization the parallel condition is a linear first-order ODE for the components $V^k$. Existence and uniqueness follow from the standard linear ODE theorem on each smooth piece; continuity at corners gives a unique transported vector. For metric compatibility,
+$$\frac d{dt}g(V,W)=g(\nabla_{\gamma'}V,W)+g(V,\nabla_{\gamma'}W)=0$$
+when both are parallel, so inner products and lengths are preserved. For a small coordinate loop, the holonomy is the integral of the curvature tensor to leading order; vanishing curvature makes the connection locally flat and the transport path-independent on simply connected domains. Conversely a nonzero curvature component produces nonzero holonomy around a sufficiently small loop.
 
 ## Worked example
 
-A finite metric growth rule in Parallel transport has value 7 times the radius plus 10. What is the value when the radius is 13?
-
-The answer is **101**. Substitute the radius 13: 7 times 13 plus 10 = 101.
+On the unit sphere $S^2$, parallel transport around a geodesic triangle with interior angles $90^\circ$, $90^\circ$ and $90^\circ$ rotates a tangent vector by the spherical excess $90^\circ+90^\circ+90^\circ-180^\circ=90^\circ=\pi/2$ radians. Around a latitude circle of colatitude $\theta$, the holonomy rotation is $2\pi(1-\cos\theta)$; at $\theta=\pi/3$ this is $2\pi(1-1/2)=\pi$ radians.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Parallel transport drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+In the Euclidean plane parallel transport around any closed loop is the identity. On the unit sphere transport around the octant triangle rotates a tangent vector by $90^\circ$, so transport from north pole to equator depends on the path taken. A flat connection on a non-simply-connected base can still have nontrivial holonomy along noncontractible loops.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Parallel transport is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Parallel transport does not keep a vector pointing in the same ambient direction in $\mathbb R^3$; it rotates the vector so that it stays tangent and has zero covariant derivative. Also, zero curvature gives path independence only on simply connected domains, not on every manifold loop.
 
 ## Related concepts
 
-This lesson builds on Levi-Civita connection and Flows of vector fields. It provides the foundation for Geodesics on Riemannian manifolds and Holonomy of connections.
+Builds on the Levi-Civita connection. It leads to geodesics, holonomy of connections and the Ambrose-Singer theorem.

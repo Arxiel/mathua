@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Critical path method and activity slack: definitions and notation",
+    "label": "Activity network timing definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Critical path method and activity slack",
-      "Identify the variables, constraints and hypotheses in Critical path method and activity slack",
-      "Write a finite instance using the notation"
+      "Define ES, EF, LS, LF, total slack and project duration on a precedence DAG",
+      "State the deterministic-duration and acyclic-precedence assumptions",
+      "Recognize that criticality depends on path duration rather than activity count"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Critical path method and activity slack: core result",
+    "label": "Forward-backward pass derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Critical path method and activity slack in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the forward pass recurrence from predecessor completion requirements",
+      "Derive the backward pass recurrence from successor latest starts",
+      "Prove that zero total slack characterizes activities on longest paths"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Critical path method and activity slack: worked patterns",
+    "label": "CPM schedule computation",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Critical path method and activity slack",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute parallel path lengths and the project makespan for a given network",
+      "Calculate total slack from earliest start, duration and latest finish",
+      "Compute slack of a shorter parallel path against the project duration"
     ]
   }
 ]

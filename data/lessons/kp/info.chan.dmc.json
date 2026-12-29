@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Discrete memoryless channels and transition matrices: definitions and notation",
+    "label": "Discrete memoryless channels and transition matrices",
+    "section": "Discrete memoryless channels and transition matrices",
     "subgoals": [
-      "State the definitions and notation for Discrete memoryless channels and transition matrices",
-      "Identify the variables, constraints and hypotheses in Discrete memoryless channels and transition matrices",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Discrete memoryless channels and transition matrices",
+      "Work through the derivation or bound in Discrete memoryless channels and transition matrices",
+      "Apply Discrete memoryless channels and transition matrices to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Discrete memoryless channels and transition matrices: core result",
+    "label": "Channel composition and conditional output entropy",
+    "section": "Channel composition and conditional output entropy",
     "subgoals": [
-      "Explain the central statement for Discrete memoryless channels and transition matrices in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Channel composition and conditional output entropy",
+      "Work through the derivation or bound in Channel composition and conditional output entropy",
+      "Apply Channel composition and conditional output entropy to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Discrete memoryless channels and transition matrices: worked patterns",
+    "label": "Worked evaluations and zero-error support",
+    "section": "Worked evaluations and zero-error support",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Discrete memoryless channels and transition matrices",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Worked evaluations and zero-error support",
+      "Work through the derivation or bound in Worked evaluations and zero-error support",
+      "Apply Worked evaluations and zero-error support to a concrete finite instance"
     ]
   }
 ]

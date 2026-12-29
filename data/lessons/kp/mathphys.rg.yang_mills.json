@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Yang-Mills curvature, action and field equations: definitions and notation",
+    "label": "Curvature two-form and the Bianchi identity",
+    "section": "Curvature two-form and the Bianchi identity",
     "subgoals": [
-      "State the definitions and notation for Yang-Mills curvature, action and field equations",
-      "Identify the variables, constraints and hypotheses in Yang-Mills curvature, action and field equations",
-      "Write a finite instance using the notation"
+      "Compute non-abelian curvature two-form components F_{mu nu}^a = partial_mu A_nu^a - partial_nu A_mu^a + f^a_{bc} A_mu^b A_nu^c",
+      "Verify the non-abelian Bianchi identity d_A F = 0 and covariant current conservation D_nu J^nu = 0",
+      "Count independent field strength components (d(d-1)/2) * dim G in d dimensions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Yang-Mills curvature, action and field equations: core result",
+    "label": "Yang-Mills action and scaling in dimension d",
+    "section": "Yang-Mills action and scaling in dimension d",
     "subgoals": [
-      "Explain the central statement for Yang-Mills curvature, action and field equations in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the Euclidean and Minkowski Yang-Mills action density (1/(4g^2)) F_{mu nu}^a F^{a mu nu}",
+      "Determine the dilation scaling exponent (4 - d) of S_YM in dimension d and apply Derrick's theorem",
+      "Verify conformal invariance of the Hodge star on two-forms exclusively in d = 4"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Yang-Mills curvature, action and field equations: worked patterns",
+    "label": "Nonlinear Yang-Mills field equations and covariant current conservation",
+    "section": "Nonlinear Yang-Mills field equations and covariant current conservation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Yang-Mills curvature, action and field equations",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the Yang-Mills equations d_A(*F) = 0 from the first variation of S_YM",
+      "Evaluate cubic and quartic gluon self-interaction terms in D_mu F^{mu nu}",
+      "Check energy-momentum positivity of Euclidean Yang-Mills fields (1/(2g^2))(|E|^2 + |B|^2)"
     ]
   }
 ]

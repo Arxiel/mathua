@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Sections and local frames: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Sections and local frames",
-      "Identify the spaces, equations and hypotheses in Sections and local frames",
-      "Write a finite instance using the notation"
+      "State the definition of Sections and local frames using local frame components, transition of frames and zeros of sections",
+      "Identify the ambient space, dimension and edge conditions in local frame components, transition of frames and zeros of sections",
+      "Distinguish the intrinsic notion in Sections and local frames from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Sections and local frames: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Sections and local frames in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Sections and local frames with every hypothesis on local frame components, transition of frames and zeros of sections",
+      "Reconstruct the proof step for local frame components, transition of frames and zeros of sections in Sections and local frames",
+      "Locate where each hypothesis on local frame components, transition of frames and zeros of sections is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Sections and local frames: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Sections and local frames",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Sections and local frames step by step",
+      "Test a limiting case or counterexample for local frame components, transition of frames and zeros of sections",
+      "Correct the misconception about local frame components, transition of frames and zeros of sections with explicit conditions"
     ]
   }
 ]

@@ -1,45 +1,33 @@
 # Associated bundles and representations
 
-An associated bundle combines a principal G-bundle with a representation of G to produce a vector or tensor bundle with fibers carrying that representation. This lesson develops Associated bundles and representations by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Associated bundles and representations: definitions and notation
-
-An associated bundle combines a principal G-bundle with a representation of G to produce a vector or tensor bundle with fibers carrying that representation. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Associated bundles and representations: core result
-
-The central claim for Associated bundles and representations is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. An associated bundle combines a principal G-bundle with a representation of G to produce a vector or tensor bundle with fibers carrying that representation. The proof below records the structural reason this works.
-
-## Associated bundles and representations: worked patterns
-
-Practice for Associated bundles and representations varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+An associated bundle twists a fixed representation space by the transition data of a principal bundle. Vector bundles themselves are associated to their frame bundles via the standard representation.
 
 ## Definition
 
-Associated bundles and representations: An associated bundle combines a principal G-bundle with a representation of G to produce a vector or tensor bundle with fibers carrying that representation.
+Let $\pi:P\to M$ be a principal $G$-bundle and let $\rho:G\to\mathrm{GL}(V)$ be a smooth representation on a finite-dimensional real or complex vector space $V$. Use the right diagonal action on $P\times V$ given by
+$$(p,v)\cdot g=(p\cdot g,\rho(g^{-1})v).$$
+The associated bundle is the quotient
+$$P\times_\rho V=(P\times V)/G,\qquad \pi_\rho([p,v])=\pi(p).$$
+Its fiber over $p\in M$ is isomorphic to $V$ and its rank is $\dim V$. Examples include the original vector bundle associated to its frame bundle via the standard representation and the adjoint bundle associated via the adjoint representation.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Associated bundles and representations, every finite instance satisfies the characterization summarized here: An associated bundle combines a principal G-bundle with a representation of G to produce a vector or tensor bundle with fibers carrying that representation.
+**Theorem.** The associated bundle $P\times_\rho V\to M$ is a smooth vector bundle of rank $\dim V$ and total dimension $\dim M+\dim V$. If local trivializations of $P$ have transition functions $g_{\alpha\beta}:U_\alpha\cap U_\beta\to G$, the transition functions of the associated bundle are $\rho(g_{\alpha\beta}):U_\alpha\cap U_\beta\to\mathrm{GL}(V)$. Smooth sections of the associated bundle correspond bijectively to smooth equivariant functions $f:P\to V$ satisfying $f(p\cdot g)=\rho(g^{-1})f(p)$. The tensor product and dual of associated bundles correspond to tensor product and dual representations.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** The quotient by a free proper action is a smooth manifold and the projection is a submersion. Over a trivializing open $U\subseteq M$ with $P|_U\cong U\times G$, the map $U\times V\to (P\times_\rho V)|_U$ given by $(x,v)\mapsto[(x,e),v]$ is a smooth bijection and linear on fibers; it gives a local trivialization. On overlaps, transition maps are exactly $\rho(g_{\alpha\beta})$, and the cocycle identity carries over under the homomorphism $\rho$. Since $G$ acts by linear transformations on $V$, the fiber transition maps lie in $\mathrm{GL}(V)$, proving it is a vector bundle. A section $s(x)=[p,v]$ is well defined exactly when changing the lift $p$ by right multiplication $g$ changes $v$ by $\rho(g^{-1})$, which is equivariance. Total dimension adds base and fiber dimensions by local triviality.
 
 ## Worked example
 
-A finite family in Associated bundles and representations has three independent label sets of sizes 5, 5 and 5. How many combined labels are possible?
-
-The answer is **125**. Independent choices multiply: 5 times 5 times 5 = 125.
+Take the oriented orthonormal frame bundle of an oriented Riemannian 3-manifold, with structure group $\mathrm{SO}(3)$. The standard representation on $V=\mathbb R^3$ has dimension 3, and the associated bundle is the tangent bundle $TM$, whose total dimension is $3+3=6$. The adjoint representation of $\mathrm{SO}(3)$ has dimension 3, giving an associated bundle of rank 3 and total dimension 6. For a rank-two complex representation $\rho$ on $V=\mathbb C^2$ of real dimension 4 over a base of dimension 3, the associated real vector bundle has total dimension $3+4=7$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Associated bundles and representations drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Different representations of the same structure group can produce nonisomorphic associated bundles of the same rank. Over the circle $S^1$ with structure group $\mathbb Z_2$, the trivial representation on $\mathbb R^1$ gives the trivial line bundle, while the sign representation $\rho(-1)=-1$ gives the nontrivial Möbius real line bundle. Both fibers are one-dimensional, but one bundle is trivial and the other is not.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Associated bundles and representations is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+The fiber of an associated bundle is the representation space $V$, not the group $G$. The equivariance condition includes the inverse $\rho(g^{-1})$ depending on the right-action convention, and dropping the inverse breaks the cocycle. Also, the rank of the associated bundle is $\dim V$ even when the principal bundle is nontrivial.
 
 ## Related concepts
 
-This lesson builds on Principal G-bundles and Group representations.
+Builds on principal bundles and representation theory. It leads to connections on associated bundles, gauge transformations, holonomy representations and Chern-Weil forms.

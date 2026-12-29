@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Infinitely repeated games and discounted payoffs: definitions and notation",
+    "label": "Discounted present value of a constant payoff",
+    "section": "Discounted present value of a constant payoff",
     "subgoals": [
-      "State the definitions and notation for Infinitely repeated games and discounted payoffs",
-      "Identify the variables, constraints and hypotheses in Infinitely repeated games and discounted payoffs",
-      "Write a finite instance using the notation"
+      "Evaluate a discounted infinite stream",
+      "Apply the geometric series formula u/(1-delta)",
+      "Compute continuation values that start after a delay"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Infinitely repeated games and discounted payoffs: core result",
+    "label": "Continuation values and delayed payoffs",
+    "section": "Continuation values and delayed payoffs",
     "subgoals": [
-      "Explain the central statement for Infinitely repeated games and discounted payoffs in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute delayed discounted payoffs",
+      "Distinguish present value starting today from starting next period",
+      "Use continuation values in repeated-game incentive comparisons"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Infinitely repeated games and discounted payoffs: worked patterns",
+    "label": "Alternating payoff streams",
+    "section": "Alternating payoff streams",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Infinitely repeated games and discounted payoffs",
-      "Identify a boundary case where a hypothesis fails"
+      "Sum an alternating discounted stream",
+      "Group periods into pairs to use geometric series",
+      "Evaluate present value for a periodic stage-payoff cycle"
     ]
   }
 ]

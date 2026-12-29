@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Normal coordinates and Gauss lemma: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Normal coordinates and Gauss lemma",
-      "Identify the spaces, equations and hypotheses in Normal coordinates and Gauss lemma",
-      "Write a finite instance using the notation"
+      "State the definition of Normal coordinates and Gauss lemma using Gauss's lemma and first-order Euclidean appearance at the origin",
+      "Identify the ambient space, dimension and edge conditions in Gauss's lemma and first-order Euclidean appearance at the origin",
+      "Distinguish the intrinsic notion in Normal coordinates and Gauss lemma from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Normal coordinates and Gauss lemma: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Normal coordinates and Gauss lemma in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Normal coordinates and Gauss lemma with every hypothesis on Gauss's lemma and first-order Euclidean appearance at the origin",
+      "Reconstruct the proof step for Gauss's lemma and first-order Euclidean appearance at the origin in Normal coordinates and Gauss lemma",
+      "Locate where each hypothesis on Gauss's lemma and first-order Euclidean appearance at the origin is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Normal coordinates and Gauss lemma: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Normal coordinates and Gauss lemma",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Normal coordinates and Gauss lemma step by step",
+      "Test a limiting case or counterexample for Gauss's lemma and first-order Euclidean appearance at the origin",
+      "Correct the misconception about Gauss's lemma and first-order Euclidean appearance at the origin with explicit conditions"
     ]
   }
 ]

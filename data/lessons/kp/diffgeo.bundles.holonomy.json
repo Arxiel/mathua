@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Holonomy of connections: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Holonomy of connections",
-      "Identify the spaces, equations and hypotheses in Holonomy of connections",
-      "Write a finite instance using the notation"
+      "State the definition of Holonomy of connections using holonomy groups around loops, curvature and flat connections",
+      "Identify the ambient space, dimension and edge conditions in holonomy groups around loops, curvature and flat connections",
+      "Distinguish the intrinsic notion in Holonomy of connections from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Holonomy of connections: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Holonomy of connections in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Holonomy of connections with every hypothesis on holonomy groups around loops, curvature and flat connections",
+      "Reconstruct the proof step for holonomy groups around loops, curvature and flat connections in Holonomy of connections",
+      "Locate where each hypothesis on holonomy groups around loops, curvature and flat connections is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Holonomy of connections: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Holonomy of connections",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Holonomy of connections step by step",
+      "Test a limiting case or counterexample for holonomy groups around loops, curvature and flat connections",
+      "Correct the misconception about holonomy groups around loops, curvature and flat connections with explicit conditions"
     ]
   }
 ]

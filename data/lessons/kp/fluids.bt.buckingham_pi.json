@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Dimensional analysis and Buckingham Pi theorem: definitions and notation",
+    "label": "Buckingham-Pi construction and drag coefficient",
+    "section": "Buckingham-Pi construction and drag coefficient",
     "subgoals": [
-      "State the definitions and notation for Dimensional analysis and Buckingham Pi theorem",
-      "Identify the variables, constraints and hypotheses in Dimensional analysis and Buckingham Pi theorem",
-      "Write a finite instance using the notation"
+      "State the Buckingham Pi theorem and count dimensionless groups",
+      "Derive and evaluate the drag coefficient from force, density, speed and diameter",
+      "Verify dimensional homogeneity by cancelling mass, length and time units"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Dimensional analysis and Buckingham Pi theorem: core result",
+    "label": "Strouhal number for vortex shedding",
+    "section": "Strouhal number for vortex shedding",
     "subgoals": [
-      "Explain the central statement for Dimensional analysis and Buckingham Pi theorem in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Define and compute the Strouhal number from frequency, length and speed",
+      "Use dimensional homogeneity to confirm St is dimensionless",
+      "Explain why a nearly constant St connects model and full-scale shedding"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Dimensional analysis and Buckingham Pi theorem: worked patterns",
+    "label": "Euler number and dynamic pressure scaling",
+    "section": "Euler number and dynamic pressure scaling",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Dimensional analysis and Buckingham Pi theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the Euler number from pressure difference, density and speed",
+      "Explain the relation between Euler number and dynamic pressure",
+      "Note the factor-of-two convention difference between Euler number definitions"
     ]
   }
 ]

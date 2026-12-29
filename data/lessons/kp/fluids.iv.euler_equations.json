@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Inviscid flow and the Euler equations: definitions and notation",
+    "label": "Euler acceleration along a streamline",
+    "section": "Euler acceleration along a streamline",
     "subgoals": [
-      "State the definitions and notation for Inviscid flow and the Euler equations",
-      "Identify the variables, constraints and hypotheses in Inviscid flow and the Euler equations",
-      "Write a finite instance using the notation"
+      "Apply the one-dimensional Euler equation to find pressure-driven acceleration",
+      "Compute acceleration from pressure difference, density and length",
+      "Identify the direction of acceleration along a pressure drop"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Inviscid flow and the Euler equations: core result",
+    "label": "Vertical Euler balance with gravity",
+    "section": "Vertical Euler balance with gravity",
     "subgoals": [
-      "Explain the central statement for Inviscid flow and the Euler equations in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Write the vertical Euler equation with gravitational acceleration",
+      "Compute vertical acceleration from density and pressure gradient",
+      "Check hydrostatic equilibrium and free-fall limits"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Inviscid flow and the Euler equations: worked patterns",
+    "label": "Normal pressure gradient across curved streamlines",
+    "section": "Normal pressure gradient across curved streamlines",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Inviscid flow and the Euler equations",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the normal pressure gradient from streamline curvature",
+      "Compute radial pressure gradient from density, speed and radius",
+      "Explain why pressure increases toward the center of curvature"
     ]
   }
 ]

@@ -1,45 +1,33 @@
 # Sectional curvature
 
-Sectional curvature evaluates the curvature tensor on a two-plane and captures the Gaussian curvature of geodesic surfaces passing through that plane. This lesson develops Sectional curvature by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Sectional curvature: definitions and notation
-
-Sectional curvature evaluates the curvature tensor on a two-plane and captures the Gaussian curvature of geodesic surfaces passing through that plane. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Sectional curvature: core result
-
-The central claim for Sectional curvature is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Sectional curvature evaluates the curvature tensor on a two-plane and captures the Gaussian curvature of geodesic surfaces passing through that plane. The proof below records the structural reason this works.
-
-## Sectional curvature: worked patterns
-
-Practice for Sectional curvature varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Sectional curvature assigns a real number to each tangent 2-plane. It packages the curvature tensor in a geometrically meaningful way and determines the tensor by polarization.
 
 ## Definition
 
-Sectional curvature: Sectional curvature evaluates the curvature tensor on a two-plane and captures the Gaussian curvature of geodesic surfaces passing through that plane.
+Let $(M,g)$ be a Riemannian manifold and $P\subseteq T_pM$ a two-dimensional subspace. For independent $u,v\in P$ the sectional curvature of $P$ is
+$$K(P)=\frac{\langle R(u,v)v,u\rangle}{\langle u,u\rangle\langle v,v\rangle-\langle u,v\rangle^2}.$$
+The denominator is the squared area of the parallelogram spanned by $u$ and $v$ and is positive because $u$ and $v$ are independent. The number is independent of the basis chosen for $P$. For a surface, $K(P)$ is the Gaussian curvature at the point.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Sectional curvature, every finite instance satisfies the characterization summarized here: Sectional curvature evaluates the curvature tensor on a two-plane and captures the Gaussian curvature of geodesic surfaces passing through that plane.
+**Theorem.** Sectional curvature determines the curvature tensor by polarization. A Riemannian manifold has constant sectional curvature $K$ if and only if
+$$R(X,Y)Z=K\bigl(\langle Y,Z\rangle X-\langle X,Z\rangle Y\bigr)$$
+for all vector fields. In dimension two scalar curvature is $S=2K$, and for a surface in $\mathbb R^3$ with principal curvatures $k_1,k_2$ at a point the Gaussian curvature is $K=k_1k_2$.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** Choose an orthonormal pair $e_i,e_j$ spanning each coordinate 2-plane and let $R_{ijij}=K_{ij}$. Pair symmetry and the algebraic Bianchi identity express every component $R_{ijkl}$ as a linear combination of the values $R_{ijij}$. This reconstruction is polarization in the space of algebraic curvature tensors. If all sectional curvatures equal $K$, then every component has the constant-curvature form. Conversely the displayed constant-curvature tensor gives $K$ on every orthonormal pair and zero cross terms. In dimension two there is only one 2-plane, so the single component equals $K$ and the Ricci trace is $K$ in both directions, giving scalar curvature $2K$. For a surface in $\mathbb R^3$ the Gauss equation says $K=\det S=k_1k_2$.
 
 ## Worked example
 
-A finite quadratic count in Sectional curvature has value 3 times the square of the dimension plus 10. What is the value at dimension 9?
-
-The answer is **253**. Substitute the dimension 9: 3 times 9 squared plus 10 = 253.
+On a round sphere of radius $R=2$ every tangent 2-plane has sectional curvature $K=1/R^2=1/4$. If $u$ and $v$ are orthogonal tangent vectors of lengths 3 and 4, the denominator is $9\cdot16=144$. Since $K=1/4$, the numerator must be $K\cdot144=36$, and indeed $\langle R(u,v)v,u\rangle=36$. On a flat cylinder the Gaussian curvature is $K=0$ although one principal curvature is nonzero.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Sectional curvature drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Scaling a metric by a positive factor $c^2$ scales sectional curvature by $c^{-2}$. The unit sphere has $K=1$, while the sphere of radius 2 has $K=1/4$; sectional curvature is not invariant under scaling of the metric. Also, a symmetric bilinear form on 2-planes with the wrong Bianchi signs need not come from a curvature tensor, so not every assignment of numbers to planes is realized.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Sectional curvature is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Sectional curvature is not the Ricci curvature of a vector and not the scalar curvature of a point. In dimension $n$, Ricci curvature on a unit vector is the sum of $n-1$ sectional curvatures of planes containing it, and scalar curvature is the sum over an orthonormal basis of Ricci terms. Sign conventions for $R$ also change the sign of $K$.
 
 ## Related concepts
 
-This lesson builds on Curvature tensor on a manifold and Rank of a bilinear form. It provides the foundation for Gauss-Bonnet theorem.
+Builds on the curvature tensor and bilinear form ranks. It leads to Ricci curvature, scalar curvature, Gauss-Bonnet and comparison theorems.

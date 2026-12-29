@@ -13,13 +13,13 @@ _Avoid_: graph alone, knowledge map
 **Lesson (corpus / worked example)**, Inline worked example per KP, 10× granularity vs textbook (`improve.md:39` 300 topics ×3 KPs). Q1 locked: Lesson is corpus, not library. Rendered via `KatexContent` (`web/next-app/components/LearnStepper.tsx`) before practice, one knowledge point at a time, never the whole article (ADR-045, ADR-047). Source: `data/lessons/lessons.json:1` `teaching/*.md` + `algebrica/*.md` (`README.md:177`).  
 _Avoid_: Study, chapter
 
-**Reference layer**, Was *Study*: a browseable corpus library holding `Lesson` alongside `LessonQuiz`, which did not gate progression. ADR-047 closes that as a learner workflow, so there is no longer a surface for this term. The material is now `components/ConceptReference.tsx`, worked examples, report menus, prerequisites and the article fallback for one concept, rendered inside `/learn` with no link out of it. Two names survive and mean different things: **`/api/study/answer`** is Learn's answer seam (a name, not a destination), and **`/study`** is a 460 B forwarder to `/learn` that exists only for old bookmarks.  
+**Reference layer**, Was *Study*: a browseable corpus library holding `Lesson` alongside `LessonQuiz`, which did not gate progression. ADR-047 closes that as a learner workflow, so there is no longer a surface for this term. The material is now `components/ConceptReference.tsx`, worked examples, report menus, prerequisites and the article fallback for one concept, rendered inside `/learn` with no link out of it. Two names survive and mean different things: **`/api/study/answer`** is Learn's answer seam (a name, not a destination); **`/study`** is a 460 B forwarder to `/learn` that exists only for old bookmarks.
 _Avoid_: Practice, Learning Mode (removed `web/next-app/app/session/page.tsx:1` chooser)
 
 **Profile (hub)**, Universal landing for guest + authed (`web/next-app/app/profile/page.tsx:87`). Guest gets ephemeral `mathua_guest_id` (`web/next-app/lib/auth.ts:4` `ensureGuestId`). The hub **and** the learner's own report: `ProfileStats` identity, `PositionBlock` (*where you are*, mastered / unlocked / locked plus the frontier the scheduler would serve next), the `NextUpSummary` task, the alerts (paused / reviews due / quiz gate / diagnostic), the new-user block, then the report, `Activity` (`ActivityHeatmap`) → `By domain` (`DomainProgress`) → `How you're doing` (the learner's own first/second-pass and attempts) → `StrugglesSection` → recently unlocked. Cohort figures (`total_students`, `retention_rate`, weekly first-pass) stay on `/docs/efficacy`, never here. Post-auth always → `/profile` (`login:165`, `onboard:186`, `goals:224`).  
 _Avoid_: dashboard alone, account page, a separate progress page (there isn't one, ADR-025)
 
-**History**, Every question the learner has answered (`web/next-app/app/history/page.tsx:1`), rendered by `AttemptList` (shared with the public token-based share report at `/share`). Defaults to the `Missed` filter; filterable by source; paginated. Was `/progress-card`, and the sidebar entry was called `Progress` while resolving here, a label pointing at a mistake log. Both are fixed: the rail reads `History` and the report lives on `/profile`.  
+**History**, Every question the learner has answered (`web/next-app/app/history/page.tsx:1`), rendered by `AttemptList` (shared with the public token-based share report at `/share`). Defaults to the `Missed` filter; filterable by source; paginated. It was `/progress-card`, with the sidebar entry called `Progress` while resolving here, a label pointing at a mistake log. Both are fixed: the rail reads `History` and the report lives on `/profile`.
 _Avoid_: progress, progress card, transcript (fine in prose, not in a route)
 
 **Diagnostic (frontier)**, Adaptive CAT finding knowledge frontier (`internal/diagnostic/cat.go:1`, `improve.md:27` 30–45 min, covering set + info-gain). Entry: `/onboard` welcome (`web/next-app/app/onboard/page.tsx:636`), CTA on `Profile` (`profile:209`) labeled `Recommended` vs `Retake` (`profile:209`).
@@ -46,10 +46,10 @@ _Avoid_: silent topic dropping, inventing concepts outside the DAG, auto-confirm
 ## Relationships
 
 - DAG holds many Concepts; Concept has Prerequisites; `Available` filters by mastered
-- Profile holds the Next task, the alerts, and the report (position/domains/activity/weakness); History holds attempted Questions; Study holds Lessons; Lesson holds Concepts + Problems
+- Profile holds the Next task, the alerts and the report (position/domains/activity/weakness); History holds attempted Questions; Study holds Lessons; Lesson holds Concepts + Problems
 - Diagnostic compresses DAG → picks Concept via info-gain; Post-diagnostic → Profile; Profile holds the report, Profile → History for the attempts
 - Study Lesson `→` TaskLesson (or TaskMultistep if `.word`) `→` SubmitAnswer `→` XP/Progress `→` Profile; at 50 XP `→` Quiz (TaskQuiz)
-- A stale-session submit returns 409, never 500: a missing sessions row is rejected before grading, and Review offers Restart review
+- A stale-session submit returns 409, never 500: a missing sessions row is rejected before grading; Review offers Restart review
 
 ## Flagged ambiguities
 

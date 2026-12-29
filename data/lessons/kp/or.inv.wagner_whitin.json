@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Dynamic lot sizing and Wagner-Whitin property: definitions and notation",
+    "label": "Dynamic lot-sizing model",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Dynamic lot sizing and Wagner-Whitin property",
-      "Identify the variables, constraints and hypotheses in Dynamic lot sizing and Wagner-Whitin property",
-      "Write a finite instance using the notation"
+      "Define period demands, setup cost, holding cost, inventory balance and no-backlogging constraints",
+      "Write the Wagner-Whitin cost recurrence with the residual cost term",
+      "State the zero-inventory-ordering property precisely for order periods"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Dynamic lot sizing and Wagner-Whitin property: core result",
+    "label": "Zero-inventory-ordering derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Dynamic lot sizing and Wagner-Whitin property in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove ZIO by shifting early production to a later order period without raising setup cost",
+      "Derive the holding cost of a demand block from periods held per unit",
+      "Explain optimal substructure of the Wagner-Whitin recursion"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Dynamic lot sizing and Wagner-Whitin property: worked patterns",
+    "label": "Three-period lot-sizing example",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Dynamic lot sizing and Wagner-Whitin property",
-      "Identify a boundary case where a hypothesis fails"
+      "Enumerate candidate order schedules for a three-period horizon",
+      "Compute setup plus holding cost for each schedule using demand-weighted holding periods",
+      "Count zero-inventory schedules with a specified number of order periods"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Series, parallel and feedback LTI interconnections: definitions and notation",
+    "label": "Series and parallel rules",
+    "section": "Series and parallel rules",
     "subgoals": [
-      "State the definitions and notation for Series, parallel and feedback LTI interconnections",
-      "Identify the variables, constraints and hypotheses in Series, parallel and feedback LTI interconnections",
-      "Write a finite instance using the notation"
+      "Multiply block gains for a series cascade with signed gains",
+      "Add parallel branch gains before applying the input amplitude",
+      "Distinguish series multiplication from parallel addition on a block diagram"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Series, parallel and feedback LTI interconnections: core result",
+    "label": "Negative feedback closed loop",
+    "section": "Negative feedback closed loop",
     "subgoals": [
-      "Explain the central statement for Series, parallel and feedback LTI interconnections in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive T = G/(1+GH) from the loop equations",
+      "Compute closed-loop DC gain from forward and feedback gains",
+      "Relate disturbance pass-through to the same loop denominator"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Series, parallel and feedback LTI interconnections: worked patterns",
+    "label": "Cancellation and well-posedness",
+    "section": "Cancellation and well-posedness",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Series, parallel and feedback LTI interconnections",
-      "Identify a boundary case where a hypothesis fails"
+      "Identify when the denominator 1+GH vanishes",
+      "Explain why naive series multiplication fails for feedback",
+      "State the internal stability caveat for pole-zero cancellation"
     ]
   }
 ]

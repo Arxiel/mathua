@@ -1,45 +1,35 @@
 # Killing form and semisimple Lie algebras
 
-The Killing form is the trace pairing of the adjoint representation, and Cartan's criterion identifies semisimple Lie algebras by nondegeneracy of this form. This lesson develops Killing form and semisimple Lie algebras by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Killing form and semisimple Lie algebras: definitions and notation
-
-The Killing form is the trace pairing of the adjoint representation, and Cartan's criterion identifies semisimple Lie algebras by nondegeneracy of this form. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Killing form and semisimple Lie algebras: core result
-
-The central claim for Killing form and semisimple Lie algebras is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Killing form is the trace pairing of the adjoint representation, and Cartan's criterion identifies semisimple Lie algebras by nondegeneracy of this form. The proof below records the structural reason this works.
-
-## Killing form and semisimple Lie algebras: worked patterns
-
-Practice for Killing form and semisimple Lie algebras varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+The Killing form is the trace of the product of adjoint maps. It is an invariant symmetric bilinear form whose nondegeneracy detects semisimplicity by Cartan's criterion.
 
 ## Definition
 
-Killing form and semisimple Lie algebras: The Killing form is the trace pairing of the adjoint representation, and Cartan's criterion identifies semisimple Lie algebras by nondegeneracy of this form.
+Let $\mathfrak g$ be a finite-dimensional Lie algebra over a field of characteristic zero. The Killing form is the symmetric bilinear form
+$$B(X,Y)=\operatorname{tr}(\operatorname{ad}_X\circ\operatorname{ad}_Y).$$
+It is invariant under the adjoint action: $B([X,Y],Z)=B(X,[Y,Z])$ for all $X,Y,Z\in\mathfrak g$. In a basis $\{e_i\}$ one forms the Gram matrix $B_{ij}=B(e_i,e_j)$. For a compact real form such as $\mathfrak{su}(n)$ the Killing form is negative definite; for $\mathfrak{sl}(n,\mathbb R)$ in the standard trace form it has signature with positive and negative directions. For $\mathfrak{sl}(2,\mathbb R)$ one has
+$$B(X,Y)=4\operatorname{tr}(XY),$$
+while for $\mathfrak{su}(n)$ the fundamental trace relation is $B(X,Y)=2n\operatorname{tr}(XY)$ with the skew-Hermitian convention.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Killing form and semisimple Lie algebras, every finite instance satisfies the characterization summarized here: The Killing form is the trace pairing of the adjoint representation, and Cartan's criterion identifies semisimple Lie algebras by nondegeneracy of this form.
+**Theorem.** Cartan's criterion for semisimplicity: a finite-dimensional Lie algebra $\mathfrak g$ over a field of characteristic zero is semisimple, meaning it has no nonzero solvable ideal, if and only if its Killing form $B$ is nondegenerate. For a finite-dimensional Lie algebra of dimension $n$ with Killing radical of dimension $r$, the rank of the Killing form is $n-r$. An abelian Lie algebra has $B=0$ and is not semisimple when its dimension is positive. For $\mathfrak{sl}(2,\mathbb R)$ with basis $H=\operatorname{diag}(1,-1)$, $E,F$, the Killing form has matrix entries $B(H,H)=8$, $B(E,F)=4=B(F,E)$ and other entries zero, with determinant $-128\ne0$, witnessing semisimplicity.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** Invariance follows from the trace identity $\operatorname{tr}(ABC)=\operatorname{tr}(BCA)$ applied to the Jacobi identity for $\operatorname{ad}$: $\operatorname{ad}_{[X,Y]}=[\operatorname{ad}_X,\operatorname{ad}_Y]$, so shifting the commutator inside the trace moves it to the other argument. Symmetry follows by cyclicity of the trace. For the radical statement, the derived series of the radical is a solvable ideal; the trace form of a solvable ideal is nilpotent in an appropriate basis by Lie's theorem on triangularization over an algebraic closure, so its radical lies in the radical of $B$. Conversely if the radical of $B$ is nonzero, let $I$ be the largest ideal isotropic for the invariance property; then $I$ is solvable by Cartan's other criterion, so $\mathfrak g$ is not semisimple. In the basis $(H,E,F)$ of $\mathfrak{sl}(2,\mathbb R)$, direct matrix commutation gives $\operatorname{ad}_H$ diagonal with entries $0,2,-2$, while $\operatorname{ad}_E$ and $\operatorname{ad}_F$ are nilpotent elementary matrices; computing traces of products yields $B(H,H)=8$, $B(E,F)=4$ and determinant $-128$.
 
 ## Worked example
 
-A symmetric tensor in a finite check for Killing form and semisimple Lie algebras has 8 rows and 8 columns. How many independent entries does it have?
-
-The answer is **36**. A symmetric tensor is fixed by its diagonal and upper triangle, giving 8 times 8 plus 1 divided by 2 = 36 entries.
+In $\mathfrak{sl}(2,\mathbb R)$ let $H_a=\operatorname{diag}(a,-a)$. Then $H_a^2=\operatorname{diag}(a^2,a^2)$ has trace $2a^2$, so
+$$B(H_a,H_a)=4\operatorname{tr}(H_a^2)=4\cdot2a^2=8a^2.$$
+For $a=3$ this is $8\cdot9=72$. For $\mathfrak{su}(3)$ the coefficient $2n$ gives $2\cdot3=6$ in $B(X,Y)=6\operatorname{tr}(XY)$. If a 5-dimensional Lie algebra has Killing radical of dimension 2, the rank of its Killing form is $5-2=3$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Killing form and semisimple Lie algebras drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The Heisenberg Lie algebra of dimension $2k+1$ is nilpotent and has Killing form identically zero: every $\operatorname{ad}_X$ is nilpotent, and the trace of a product of nilpotent operators in a suitable basis vanishes. Hence its Killing form is completely degenerate even though the algebra is nonabelian, so nondegeneracy cannot be replaced by merely checking that the bracket is nonzero. The abelian Lie algebra $\mathbb R^n$ likewise has zero Killing form.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Killing form and semisimple Lie algebras is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+A nondegenerate Killing form is equivalent to semisimplicity over characteristic zero, not to simplicity; a direct sum of simple Lie algebras is semisimple with nondegenerate Killing form. Also, the Killing form need not be positive definite on a real Lie algebra; compact real forms have negative definite Killing form while noncompact real forms have indefinite signature.
 
 ## Related concepts
 
-This lesson builds on Adjoint and coadjoint representations and Lie algebras and Lie bracket. It provides the foundation for Root systems and Cartan matrices.
+Builds on the adjoint representation and Lie algebras. It leads to Cartan's criteria, root space decompositions and the classification of semisimple Lie algebras.

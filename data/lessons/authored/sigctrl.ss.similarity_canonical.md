@@ -1,45 +1,39 @@
 # Similarity transforms and controllable canonical forms
 
-Invertible state coordinate changes leave the input-output transfer matrix invariant while placing dynamics into companion or modal canonical structure. This lesson develops Similarity transforms and controllable canonical forms by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
-
-## Similarity transforms and controllable canonical forms: definitions and notation
-
-Invertible state coordinate changes leave the input-output transfer matrix invariant while placing dynamics into companion or modal canonical structure. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
-
-## Similarity transforms and controllable canonical forms: core result
-
-The central claim for Similarity transforms and controllable canonical forms is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Invertible state coordinate changes leave the input-output transfer matrix invariant while placing dynamics into companion or modal canonical structure. The derivation below records the structural reason this works.
-
-## Similarity transforms and controllable canonical forms: worked patterns
-
-Practice for Similarity transforms and controllable canonical forms varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+A similarity transformation changes state coordinates without changing input-output behavior or the eigenvalues of the system. It can put a realization into canonical forms such as observable or controllable companion form that expose polynomial coefficients directly. Invariants such as trace, determinant and characteristic polynomial identify similarity classes and detect modeling errors.
 
 ## Definition
 
-Similarity transforms and controllable canonical forms: Invertible state coordinate changes leave the input-output transfer matrix invariant while placing dynamics into companion or modal canonical structure.
+Two state-space realizations are related by the similarity transformation $x=T\tilde{x}$ with invertible matrix $T$ when $\tilde{A}=T^{-1}AT$, $\tilde{B}=T^{-1}B$, $\tilde{C}=CT$ and $\tilde{D}=D$. The characteristic polynomial $\det(sI-A)$ and transfer matrix $C(sI-A)^{-1}B+D$ are unchanged. For a monic polynomial $s^n+a_{n-1}s^{n-1}+\cdots+a_0$, the controllable canonical companion matrix is $A_c=\begin{pmatrix}0&1&\cdots&0\\\vdots&\ddots&\ddots&\vdots\\0&\cdots&0&1\\-a_0&-a_1&\cdots&-a_{n-1}\end{pmatrix}$ with $B_c=[0,\cdots,0,1]^T$. Its trace equals $-a_{n-1}$, its determinant equals $(-1)^n a_0$, and its characteristic polynomial has the original coefficients.
 
-## Theorem
+## Similarity invariance of characteristic polynomial
 
-Under the definitions of Similarity transforms and controllable canonical forms, every finite instance satisfies the characterization summarized here: Invertible state coordinate changes leave the input-output transfer matrix invariant while placing dynamics into companion or modal canonical structure.
+Because $sI-\tilde{A}=T^{-1}(sI-A)T$ and determinants multiply, $\det(sI-\tilde{A})=\det(T^{-1})\det(sI-A)\det(T)=\det(sI-A)$. Consequently trace and determinant are invariant under similarity. For any $2\times2$ matrix with trace $\tau$ and determinant $\delta$, the eigenvalues satisfy $\lambda_1+\lambda_2=\tau$ and $\lambda_1\lambda_2=\delta$, so $\operatorname{tr}(A^2)=\lambda_1^2+\lambda_2^2=\tau^2-2\delta$ is also similarity invariant.
+
+## Trace and determinant invariants from entries
+
+For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, the trace is $a+d$ and the determinant is $ad-bc$. The characteristic polynomial is $s^2-(a+d)s+(ad-bc)$, so the coefficient of $s$ is $-(a+d)$. Computing these invariants from entries requires no eigenvalue solver and immediately reveals instability if all coefficients are not sign compatible with Hurwitz criteria. The coefficient of $s$ cannot change under any invertible coordinate change.
+
+## Controllable canonical companion matrix
+
+In controller canonical form the last row contains the negatives of the polynomial coefficients. For a third-order polynomial $s^3+a_2s^2+a_1s+a_0$, the companion matrix has diagonal entries 0, 0 and $-a_2$ because the $s^2$ coefficient appears in the last diagonal position. Its trace is therefore $-a_2$, its determinant is $-a_0$ and its characteristic polynomial reproduces the coefficients by construction. Changing state coordinates from an arbitrary controllable realization to this form preserves the transfer function.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+$\det(sI-T^{-1}AT)=\det(T^{-1}(sI-A)T)=\det(T^{-1})\det(sI-A)\det(T)=\det(sI-A)$. Expanding the determinant of a $2\times2$ matrix gives $s^2-(a+d)s+(ad-bc)$, identifying trace and determinant. For the companion matrix, expand $\det(sI-A_c)$ along the last row or use the standard companion determinant identity to recover $s^n+a_{n-1}s^{n-1}+\cdots+a_0$. The transpose of the companion matrix gives the observable canonical form with the coefficients placed in the last column.
 
 ## Worked example
 
-A finite array in a model for Similarity transforms and controllable canonical forms has 8 rows and 8 columns. How many entries does it contain?
-
-The answer is **64**. The array fills 8 rows of 8 entries, giving 8 times 8 = 64 entries.
+For $A=\begin{pmatrix}2&1\\3&4\end{pmatrix}$, the trace is $2+4=6$, the determinant is $2\times4-1\times3=5$ and $\operatorname{tr}(A^2)=6^2-2\times5=36-10=26$. The coefficient of $s$ in $\det(sI-A)$ is $-6$. For the third-order polynomial $s^3+5s^2-2s+3$, the controllable companion matrix has trace $-5$ and determinant $-3$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Similarity transforms and controllable canonical forms drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Similarity transformations preserve eigenvalues, trace and determinant but not every matrix property or individual entry. The matrix $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ is similar to the diagonal matrix $\operatorname{diag}(1,2)$ because both have eigenvalues one and two, yet the entries and norms of the two matrices differ. Also a general non-orthogonal similarity does not preserve symmetry or positive definiteness of a state matrix, so those properties must not be assumed invariant.
 
 ### Common mistake
 
-A common mistake in Similarity transforms and controllable canonical forms is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to assume that similar matrices share entries or individual row sums rather than invariants such as trace, determinant and characteristic polynomial. Another is to forget the minus signs in the last row of the controllable canonical form and place $+a_0$ instead of $-a_0$. Finally not every matrix is diagonalizable; repeated eigenvalues may require a Jordan form rather than distinct eigenvectors.
 
 ## Related concepts
 
-This lesson builds on State-space models and matrix exponential response and Rank of a matrix.
+This lesson builds on State-space models and matrix exponential response and Matrix rank. It prepares Kalman controllability rank test and Gramian, Observability rank test and duality and State feedback and Ackermann pole placement.

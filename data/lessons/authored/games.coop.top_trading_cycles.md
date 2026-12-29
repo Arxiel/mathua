@@ -1,44 +1,44 @@
 # House allocation and top trading cycles
 
-The top trading cycles mechanism clears pointed preference cycles iteratively to produce the unique core allocation in indivisible housing markets. This lesson develops House allocation and top trading cycles by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Top trading cycles (TTC) allocates indivisible houses among agents who each own one house and have strict preferences over all houses. Each agent points to a favorite remaining house and each house points to its owner, producing a directed graph with at least one cycle. Cycles are executed simultaneously and removed, and the procedure repeats until every house is allocated. TTC is strategy-proof, Pareto efficient and core-selecting.
 
-## House allocation and top trading cycles: definitions and notation
+## Trading cycles and algorithm rounds
 
-The top trading cycles mechanism clears pointed preference cycles iteratively to produce the unique core allocation in indivisible housing markets. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+In each round of TTC every remaining agent points to the most preferred remaining house and every remaining house points to its owner. Because each node has out-degree one in a finite directed graph, at least one directed cycle exists. Every agent in a cycle receives the house it points to, and all agents and houses in cycles are removed. If a market starts with $n$ agents and the first cycle contains $k$ agents, then
+$$n-k$$
+agents remain for the next round. For example with $n=12$ agents and a first cycle of length 4, 8 agents remain.
 
-## House allocation and top trading cycles: core result
+## Counting house assignments
 
-The central claim for House allocation and top trading cycles is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The top trading cycles mechanism clears pointed preference cycles iteratively to produce the unique core allocation in indivisible housing markets. The derivation below records the structural reason this works.
+A house allocation problem with $m$ houses and $n$ agents where each agent must receive a distinct house has
+$$P(m,n)=m(m-1)\cdots(m-n+1)$$
+possible assignments. For example with $m=7$ houses and $n=3$ agents the count is $7\cdot6\cdot5=210$. When $m=n$ the number of bijections is $n!$. The TTC outcome is one particular assignment determined by preferences, but the total number of feasible assignments depends only on the sizes of the sets.
 
-## House allocation and top trading cycles: worked patterns
+## Preference lists and ordered choices
 
-Practice for House allocation and top trading cycles varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+If a participant in a house allocation market ranks $k$ distinct houses out of $m$ available houses, the number of possible ordered lists is
+$$P(m,k)=\frac{m!}{(m-k)!}.$$
+For example with $m=6$ houses and a list of $k=3$ distinct houses, there are $6\cdot5\cdot4=120$ possible ordered lists. TTC requires each agent to rank remaining houses, so preference-list size is part of the input representation. Strict preferences make the top choice unique at every node.
 
 ## Definition
 
-House allocation and top trading cycles: The top trading cycles mechanism clears pointed preference cycles iteratively to produce the unique core allocation in indivisible housing markets.
-
-## Theorem
-
-Under the definitions of House allocation and top trading cycles, every finite instance satisfies the characterization summarized here: The top trading cycles mechanism clears pointed preference cycles iteratively to produce the unique core allocation in indivisible housing markets.
+A house allocation problem with existing owners consists of a set of agents $N$, a set of houses $H$ with $|N|=|H|$, an initial ownership assignment assigning one house to each agent and a strict preference order $\succ_i$ over $H$ for each agent $i$. Top trading cycles proceeds in rounds: each remaining agent points to its most preferred remaining house, each remaining house points to its owner, cycles execute by assigning each agent in a cycle the house it points to, and cycle members and their houses leave the market. The algorithm terminates when all agents have received a house.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+At each round the directed graph on remaining agents and houses gives every node out-degree one, where an agent points to a house and a house points to its owner. A finite functional graph contains a directed cycle: start at any node and follow pointers; because the node set is finite some node repeats, and the repeated segment is a cycle. Every cycle alternates agents and houses, so executing it assigns distinct houses to the agents in the cycle and removes equal numbers of agents and houses. Thus if $n$ agents are present initially and the first cycle has length $k$, the next round has $n-k$ agents. Counting assignments and ordered lists uses the multiplication principle: the first position has $m$ choices, the second $m-1$ and so on for $k$ positions, giving $P(m,k)$.
 
 ## Worked example
 
-A finite model for House allocation and top trading cycles orders 7 distinct labeled items in a row. How many orderings are possible?
-
-The answer is **5040**. The number of orderings is 7 factorial, which equals 5040.
+Three agents 1,2,3 own houses $A,B,C$ respectively with preferences $1:B\succ A\succ C$, $2:C\succ B\succ A$ and $3:A\succ C\succ B$. Agent 1 points to $B$, which points to its owner 2; agent 2 points to $C$, which points to owner 3; agent 3 points to $A$, which points to owner 1. All three form one cycle $1\to B\to2\to C\to3\to A\to1$, so the cycle is executed immediately: agent 1 gets $B$, agent 2 gets $C$ and agent 3 gets $A$. After removing the cycle of length 3, $3-3=0$ agents remain. The market has $3!=6$ possible assignments and no later rounds.
 
 ## Counterexample
 
-A counterexample to an overbroad version of House allocation and top trading cycles drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+TTC is not the same as serial dictatorship and can fail to be Pareto efficient if agents are prevented from trading cycles. Suppose agents are assigned by a fixed order where the first agent picks its favorite house and later agents choose from remaining houses. That serial rule may leave a cycle of mutually beneficial swaps unexploited, whereas TTC executes all cycles simultaneously. Also TTC requires strict preferences; with indifference the top choice need not be unique and the cycle construction requires a tie-breaking rule.
 
 ### Common mistake
 
-A common mistake in House allocation and top trading cycles is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students sometimes remove only one agent from a cycle or forget to update house ownership after cycles are removed. Every agent and house in every cycle is removed simultaneously, and the remaining houses keep their remaining owners for the next round.
 
 ## Related concepts
 

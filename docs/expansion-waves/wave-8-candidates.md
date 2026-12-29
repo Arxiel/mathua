@@ -4,7 +4,7 @@ Status: approved and authoring complete on 2026-11-10. The first ten passed revi
 
 Wave 8 raises the corpus from 1,850 to 1,900 concepts. This ledger fixes the 50 candidates and their three-family plans before authoring. Every id and label was checked against every file in `data/concepts/` on 2026-11-10 with the same normalization rule as `internal/concepts/labels.go`: there is no exact id collision and no normalized-label collision.
 
-The split is trigonometry +20, arithmetic +18 and fractions +12. All three are school domains. Course wiring is `pc` for trigonometry, `pa` for arithmetic and fractions, and grade courses 4 to 6 for the arithmetic and fraction concepts that fit their level. Every candidate is reachable through at least `pc` or `pa`.
+The split is trigonometry +20, arithmetic +18 and fractions +12. All three are school domains. Course wiring is `pc` for trigonometry and `pa` for arithmetic and fractions; grade courses 4 to 6 carry the arithmetic and fraction concepts that fit their level. Every candidate is reachable through at least `pc` or `pa`.
 
 ## Overlap audit
 
@@ -101,8 +101,8 @@ The first ten cover a theorem-adjacent identity, a spherical computation, an ort
 
 ## Artifact contract
 
-Every concept ships with a numeric node in `data/concepts/<domain>.json`, a generator in `internal/generator/<domain>/wave8.go` registered from the package `Register`, an independent fact-based `wave8_test.go`, an authored lesson in `data/lessons/authored/<id>.md` with one H1 and exactly three H2 sections over 1 KB, a three-entry shard in `data/lessons/kp/<id>.json`, a row in `data/lessons/lessons.json`, and the course targets listed above.
+Every concept ships with a numeric node in `data/concepts/<domain>.json`, a generator in `internal/generator/<domain>/wave8.go` registered from the package `Register`, an independent fact-based `wave8_test.go`, an authored lesson in `data/lessons/authored/<id>.md` with one H1 and exactly three H2 sections over 1 KB, a three-entry shard in `data/lessons/kp/<id>.json`, a row in `data/lessons/lessons.json` and the course targets listed above.
 
 Arithmetic and fractions are learner domains, so the computed concepts follow the existing solution-schema policy. The ledger will mark schema-bearing concepts before authoring; no new exemption is added.
 
-The wave also runs the five-check overlap audit, updates the variety baseline, regenerates mastery units, graph, flow and docs, and runs `make validate`, `go test ./...` and `git diff --check`. The additive baseline remains frozen at 1,500 concepts and the mastery band width remains 3. The commit is local. Nothing is pushed or deployed.
+The wave also runs the five-check overlap audit, updates the variety baseline, regenerates mastery units, graph, flow and docs, then runs `make validate`, `go test ./...` and `git diff --check`. The additive baseline remains frozen at 1,500 concepts and the mastery band width remains 3. The commit is local. Nothing is pushed or deployed.

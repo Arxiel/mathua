@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Smooth and singular points: definitions and notation",
+    "label": "Smoothness via regular local rings and Jacobians",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Smooth and singular points",
-      "Identify the spaces, equations and hypotheses in Smooth and singular points",
-      "Write a finite instance using the notation"
+      "Define smooth point through Jacobian rank n minus d",
+      "Show a hypersurface singular point has vanishing gradient",
+      "Distinguish local ring regularity from tangent space size"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Smooth and singular points: core result",
+    "label": "Singular locus closed and smooth locus dense",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Smooth and singular points in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove the singular locus is closed via minors of the Jacobian",
+      "Argue that smooth points form a dense open subset of an irreducible variety",
+      "Describe the formal power series model at a smooth point"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Smooth and singular points: worked patterns",
+    "label": "Cusp singular point and line pair smooth away from origin",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Smooth and singular points",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the singular locus of y^2 minus x^3",
+      "Verify smoothness at nonzero cusp points from gradients",
+      "Explain why V(xy) is singular only at the origin"
     ]
   }
 ]

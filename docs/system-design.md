@@ -70,7 +70,7 @@ The architecture is streamlined with a single UI delivery method through the RES
 
 ### Schema Overview
 
-The schema has 93 tables. The five that carry the learning loop are `students`, `concept_progress`,
+The schema has 95 tables. The five that carry the learning loop are `students`, `concept_progress`,
 `sessions`, `attempts` and `questions`. The rest support the product around them, including
 `active_sessions`, `student_topic_speed`, `quiz_completions`, `avatar_images`,
 `password_resets`, `identities`, `email_verifications`, `link_tokens`, `question_reports`,
@@ -388,7 +388,7 @@ The web server exposes a REST API through Go's standard `net/http` package. No e
 
 | Middleware | Purpose |
 |-----------|---------|
-| `cors` | Sets `Access-Control-Allow-Origin` from `CORS_ALLOWED_ORIGINS` allowlist (`server.go:143`), handles OPTIONS (204), `Vary: Origin` |
+| `cors` | Sets `Access-Control-Allow-Origin` from `CORS_ALLOWED_ORIGINS` allowlist (`server.go:144`), handles OPTIONS (204), `Vary: Origin` |
 | `mcpPublicCORS` | Wildcard CORS without credentials for public `.well-known/oauth-*`, `/api/mcp` and OAuth register/token/revoke routes, exposing `WWW-Authenticate`, `MCP-Protocol-Version` and `Mcp-Session-Id` |
 | `logRequest` | Logs method and path |
 | `authMiddleware` | Reads `Authorization: Bearer <token>`, validates `HS256` JWT (`auth.go:98`), injects `studentID` into context |
@@ -563,7 +563,7 @@ Mathua implements a compressed-covering + info-gain CAT to locate a student's kn
 5. Propagate evidence: **correct** → `+0.3` belief to all prerequisites; **wrong** → `-0.3` to all dependents + related (Bayes conflict weighting)
 6. Track per-concept `KnowledgeConfidence 0–1`; `Frontier` is the highest belief drop between sorted beliefs
 7. Stop when every concept has `≥2` probes and `confidence ≥0.7`; otherwise run `supplementalDiagnostic()` to probe low-confidence concepts
-8. Report `DiagnosticReport{PlacementCourseID, FrontierIdx, GapsByDomain, UnassessedByDomain, InsufficientEvidenceByDomain, MasteryLevels, CompletionEstimates}` (`report.go:11`) with `50/100/300 XP` completion estimates (`report.go:43`). A demonstrated gap needs two probes; an unprobed concept is unassessed, and a single-probe low-belief concept is insufficient evidence.
+8. Report `DiagnosticReport{PlacementCourseID, FrontierIdx, GapsByDomain, UnassessedByDomain, InsufficientEvidenceByDomain, MasteryLevels, CompletionEstimates}` (`report.go:11`) with `50/100/300 XP` completion estimates (`report.go:43`). A demonstrated gap needs two probes; an unprobed concept is unassessed; a single-probe low-belief concept is insufficient evidence.
 
 ### Key Properties
 
@@ -619,7 +619,7 @@ Trade-off: generation latency. Complex polynomial questions require a SymPy subp
 
 ### Why No ORM?
 
-The schema has 93 tables with straightforward relationships. Raw SQL with `database/sql` gives:
+The schema has 95 tables with straightforward relationships. Raw SQL with `database/sql` gives:
 - Full control over query optimization (especially the FSRS-6 review upsert and leaderboard queries)
 - No query generation overhead
 - Transparent SQL for debugging
@@ -692,7 +692,7 @@ The commercial tables are `entitlements`, `billing_subscriptions`, `billing_even
 `billing_transactions`, `contributors` and `contributor_audit`. Course Mapper adds seven
 owner-scoped tables, and MCP plus the global AI ecosystem add `personal_access_tokens`,
 `ai_connections`, `ai_routing_prefs` and `ai_usage_events`. All are included in the
-93-table count.
+95-table count.
 
 ## 13. Production Operations and Backup
 
@@ -755,7 +755,7 @@ unit rules live in `internal/concepts` and are validated by
 `cmd/validate-mastery-units`.
 
 The gate is deliberately conservative: new material stays locked until prerequisites are
-mastered, a mastered concept can still return for review, and a review never grants
+mastered; a mastered concept can still return for review; a review never grants
 acquisition of a new prerequisite. The repair path exists because a learner can lose
 mastery after a gap, and the system must offer a targeted route back rather than a full
 reset.
@@ -796,7 +796,7 @@ same constant.
 Streaks count consecutive study days in the learner's local date, not UTC. Levels are
 derived from lifetime XP. Leagues compare a weekly score inside a cohort, with privacy
 settings for named, anonymous and hidden participation. Goals and plans are separate from
-XP: a plan says what to study, a goal says how much, and XP records what happened.
+XP: a plan says what to study, a goal says how much; XP records what happened.
 
 The invariants are that XP is idempotent per submission, a retry cannot award twice, and
 changing a display surface cannot change the stored total. Tests cover the award table,
@@ -811,7 +811,7 @@ that cannot fit are shown as unscheduled with a reason, not silently dropped.
 
 The plan is persisted with a revision. A replan preserves approved corrections, keeps the
 old revision as an immutable snapshot and allocates a new revision. Completing an item is
-derived from mastery, not from a button, and a due review can override the next planned
+derived from mastery, not from a button; a due review can override the next planned
 item without destroying the plan.
 
 The invariants are that no plan contains a contradictory prerequisite order, no learner
@@ -856,7 +856,7 @@ covered. The original document is owner-scoped and deletable.
 
 Reasoning Lab is a separate assessment surface. Its exercises are original, mapped to a
 concept and knowledge point and graded on assumptions, counterexamples or proof order. An
-attempt writes a reasoning row, not XP or mastery, and the answer key never leaves the
+attempt writes a reasoning row, not XP or mastery; the answer key never leaves the
 server.
 
 Readiness and Retention is the Course Mapper dashboard. It reports coverage, mastery,
@@ -908,7 +908,7 @@ Narrative detail: the learning capabilities in this table are expanded in
 sections 14-21. Diagnostic and placement is §14, mastery and mastery units are
 §15, FSRS-6 review and the 70/30 scheduler are §16, XP, streaks, levels, leagues
 and goals are §17, study plans and replanning are §18, quizzes and timed quizzes
-are §19, repair and FIRe are §20, and Course Mapper, Reasoning Lab and readiness
+are §19, repair and FIRe are §20; Course Mapper, Reasoning Lab and readiness
 are §21. The remaining rows are infrastructure or surface inventories; the
 package and its tests are authoritative for them.
 

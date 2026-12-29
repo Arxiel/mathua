@@ -386,7 +386,7 @@ function UploadFormBody({
         Limits: {limitText}. Encrypted and macro-enabled files are refused. The file stays private and can be deleted.
       </p>
       <p className="mt-1 font-mono text-[10px] text-mathua-muted">
-        With AI assistance, only a compact structural outline is sent to a zero-data-retention provider. It is never used for training, and you review every match.
+        With AI assistance, only a compact structural outline is sent to a zero-data-retention provider. It is never used for training. You review every match.
       </p>
     </div>
   )

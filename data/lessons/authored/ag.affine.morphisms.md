@@ -1,45 +1,33 @@
 # Polynomial maps and morphisms
 
-A morphism of affine varieties is a polynomial map whose coordinate functions pull back regular functions by a ring homomorphism. This lesson develops Polynomial maps and morphisms by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A morphism between affine varieties is a map whose coordinate functions are regular polynomial functions. These maps compose and include isomorphisms between varieties, and they turn the category of affine varieties into the opposite of the category of finitely generated reduced algebras. This contravariance is practical: to prove two varieties are not isomorphic it often suffices to compare their coordinate rings.
 
-## Polynomial maps and morphisms: definitions and notation
+## Definitions and hypotheses
 
-A morphism of affine varieties is a polynomial map whose coordinate functions pull back regular functions by a ring homomorphism. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $X\subset\mathbb{A}^n_k$ and $Y\subset\mathbb{A}^m_k$ be affine algebraic sets. A polynomial map $F:X\to Y$ is a map of the form
+$$F(P)=(f_1(P),\dots,f_m(P))$$
+where $f_1,\dots,f_m\in k[x_1,\dots,x_n]$ and $F(X)\subset Y$. A morphism of affine varieties is such a polynomial map. It is an isomorphism if there exists a polynomial map $G:Y\to X$ with $G\circ F=\operatorname{id}_X$ and $F\circ G=\operatorname{id}_Y$.
 
-## Polynomial maps and morphisms: core result
+**Definition.** A dominant morphism $F:X\to Y$ is one whose image is Zariski dense in $Y$. For affine varieties over a field, dominance is equivalent to injectivity of $F^*:k[Y]\to k[X]$. The degree of a dominant morphism between integral affine curves is the field extension degree $[k(X):F^*k(Y)]$.
 
-The central claim for Polynomial maps and morphisms is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A morphism of affine varieties is a polynomial map whose coordinate functions pull back regular functions by a ring homomorphism. The proof below records the structural reason this works.
+## Theorem and proof
 
-## Polynomial maps and morphisms: worked patterns
+**Theorem.** The contravariant functor $X\mapsto k[X]$ gives an anti-equivalence between affine varieties over $k$ and finitely generated reduced $k$-algebras. Every morphism $F:X\to Y$ induces a $k$-algebra homomorphism
+$$F^*:k[Y]\to k[X],\qquad \bar{g}\mapsto \bar{g}\circ F,$$
+and every $k$-algebra homomorphism $\varphi:k[Y]\to k[X]$ arises from a unique morphism $F:X\to Y$.
 
-Practice for Polynomial maps and morphisms varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+**Proof sketch.** Choose generators of $k[Y]$ represented by polynomial functions $g_1,\dots,g_m$. Given $\varphi$ set $f_i=\varphi(\bar{g}_i)\in k[X]$, lift each $f_i$ to a polynomial $\tilde{f}_i\in k[x_1,\dots,x_n]$ and define $F(P)=(\tilde{f}_1(P),\dots,\tilde{f}_m(P))$. The quotient relations of $Y$ hold on $F(P)$ because $\varphi$ respects the defining ideal, so $F(X)\subset Y$. Uniqueness follows because two morphisms with the same pullback agree on all coordinate functions and hence on all points. Composition of morphisms corresponds to reversed composition of algebra maps, which is exactly contravariance. This derivation reduces geometric isomorphism questions to algebra presentations.
 
-## Definition
+The degree of a morphism is multiplicative under composition of dominant maps because field extension degrees multiply in towers.
 
-Polynomial maps and morphisms: A morphism of affine varieties is a polynomial map whose coordinate functions pull back regular functions by a ring homomorphism.
+## Worked example and failure modes
 
-## Theorem
+**Worked example.** Define $F:\mathbb{A}^1_k\to\mathbb{A}^2_k$ by $F(t)=(t^2,t^3)$. Its image lies in the cusp $C=V(y^2-x^3)$ because $t^6-t^6=0$. The induced map $F^*:k[C]\to k[t]$ sends $\bar{x}\mapsto t^2$ and $\bar{y}\mapsto t^3$. The subalgebra $k[t^2,t^3]$ is strictly smaller than $k[t]$ because $t$ is not a polynomial in $t^2$ and $t^3$. Hence $F$ is not an isomorphism onto its image even though it is bijective away from the singular origin.
 
-Under the definitions of Polynomial maps and morphisms, every finite instance satisfies the characterization summarized here: A morphism of affine varieties is a polynomial map whose coordinate functions pull back regular functions by a ring homomorphism.
+**Counterexample.** Over $\mathbb{F}_p$ the Frobenius morphism $Fr:\mathbb{A}^1\to\mathbb{A}^1$ defined by $t\mapsto t^p$ is bijective on the $p$ points of the affine line. It is not an isomorphism because $Fr^*:k[t]\to k[t]$ sends $t\mapsto t^p$ and is not surjective: $t$ is not a polynomial in $t^p$. Bijectivity on points therefore does not imply an isomorphism of varieties.
 
-## Proof
-
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A family of polynomial maps for Polynomial maps and morphisms consists of polynomials of degree at most 2 over a field with 8 elements, with 2 smaller than 8. How many such polynomials are there?
-
-The answer is **512**. A polynomial of degree at most 2 has 2 plus 1 coefficients, each chosen from 8 field elements, giving 8 to the 2 plus 1 = 512 polynomials.
-
-## Counterexample
-
-A counterexample to an overbroad version of Polynomial maps and morphisms drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Polynomial maps and morphisms is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** A student may try to invert $F(t)=(t^2,t^3)$ by writing $t=y/x$ and treating $y/x$ as a regular function on the cusp. The quotient $y/x$ is only a rational function and has a pole or indeterminate value at the origin. Regularity requires the inverse to come from a polynomial in the coordinate ring $k[t^2,t^3]$, which no element provides.
 
 ## Related concepts
 
-This lesson builds on Coordinate rings of affine varieties and Categories and composition.
+This lesson builds on coordinate rings and category basics. It connects to rational maps and birational equivalence, blowups and the study of singular curves.

@@ -1,45 +1,37 @@
 # Zero-coupon yield curve and bootstrapping
 
-Bootstrapping extracts maturity-specific spot rates sequentially from market prices of coupon bonds and money-market instruments. This lesson develops Zero-coupon yield curve and bootstrapping by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Zero-coupon spot rates price single payments at each maturity and define the discount curve used across fixed income. Because most traded bonds pay coupons, spot rates at longer maturities are recovered sequentially by bootstrapping from par or coupon bond prices using already known shorter rates.
 
-## Zero-coupon yield curve and bootstrapping: definitions and notation
+## Zero-coupon yield curve and bootstrapping: definition and assumptions
 
-Bootstrapping extracts maturity-specific spot rates sequentially from market prices of coupon bonds and money-market instruments. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Let $s_t>-1$ be the annual effective spot rate for a zero-coupon payment at maturity $t\ge 0$. The spot discount factor is
+$$d_t=\frac{1}{(1+s_t)^t}$$
+and a zero-coupon bond paying face $F$ at $t$ has price $P_t=F d_t$. The curve $\{s_t\}$ must produce discount factors consistent with every traded default-free bond: for a bond with annual coupon $cF$ and price $P$,
+$$P=\sum_{t=1}^{n}\frac{cF}{(1+s_t)^t}+\frac{F}{(1+s_n)^n}.$$
+Bootstrapping solves this equation for $s_n$ after the shorter rates $s_1,\dots,s_{n-1}$ are known. The procedure assumes no arbitrage, default-free cash flows, annual compounding and a single discount curve. At $t=0$ the discount factor is 1; if all spot rates equal a constant $s$, the curve is flat and every coupon bond yields $s$.
 
-## Zero-coupon yield curve and bootstrapping: core result
+## Zero-coupon yield curve and bootstrapping: derivation and core formulas
 
-The central claim for Zero-coupon yield curve and bootstrapping is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Bootstrapping extracts maturity-specific spot rates sequentially from market prices of coupon bonds and money-market instruments. The derivation below records the structural reason this works.
+For a two-year par bond with face value 100 dollars and annual coupon rate $c$, the price equals 100 dollars and the cash flows are $100c$ at year one and $100(1+c)$ at year two. The one-year spot rate $s_1$ is already known, so
+$$100=\frac{100c}{1+s_1}+\frac{100(1+c)}{(1+s_2)^2}.$$
+Isolating the unknown zero-coupon price gives
+$$(1+s_2)^2=\frac{100(1+c)}{100-\frac{100c}{1+s_1}},$$
+and taking the positive square root yields $s_2$. For a longer maturity the same logic subtracts the present values of earlier coupons and solves for the final discount factor $d_n$. The general recursion is $d_n=(P-\sum_{t<n}cF d_t)/(F(1+c))$, followed by $s_n=d_n^{-1/n}-1$.
 
-## Zero-coupon yield curve and bootstrapping: worked patterns
+## Zero-coupon yield curve and bootstrapping: worked example and boundary cases
 
-Practice for Zero-coupon yield curve and bootstrapping varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Suppose the one-year spot rate is 4 percent and a two-year par bond with face value 100 dollars pays a 5 percent annual coupon. Then
+$$(1+s_2)^2=\frac{105}{100-\frac{5}{1.04}}=\frac{105}{95.1923}\approx 1.10303,$$
+so $s_2\approx 5.03$ percent. Notice that the two-year spot rate is slightly above the 5 percent par coupon and above the first-year rate, which reflects the upward-sloping curve. As a boundary check, if the one-year rate were 5 percent as well, the par bond equation would give $s_2=5$ percent exactly, and a flat curve at any level $s$ prices every par bond at 100 with $s_t=s$.
 
-## Definition
+## Counterexample and common pitfalls
 
-Zero-coupon yield curve and bootstrapping: Bootstrapping extracts maturity-specific spot rates sequentially from market prices of coupon bonds and money-market instruments.
-
-## Theorem
-
-Under the definitions of Zero-coupon yield curve and bootstrapping, every finite instance satisfies the characterization summarized here: Bootstrapping extracts maturity-specific spot rates sequentially from market prices of coupon bonds and money-market instruments.
-
-## Derivation
-
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A quantitative rule for Zero-coupon yield curve and bootstrapping has value 7 times a parameter plus 10. What is the value when the parameter equals 13?
-
-The answer is **101**. Substitute the parameter value 13: 7 times 13 plus 10 = 101.
-
-## Counterexample
-
-A counterexample to an overbroad version of Zero-coupon yield curve and bootstrapping drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The claim that the yield to maturity of a coupon bond equals the spot rate at its maturity is false when the curve is not flat. A two-year 8 percent coupon bond priced from spot rates $s_1=3$ percent and $s_2=7$ percent has a single yield that is a weighted average of the two spot rates rather than 7 percent, and discounting both coupons at that single yield reproduces the price but misprices each dated cash flow. Using the par coupon as a proxy for the zero rate would also misprice a zero-coupon bond maturing at the same date.
 
 ### Common mistake
 
-A common mistake in Zero-coupon yield curve and bootstrapping is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to treat the yield of a coupon bond as the zero-coupon rate for its maturity. Another mistake in bootstrapping is to discount all coupons with the final unknown rate, which creates a circular equation. Always discount earlier coupons using the already bootstrapped spot rates before solving for the next discount factor, and keep the compounding convention consistent with the quoted rates.
 
 ## Related concepts
 
-This lesson builds on Fixed-rate bond pricing and accrued interest. It provides the foundation for Implied forward rates and no-arbitrage curve and Short-rate models: Vasicek and Cox-Ingersoll-Ross.
+This lesson builds on bond pricing and discount factors from compounding. It supplies the zero curve for forward rates, interest rate swaps, floating-rate notes and the short-rate models that describe how the entire curve evolves.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Discrete and continuous compounding conventions: definitions and notation",
+    "label": "Definitions and conventions",
+    "section": "Discrete and continuous compounding: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Discrete and continuous compounding conventions",
-      "Identify the variables, constraints and hypotheses in Discrete and continuous compounding conventions",
-      "Write a finite instance using the notation"
+      "State the distinction between nominal annual rate, periodic rate and effective annual rate for a given frequency m",
+      "Identify the domain r > -m and verify that principal P is positive before compounding",
+      "Write the future value and effective annual rate formulas with the compounding frequency explicit"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Discrete and continuous compounding conventions: core result",
+    "label": "Derivation and continuous limit",
+    "section": "Discrete and continuous compounding: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Discrete and continuous compounding conventions in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the discrete future value by multiplying the principal by one plus the periodic rate mt times",
+      "Take the limit of (1 + r/m)^(mt) as m grows without bound to obtain continuous compounding",
+      "Compare effective annual rates across frequencies at a fixed nominal rate"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Discrete and continuous compounding conventions: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Discrete and continuous compounding: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Discrete and continuous compounding conventions",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute a semiannual future value and effective annual rate from given principal, nominal rate and horizon",
+      "Check the t = 0 boundary and monotonicity as compounding frequency increases",
+      "Contrast discrete and continuous future values for the same nominal rate and horizon"
     ]
   }
 ]

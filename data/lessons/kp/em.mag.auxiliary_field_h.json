@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Auxiliary magnetic field H and linear media: definitions and notation",
+    "label": "Free-current Ampere law for the auxiliary field H",
+    "section": "Free-current Ampere law for the auxiliary field H",
     "subgoals": [
-      "State the definitions and notation for Auxiliary magnetic field H and linear media",
-      "Identify the variables, constraints and hypotheses in Auxiliary magnetic field H and linear media",
-      "Write a finite instance using the notation"
+      "Apply Ampere's law for H using only enclosed free current",
+      "Compute H inside an ideal solenoid or toroid independent of core permeability",
+      "Verify SI units of A/m for H"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Auxiliary magnetic field H and linear media: core result",
+    "label": "Magnetic field B and relative permeability in linear media",
+    "section": "Magnetic field B and relative permeability in linear media",
     "subgoals": [
-      "Explain the central statement for Auxiliary magnetic field H and linear media in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Convert between magnetic susceptibility chi_m, relative permeability mu_r and absolute permeability mu",
+      "Compute B = mu_0 mu_r H inside a linear isotropic magnetic core",
+      "Distinguish diamagnetic (mu_r < 1), paramagnetic (mu_r > 1) and ferromagnetic (mu_r >> 1) responses"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Auxiliary magnetic field H and linear media: worked patterns",
+    "label": "Induced magnetization from magnetic susceptibility",
+    "section": "Induced magnetization from magnetic susceptibility",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Auxiliary magnetic field H and linear media",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate induced magnetization M = chi_m H = (mu_r - 1) H",
+      "Decompose total B into its free-field mu_0 H and material mu_0 M parts",
+      "Explain why div H = -div M makes H nonzero inside finite permanent magnets"
     ]
   }
 ]

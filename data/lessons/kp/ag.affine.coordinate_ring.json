@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Coordinate rings of affine varieties: definitions and notation",
+    "label": "Coordinate ring construction and reducedness",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Coordinate rings of affine varieties",
-      "Identify the spaces, equations and hypotheses in Coordinate rings of affine varieties",
-      "Write a finite instance using the notation"
+      "Define k[X] as a quotient by the vanishing ideal",
+      "Prove that I(X) is radical from pointwise vanishing",
+      "Relate closed points to maximal ideals of k[X]"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Coordinate rings of affine varieties: core result",
+    "label": "Finite generation and contravariant equivalence",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Coordinate rings of affine varieties in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Show finite generation by the coordinate images",
+      "Construct the ring map induced by a polynomial morphism",
+      "Invert the construction to recover a morphism from an algebra map"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Coordinate rings of affine varieties: worked patterns",
+    "label": "Quotient presentations and nilpotent failure",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Coordinate rings of affine varieties",
-      "Identify a boundary case where a hypothesis fails"
+      "Simplify k[x,y] divided by y minus x^2 to k[x]",
+      "Count standard monomials in k[x,y] divided by x^2 and y^3",
+      "Test reducedness of the quotient by x^2 and correct it with the radical"
     ]
   }
 ]

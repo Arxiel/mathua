@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Vanishing ideals and ideal-variety correspondence: definitions and notation",
+    "label": "Coordinate ring construction and reducedness",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Vanishing ideals and ideal-variety correspondence",
-      "Identify the spaces, equations and hypotheses in Vanishing ideals and ideal-variety correspondence",
-      "Write a finite instance using the notation"
+      "Define the vanishing ideal I(A) and the zero set V(J)",
+      "Verify the two Galois inequalities for V and I",
+      "State the ideal-variety bijection over an algebraically closed field"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Vanishing ideals and ideal-variety correspondence: core result",
+    "label": "Contraction between vanishing sets and radical ideals",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Vanishing ideals and ideal-variety correspondence in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Show I(V(J)) equals the radical of J using the Nullstellensatz",
+      "Match prime ideals with irreducible algebraic sets",
+      "Translate finite unions into ideal intersections"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Vanishing ideals and ideal-variety correspondence: worked patterns",
+    "label": "Point set computation and radical counterexample",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Vanishing ideals and ideal-variety correspondence",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the vanishing ideal of two points in A^1",
+      "Identify the maximal ideal of the origin in C[x,y]",
+      "Compare ideals (x) and (x^2) to see why radicals are required"
     ]
   }
 ]

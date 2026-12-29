@@ -1,44 +1,55 @@
 # Discrete and essential spectrum of Schrodinger operators
 
-Weyl's theorem separates isolated finite-multiplicity bound states from the continuous essential spectrum stable under relatively compact potentials. This lesson develops Discrete and essential spectrum of Schrodinger operators by fixing the definitions, proving the central structural statement and checking the result on a worked example before testing a counterexample.
+An atomic Hamiltonian $H = -\Delta + V(x)$ on $L^2(\mathbb{R}^d)$ displays two sharply different physical regimes: bound states trapped near the nucleus at negative quantized energies, and scattering states that escape to spatial infinity across a continuum of positive energies. Spectral theory formalizes this dichotomy by partitioning the spectrum $\sigma(H)$ into the **discrete spectrum** $\sigma_{\mathrm{disc}}(H)$ (isolated eigenvalues of finite multiplicity) and the **essential spectrum** $\sigma_{\mathrm{ess}}(H)$ (the stable complement invariant under relatively compact perturbations). Weyl's essential spectrum theorem explains why short-range and Coulomb potentials leave $\sigma_{\mathrm{ess}}(-\Delta + V) = [0, \infty)$ intact while creating negative bound states below zero.
 
-## Discrete and essential spectrum of Schrodinger operators: definitions and notation
+## Partitioning the spectrum via Weyl sequences
 
-Weyl's theorem separates isolated finite-multiplicity bound states from the continuous essential spectrum stable under relatively compact potentials. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For a self-adjoint operator $H$, a real number $\lambda$ lies in $\sigma(H)$ if and only if there exists a normalized **Weyl sequence** $\{\psi_n\} \subset \mathcal{D}(H)$ ($\|\psi_n\| = 1$) such that $\|(H - \lambda I)\psi_n\| \to 0$. The point $\lambda$ belongs to the **essential spectrum** $\sigma_{\mathrm{ess}}(H)$ if and only if there exists a *singular* Weyl sequence — one converging weakly to zero ($\psi_n \rightharpoonup 0$), which prevents the states from staying localized in any finite-dimensional eigenspace. The complement $\sigma_{\mathrm{disc}}(H) = \sigma(H) \setminus \sigma_{\mathrm{ess}}(H)$ consists precisely of isolated eigenvalues of finite geometric multiplicity.
 
-## Discrete and essential spectrum of Schrodinger operators: core result
+## Weyl's theorem and relatively compact potentials
 
-The central claim for Discrete and essential spectrum of Schrodinger operators is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Weyl's theorem separates isolated finite-multiplicity bound states from the continuous essential spectrum stable under relatively compact potentials. The proof below records the structural reason this works.
+A symmetric operator $V$ is **$H_0$-compact** if $V(H_0 - zI)^{-1}$ is a compact operator for some (hence every) $z \in \rho(H_0)$. Weyl's theorem proves that adding any $H_0$-compact perturbation leaves the essential spectrum unchanged: $\sigma_{\mathrm{ess}}(H_0 + V) = \sigma_{\mathrm{ess}}(H_0)$. For $H_0 = -\Delta$ on $L^2(\mathbb{R}^d)$, Fourier transformation identifies $\sigma_{\mathrm{ess}}(-\Delta) = [0, \infty)$. Any decaying potential $V \in L^2(\mathbb{R}^3) + L^{\infty}_0(\mathbb{R}^3)$ (where $L^{\infty}_0$ vanishes at infinity), including the Coulomb potential $-Z/|x|$, is $(-\Delta)$-compact, guaranteeing $\sigma_{\mathrm{ess}}(-\Delta + V) = [0, \infty)$.
 
-## Discrete and essential spectrum of Schrodinger operators: worked patterns
+## Confining potentials and purely discrete spectrum
 
-Practice for Discrete and essential spectrum of Schrodinger operators varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Conversely, when $V(x) \to +\infty$ as $|x| \to \infty$ (such as the harmonic oscillator $V(x) = \omega^2|x|^2$), the resolvent $(-\Delta + V + cI)^{-1}$ is compact by the Rellich-Kondrachov theorem. Consequently $\sigma_{\mathrm{ess}}(H) = \emptyset$: the entire spectrum consists of isolated finite-multiplicity eigenvalues $\lambda_1 \le \lambda_2 \le \dots \to +\infty$ and no particle can escape to infinity.
 
 ## Definition
 
-Discrete and essential spectrum of Schrodinger operators: Weyl's theorem separates isolated finite-multiplicity bound states from the continuous essential spectrum stable under relatively compact potentials.
+Let $H$ be a self-adjoint operator on a Hilbert space $\mathcal{H}$ with spectral measure $E_H$.
+1. The **discrete spectrum** $\sigma_{\mathrm{disc}}(H)$ is the set of $\lambda \in \sigma(H)$ that are isolated points of $\sigma(H)$ with finite-dimensional eigenspace $\dim \operatorname{Ran} E_H(\{\lambda\}) < \infty$.
+2. The **essential spectrum** is $\sigma_{\mathrm{ess}}(H) = \sigma(H) \setminus \sigma_{\mathrm{disc}}(H)$, comprising all accumulation points of $\sigma(H)$, all continuous spectrum and all eigenvalues of infinite multiplicity.
 
 ## Theorem
 
-Under the definitions of Discrete and essential spectrum of Schrodinger operators, every finite instance satisfies the characterization summarized here: Weyl's theorem separates isolated finite-multiplicity bound states from the continuous essential spectrum stable under relatively compact potentials.
+**Weyl's Essential Spectrum Theorem.** Let $H_0$ and $H$ be self-adjoint operators on $\mathcal{H}$. If the resolvent difference $(H - zI)^{-1} - (H_0 - zI)^{-1}$ is compact for some $z \in \rho(H) \cap \rho(H_0)$ (in particular, if $H = H_0 + V$ where $V$ is $H_0$-compact), then
+$$\sigma_{\mathrm{ess}}(H) = \sigma_{\mathrm{ess}}(H_0).$$
 
 ## Proof
 
-Unpack the definition. The spaces, operators and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+We use Weyl's criterion: $\lambda \in \sigma_{\mathrm{ess}}(A)$ if and only if there exists a sequence $\psi_n \in \mathcal{D}(A)$ with $\|\psi_n\| = 1$, $\psi_n \rightharpoonup 0$ weakly and $\|(A - \lambda I)\psi_n\| \to 0$. Fix $z = i$ and let $R_0 = (H_0 - iI)^{-1}$, $R = (H - iI)^{-1}$, so $K = R - R_0$ is compact.
+
+Take any $\lambda \in \sigma_{\mathrm{ess}}(H_0)$ and let $\{\psi_n\} \subset \mathcal{D}(H_0)$ be a singular Weyl sequence for $H_0$ at $\lambda$: $\|\psi_n\| = 1$, $\psi_n \rightharpoonup 0$ and $\|(H_0 - \lambda I)\psi_n\| \to 0$. Apply $R_0$ to $(H_0 - \lambda I)\psi_n = (H_0 - iI)\psi_n + (i - \lambda)\psi_n$:
+$$\bigl(R_0 - (\lambda - i)^{-1}I\bigr)\psi_n = -(\lambda - i)^{-1} R_0 (H_0 - \lambda I)\psi_n \to 0 \quad \text{in norm}.$$
+Now set $\phi_n = (\lambda - i) R \psi_n \in \mathcal{D}(H)$. Since $K = R - R_0$ is compact and $\psi_n \rightharpoonup 0$, we have $\|K\psi_n\| \to 0$. Therefore
+$$\phi_n - \psi_n = (\lambda - i)(R - R_0)\psi_n + (\lambda - i)\bigl(R_0 - (\lambda - i)^{-1}I\bigr)\psi_n \to 0 \quad \text{in norm}.$$
+Consequently $\|\phi_n\| \to 1$ and $\phi_n \rightharpoonup 0$. Furthermore,
+$$(H - \lambda I)\phi_n = (\lambda - i)(H - iI + (i - \lambda)I)R\psi_n = (\lambda - i)\bigl(\psi_n - (\lambda - i)R\psi_n\bigr) = (\lambda - i)(\psi_n - \phi_n) \to 0.$$
+Normalizing $\tilde{\phi}_n = \phi_n/\|\phi_n\|$ produces a singular Weyl sequence for $H$ at $\lambda$, proving $\sigma_{\mathrm{ess}}(H_0) \subset \sigma_{\mathrm{ess}}(H)$. Reversing the roles of $H_0$ and $H$ yields $\sigma_{\mathrm{ess}}(H) = \sigma_{\mathrm{ess}}(H_0)$.
 
 ## Worked example
 
-Two disjoint parts of a model for Discrete and essential spectrum of Schrodinger operators have sizes 13 and 13. What is the size of their union?
-
-The answer is **26**. Disjointness makes the union size 13 plus 13 = 26.
+Consider the hydrogen-like Schrodinger operator $H = -\frac{1}{2}\Delta - \frac{Z}{|x|}$ on $L^2(\mathbb{R}^3)$ (atomic units $\hbar = m = e = 1$) with $Z = 3$. Since $-3/|x| \in L^2(\mathbb{R}^3) + L^{\infty}_0(\mathbb{R}^3)$ is $(-\frac{1}{2}\Delta)$-compact, Weyl's theorem gives $\sigma_{\mathrm{ess}}(H) = [0, \infty)$. Below the threshold 0, the discrete spectrum consists of the Bohr eigenvalues
+$$E_n = -\frac{Z^2}{2n^2} = -\frac{9}{2n^2}, \qquad n = 1, 2, 3, \dots,$$
+with multiplicity $n^2$ (ignoring spin). For $n = 1$, $E_1 = -4.5$ (multiplicity 1); for $n = 2$, $E_2 = -1.125$ (multiplicity 4); for $n = 3$, $E_3 = -0.5$ (multiplicity 9). Notice that $E_n \to 0$, so $0 \in \sigma_{\mathrm{ess}}(H)$ is an accumulation point of $\sigma_{\mathrm{disc}}(H)$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Discrete and essential spectrum of Schrodinger operators drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+If the potential does not decay at infinity, $V$ is no longer $(-\Delta)$-compact and $\sigma_{\mathrm{ess}}(H)$ shifts or disappears. First, adding a nonzero constant $V(x) \equiv V_0 = 5$ shifts the essential spectrum to $[5, \infty) \neq [0, \infty)$ because $V_0(-\Delta + I)^{-1}$ is not compact on $\mathbb{R}^d$. Second, for a harmonic oscillator $H = -\frac{d^2}{dx^2} + x^2$ on $L^2(\mathbb{R})$, $V(x) = x^2 \to +\infty$ produces $\sigma_{\mathrm{ess}}(H) = \emptyset$ and discrete spectrum $\{2k + 1 : k \ge 0\}$, completely erasing the continuum $[0, \infty)$ of $-\frac{d^2}{dx^2}$.
 
 ### Common mistake
 
-A common mistake in Discrete and essential spectrum of Schrodinger operators is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Learners often conflate $\sigma_{\mathrm{ess}}(H)$ with the continuous spectrum $\sigma_{\mathrm{cont}}(H)$ and assume an eigenvalue can never belong to the essential spectrum. An eigenvalue of infinite multiplicity (such as a Landau level $\hbar\omega_c(n + 1/2)$ in a uniform magnetic field) or an eigenvalue embedded inside a continuum (such as a Wigner-von Neumann bound state) belongs to $\sigma_{\mathrm{ess}}(H)$, not $\sigma_{\mathrm{disc}}(H)$.
 
 ## Related concepts
 

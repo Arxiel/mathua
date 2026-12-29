@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Lame parameters, Young's modulus and Poisson's ratio: definitions and notation",
+    "label": "Lame first parameter and shear modulus",
+    "section": "Lame first parameter and shear modulus",
     "subgoals": [
-      "State the definitions and notation for Lame parameters, Young's modulus and Poisson's ratio",
-      "Identify the variables, constraints and hypotheses in Lame parameters, Young's modulus and Poisson's ratio",
-      "Write a finite instance using the notation"
+      "Convert Young's modulus and Poisson's ratio to the first Lame parameter",
+      "Compute the second Lame parameter as shear modulus",
+      "State the stability conditions on elastic constants"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Lame parameters, Young's modulus and Poisson's ratio: core result",
+    "label": "Young's modulus from Lame constants",
+    "section": "Young's modulus from Lame constants",
     "subgoals": [
-      "Explain the central statement for Lame parameters, Young's modulus and Poisson's ratio in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Convert Lame parameters to Young's modulus and Poisson's ratio",
+      "Evaluate the algebraic combination mu(3lambda+2mu)/(lambda+mu)",
+      "Check positive definiteness of the elastic constants"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Lame parameters, Young's modulus and Poisson's ratio: worked patterns",
+    "label": "Bulk modulus and incompressibility limit",
+    "section": "Bulk modulus and incompressibility limit",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Lame parameters, Young's modulus and Poisson's ratio",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute bulk modulus from Young's modulus and Poisson's ratio",
+      "Explain why bulk modulus diverges as Poisson's ratio approaches one half",
+      "Compare shear and bulk stiffness of incompressible-like materials"
     ]
   }
 ]

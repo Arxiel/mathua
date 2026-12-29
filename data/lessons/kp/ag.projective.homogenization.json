@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Homogenization and dehomogenization: definitions and notation",
+    "label": "Homogenization formula and dehomogenization",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Homogenization and dehomogenization",
-      "Identify the spaces, equations and hypotheses in Homogenization and dehomogenization",
-      "Write a finite instance using the notation"
+      "Homogenize an affine polynomial to its total degree with powers of x_0",
+      "Dehomogenize a homogeneous polynomial on the chart x_0=1",
+      "Verify round-trip recovery of the affine polynomial"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Homogenization and dehomogenization: core result",
+    "label": "Projective closure via homogenized ideal and saturation",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Homogenization and dehomogenization in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Describe the projective closure of an affine variety",
+      "Explain why saturation removes extra components at infinity",
+      "Compare affine solutions with chart solutions at x_0=1"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Homogenization and dehomogenization: worked patterns",
+    "label": "Parabola closure and hyperbola points at infinity",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Homogenization and dehomogenization",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the homogenization of x^2 minus y and its point at infinity",
+      "Find the two infinity points of xy minus z^2",
+      "Correct a homogenization that dropped powers of x_0"
     ]
   }
 ]

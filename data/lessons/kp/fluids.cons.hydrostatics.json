@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Hydrostatic equilibrium and buoyancy: definitions and notation",
+    "label": "Hydrostatic pressure with depth",
+    "section": "Hydrostatic pressure with depth",
     "subgoals": [
-      "State the definitions and notation for Hydrostatic equilibrium and buoyancy",
-      "Identify the variables, constraints and hypotheses in Hydrostatic equilibrium and buoyancy",
-      "Write a finite instance using the notation"
+      "Compute absolute hydrostatic pressure at a given depth below a free surface",
+      "Use dp/dz = -rho g to relate pressure change to elevation change",
+      "Explain why static pressure in a connected fluid depends on depth not vessel shape"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Hydrostatic equilibrium and buoyancy: core result",
+    "label": "Buoyant force and displaced volume",
+    "section": "Buoyant force and displaced volume",
     "subgoals": [
-      "Explain the central statement for Hydrostatic equilibrium and buoyancy in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute buoyant force from fluid density and displaced volume",
+      "Determine displaced volume for a partially submerged rectangular body",
+      "State the line of action and direction of the buoyant force"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Hydrostatic equilibrium and buoyancy: worked patterns",
+    "label": "Floating equilibrium and submerged depth",
+    "section": "Floating equilibrium and submerged depth",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Hydrostatic equilibrium and buoyancy",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve floating equilibrium for submerged depth of a vertical prism",
+      "Relate submerged fraction to body-to-fluid density ratio",
+      "Distinguish static flotation equilibrium from rotational stability"
     ]
   }
 ]

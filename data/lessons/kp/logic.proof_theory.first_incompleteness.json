@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Godel first incompleteness theorem: definitions and notation",
+    "label": "Arithmetized proof and the Gödel sentence",
+    "section": "Arithmetized proof and the Gödel sentence",
     "subgoals": [
-      "State the definitions and domain for Godel first incompleteness theorem",
-      "Identify every hypothesis and quantifier in Godel first incompleteness theorem",
-      "Write a finite instance using the notation"
+      "Construct the Godel sentence G satisfying T proves G iff not Prov_T(code G)",
+      "Prove that a consistent recursively axiomatized extension of Q cannot prove G",
+      "Check the formalized soundness step showing G is true in the standard model when T is sound"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Godel first incompleteness theorem: core result",
+    "label": "Rosser's strengthening and the boundary of hypotheses",
+    "section": "Rosser's strengthening and the boundary of hypotheses",
     "subgoals": [
-      "Explain the central statement for Godel first incompleteness theorem in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Write the Rosser sentence comparing least proof codes of itself and its negation",
+      "Prove Rosser undecidability using only consistency and the minimal proof code argument",
+      "Test each hypothesis by giving a complete consistent theory or a weak decidable theory where the conclusion fails"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Godel first incompleteness theorem: worked patterns",
+    "label": "Soundness, consistency and independent sentences",
+    "section": "Soundness, consistency and independent sentences",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Godel first incompleteness theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Distinguish consistency, omega-consistency and soundness and state which one each proof branch uses",
+      "Construct a new independent sentence after adjoining the old Godel sentence to T",
+      "Explain why the full theory of true arithmetic escapes the theorem by lacking recursive axiomatizability"
     ]
   }
 ]

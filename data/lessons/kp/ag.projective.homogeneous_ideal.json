@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Homogeneous ideals and graded coordinate rings: definitions and notation",
+    "label": "Graded ring ideals and projective zero sets",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Homogeneous ideals and graded coordinate rings",
-      "Identify the spaces, equations and hypotheses in Homogeneous ideals and graded coordinate rings",
-      "Write a finite instance using the notation"
+      "Define homogeneous ideal and the graded decomposition of S",
+      "Form V_h(I) as common homogeneous zeros in projective space",
+      "Read the degree d Hilbert function from S over I"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Homogeneous ideals and graded coordinate rings: core result",
+    "label": "Homogeneous Nullstellensatz and saturation",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Homogeneous ideals and graded coordinate rings in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Relate V_h(I) to the affine cone V(I)",
+      "Apply the affine Nullstellensatz to obtain power membership",
+      "Explain why saturation and the irrelevant ideal are needed"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Homogeneous ideals and graded coordinate rings: worked patterns",
+    "label": "Point Hilbert function and irrelevant ideal counterexample",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Homogeneous ideals and graded coordinate rings",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the Hilbert function of the point V_h(x_0) in P^1",
+      "Show (x_0,x_1) has empty projective zero set",
+      "Reject nonhomogeneous x_0 minus 1 as a projective defining equation"
     ]
   }
 ]

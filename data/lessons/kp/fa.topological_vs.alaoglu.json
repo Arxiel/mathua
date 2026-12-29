@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Banach-Alaoglu theorem: definitions and notation",
+    "label": "Banach-Alaoglu theorem and its hypotheses",
+    "section": "Banach-Alaoglu theorem and its hypotheses",
     "subgoals": [
-      "State the definitions and notation for Banach-Alaoglu theorem",
-      "Identify the spaces, equations and hypotheses in Banach-Alaoglu theorem",
-      "Write a finite instance using the notation"
+      "State the exact hypotheses of Banach-Alaoglu for a normed space X",
+      "Embed the dual unit ball into a product of compact disks",
+      "Show that the coordinate map is a weak-star homeomorphism"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Banach-Alaoglu theorem: core result",
+    "label": "Weak-star compactness from Tychonoff",
+    "section": "Weak-star compactness from Tychonoff",
     "subgoals": [
-      "Explain the central statement for Banach-Alaoglu theorem in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Translate compactness of the dual ball into subnet convergence",
+      "Distinguish subnets from subsequences",
+      "Check the finite-dimensional cube description of the dual ball"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Banach-Alaoglu theorem: worked patterns",
+    "label": "Dual bounds and extreme points of finite-dimensional balls",
+    "section": "Dual bounds and extreme points of finite-dimensional balls",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Banach-Alaoglu theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Prove the dual bound |f(x)| <= M R",
+      "Compute support extrema over an l1 ball with equal coordinates",
+      "Count extreme points of a finite-dimensional cube dual ball"
     ]
   }
 ]

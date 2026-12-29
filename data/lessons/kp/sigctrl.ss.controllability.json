@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Kalman controllability rank test and Gramian: definitions and notation",
+    "label": "Kalman controllability matrix rank test",
+    "section": "Kalman controllability matrix rank test",
     "subgoals": [
-      "State the definitions and notation for Kalman controllability rank test and Gramian",
-      "Identify the variables, constraints and hypotheses in Kalman controllability rank test and Gramian",
-      "Write a finite instance using the notation"
+      "Build [B, AB] and compute its determinant for a diagonal pair",
+      "Compute the triangular determinant formula p(b-a-cp)",
+      "Interpret nonzero rank as full state reachability"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Kalman controllability rank test and Gramian: core result",
+    "label": "Controllability Gramian and control energy",
+    "section": "Controllability Gramian and control energy",
     "subgoals": [
-      "Explain the central statement for Kalman controllability rank test and Gramian in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Integrate the scalar Gramian b^2/(2a)",
+      "Connect small Gramian to large minimum control energy",
+      "Recognize zero Gramian when B is zero"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Kalman controllability rank test and Gramian: worked patterns",
+    "label": "PBH eigenvector test and mode loss",
+    "section": "PBH eigenvector test and mode loss",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Kalman controllability rank test and Gramian",
-      "Identify a boundary case where a hypothesis fails"
+      "Find a left eigenvector orthogonal to B to identify an uncontrollable mode",
+      "Apply PBH rank condition for repeated eigenvalues",
+      "Explain why a zero input entry loses its diagonal mode"
     ]
   }
 ]

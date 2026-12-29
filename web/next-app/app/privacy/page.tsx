@@ -79,7 +79,7 @@ export default function PrivacyPage() {
 
         <h2 style={h2Style}>Who receives it</h2>
         <p style={textStyle}>
-          Two providers answer, in this order: Groq, and Cloudflare Workers AI if Groq cannot
+          Two providers answer, in this order: Groq and Cloudflare Workers AI if Groq cannot
           answer. Both are configured for zero retention, which means they process the request
           and do not store it.
         </p>
@@ -162,8 +162,8 @@ export default function PrivacyPage() {
         <p style={textStyle}>
           The box on the contact page writes your message into the same table as a report
           about a question. It also receives billing and refund support messages. The text
-          you write is stored, and so is your account id if you are signed in, or the guest
-          id your browser already carries if you are not. It is read in the moderation
+          you write is stored, and so is either your account id if you are signed in or the
+          guest id your browser already carries if you are not. It is read in the moderation
           queue and kept so that the conversation about a fix has a record. Do not put a
           password in it, and do not put anyone else&rsquo;s details in it.
         </p>

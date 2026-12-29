@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Time-independent nondegenerate perturbation theory: definitions and notation",
+    "label": "First-order energy shift (E_n^(1) = <n|H'|n>)",
+    "section": "First-order energy shift ($E_n^{(1)} = \\langle n^{(0)}|\\hat{H}'|n^{(0)}\\rangle$)",
     "subgoals": [
-      "State the definitions and notation for Time-independent nondegenerate perturbation theory",
-      "Identify the variables, constraints and hypotheses in Time-independent nondegenerate perturbation theory",
-      "Write a finite instance using the notation"
+      "Compute first-order energy shifts <n|H'|n> for step bumps, delta spikes or anharmonic perturbations in 1D wells and QHO",
+      "Use parity symmetry to identify when first-order energy shifts vanish identically",
+      "Evaluate diagonal matrix elements of polynomial or matrix perturbations cleanly"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Time-independent nondegenerate perturbation theory: core result",
+    "label": "Second-order energy correction and level repulsion",
+    "section": "Second-order energy correction and level repulsion",
     "subgoals": [
-      "Explain the central statement for Time-independent nondegenerate perturbation theory in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate E_n^(2) = sum_{m != n} |H'_mn|^2 / (E_n^(0) - E_m^(0)) for finite-level and harmonic-oscillator Stark perturbations",
+      "Verify level repulsion and that the ground-state second-order shift is always nonpositive (E_0^(2) <= 0)",
+      "Compute atomic electric polarizability alpha from the quadratic Stark shift E^(2) = -(1/2) alpha E_field^2"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Time-independent nondegenerate perturbation theory: worked patterns",
+    "label": "First-order wavefunction mixing and validity criterion",
+    "section": "First-order wavefunction mixing and validity criterion",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Time-independent nondegenerate perturbation theory",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute first-order state mixing coefficients c_mn = H'_mn / (E_n^(0) - E_m^(0))",
+      "Check perturbation validity criterion |H'_mn| << |E_n^(0) - E_m^(0)| before applying nondegenerate formulas",
+      "Estimate probability of measuring an excited unperturbed state inside the perturbed ground state"
     ]
   }
 ]

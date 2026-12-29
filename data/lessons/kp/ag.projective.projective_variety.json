@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Projective varieties: definitions and notation",
+    "label": "Homogeneous coordinate ring and projective dimension",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Projective varieties",
-      "Identify the spaces, equations and hypotheses in Projective varieties",
-      "Write a finite instance using the notation"
+      "Define projective variety via a homogeneous saturated ideal",
+      "Define homogeneous coordinate ring and its grading",
+      "State the relation between projective dimension and cone dimension"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Projective varieties: core result",
+    "label": "Height theorem and dimension drop by one",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Projective varieties in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Use height theorem to compute projective dimension from codimension",
+      "Explain why projectivizing lowers affine cone dimension by one",
+      "Apply the regular sequence hypothesis for complete intersections"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Projective varieties: worked patterns",
+    "label": "Point cut out by two linear forms and affine line failure",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Projective varieties",
-      "Identify a boundary case where a hypothesis fails"
+      "Write P^2 homogeneous equations for a single rational point",
+      "Verify the solution set is one scaling class",
+      "Explain why A^1 cannot be a closed subset of P^1"
     ]
   }
 ]

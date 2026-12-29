@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Warm-up bias, batch means and output confidence intervals: definitions and notation",
+    "label": "Warm-up bias and batch-means definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Warm-up bias, batch means and output confidence intervals",
-      "Identify the variables, constraints and hypotheses in Warm-up bias, batch means and output confidence intervals",
-      "Write a finite instance using the notation"
+      "Define initial bias decay B rho^w and warm-up deletion horizon",
+      "Define batch means, batch count b and sample standard deviation sb",
+      "Write batch-means standard error and approximate 95 percent confidence half-width"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Warm-up bias, batch means and output confidence intervals: core result",
+    "label": "Variance estimation and bias-decay derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Warm-up bias, batch means and output confidence intervals in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive Var of average of b independent batch means as sigma_b^2/b",
+      "Explain why batch size must exceed autocorrelation time for independence assumption",
+      "Explain geometric warm-up bias decay and why confidence intervals ignore bias"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Warm-up bias, batch means and output confidence intervals: worked patterns",
+    "label": "Steady-state output calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Warm-up bias, batch means and output confidence intervals",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute batch-means standard error from sb and b",
+      "Compute 95 percent confidence half-width with factor 1.96",
+      "Calculate remaining warm-up bias after w periods from initial bias and decay factor"
     ]
   }
 ]

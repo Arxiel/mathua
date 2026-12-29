@@ -112,7 +112,7 @@ export default function NumberLineLab({ params, title, caption }: TemplateProps)
       hint="Choose a model, then drag a slider. Every marker, bar and readout comes from the same value."
       caption={
         caption ??
-        'A number line, a bar, a tape and a balance are four ways to see one quantity. The position or length is the value, and changing it changes every label at once.'
+        'A number line, a bar, a tape and a balance are four ways to see one quantity. The position or length is the value. Changing it changes every label at once.'
       }
       onReset={reset}
       readout={readout}

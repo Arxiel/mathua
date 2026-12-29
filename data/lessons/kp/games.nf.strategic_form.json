@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Normal-form games and payoff matrices: definitions and notation",
+    "label": "Payoff matrices and strategy profiles",
+    "section": "Payoff matrices and strategy profiles",
     "subgoals": [
-      "State the definitions and notation for Normal-form games and payoff matrices",
-      "Identify the variables, constraints and hypotheses in Normal-form games and payoff matrices",
-      "Write a finite instance using the notation"
+      "Count pure strategy profiles from the sizes of strategy sets",
+      "Read both players' payoffs from a cell of a bimatrix game",
+      "Translate a verbal strategic situation into a payoff matrix"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Normal-form games and payoff matrices: core result",
+    "label": "Zero-sum payoff matrices and security levels",
+    "section": "Zero-sum payoff matrices and security levels",
     "subgoals": [
-      "Explain the central statement for Normal-form games and payoff matrices in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute maximin and minimax values of a two-by-two payoff matrix",
+      "Interpret row minima and column maxima as security levels",
+      "Recognize when a zero-sum game has a pure saddle point"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Normal-form games and payoff matrices: worked patterns",
+    "label": "Payoff transformations and strategic equivalence",
+    "section": "Payoff transformations and strategic equivalence",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Normal-form games and payoff matrices",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply a positive affine payoff transformation to a given payoff",
+      "Explain why positive affine transformations preserve pure best responses",
+      "Distinguish affine transformations from arbitrary monotone transformations"
     ]
   }
 ]

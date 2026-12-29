@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Sectional curvature: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Sectional curvature",
-      "Identify the spaces, equations and hypotheses in Sectional curvature",
-      "Write a finite instance using the notation"
+      "State the definition of Sectional curvature using sectional curvature of tangent 2-planes and its polarization",
+      "Identify the ambient space, dimension and edge conditions in sectional curvature of tangent 2-planes and its polarization",
+      "Distinguish the intrinsic notion in Sectional curvature from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Sectional curvature: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Sectional curvature in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Sectional curvature with every hypothesis on sectional curvature of tangent 2-planes and its polarization",
+      "Reconstruct the proof step for sectional curvature of tangent 2-planes and its polarization in Sectional curvature",
+      "Locate where each hypothesis on sectional curvature of tangent 2-planes and its polarization is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Sectional curvature: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Sectional curvature",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Sectional curvature step by step",
+      "Test a limiting case or counterexample for sectional curvature of tangent 2-planes and its polarization",
+      "Correct the misconception about sectional curvature of tangent 2-planes and its polarization with explicit conditions"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Optimal Wiener filtering for noisy signals: definitions and notation",
+    "label": "Optimal frequency-domain gain",
+    "section": "Optimal frequency-domain gain",
     "subgoals": [
-      "State the definitions and notation for Optimal Wiener filtering for noisy signals",
-      "Identify the variables, constraints and hypotheses in Optimal Wiener filtering for noisy signals",
-      "Write a finite instance using the notation"
+      "Evaluate Sxx/(Sxx+Snn) for given signal and noise PSD values",
+      "Interpret gain near one at high SNR and near zero at low SNR",
+      "Explain why the Wiener gain is bounded between zero and one"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Optimal Wiener filtering for noisy signals: core result",
+    "label": "Residual error spectrum",
+    "section": "Residual error spectrum",
     "subgoals": [
-      "Explain the central statement for Optimal Wiener filtering for noisy signals in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the harmonic-like error density Sxx Snn/(Sxx+Snn)",
+      "Check that residual error vanishes when noise density vanishes",
+      "Compare residual error to both individual spectral densities"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Optimal Wiener filtering for noisy signals: worked patterns",
+    "label": "Normalized mean-square error",
+    "section": "Normalized mean-square error",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Optimal Wiener filtering for noisy signals",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute Snn/(Sxx+Snn) as a dimensionless fraction",
+      "Evaluate normalized error at equal signal and noise power",
+      "Relate normalized error to signal-to-noise ratio"
     ]
   }
 ]

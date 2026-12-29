@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Electric dipole radiation and Larmor formula: definitions and notation",
+    "label": "Oscillating electric dipole radiated power and fourth-power frequency law",
+    "section": "Oscillating electric dipole radiated power and fourth-power frequency law",
     "subgoals": [
-      "State the definitions and notation for Electric dipole radiation and Larmor formula",
-      "Identify the variables, constraints and hypotheses in Electric dipole radiation and Larmor formula",
-      "Write a finite instance using the notation"
+      "Compute average radiated power <P> = mu_0 p_0^2 omega^4 / (12 pi c)",
+      "Apply fourth-power frequency scaling to compare radiation across wavelengths",
+      "Verify SI watt dimensions from dipole moment, frequency and vacuum constants"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Electric dipole radiation and Larmor formula: core result",
+    "label": "Angular radiation pattern and radiation resistance of a short dipole",
+    "section": "Angular radiation pattern and radiation resistance of a short dipole",
     "subgoals": [
-      "Explain the central statement for Electric dipole radiation and Larmor formula in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate the sin^2(theta) directional intensity distribution of dipole radiation",
+      "Compute short-dipole radiation resistance R_rad = 80 pi^2 (d / lambda)^2",
+      "Calculate radiated power (1/2) I_0^2 R_rad from peak antenna current"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Electric dipole radiation and Larmor formula: worked patterns",
+    "label": "Larmor power radiated by a non-relativistic accelerating charge",
+    "section": "Larmor power radiated by a non-relativistic accelerating charge",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Electric dipole radiation and Larmor formula",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute instantaneous Larmor power P = mu_0 q^2 a^2 / (6 pi c)",
+      "Determine how radiated power scales with charge and acceleration magnitude",
+      "Identify the non-relativistic validity regime v << c versus relativistic beaming"
     ]
   }
 ]

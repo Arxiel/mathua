@@ -76,13 +76,13 @@ missing (+14). Course targets are `a2`, `calc2` and `probstat`.
 ## Review order
 
 Author and inspect ten first: four algebra, three Calculus II and three statistics. The algebra
-sample covers the schema-heavy path, the calculus sample covers numeric quadrature, and the
+sample covers the schema-heavy path; the calculus sample covers numeric quadrature; the
 statistics sample covers a distribution, an interval and a test. If the ten expose a generator or
 schema defect, fix the process before authoring the remaining forty.
 
 Every concept must meet the artifact contract in `docs/content-expansion.md`: three question
 families aligned to three knowledge points, a lesson over 1 KB with matching `##` sections, three
-KP shards with three subgoals each, a course target, and independent fact-based answer tests.
+KP shards with three subgoals each, a course target and independent fact-based answer tests.
 Algebra also needs a solution schema. Calculus II and statistics are university domains and need
 none.
 

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Unitary operators: definitions and notation",
+    "label": "Unitary operators preserve inner products",
+    "section": "Unitary operators preserve inner products",
     "subgoals": [
-      "State the definitions and notation for Unitary operators",
-      "Identify the spaces, equations and hypotheses in Unitary operators",
-      "Write a finite instance using the notation"
+      "Define unitary operators by U*U=UU*=I",
+      "Prove unitaries preserve norms and inner products",
+      "Check the spectrum lies on the unit circle"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Unitary operators: core result",
+    "label": "The unitary group and its dimension",
+    "section": "The unitary group and its dimension",
     "subgoals": [
-      "Explain the central statement for Unitary operators in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the real dimension of U(n) and direct products",
+      "Explain why tangent matrices are skew-Hermitian",
+      "Show unitary operators form a topological group"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Unitary operators: worked patterns",
+    "label": "Fixed spaces and moving subspaces",
+    "section": "Fixed spaces and moving subspaces",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Unitary operators",
-      "Identify a boundary case where a hypothesis fails"
+      "Identify the fixed subspace of a unitary operator",
+      "Compute the dimension of the range of U-I",
+      "Use the Cayley transform to relate unitaries to self-adjoint operators"
     ]
   }
 ]

@@ -1,46 +1,41 @@
 # Pushouts
 
-A pushout is the dual of a pullback, gluing a pair of morphisms with a common source. This lesson develops Pushouts by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A pushout is the colimit of a span $Y\leftarrow Z\to X$; in sets it glues two sets along a common subset or along the images of a shared set. Pushouts are dual to pullbacks and underlie amalgamation, attachment and quotient constructions. This lesson defines pushouts, counts them in sets and thin categories and computes pushouts involving a surjection and an injection.
 
-## Pushouts: definitions and notation
+## Definition and notation
 
-A pushout is the dual of a pullback, gluing a pair of morphisms with a common source. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+In a category $\mathcal{C}$, a **pushout** of morphisms $f:Z\to X$ and $g:Z\to Y$ is an object $P$ with morphisms $i_X:X\to P$ and $i_Y:Y\to P$ satisfying $i_X\circ f=i_Y\circ g$, universal among such cocones: for every $Q$ with maps $j_X:X\to Q$ and $j_Y:Y\to Q$ satisfying $j_X\circ f=j_Y\circ g$, there is a unique $v:P\to Q$ with $v\circ i_X=j_X$ and $v\circ i_Y=j_Y$.
 
-## Pushouts: core result
+## Pushouts as gluings
 
-The central claim for Pushouts is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A pushout is the dual of a pullback, gluing a pair of morphisms with a common source. The proof below records the structural reason this works.
+In $\mathbf{Set}$ the pushout of a span is obtained from the disjoint union $X\sqcup Y$ by identifying $f(z)$ with $g(z)$ for every $z\in Z$ and then taking the quotient by the generated equivalence relation. If $f$ and $g$ are inclusions of an $a$-element set and a $b$-element set whose images overlap in $c$ elements, the pushout is the union with the overlap identified, of cardinality $a+b-c$.
 
-## Pushouts: worked patterns
+## Pushouts in thin categories
 
-Practice for Pushouts varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+In a thin category a pushout of two arrows out of $Z$ is their join when it exists, the least object receiving morphisms from both. In a chain with $n$ objects the join is the maximum and the number of ordered pairs of objects with maximum equal to the $c$-th object is $c^2-(c-1)^2=2c-1$. In a product of chains of $a$ and $b$ elements the join is coordinatewise and the count for the top element is $(2a-1)(2b-1)$.
 
-## Definition
+## Pushouts of surjections and injections
 
-Pushouts: A pushout is the dual of a pullback, gluing a pair of morphisms with a common source.
+Let $f:Z\to X$ be a surjection with $|Z|=z$ and $|X|=x$ and let $g:Z\to Y$ be an injection with $|Y|=y$. In the pushout all $z$ elements of $g(Z)$ are identified with their images in $X$ and distinct elements of $Z$ that have the same image under $f$ cause their images in $Y$ to be identified as well. The surviving elements are the $x$ elements of $X$ and the $y-z$ elements of $Y$ outside $g(Z)$, giving $x+y-z$ elements.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Pushouts, every finite instance satisfies the characterization summarized here: A pushout is the dual of a pullback, gluing a pair of morphisms with a common source.
+**Theorem.** Pushouts are unique up to unique isomorphism and when products and coproducts exist a pushout can be constructed as the coequalizer of the two composites $Z\to X\to X\sqcup Y$ and $Z\to Y\to X\sqcup Y$.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Let $i_X:X\to X\sqcup Y$ and $i_Y:Y\to X\sqcup Y$ be the coproduct inclusions. Form the two maps $a=i_X\circ f$ and $b=i_Y\circ g$ from $Z$ to $X\sqcup Y$ and let $q:X\sqcup Y\to Q$ be their coequalizer. Then $q\circ i_X\circ f=q\circ i_Y\circ g$, so $q\circ i_X$ and $q\circ i_Y$ form a cocone. Any cocone $j_X,j_Y$ satisfying $j_X\circ f=j_Y\circ g$ determines by the coproduct property a unique map $h:X\sqcup Y\to Q$ with $h\circ i_X=j_X$ and $h\circ i_Y=j_Y$; the compatibility condition says $h\circ a=h\circ b$, so by coequalizer universality $h$ factors uniquely through $Q$. Hence $Q$ is a pushout. Uniqueness follows from uniqueness of colimits.
 
 ## Worked example
 
-In the category of sets, two inclusions for Pushouts share an intersection of 2 elements while the larger sets have sizes 5 and 5. What is the cardinality of their pushout?
+In $\mathbf{Set}$ let two 5-element sets overlap in 2 elements. Their pushout has $5+5-2=8$ elements. In a chain with 7 objects, the number of ordered pairs whose pushout is the 4-th object is $2\cdot4-1=7$. For a surjection $Z\to X$ with $|Z|=5$ and $|X|=2$ and an injection $Z\to Y$ with $|Y|=8$, the pushout has $2+8-5=5$ elements.
 
-The answer is **8**. The pushout is the union of the two sets with the shared part identified. Its size is 5 + 5 - 2 = 8.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Pushouts drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The pushout of two monomorphisms in sets is not simply their union as sets if the maps are not inclusions into a common ambient set. One must first take the disjoint union and then identify points according to the span. Ignoring the tagging can collapse points that should remain distinct.
 
 ### Common mistake
 
-A common mistake in Pushouts is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to compute a pushout of a span by taking the intersection of the images, which is the dual pullback intuition. For the span with $Z=\{*\}$, $X=\{0\}$, $Y=\{1\}$, $f(*)=0$, $g(*)=1$, the pushout of sets is a single point, not the empty intersection. Pushouts identify the two images of every element of $Z$.
 
 ## Related concepts
 
-This lesson builds on Pullbacks and Categorical coproducts.
-
+This lesson builds on pullbacks and coproducts. It leads to amalgamated free products, adjunction spaces, gluing schemes along open subsets and cocompleteness of presheaf categories.

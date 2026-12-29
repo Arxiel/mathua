@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Fiber products of schemes: definitions and notation",
+    "label": "Fiber product universal property and tensor formula",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Fiber products of schemes",
-      "Identify the spaces, equations and hypotheses in Fiber products of schemes",
-      "Write a finite instance using the notation"
+      "State the universal property of X times S Y",
+      "Express the affine fiber product as Spec of a tensor product",
+      "Define the fiber over a point using the residue field"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Fiber products of schemes: core result",
+    "label": "Existence by affine gluing and fiber base change",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Fiber products of schemes in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove the affine tensor universal property",
+      "Glue local affine fiber products over an affine cover",
+      "Check uniqueness up to unique isomorphism"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Fiber products of schemes: worked patterns",
+    "label": "Affine plane product and empty characteristic fiber",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Fiber products of schemes",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the fiber product of two affine lines over F_q",
+      "Count its rational points as q squared",
+      "Show Spec Q times over Spec Z Spec F_p is empty"
     ]
   }
 ]

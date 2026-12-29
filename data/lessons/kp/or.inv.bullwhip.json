@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Information distortion and the bullwhip effect: definitions and notation",
+    "label": "Bullwhip ratio and forecasting definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Information distortion and the bullwhip effect",
-      "Identify the variables, constraints and hypotheses in Information distortion and the bullwhip effect",
-      "Write a finite instance using the notation"
+      "Define order variance ratio and moving-average smoothing length p with lead time L",
+      "Write the Chen moving-average amplification formula and order-variance scaling",
+      "Write the exponential-smoothing forecast update with smoothing parameter alpha"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Information distortion and the bullwhip effect: core result",
+    "label": "Variance amplification derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Information distortion and the bullwhip effect in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Explain how a demand shock persists for p periods in a moving average forecast",
+      "Derive the limits of the amplification ratio as lead time shrinks or smoothing lengthens",
+      "Distinguish variance amplification from standard-deviation amplification"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Information distortion and the bullwhip effect: worked patterns",
+    "label": "Bullwhip and forecast calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Information distortion and the bullwhip effect",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute moving-average variance amplification ratio from p and L",
+      "Scale demand variance to order variance using the amplification ratio",
+      "Update an exponential-smoothing forecast from current demand and previous forecast"
     ]
   }
 ]

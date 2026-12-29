@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Rice theorem: definitions and notation",
+    "label": "Semantic properties and extensional equivalence",
+    "section": "Semantic properties and extensional equivalence",
     "subgoals": [
-      "State the definitions and domain for Rice theorem",
-      "Identify every hypothesis and quantifier in Rice theorem",
-      "Write a finite instance using the notation"
+      "Test whether an index property is extensional by checking invariance under equality of partial functions",
+      "Define the Rice transition program T(e,x) that runs phi_e(x) and then behaves as a fixed program b",
+      "Derive a decision procedure for the halting problem from a decider for a nontrivial extensional set"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Rice theorem: core result",
+    "label": "Consequence for recursively enumerable sets and index sets",
+    "section": "Consequence for recursively enumerable sets and index sets",
     "subgoals": [
-      "Explain the central statement for Rice theorem in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Count behavior classes and the unions of classes that define extensional properties",
+      "Give examples of semantic properties that are r.e. and explain why Rice's theorem still allows them",
+      "Distinguish decidable syntactic properties from undecidable semantic properties of programs"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Rice theorem: worked patterns",
+    "label": "Index sets, padding and syntactic versus semantic properties",
+    "section": "Index sets, padding and syntactic versus semantic properties",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Rice theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Use the padding lemma to produce infinitely many indices of the same partial recursive function",
+      "Construct a decidable index set that is not extensional to show the necessity of the extensionality hypothesis",
+      "Apply the s-m-n theorem to build the computable map g(e,x) used in Rice's proof"
     ]
   }
 ]

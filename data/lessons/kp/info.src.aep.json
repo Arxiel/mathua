@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Asymptotic equipartition property: definitions and notation",
+    "label": "Typical sequences and the AEP",
+    "section": "Typical sequences and the AEP",
     "subgoals": [
-      "State the definitions and notation for Asymptotic equipartition property",
-      "Identify the variables, constraints and hypotheses in Asymptotic equipartition property",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Typical sequences and the AEP",
+      "Work through the derivation or bound in Typical sequences and the AEP",
+      "Apply Typical sequences and the AEP to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Asymptotic equipartition property: core result",
+    "label": "Self-information and typical set size",
+    "section": "Self-information and typical set size",
     "subgoals": [
-      "Explain the central statement for Asymptotic equipartition property in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Self-information and typical set size",
+      "Work through the derivation or bound in Self-information and typical set size",
+      "Apply Self-information and typical set size to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Asymptotic equipartition property: worked patterns",
+    "label": "Empirical entropy and finite-length estimates",
+    "section": "Empirical entropy and finite-length estimates",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Asymptotic equipartition property",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Empirical entropy and finite-length estimates",
+      "Work through the derivation or bound in Empirical entropy and finite-length estimates",
+      "Apply Empirical entropy and finite-length estimates to a concrete finite instance"
     ]
   }
 ]

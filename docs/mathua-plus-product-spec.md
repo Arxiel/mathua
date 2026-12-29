@@ -30,7 +30,7 @@ points. Attempts are idempotent by `attempt_key`, stored per learner and readabl
 only by that learner. An attempt awards no XP, changes no mastery and does not
 move the review schedule.
 
-A Free account receives three sampler exercises, one per kind, and may answer
+A Free account receives three sampler exercises (one per kind) and may answer
 only those. The full catalogue is served only to an entitled signed-in learner.
 The answer key never leaves the server, and the explanation is returned on a
 correct answer or after the learner has missed the same exercise twice. Option

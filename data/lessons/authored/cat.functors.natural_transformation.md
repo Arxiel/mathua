@@ -1,46 +1,41 @@
 # Natural transformations
 
-A natural transformation assigns a component morphism to each object so that every morphism square commutes. This lesson develops Natural transformations by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A natural transformation compares two functors with the same source and target by assigning a component morphism at each object, subject to naturality squares for every morphism. It is the categorical notion of a structure-preserving family and the morphism in a functor category. This lesson defines natural transformations, counts them on discrete categories and constant functors and proves their vertical composition law.
 
-## Natural transformations: definitions and notation
+## Definition and notation
 
-A natural transformation assigns a component morphism to each object so that every morphism square commutes. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+Let $F,G:\mathcal{C}\to\mathcal{D}$ be functors. A **natural transformation** $\alpha:F\Rightarrow G$ assigns to each object $x$ of $\mathcal{C}$ a morphism $\alpha_x:F(x)\to G(x)$ in $\mathcal{D}$ such that for every morphism $f:x\to y$ in $\mathcal{C}$ the naturality square commutes: $G(f)\circ\alpha_x=\alpha_y\circ F(f)$. The morphisms $\alpha_x$ are the **components** of $\alpha$. If every $\alpha_x$ is an isomorphism, $\alpha$ is a natural isomorphism.
 
-## Natural transformations: core result
+## Components and naturality squares
 
-The central claim for Natural transformations is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A natural transformation assigns a component morphism to each object so that every morphism square commutes. The proof below records the structural reason this works.
+A natural transformation is data plus an equation. In the category of sets, if $F$ and $G$ are functors from a discrete category on $n$ objects, there are no nonidentity morphisms, so naturality imposes no condition and a natural transformation is simply an independent choice of function $F(i)\to G(i)$ at each object. If $F(i)$ has size $a$ and $G(i)$ has size $b$, there are $b^a$ choices per object and hence $b^{an}$ natural transformations in total.
 
-## Natural transformations: worked patterns
+## Natural transformations from constant functors
 
-Practice for Natural transformations varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+Let $\Delta_A$ and $\Delta_B$ be the constant functors from a category $\mathcal{C}$ to sets with constant values $A$ and $B$. A natural transformation $\eta:\Delta_A\Rightarrow\Delta_B$ has components $\eta_x:A\to B$ for all objects $x$. For any morphism $f:x\to y$, naturality gives $\eta_y=1_B\circ\eta_y=\eta_x\circ1_A=\eta_x$, so all components are equal. Thus a natural transformation is determined by a single function $A\to B$ and there are $|B|^{|A|}$ of them.
 
-## Definition
+## Natural transformations on discrete categories with chain targets
 
-Natural transformations: A natural transformation assigns a component morphism to each object so that every morphism square commutes.
+Let $D$ be the discrete category on $n$ objects and $C$ the thin category of a chain with $m$ elements. For functors $F,G:D\to C$, a natural transformation $\alpha:F\Rightarrow G$ exists exactly when $F(i)\le G(i)$ at every object $i$, because then there is a unique component morphism $F(i)\to G(i)$. A pair of values at one object with $f\le g$ has $m(m+1)/2$ choices and the $n$ objects choose independently, so the number of ordered pairs $(F,G)$ admitting a natural transformation is $(m(m+1)/2)^n$.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Natural transformations, every finite instance satisfies the characterization summarized here: A natural transformation assigns a component morphism to each object so that every morphism square commutes.
+**Proposition.** Natural transformations compose vertically and horizontally and this composition is associative with identity transformations.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Given $\alpha:F\Rightarrow G$ and $\beta:G\Rightarrow H$, define $(\beta\circ\alpha)_x=\beta_x\circ\alpha_x$ for each object $x$. For a morphism $f:x\to y$, naturality of $\alpha$ and $\beta$ gives $H(f)\circ\beta_x\circ\alpha_x=\beta_y\circ G(f)\circ\alpha_x=\beta_y\circ\alpha_y\circ F(f)$, so the composite is natural. Associativity follows from associativity of morphisms in $\mathcal{D}$ and the identity transformation has components $1_{F(x)}$. Horizontal composition of natural transformations with functors is checked similarly using naturality on the component morphisms.
 
 ## Worked example
 
-A natural transformation for Natural transformations between functors from the discrete category on 3 objects to a chain of 4 elements exists when the first value is at most the second at every object. How many pairs of functors admit such a natural transformation?
+On the discrete category with 3 objects, suppose $F$ assigns a 2-element set to each object and $G$ assigns a 4-element set to each object. A component at one object is a function from a 2-element set to a 4-element set, with $4^2=16$ choices. Independence gives $16^3=4096$ natural transformations. Let $D$ be discrete on 4 objects and $C$ a chain with 3 elements. The number of ordered pairs of functors admitting a natural transformation is $(3\cdot4/2)^4=6^4=1296$.
 
-The answer is **1000**. At each object there are 4 times 4 plus 1 divided by 2 ordered pairs with first value at most second. The 3 objects choose independently, giving 1000 pairs.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Natural transformations drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The naturality square is not automatic. Let $F=G$ be the identity functor on $\mathbf{Set}$ and define $\alpha_X:X\to X$ to be the identity for every set $X$ except $X=\{0,1\}$, where $\alpha_X$ swaps 0 and 1. For the function $f:\{*\}\to\{0,1\}$ with $f(*)=0$, naturality requires $\alpha_{\{0,1\}}(f(*))=f(\alpha_{\{*\}}(*))$, which says $1=0$. Thus this family of components is not a natural transformation.
 
 ### Common mistake
 
-A common mistake in Natural transformations is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to specify only the components $\alpha_x$ and forget to verify the naturality squares for every morphism. Naturality is a universal condition over all morphisms in the source, not just the objects. In a discrete category it happens to be vacuous, which makes that test case misleading for general categories.
 
 ## Related concepts
 
-This lesson builds on Covariant functors. It provides the foundation for Natural isomorphisms, Functor categories, Yoneda lemma and Unit and counit of an adjunction.
-
+This lesson builds on covariant functors. It leads to natural isomorphisms, functor categories, the Yoneda lemma and the unit and counit of an adjunction.

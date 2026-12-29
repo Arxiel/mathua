@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Atwood machines and constrained dynamics: definitions and notation",
+    "label": "Ideal Atwood machine acceleration and tension",
+    "section": "Ideal Atwood machine acceleration and tension",
     "subgoals": [
-      "State the definitions and notation for Atwood machines and constrained dynamics",
-      "Identify the variables, constraints and hypotheses in Atwood machines and constrained dynamics",
-      "Write a finite instance using the notation"
+      "Compute Atwood machine acceleration a = g(m_2 - m_1)/(m_1 + m_2) with correct direction",
+      "Calculate uniform cord tension T = 2 m_1 m_2 g/(m_1 + m_2) and ceiling support force 2T",
+      "Verify that tension lies strictly between m_1 g and m_2 g whenever m_1 != m_2"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Atwood machines and constrained dynamics: core result",
+    "label": "Modified Atwood machine on horizontal and inclined planes",
+    "section": "Modified Atwood machine on horizontal and inclined planes",
     "subgoals": [
-      "Explain the central statement for Atwood machines and constrained dynamics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate acceleration and tension for a table-and-hanging-mass system with or without friction",
+      "Solve a ramp-and-hanging-mass pulley system by combining incline weight decomposition with cord constraints",
+      "Verify that hanging-mass tension satisfies T = m_2(g - a) rather than m_2 g"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Atwood machines and constrained dynamics: worked patterns",
+    "label": "Movable pulleys with unequal accelerations",
+    "section": "Movable pulleys with unequal accelerations",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Atwood machines and constrained dynamics",
-      "Identify a boundary case where a hypothesis fails"
+      "Pair the 2:1 rope acceleration constraint with the 2T force balance on a movable pulley",
+      "Solve simultaneous Newton equations for block accelerations and cord tension",
+      "Check limiting mass ratios in movable-pulley configurations"
     ]
   }
 ]

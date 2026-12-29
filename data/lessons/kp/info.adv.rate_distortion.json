@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Lossy compression and the rate-distortion function: definitions and notation",
+    "label": "Rate-distortion function definition",
+    "section": "Rate-distortion function definition",
     "subgoals": [
-      "State the definitions and notation for Lossy compression and the rate-distortion function",
-      "Identify the variables, constraints and hypotheses in Lossy compression and the rate-distortion function",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Rate-distortion function definition",
+      "Work through the derivation or bound in Rate-distortion function definition",
+      "Apply Rate-distortion function definition to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Lossy compression and the rate-distortion function: core result",
+    "label": "Binary source under Hamming distortion",
+    "section": "Binary source under Hamming distortion",
     "subgoals": [
-      "Explain the central statement for Lossy compression and the rate-distortion function in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Binary source under Hamming distortion",
+      "Work through the derivation or bound in Binary source under Hamming distortion",
+      "Apply Binary source under Hamming distortion to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Lossy compression and the rate-distortion function: worked patterns",
+    "label": "Gaussian source under squared-error distortion",
+    "section": "Gaussian source under squared-error distortion",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Lossy compression and the rate-distortion function",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Gaussian source under squared-error distortion",
+      "Work through the derivation or bound in Gaussian source under squared-error distortion",
+      "Apply Gaussian source under squared-error distortion to a concrete finite instance"
     ]
   }
 ]

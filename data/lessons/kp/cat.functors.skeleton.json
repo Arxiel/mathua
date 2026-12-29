@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Skeletons of categories: definitions and notation",
+    "label": "Skeletons and isomorphism classes",
+    "section": "Skeletons and isomorphism classes",
     "subgoals": [
-      "State the definitions and notation for Skeletons of categories",
-      "Identify the objects, morphisms and hypotheses in Skeletons of categories",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in skeletons and isomorphism classes",
+      "Compute the finite count or construction in skeletons and isomorphism classes",
+      "Test a boundary case or counterexample for skeletons and isomorphism classes"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Skeletons of categories: core result",
+    "label": "Skeletons of groupoids",
+    "section": "Skeletons of groupoids",
     "subgoals": [
-      "Explain the central statement for Skeletons of categories in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in skeletons of groupoids",
+      "Compute the finite count or construction in skeletons of groupoids",
+      "Test a boundary case or counterexample for skeletons of groupoids"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Skeletons of categories: worked patterns",
+    "label": "Skeletons of thin categories",
+    "section": "Skeletons of thin categories",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Skeletons of categories",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in skeletons of thin categories",
+      "Compute the finite count or construction in skeletons of thin categories",
+      "Test a boundary case or counterexample for skeletons of thin categories"
     ]
   }
 ]

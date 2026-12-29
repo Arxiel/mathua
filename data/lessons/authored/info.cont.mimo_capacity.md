@@ -1,45 +1,45 @@
 # Multi-antenna MIMO Gaussian channels
 
-Singular value decomposition splits a multi-input multi-output Gaussian channel into independent spatial subchannels whose capacities add. This lesson develops Multi-antenna MIMO Gaussian channels by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+A multiple-input multiple-output Gaussian channel uses antenna arrays at transmitter and receiver to create several parallel spatial modes. Singular value decomposition converts the matrix channel into independent eigenchannels whose capacities add subject to a shared power budget.
 
-## Multi-antenna MIMO Gaussian channels: definitions and notation
+## MIMO channel model and SVD decomposition
 
-Singular value decomposition splits a multi-input multi-output Gaussian channel into independent spatial subchannels whose capacities add. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+A memoryless MIMO channel with $N_t$ transmit and $N_r$ receive antennas has the real or complex linear model $\mathbf y=\mathbf H\mathbf x+\mathbf z$ where $\mathbf H$ is $N_r\times N_t$ and the noise vector has i.i.d. Gaussian entries with variance $N$ per entry. The input covariance $\mathbf Q=\mathbb E[\mathbf x\mathbf x^{\mathsf T}]$ satisfies $\mathrm{tr}(\mathbf Q)\le P$. Writing the singular value decomposition $\mathbf H=\mathbf U\mathbf\Sigma\mathbf V^{\mathsf T}$ with singular values $\sigma_1\ge\dots\ge\sigma_r\ge0$ and $r=\min(N_t,N_r)$ yields $r$ parallel Gaussian modes with channel gains $\lambda_i=\sigma_i^2$. Transmit precoding along the right singular vectors and receive combining along the left singular vectors diagonalize the channel.
 
-## Multi-antenna MIMO Gaussian channels: core result
+## Capacity with channel state information at receiver
 
-The central claim for Multi-antenna MIMO Gaussian channels is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Singular value decomposition splits a multi-input multi-output Gaussian channel into independent spatial subchannels whose capacities add. The derivation below records the structural reason this works.
+With perfect channel knowledge at the receiver the capacity in bits per real channel use is
+$$C=\max_{P_i\ge0,\ \sum P_i\le P}\sum_{i=1}^r \frac12\log_2\left(1+\frac{\lambda_i P_i}{N}\right).$$
+Water-filling applies across spatial modes with effective noise variances $N/\lambda_i$: $P_i=(\nu-N/\lambda_i)^+$ and $\sum_i P_i=P$. If all singular values are equal and $P_i=P/r$ the capacity reduces to
+$$C=\frac r2\log_2\left(1+\frac{\lambda P}{rN}\right).$$
+Thus $r$ equal-gain modes multiply the capacity by $r$ at low SNR but the log also includes the $1/r$ power split.
 
-## Multi-antenna MIMO Gaussian channels: worked patterns
+## Beamforming, multiplexing and rank limits
 
-Practice for Multi-antenna MIMO Gaussian channels varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Multi-antenna MIMO Gaussian channels: Singular value decomposition splits a multi-input multi-output Gaussian channel into independent spatial subchannels whose capacities add.
-
-## Theorem
-
-Under the definitions of Multi-antenna MIMO Gaussian channels, every finite instance satisfies the characterization summarized here: Singular value decomposition splits a multi-input multi-output Gaussian channel into independent spatial subchannels whose capacities add.
+A rank-one channel has only one nonzero singular value, so all power goes into a single spatial mode and the capacity is $\frac12\log_2(1+\lambda P/N)$. This is beamforming: array gain improves the SNR of one stream but no spatial multiplexing occurs. When multiple singular values are large, transmitting several streams yields multiplexing gain and capacity grows like $r\log_2(\mathrm{SNR})$ at high SNR. The maximum number of parallel streams is the rank $r\le\min(N_t,N_r)$ and is further limited by how many singular values exceed the water-filling threshold.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+The singular value decomposition $\mathbf H=\mathbf U\mathbf\Sigma\mathbf V^{\mathsf T}$ transforms $\mathbf y=\mathbf H\mathbf x+\mathbf z$ into $r=\min(N_t,N_r)$ independent real modes with channel gains $\lambda_i=\sigma_i^2$ and noise variance $N$. With powers $P_i\ge0$ and $\sum_i P_i\le P$ the capacity is
+$$C=\max\sum_{i=1}^r\tfrac12\log_2\left(1+\frac{\lambda_i P_i}{N}\right).$$
+The Lagrange multiplier condition gives $1/(N/\lambda_i+P_i)=1/\nu$, hence $P_i=(\nu-N/\lambda_i)^+$. Equal gains with $P_i=P/r$ reduce this to $C=\frac r2\log_2(1+\lambda P/(rN))$.
 
 ## Worked example
 
-A finite array in a model for Multi-antenna MIMO Gaussian channels has 8 rows and 8 columns. How many entries does it contain?
-
-The answer is **64**. The array fills 8 rows of 8 entries, giving 8 times 8 = 64 entries.
+Take a rank-one MIMO channel with channel gain $g=4$, transmit power $P=2$ and noise variance $N=1$ in the real model. Capacity is
+$$C=\tfrac12\log_2\left(1+\frac{gP}{N}\right)=\tfrac12\log_2(1+8)=\tfrac12\log_2 9=1.584963\text{ bits per use}.$$
+Now take $r=2$ equal eigenmodes each with gain $\lambda=2$, total power $P=4$ and noise $N=1$. Equal power split gives $P_1=P_2=2$ and capacity
+$$C=2\cdot\tfrac12\log_2\left(1+\frac{2\cdot2}{1}\right)=\log_2 5=2.321928\text{ bits per use}.$$
+A $4\times4$ antenna array with uncorrelated equal gains of rank 4 has at most four parallel spatial streams because $\min(4,4)=4$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Multi-antenna MIMO Gaussian channels drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Array size alone does not guarantee proportional capacity gain. If the physical channel has rank one because all propagation paths are collinear, the second and further singular values are zero. Adding a second receive antenna without a second independent singular value cannot carry a second stream even though $N_r=2$. The capacity remains $\frac12\log_2(1+\lambda_{\max}P/N)$, which grows logarithmically in SNR rather than having the multiplexing factor two.
 
 ### Common mistake
 
-A common mistake in Multi-antenna MIMO Gaussian channels is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to multiply the SISO capacity by $\min(N_t,N_r)$ regardless of the singular values or power split. Another error is to forget the factor $1/r$ when total power is divided equally across $r$ modes, or to apply the real factor $1/2$ to a complex baseband model where each complex use already combines two real dimensions.
 
 ## Related concepts
 
-This lesson builds on Parallel Gaussian channels and water-filling and Singular value decomposition.
+This lesson builds on parallel Gaussian channels and singular value decomposition and connects to beamforming and spatial multiplexing in wireless systems.

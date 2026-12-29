@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Uncapacitated and capacitated facility location: definitions and notation",
+    "label": "Facility opening and assignment variables",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Uncapacitated and capacitated facility location",
-      "Identify the variables, constraints and hypotheses in Uncapacitated and capacitated facility location",
-      "Write a finite instance using the notation"
+      "Define binary opening variables, assignment fractions, fixed costs and transport costs",
+      "Write uncapacitated and capacitated location objectives with linking constraints",
+      "State the capacity feasibility condition and identical-facility lower bound"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Uncapacitated and capacitated facility location: core result",
+    "label": "Location relaxations and lower bounds",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Uncapacitated and capacitated facility location in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the minimum number of identical capacitated facilities by rounding demand over capacity upward",
+      "Explain why uncapacitated facility location is NP-hard and where the LP relaxation is weak",
+      "Prove that an optimal solution never opens an unused facility"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Uncapacitated and capacitated facility location: worked patterns",
+    "label": "Facility cost comparisons",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Uncapacitated and capacitated facility location",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute total cost of a fixed open set from fixed and per-unit transport costs",
+      "Calculate the minimum fixed cost of identical capacitated facilities",
+      "Compare two candidate sites by total fixed plus transport cost"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Channel coding converse via Fano's inequality: definitions and notation",
+    "label": "Fano converse and rate upper bound",
+    "section": "Fano converse and rate upper bound",
     "subgoals": [
-      "State the definitions and notation for Channel coding converse via Fano's inequality",
-      "Identify the variables, constraints and hypotheses in Channel coding converse via Fano's inequality",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Fano converse and rate upper bound",
+      "Work through the derivation or bound in Fano converse and rate upper bound",
+      "Apply Fano converse and rate upper bound to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Channel coding converse via Fano's inequality: core result",
+    "label": "Weak and strong converse statements",
+    "section": "Weak and strong converse statements",
     "subgoals": [
-      "Explain the central statement for Channel coding converse via Fano's inequality in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Weak and strong converse statements",
+      "Work through the derivation or bound in Weak and strong converse statements",
+      "Apply Weak and strong converse statements to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Channel coding converse via Fano's inequality: worked patterns",
+    "label": "Equivocation and error tradeoff",
+    "section": "Equivocation and error tradeoff",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Channel coding converse via Fano's inequality",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Equivocation and error tradeoff",
+      "Work through the derivation or bound in Equivocation and error tradeoff",
+      "Apply Equivocation and error tradeoff to a concrete finite instance"
     ]
   }
 ]

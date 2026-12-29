@@ -1,45 +1,31 @@
 # Characteristic classes introduction
 
-Characteristic classes assign cohomology classes to principal bundles naturally under pullback, providing invariants that obstruct triviality of bundles. This lesson develops Characteristic classes introduction by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Characteristic classes introduction: definitions and notation
-
-Characteristic classes assign cohomology classes to principal bundles naturally under pullback, providing invariants that obstruct triviality of bundles. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Characteristic classes introduction: core result
-
-The central claim for Characteristic classes introduction is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Characteristic classes assign cohomology classes to principal bundles naturally under pullback, providing invariants that obstruct triviality of bundles. The proof below records the structural reason this works.
-
-## Characteristic classes introduction: worked patterns
-
-Practice for Characteristic classes introduction varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Characteristic classes assign cohomology classes to bundles in a natural way and measure global twisting. Chern, Stiefel-Whitney, Pontryagin and Euler classes are the main examples, distinguished by coefficient ring and degree.
 
 ## Definition
 
-Characteristic classes introduction: Characteristic classes assign cohomology classes to principal bundles naturally under pullback, providing invariants that obstruct triviality of bundles.
+A characteristic class is a natural assignment of a cohomology class to each smooth vector bundle over a manifold, invariant under bundle isomorphism and compatible with pullback: $c(f^*E)=f^*c(E)$ for smooth maps $f$. For a complex vector bundle $E$ of rank $r$ the Chern classes are $c_i(E)\in H^{2i}(M;\mathbb Z)$ for $i=1,\dots,r$, with $c_0(E)=1$ and $c_i(E)=0$ for $i>r$. For a real vector bundle the Stiefel-Whitney classes satisfy $w_i(E)\in H^i(M;\mathbb Z_2)$ for $i=0,\dots,r$, and the Pontryagin classes satisfy $p_i(E)\in H^{4i}(M;\mathbb Z)$ for $2i\le r$ in the oriented real case. The Euler class $e(E)\in H^r(M;\mathbb Z)$ is defined for an oriented real bundle of rank $r$.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Characteristic classes introduction, every finite instance satisfies the characterization summarized here: Characteristic classes assign cohomology classes to principal bundles naturally under pullback, providing invariants that obstruct triviality of bundles.
+**Theorem.** Chern classes satisfy naturality, the Whitney sum formula
+$$c(E\oplus F)=c(E)c(F)$$
+with total classes multiplied in cohomology, and the normalization that for the tautological line bundle over $\mathbb{CP}^1$ the first Chern class evaluates to 1 on the fundamental class. For a complex vector bundle of rank $r$ the total Chern class has exactly $r+1$ homogeneous components $c_0,\dots,c_r$. The degree of $c_i$ is $2i$ and the degree of $p_i$ is $4i$. Topological and analytic characteristic classes agree under the de Rham/Chern-Weil comparison; in particular $c_r(E)=e(E)$ for a complex bundle viewed as an oriented real bundle of rank $2r$.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** The classifying space construction $BU(r)$ represents complex rank-$r$ bundles up to isomorphism, and $H^*(BU(r);\mathbb Z)=\mathbb Z[c_1,\dots,c_r]$ with $|c_i|=2i$; pulling back universal classes along classifying maps gives natural classes and uniqueness. Splitting principle: after pulling back to a flag bundle, $E$ splits into line bundles $L_1\oplus\cdots\oplus L_r$; the total Chern class is $\prod_i(1+c_1(L_i))$, which immediately gives the Whitney sum formula by adding line bundles and shows that all components above degree $r$ vanish. The normalization fixes the generator on $\mathbb{CP}^1$. The degree statements follow from the grading of $H^{2i}$ and $H^{4i}$. Euler class is the top Chern class of a complex bundle because the transition matrices lie in $\mathrm{GL}(r,\mathbb C)\subset\mathrm{SO}(2r)$ and the Pfaffian equals the determinant.
 
 ## Worked example
 
-In a finite chart model for Characteristic classes introduction, a set has 11 open sets. How many subsets does it have?
-
-The answer is **2048**. Each of the 11 open sets is either included or excluded, so there are 2 to the 11 = 2048 subsets.
+A complex rank-three vector bundle has total Chern class $c(E)=1+c_1+c_2+c_3$, so it has $3+1=4$ homogeneous components including the constant term. The third Chern class $c_3$ lies in $H^6(M;\mathbb Z)$, so its cohomology degree is $2\cdot3=6$. For a real vector bundle of rank 5, the Pontryagin class $p_2$ lies in $H^8(M;\mathbb Z)$ because $4\cdot2=8$. On $\mathbb{CP}^1\cong S^2$, the tautological complex line bundle has $c_1$ pairing with the fundamental class equal to 1, while the trivial line bundle has $c_1=0$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Characteristic classes introduction drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Characteristic classes are not a complete invariant of vector bundles. The tangent bundle $TS^2$ is nontrivial, yet all its Stiefel-Whitney classes vanish because $w_1(TS^2)=0$ and $w_2(TS^2)$ reduces the Euler characteristic 2 modulo 2, which is zero. The integral Euler class $e(TS^2)$ is nonzero and distinguishes the bundle, showing that one must use the correct class and coefficient ring. Also, a nonzero class can vanish after pullback along a map that kills the relevant cohomology.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Characteristic classes introduction is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Characteristic classes do not classify all bundles; they are invariants with relations and torsion phenomena. Also, Chern classes have degree $2i$, Pontryagin classes degree $4i$ and Stiefel-Whitney classes degree $i$, so their degree rules differ. The total class multiplies under direct sums, not adds componentwise for higher classes.
 
 ## Related concepts
 
-This lesson builds on Principal G-bundles and Covariant functors. It provides the foundation for Chern classes and Chern-Weil theory and Euler class and Gauss-Bonnet.
+Builds on principal bundles, vector bundles and functoriality. It leads directly to Chern classes, Euler class and Chern-Weil theory.

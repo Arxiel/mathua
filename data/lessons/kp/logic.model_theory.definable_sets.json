@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Definable sets: definitions and notation",
+    "label": "Parameter-free versus parametrically definable subsets",
+    "section": "Parameter-free versus parametrically definable subsets",
     "subgoals": [
-      "State the definitions and domain for Definable sets",
-      "Identify every hypothesis and quantifier in Definable sets",
-      "Write a finite instance using the notation"
+      "Distinguish parameter-free definable sets from parametrically definable sets over a given parameter subset A",
+      "Verify Boolean algebra and projection closure of the family of definable subsets Def(M, A)",
+      "Compute the size of definable subsets in concrete modular, graph or ordered structures"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Definable sets: core result",
+    "label": "Automorphism invariance test for undefinability",
+    "section": "Automorphism invariance test for undefinability",
     "subgoals": [
-      "Explain the central statement for Definable sets in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Exhibit an automorphism fixing A pointwise that moves a tuple out of X to prove X is not A-definable",
+      "Distinguish definable closure dcl(A) from algebraic closure acl(A) using finite orbits",
+      "Explain why trivial automorphism groups on infinite structures do not make all subsets definable"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Definable sets: worked patterns",
+    "label": "Definable sets on finite models and orbit algebras",
+    "section": "Definable sets on finite models and orbit algebras",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Definable sets",
-      "Identify a boundary case where a hypothesis fails"
+      "Count orbits of Aut(M) on M^n for finite cycles, complete graphs or disjoint unions",
+      "Compute the exact count 2^r of parameter-free definable n-ary relations from the orbit count r",
+      "Contrast the 2^r parameter-free definable sets with the 2^(d^n) parametrically definable sets on a finite domain"
     ]
   }
 ]

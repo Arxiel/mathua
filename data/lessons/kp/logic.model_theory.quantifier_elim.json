@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Quantifier elimination: definitions and notation",
+    "label": "Quantifier-free equivalence and single-quantifier reduction",
+    "section": "Quantifier-free equivalence and single-quantifier reduction",
     "subgoals": [
-      "State the definitions and domain for Quantifier elimination",
-      "Identify every hypothesis and quantifier in Quantifier elimination",
-      "Write a finite instance using the notation"
+      "Reduce arbitrary quantifier elimination to eliminating a single existential quantifier over a conjunction of literals",
+      "Convert a quantifier-free body to disjunctive normal form and distribute an existential quantifier across disjuncts",
+      "Count atomic comparisons generated when eliminating a single quantifier in dense linear orders"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Quantifier elimination: core result",
+    "label": "Classical QE examples: DLO, ACF and RCF",
+    "section": "Classical QE examples: DLO, ACF and RCF",
     "subgoals": [
-      "Explain the central statement for Quantifier elimination in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Eliminate existential quantifiers from systems of strict order bounds in DLO",
+      "Apply discriminant or divisibility conditions to eliminate quantifiers in RCF or Presburger arithmetic",
+      "Explain why omitting the order symbol < breaks quantifier elimination in the real field"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Quantifier elimination: worked patterns",
+    "label": "Consequences: model-completeness, substructure test and completeness",
+    "section": "Consequences: model-completeness, substructure test and completeness",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Quantifier elimination",
-      "Identify a boundary case where a hypothesis fails"
+      "Deduce model-completeness from quantifier elimination by observing that embeddings preserve quantifier-free formulas",
+      "Prove completeness of a QE theory by exhibiting a prime substructure embedding into every model",
+      "Identify which signature expansions restore quantifier elimination without changing definable sets"
     ]
   }
 ]

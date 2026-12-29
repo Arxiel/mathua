@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Associated bundles and representations: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Associated bundles and representations",
-      "Identify the spaces, equations and hypotheses in Associated bundles and representations",
-      "Write a finite instance using the notation"
+      "State the definition of Associated bundles and representations using representations of the structure group and equivariant fiber constructions",
+      "Identify the ambient space, dimension and edge conditions in representations of the structure group and equivariant fiber constructions",
+      "Distinguish the intrinsic notion in Associated bundles and representations from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Associated bundles and representations: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Associated bundles and representations in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Associated bundles and representations with every hypothesis on representations of the structure group and equivariant fiber constructions",
+      "Reconstruct the proof step for representations of the structure group and equivariant fiber constructions in Associated bundles and representations",
+      "Locate where each hypothesis on representations of the structure group and equivariant fiber constructions is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Associated bundles and representations: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Associated bundles and representations",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Associated bundles and representations step by step",
+      "Test a limiting case or counterexample for representations of the structure group and equivariant fiber constructions",
+      "Correct the misconception about representations of the structure group and equivariant fiber constructions with explicit conditions"
     ]
   }
 ]

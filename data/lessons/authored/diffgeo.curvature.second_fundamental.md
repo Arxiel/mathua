@@ -1,45 +1,33 @@
 # Second fundamental form
 
-The second fundamental form records how a submanifold bends inside an ambient Riemannian manifold and relates intrinsic and extrinsic curvature through Gauss equation. This lesson develops Second fundamental form by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Second fundamental form: definitions and notation
-
-The second fundamental form records how a submanifold bends inside an ambient Riemannian manifold and relates intrinsic and extrinsic curvature through Gauss equation. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Second fundamental form: core result
-
-The central claim for Second fundamental form is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The second fundamental form records how a submanifold bends inside an ambient Riemannian manifold and relates intrinsic and extrinsic curvature through Gauss equation. The proof below records the structural reason this works.
-
-## Second fundamental form: worked patterns
-
-Practice for Second fundamental form varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+The second fundamental form measures how an immersed submanifold bends inside an ambient manifold. Together with the intrinsic curvature it obeys the Gauss equation.
 
 ## Definition
 
-Second fundamental form: The second fundamental form records how a submanifold bends inside an ambient Riemannian manifold and relates intrinsic and extrinsic curvature through Gauss equation.
+Let $f:\Sigma^k\to M^n$ be an isometric immersion with unit normal $\nu$ in the hypersurface case $n=k+1$. The shape operator is $S(X)=-\nabla^M_X\nu$ for tangent fields $X$, and the second fundamental form is
+$$\mathrm{II}(X,Y)=\langle\nabla^M_XY-\nabla^\Sigma_XY,\nu\rangle=\langle S(X),Y\rangle.$$
+The Gauss formula decomposes $\nabla^M_XY=\nabla^\Sigma_XY+\mathrm{II}(X,Y)\nu$. Principal curvatures are the eigenvalues of $S$. Mean curvature is $H=\frac1k\operatorname{tr}S$ and for a surface in $\mathbb R^3$ the Gaussian curvature is $K=\det S=k_1k_2$. In codimension greater than one, $\mathrm{II}$ is normal-bundle-valued and there is no single scalar shape operator.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Second fundamental form, every finite instance satisfies the characterization summarized here: The second fundamental form records how a submanifold bends inside an ambient Riemannian manifold and relates intrinsic and extrinsic curvature through Gauss equation.
+**Theorem.** Gauss equation: for tangent vectors $X,Y,Z,W$ on an immersed submanifold,
+$$\langle R^M(X,Y)Z,W\rangle=\langle R^\Sigma(X,Y)Z,W\rangle+\langle\mathrm{II}(X,Z),\mathrm{II}(Y,W)\rangle-\langle\mathrm{II}(X,W),\mathrm{II}(Y,Z)\rangle.$$
+For a surface in $\mathbb R^3$ this reduces to the Theorema Egregium $K_\Sigma=\det S=k_1k_2$. Choosing the opposite unit normal replaces $S$ by $-S$, leaves Gaussian curvature unchanged and changes the sign of mean curvature.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** Insert the Gauss formula into the definition of the ambient curvature $R^M(X,Y)Z$ and separate the tangential and normal parts. Tangential terms give the intrinsic curvature plus quadratic terms in $\mathrm{II}$ from the normal parts of the covariant derivatives; normal terms give the Codazzi equation. Differentiating $\langle X,\nu\rangle=0$ gives $\langle\nabla^M_X\nu,Y\rangle=-\langle\nu,\nabla^M_XY\rangle=-\mathrm{II}(X,Y)$, which identifies $S$ with $\mathrm{II}$ via the metric. In codimension one the normal line is one-dimensional, so the normal component is a scalar and the quadratic expression reduces to the determinant of $S$ in the tangent 2-plane. Replacing $\nu$ by $-\nu$ flips every entry of $\mathrm{II}$ and $S$.
 
 ## Worked example
 
-A finite coordinate array associated with Second fundamental form has 7 rows and 7 columns. How many entries does it have?
-
-The answer is **49**. The entries fill 7 rows of 7 columns, giving 7 times 7 = 49 entries.
+Consider the paraboloid $z=x^2+y^2$ at the origin with upward unit normal. The graph has first derivatives zero at $(0,0)$ and Hessian $\operatorname{diag}(2,2)$, so the second fundamental form at the origin has matrix $\operatorname{diag}(2,2)$. Hence $k_1=k_2=2$, Gaussian curvature $K=2\cdot2=4$, mean curvature $H=(2+2)/2=2$, and the trace of the shape operator is 4.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Second fundamental form drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The saddle $z=xy$ at the origin has principal curvatures 1 and $-1$. Its Gaussian curvature is $K=-1$ and its mean curvature is $H=0$, illustrating a minimal surface that is not flat. A curve in $\mathbb R^3$ has codimension two and its second fundamental form is vector-valued in the normal plane, so no single scalar principal curvature formula applies.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Second fundamental form is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+The second fundamental form is not an intrinsic tensor of the submanifold; it changes under bending the submanifold in the ambient space. Choosing the opposite normal changes the sign of $\mathrm{II}$ and mean curvature for a surface in $\mathbb R^3$, while Gaussian curvature is invariant because $\det(-S)=\det S$ in dimension two.
 
 ## Related concepts
 
-This lesson builds on Immersions and submersions and Riemannian metrics. It provides the foundation for Minimal submanifolds and mean curvature.
+Builds on immersions and submersions and Riemannian metrics. It leads to minimal submanifolds, Gauss-Bonnet and the Codazzi and Gauss equations.

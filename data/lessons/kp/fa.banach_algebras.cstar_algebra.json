@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "C-star algebras: definitions and notation",
+    "label": "C-star algebras and the involution identity",
+    "section": "C-star algebras and the involution identity",
     "subgoals": [
-      "State the definitions and notation for C-star algebras",
-      "Identify the spaces, equations and hypotheses in C-star algebras",
-      "Write a finite instance using the notation"
+      "State the C-star axioms and the C-star identity",
+      "Prove that the involution is isometric",
+      "Verify the C-star identity for a matrix algebra with conjugate transpose"
     ]
   },
   {
-    "label": "Core result",
-    "section": "C-star algebras: core result",
+    "label": "Sup norms on commutative examples and matrix algebras",
+    "section": "Sup norms on commutative examples and matrix algebras",
     "subgoals": [
-      "Explain the central statement for C-star algebras in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Check C(X) with pointwise conjugation is a commutative C-star algebra",
+      "Compute the dimension of M_n(C)",
+      "Compute a supremum norm of a quadratic on an interval"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "C-star algebras: worked patterns",
+    "label": "Positive elements and spectrum",
+    "section": "Positive elements and spectrum",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for C-star algebras",
-      "Identify a boundary case where a hypothesis fails"
+      "Characterize self-adjoint, positive and unitary elements by spectrum",
+      "Use ||a||=rho(a) for normal elements",
+      "Relate spectral radius of a*a to ||a|| squared"
     ]
   }
 ]

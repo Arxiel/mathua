@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Global games and equilibrium selection: definitions and notation",
+    "label": "Attack thresholds in coordination games",
+    "section": "Attack thresholds in coordination games",
     "subgoals": [
-      "State the definitions and notation for Global games and equilibrium selection",
-      "Identify the variables, constraints and hypotheses in Global games and equilibrium selection",
-      "Write a finite instance using the notation"
+      "Determine the complete-information threshold for attacking",
+      "Compare attack payoff with outside option across states",
+      "Translate strict inequality into the smallest integer state"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Global games and equilibrium selection: core result",
+    "label": "Posterior beliefs about fundamentals",
+    "section": "Posterior beliefs about fundamentals",
     "subgoals": [
-      "Explain the central statement for Global games and equilibrium selection in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the mean of a uniform posterior over fundamentals",
+      "Use posterior expectations to evaluate attack payoffs",
+      "Explain how private signals update beliefs about the state"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Global games and equilibrium selection: worked patterns",
+    "label": "Weighted signal and prior means",
+    "section": "Weighted signal and prior means",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Global games and equilibrium selection",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute a posterior mean from signal and prior weights",
+      "Interpret signal precision as the weight on private information",
+      "Connect posterior means to equilibrium cutoff signals"
     ]
   }
 ]

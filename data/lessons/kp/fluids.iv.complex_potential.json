@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Complex potentials and conformal airfoil mapping: definitions and notation",
+    "label": "Complex potential of uniform flow and a source",
+    "section": "Complex potential of uniform flow and a source",
     "subgoals": [
-      "State the definitions and notation for Complex potentials and conformal airfoil mapping",
-      "Identify the variables, constraints and hypotheses in Complex potentials and conformal airfoil mapping",
-      "Write a finite instance using the notation"
+      "Differentiate a complex potential to obtain complex velocity",
+      "Extract u and v from real and imaginary parts of dW/dz",
+      "Superpose uniform flow and a source by adding complex potentials"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Complex potentials and conformal airfoil mapping: core result",
+    "label": "Complex velocity from an analytic polynomial potential",
+    "section": "Complex velocity from an analytic polynomial potential",
     "subgoals": [
-      "Explain the central statement for Complex potentials and conformal airfoil mapping in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Differentiate a complex polynomial potential to find complex velocity",
+      "Convert complex velocity to Cartesian components u and v",
+      "Explain the convention that identifies u - iv with dW/dz"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Complex potentials and conformal airfoil mapping: worked patterns",
+    "label": "Joukowski map of a circular cylinder",
+    "section": "Joukowski map of a circular cylinder",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Complex potentials and conformal airfoil mapping",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply the Joukowski map to a point on a circle in the zeta plane",
+      "Identify ellipse semi-axes from R and a",
+      "Explain how a shifted circle maps to a cambered airfoil"
     ]
   }
 ]

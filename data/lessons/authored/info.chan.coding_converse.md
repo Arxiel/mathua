@@ -1,45 +1,47 @@
 # Channel coding converse via Fano's inequality
 
-Applying Fano's inequality and the data-processing inequality proves that any rate above capacity incurs strictly bounded-away-from-zero decoding error. This lesson develops Channel coding converse via Fano's inequality by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The converse to the noisy-channel coding theorem shows that no code with rate above capacity can achieve vanishing error probability. Fano's inequality links the decoder error to residual uncertainty about the message and turns capacity into an unavoidable upper bound on rate.
 
-## Channel coding converse via Fano's inequality: definitions and notation
+## Fano converse and rate upper bound
 
-Applying Fano's inequality and the data-processing inequality proves that any rate above capacity incurs strictly bounded-away-from-zero decoding error. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Let a block code of length $n$ carry $M=2^{nR}$ equiprobable messages over a discrete memoryless channel of capacity $C$, and let $P_e=\Pr(\hat W\ne W)$ be the block error probability. Fano's inequality gives $H(W\mid Y^n)\le 1+P_e\log_2(M-1)\le 1+P_e nR$. On the other hand channel capacity bounds the information carried by $n$ uses:
+$$I(W;Y^n)\le nC.$$
+Combining $\log_2 M=H(W)=I(W;Y^n)+H(W\mid Y^n)$ yields
+$$nR\le nC+1+P_e nR,\qquad R\le\frac{nC+1}{n(1-P_e)}=\frac{C+1/n}{1-P_e}.$$
+If $P_e\to 0$ then $\limsup R\le C$.
 
-## Channel coding converse via Fano's inequality: core result
+## Weak and strong converse statements
 
-The central claim for Channel coding converse via Fano's inequality is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Applying Fano's inequality and the data-processing inequality proves that any rate above capacity incurs strictly bounded-away-from-zero decoding error. The derivation below records the structural reason this works.
+The weak converse states that for any sequence of codes with rates $R_n$ and block error probabilities $P_{e,n}$, if $P_{e,n}\to 0$ then $\limsup R_n\le C$. Rearranging the Fano bound gives $R_n\le (C+1/n)/(1-P_{e,n})$, which approaches $C$ as $P_{e,n}\to 0$. The strong converse is sharper: for any $R>C$ the error probability satisfies $P_{e,n}\to 1$ as $n\to\infty$, so reliable communication is not merely impossible at rate above capacity but the decoder fails almost always in the limit. The converse applies to memoryless channels where capacity $C$ is the single-letter capacity.
 
-## Channel coding converse via Fano's inequality: worked patterns
+## Equivocation and error tradeoff
 
-Practice for Channel coding converse via Fano's inequality varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Channel coding converse via Fano's inequality: Applying Fano's inequality and the data-processing inequality proves that any rate above capacity incurs strictly bounded-away-from-zero decoding error.
+Fano's inequality also bounds the posterior equivocation about the message by
+$$H(W\mid Y^n)\le h_2(P_e)+P_e\log_2(M-1).$$
+For small $P_e$ this is roughly $h_2(P_e)+P_e nR$, which is small when $P_e$ is small. At $P_e=0$ the bound is zero, meaning the decoder determines the message exactly. At $P_e=1/2$ for binary messages it equals one bit, the largest possible binary uncertainty. Thus residual entropy and decoding error cannot both be large arbitrarily; one trades against the other.
 
 ## Theorem
 
-Under the definitions of Channel coding converse via Fano's inequality, every finite instance satisfies the characterization summarized here: Applying Fano's inequality and the data-processing inequality proves that any rate above capacity incurs strictly bounded-away-from-zero decoding error.
-
-## Derivation
-
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For a block code of length $n$ with $M=2^{nR}$ equiprobable messages over a discrete memoryless channel of capacity $C$, Fano's inequality gives $H(W\mid Y^n)\le 1+P_e nR$ and the capacity bound gives $I(W;Y^n)\le nC$. Since $\log_2 M=H(W)=I(W;Y^n)+H(W\mid Y^n)$,
+$$nR\le nC+1+P_e nR,\qquad R\le\frac{nC+1}{n(1-P_e)}.$$
+Letting $P_e\to0$ gives $\limsup R\le C$, and at $P_e=0$ the decoder determines the message exactly.
 
 ## Worked example
 
-A model for Channel coding converse via Fano's inequality has 20 degrees of freedom and 3 independent constraints are imposed. How many remain?
-
-The answer is **17**. Each independent constraint removes one degree of freedom, so 20 minus 3 = 17 remains.
+Take a channel with capacity $C=2$ bits per use, block length $n=5$ and block error probability $P_e=0.1$. The Fano bound gives
+$$R\le\frac{5\cdot 2+1}{5(1-0.1)}=\frac{11}{4.5}=2.444444\text{ bits per use}.$$
+For a code with $M=8$ messages and $P_e=1/8$, Fano's equivocation bound is
+$$H(W\mid Y)\le h_2(1/8)+\tfrac18\log_2 7=0.543564+0.125(2.807355)=0.894483\text{ bits}.$$
+Both numbers follow directly from Fano's inequality and show that finite block length adds an overhead term that disappears at rate $O(1/n)$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Channel coding converse via Fano's inequality drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Fano's converse does not rule out codes that achieve zero error at finite block length below capacity, nor does it imply $R\le C$ exactly at finite $n$. For $P_e=0$ the bound is $R\le C+1/n$, which allows a small positive excess over $C$ at short blocks. The asymptotic statement requires $n\to\infty$ and, for the clean single-letter form, channels where $I(W;Y^n)\le nC$ holds with a fixed capacity per use.
 
 ### Common mistake
 
-A common mistake in Channel coding converse via Fano's inequality is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to omit the plus-one term in Fano's inequality and claim $R\le C$ for every finite block. Another error is to use the strong converse to say error is exactly one at every finite $n$ for $R>C$; it is a limit statement. Finally, applying the single-letter converse to channels with memory or feedback requires a capacity defined with the appropriate conditioning.
 
 ## Related concepts
 
-This lesson builds on Shannon's noisy-channel coding achievability and Fano's inequality and error bounds. It provides the foundation for Feedback invariance of memoryless channel capacity and Source-channel separation theorem.
+This lesson builds on Fano's inequality and coding achievability and leads to feedback invariance, source-channel separation and error exponents.

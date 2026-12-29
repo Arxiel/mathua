@@ -1,45 +1,39 @@
 # Black-Scholes closed-form pricing formula
 
-Reducing the Black-Scholes PDE to the heat equation or taking risk-neutral expectations produces the closed-form normal-CDF formulas for European calls and puts. This lesson develops Black-Scholes closed-form pricing formula by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The Black-Scholes formula solves the Black-Scholes PDE for European calls and puts on a non-dividend-paying stock. It expresses the option price in terms of the current stock price, strike, rate, volatility and time to expiry through the standard normal cumulative distribution function evaluated at d1 and d2.
 
-## Black-Scholes closed-form pricing formula: definitions and notation
+## Black-Scholes closed-form pricing formula: definition and assumptions
 
-Reducing the Black-Scholes PDE to the heat equation or taking risk-neutral expectations produces the closed-form normal-CDF formulas for European calls and puts. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Let $S>0$ be the current stock price, $K>0$ the strike, $r\in\mathbb{R}$ the continuously compounded risk-free rate, $\sigma>0$ the volatility and $T>0$ the time to expiry. Define
+$$d_1=\frac{\ln(S/K)+(r+\frac{1}{2}\sigma^2)T}{\sigma\sqrt{T}},\qquad d_2=d_1-\sigma\sqrt{T}.$$
+Let $N(x)$ be the standard normal cumulative distribution function. The Black-Scholes prices of a European call and put are
+$$C=SN(d_1)-Ke^{-rT}N(d_2),\qquad P=Ke^{-rT}N(-d_2)-SN(-d_1).$$
+Here $N(d_2)$ is the risk-neutral probability that the call finishes in the money and is not the call delta; the delta is $N(d_1)$. The formula assumes the stock follows geometric Brownian motion with constant $\sigma$ and $r$, pays no dividends, the option is European, markets are frictionless, trading is continuous, short selling is allowed and there are no jumps or transaction costs. At $T\to 0$ the price tends to the discounted intrinsic value or expiry payoff; as $\sigma\to 0$ the call tends to $e^{-rT}\max(S e^{rT}-K,0)$; deep in- or out-of-the-money limits are governed by $N(d_1)$ and $N(d_2)$ near zero or one. The put-call parity relation $C+K e^{-rT}=P+S$ holds identically for these formulas.
 
-## Black-Scholes closed-form pricing formula: core result
+## Black-Scholes closed-form pricing formula: derivation and core formulas
 
-The central claim for Black-Scholes closed-form pricing formula is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Reducing the Black-Scholes PDE to the heat equation or taking risk-neutral expectations produces the closed-form normal-CDF formulas for European calls and puts. The derivation below records the structural reason this works.
+Under the risk-neutral measure the terminal price is $S_T=S\exp((r-\frac{1}{2}\sigma^2)T+\sigma\sqrt{T}Z)$ with $Z\sim\mathcal{N}(0,1)$. The call price is the discounted risk-neutral expectation
+$$C=e^{-rT}E^{\mathbb{Q}}[(S_T-K)^+]=e^{-rT}\int_{Z>z^*}(S e^{(r-\frac{1}{2}\sigma^2)T+\sigma\sqrt{T}z}-K)\phi(z)\,dz,$$
+where $z^*=(\ln(K/S)-(r-\frac{1}{2}\sigma^2)T)/(\sigma\sqrt{T})=-d_2$. Splitting the integral into the stock term and the strike term and completing squares in the exponential yields $SN(d_1)-Ke^{-rT}N(d_2)$, with the two normal integrals giving $N(d_2)$ and $N(d_1)$. Alternatively, changing variables $y=\ln S_t$ and $t\to T-t$ transforms the Black-Scholes PDE into the heat equation, whose fundamental solution is the normal density; integrating against the terminal payoff gives the same formula. The put formula follows either by repeating the expectation with $(K-S_T)^+$ or by substituting the call formula into put-call parity.
 
-## Black-Scholes closed-form pricing formula: worked patterns
+## Black-Scholes closed-form pricing formula: worked example and boundary cases
 
-Practice for Black-Scholes closed-form pricing formula varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Take $S=100$, $K=100$, $r=5$ percent, $\sigma=20$ percent and $T=1$ year. Then
+$$d_1=\frac{\ln(1)+(0.05+0.02)}{0.20}=0.35,\qquad d_2=0.35-0.20=0.15.$$
+Using standard normal values $N(0.35)\approx 0.6368$ and $N(0.15)\approx 0.5596$, the call price is
+$$C=100(0.6368)-100e^{-0.05}(0.5596)=10.45\text{ dollars}.$$
+The put price is
+$$P=100e^{-0.05}N(-0.15)-100N(-0.35)=5.57\text{ dollars},$$
+and parity checks: $C-P=10.45-5.57=4.88\approx S-Ke^{-rT}=100-95.12=4.88$. At the boundary $\sigma\to 0$ the call value approaches $\max(S-Ke^{-rT},0)$; at $T\to 0$ it approaches $\max(S-K,0)$; when $S\to\infty$ the call approaches $S-Ke^{-rT}$ and when $S\to 0$ it approaches zero.
 
-## Definition
+## Counterexample and common pitfalls
 
-Black-Scholes closed-form pricing formula: Reducing the Black-Scholes PDE to the heat equation or taking risk-neutral expectations produces the closed-form normal-CDF formulas for European calls and puts.
-
-## Theorem
-
-Under the definitions of Black-Scholes closed-form pricing formula, every finite instance satisfies the characterization summarized here: Reducing the Black-Scholes PDE to the heat equation or taking risk-neutral expectations produces the closed-form normal-CDF formulas for European calls and puts.
-
-## Derivation
-
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A paired construction for Black-Scholes closed-form pricing formula offers 9 choices in the first slot and 9 choices in the second. How many ordered pairs are possible?
-
-The answer is **81**. Independent choices multiply, giving 9 times 9 = 81 ordered pairs.
-
-## Counterexample
-
-A counterexample to an overbroad version of Black-Scholes closed-form pricing formula drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The claim that the Black-Scholes European put formula also gives the price of an American put is false. Consider a deep in-the-money American put with $K=110$, $S=100$, $r=5$ percent and small volatility. Immediate exercise pays 10 dollars whereas waiting discounts the strike payment and exposes the holder to the stock recovering; in a one-step comparison the American value can be strictly above the European value. Since the closed-form formula assumes European exercise and no early stopping, it can understate the American put. The example satisfies the European formula's own hypotheses while violating the European exercise restriction, which is exactly the hypothesis that fails for the American option.
 
 ### Common mistake
 
-A common mistake in Black-Scholes closed-form pricing formula is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to interpret $N(d_2)$ as the option delta; the delta is $N(d_1)$ and $N(d_2)$ is the risk-neutral exercise probability. Other frequent errors are using time in days rather than years, dividing the rate by 252 or 365 when the formula expects a continuously compounded annual rate, using an annual discrete rate without converting $Ke^{-rT}$, or applying the formula to an American option or to a stock with dividends without replacing $S$ by $Se^{-qT}$ and adjusting the drift. Always verify put-call parity as an arithmetic check on the two prices.
 
 ## Related concepts
 
-This lesson builds on Black-Scholes-Merton PDE via delta hedging and Put-call parity and no-arbitrage bounds. It provides the foundation for Option Greeks: Delta and Gamma, Implied volatility and the volatility smile, Continuous dividends and Garman-Kohlhagen FX options, Barrier and lookback path-dependent options, Asian arithmetic and geometric average options and Structural credit risk and Merton's default model.
+This lesson solves the Black-Scholes-Merton PDE and connects to risk-neutral valuation and put-call parity. It is the basis for the option Greeks, implied volatility, dividend and foreign-exchange variants, the Feynman-Kac representation, local volatility models and the multi-step binomial limit.

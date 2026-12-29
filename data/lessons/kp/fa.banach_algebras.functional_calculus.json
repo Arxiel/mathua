@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Holomorphic functional calculus: definitions and notation",
+    "label": "Holomorphic functional calculus via the resolvent",
+    "section": "Holomorphic functional calculus via the resolvent",
     "subgoals": [
-      "State the definitions and notation for Holomorphic functional calculus",
-      "Identify the spaces, equations and hypotheses in Holomorphic functional calculus",
-      "Write a finite instance using the notation"
+      "Define the Cauchy integral formula for f(a) using resolvents",
+      "Prove independence of the contour from the resolvent identity",
+      "Verify that the calculus is an algebra homomorphism"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Holomorphic functional calculus: core result",
+    "label": "Jordan blocks and derivatives",
+    "section": "Jordan blocks and derivatives",
     "subgoals": [
-      "Explain the central statement for Holomorphic functional calculus in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute f(J) for a 2 by 2 Jordan block",
+      "Derive the derivative formula from the nilpotent Taylor expansion",
+      "Evaluate z^k on a Jordan block and determine the off-diagonal entry"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Holomorphic functional calculus: worked patterns",
+    "label": "Rational functions and resolvent evaluation",
+    "section": "Rational functions and resolvent evaluation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Holomorphic functional calculus",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate a rational function 1/(z-c) on a diagonal spectrum",
+      "Relate the resolvent to the rational function calculus",
+      "Decide when 1/z is admissible for a given spectrum"
     ]
   }
 ]

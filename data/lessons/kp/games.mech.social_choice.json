@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Social choice rules and Condorcet paradox: definitions and notation",
+    "label": "Pairwise majority contests",
+    "section": "Pairwise majority contests",
     "subgoals": [
-      "State the definitions and notation for Social choice rules and Condorcet paradox",
-      "Identify the variables, constraints and hypotheses in Social choice rules and Condorcet paradox",
-      "Write a finite instance using the notation"
+      "Count pairwise majority contests among alternatives",
+      "Define a Condorcet winner and a Condorcet cycle",
+      "Explain how pairwise comparisons expose majority intransitivity"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Social choice rules and Condorcet paradox: core result",
+    "label": "Borda count and positional scoring",
+    "section": "Borda count and positional scoring",
     "subgoals": [
-      "Explain the central statement for Social choice rules and Condorcet paradox in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute Borda points for a candidate at a given rank",
+      "Compare Borda scores under different ranking profiles",
+      "Explain why positional scoring can disagree with pairwise majority"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Social choice rules and Condorcet paradox: worked patterns",
+    "label": "Condorcet margins from a preference profile",
+    "section": "Condorcet margins from a preference profile",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Social choice rules and Condorcet paradox",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute a pairwise majority margin from a three-type profile",
+      "Recognize a Condorcet cycle from cyclic preferences",
+      "Translate percentage support into winning and losing coalitions"
     ]
   }
 ]

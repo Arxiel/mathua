@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Jacobi fields: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Jacobi fields",
-      "Identify the spaces, equations and hypotheses in Jacobi fields",
-      "Write a finite instance using the notation"
+      "State the definition of Jacobi fields using Jacobi fields along geodesics and conjugate points",
+      "Identify the ambient space, dimension and edge conditions in Jacobi fields along geodesics and conjugate points",
+      "Distinguish the intrinsic notion in Jacobi fields from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Jacobi fields: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Jacobi fields in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Jacobi fields with every hypothesis on Jacobi fields along geodesics and conjugate points",
+      "Reconstruct the proof step for Jacobi fields along geodesics and conjugate points in Jacobi fields",
+      "Locate where each hypothesis on Jacobi fields along geodesics and conjugate points is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Jacobi fields: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Jacobi fields",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Jacobi fields step by step",
+      "Test a limiting case or counterexample for Jacobi fields along geodesics and conjugate points",
+      "Correct the misconception about Jacobi fields along geodesics and conjugate points with explicit conditions"
     ]
   }
 ]

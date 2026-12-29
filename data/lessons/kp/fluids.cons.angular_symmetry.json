@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Angular momentum balance and stress symmetry: definitions and notation",
+    "label": "Angular momentum of a rotating fluid element",
+    "section": "Angular momentum of a rotating fluid element",
     "subgoals": [
-      "State the definitions and notation for Angular momentum balance and stress symmetry",
-      "Identify the variables, constraints and hypotheses in Angular momentum balance and stress symmetry",
-      "Write a finite instance using the notation"
+      "Compute angular momentum of a rigidly rotating fluid cylinder",
+      "Derive the moment of inertia of a uniform solid cylinder about its axis",
+      "Check dimensions of angular momentum as kg m\u00b2/s"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Angular momentum balance and stress symmetry: core result",
+    "label": "Stress symmetry and the symmetric shear part",
+    "section": "Stress symmetry and the symmetric shear part",
     "subgoals": [
-      "Explain the central statement for Angular momentum balance and stress symmetry in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the condition sigma_xy = sigma_yx from angular momentum balance",
+      "Compute the symmetric part of an unsymmetric stress component pair",
+      "Identify the antisymmetric part as a couple stress excluded in classical continua"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Angular momentum balance and stress symmetry: worked patterns",
+    "label": "Torque required to spin a fluid disk",
+    "section": "Torque required to spin a fluid disk",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Angular momentum balance and stress symmetry",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the torque needed for a prescribed angular acceleration of a fluid disk",
+      "Compute moment of inertia of a thin cylindrical disk",
+      "Connect boundary wall shear to the torque transmitted to a fluid"
     ]
   }
 ]

@@ -1,45 +1,46 @@
 # Compton scattering and photon momentum
 
-Relativistic energy-momentum conservation in photon-electron collisions predicts a wavelength shift depending only on scattering angle and the Compton wavelength. This lesson develops Compton scattering and photon momentum by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+While the photoelectric effect showed that light transfers energy in discrete quanta, Arthur Compton's 1923 X-ray scattering experiment proved that each photon also carries definite relativistic momentum $p = E/c = h/\lambda$. Classical Thomson scattering predicts re-radiated waves at the exact incident wavelength at all angles. Compton instead measured a second X-ray peak shifted to longer wavelength solely as a function of scattering angle $\theta$, matching a relativistic elastic collision between one photon and a nearly free electron.
 
-## Compton scattering and photon momentum: definitions and notation
+## Photon momentum and Compton wavelength
 
-Relativistic energy-momentum conservation in photon-electron collisions predicts a wavelength shift depending only on scattering angle and the Compton wavelength. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+A massless photon obeys $E = pc$, fixing its momentum magnitude at $p = hf/c = h/\lambda$. The characteristic length scale is the electron Compton wavelength $\lambda_C = h/(m_e c) \approx 2.426\,\mathrm{pm}$, the wavelength of a photon whose energy equals $m_e c^2 = 511\,\mathrm{keV}$.
 
-## Compton scattering and photon momentum: core result
+## Compton wavelength shift formula
 
-The central claim for Compton scattering and photon momentum is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Relativistic energy-momentum conservation in photon-electron collisions predicts a wavelength shift depending only on scattering angle and the Compton wavelength. The derivation below records the structural reason this works.
+Scattering a photon of wavelength $\lambda$ by angle $\theta$ off a stationary free electron yields $\Delta\lambda = \lambda' - \lambda = \lambda_C(1 - \cos\theta)$. The shift is independent of incident $\lambda$ and peaks at $2\lambda_C \approx 4.853\,\mathrm{pm}$ for backscattering ($\theta = 180^\circ$).
 
-## Compton scattering and photon momentum: worked patterns
+## Scattered photon energy and electron recoil
 
-Practice for Compton scattering and photon momentum varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Converting $\lambda'$ to energy gives $E' = E / [1 + (E/(m_e c^2))(1 - \cos\theta)]$. Energy conservation fixes the recoiling electron's kinetic energy at $K_e = E - E'$, peaking at the Compton edge ($\theta = 180^\circ$).
 
 ## Definition
 
-Compton scattering and photon momentum: Relativistic energy-momentum conservation in photon-electron collisions predicts a wavelength shift depending only on scattering angle and the Compton wavelength.
-
-## Theorem
-
-Under the definitions of Compton scattering and photon momentum, every finite instance satisfies the characterization summarized here: Relativistic energy-momentum conservation in photon-electron collisions predicts a wavelength shift depending only on scattering angle and the Compton wavelength.
+For an incident photon of wavelength $\lambda > 0$ ($\mathrm{m}$, dimension $L$), energy $E = hc/\lambda$ ($\mathrm{keV}$) and momentum $p = h/\lambda$ ($\mathrm{kg\cdot m/s}$) scattering at angle $\theta \in [0, \pi]$ off a free electron ($m_e c^2 = 511\,\mathrm{keV}$, $\lambda_C = h/(m_e c) = 2.4263\,\mathrm{pm}$):
+$$\Delta\lambda = \lambda' - \lambda = \lambda_C(1 - \cos\theta), \qquad E' = \frac{E}{1 + \frac{E}{m_e c^2}(1 - \cos\theta)}, \qquad K_e = E - E'.$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Write four-momenta $P_\gamma = (E/c, \mathbf{p})$, $P_\gamma' = (E'/c, \mathbf{p}')$ with $\mathbf{p}\cdot\mathbf{p}' = pp'\cos\theta$ and $P_e = (m_e c, \mathbf{0})$. Squaring four-momentum conservation $P_e' = P_\gamma + P_e - P_\gamma'$ via $P_e'^2 = P_e^2 = m_e^2 c^2$ and $P_\gamma^2 = P_\gamma'^2 = 0$ yields
+$$0 = 2 P_\gamma\cdot P_e - 2 P_\gamma'\cdot P_e - 2 P_\gamma\cdot P_\gamma' \implies m_e(E - E') = \frac{E E'}{c^2}(1 - \cos\theta).$$
+Dividing by $m_e E E'/(hc)$ and substituting $\lambda = hc/E$ gives $\lambda' - \lambda = \frac{h}{m_e c}(1 - \cos\theta)$.
 
 ## Worked example
 
-A paired construction for Compton scattering and photon momentum offers 9 choices in the first slot and 9 choices in the second. How many ordered pairs are possible?
+An X-ray photon ($\lambda = 20.0\,\mathrm{pm}$) scatters at $\theta = 60^\circ$ off a stationary free electron. Using $\lambda_C = 2.43\,\mathrm{pm}$ and $hc = 1240\,\mathrm{keV\cdot pm}$, find $\Delta\lambda$, $\lambda'$ and $K_e$.
 
-The answer is **81**. Independent choices multiply, giving 9 times 9 = 81 ordered pairs.
+1. Shift ($\cos 60^\circ = 0.5$): $\Delta\lambda = 2.43(1 - 0.5) = 1.215\,\mathrm{pm}$. Unit check: dimensionless $(1 - \cos\theta)$ times $\mathrm{pm}$ gives $\mathrm{pm}$.
+2. Scattered wavelength: $\lambda' = 20.0 + 1.215 = 21.215\,\mathrm{pm}$.
+3. Electron recoil: $E = 1240/20.0 = 62.00\,\mathrm{keV}$ and $E' = 1240/21.215 \approx 58.45\,\mathrm{keV}$, so $K_e = 62.00 - 58.45 = 3.55\,\mathrm{keV}$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Compton scattering and photon momentum drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+For visible light ($E \ll m_e c^2$, $\lambda \gg \lambda_C$), $\Delta\lambda/\lambda \ll 1$ recovers classical elastic Thomson scattering ($\lambda' \approx \lambda$). At $\theta \to 0$, $\Delta\lambda \to 0$. If the photon energy is comparable to atomic binding energy, tightly bound inner electrons recoil with the full atomic mass $M \gg m_e$, producing an unshifted peak ($\Delta\lambda \propto h/(Mc) \approx 0$).
 
 ### Common mistake
 
-A common mistake in Compton scattering and photon momentum is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students sometimes use nonrelativistic kinetic energy $p_e^2/(2m_e)$ in the derivation or set $1 - \cos 180^\circ = 1$ instead of 2. Maximum shift occurs at $\theta = 180^\circ$ with $\Delta\lambda_{\max} = 2\lambda_C$.
 
 ## Related concepts
 
-This lesson builds on Quanta of light and the photoelectric effect and Relativistic energy and four-momentum. It provides the foundation for de Broglie matter waves and electron diffraction.
+This lesson builds on Quanta of light and the photoelectric effect and Relativistic energy and four-momentum. It leads directly to de Broglie matter waves and electron diffraction.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Nernst heat theorem and the third law: definitions and notation",
+    "label": "Low-temperature heat capacity power laws",
+    "section": "Low-temperature heat capacity power laws",
     "subgoals": [
-      "State the definitions and notation for Nernst heat theorem and the third law",
-      "Identify the variables, constraints and hypotheses in Nernst heat theorem and the third law",
-      "Write a finite instance using the notation"
+      "Integrate C(T) = a T^3 or C(T) = gamma T + beta T^3 to find low-temperature entropy",
+      "Verify that S(T) = C(T)/3 for a pure cubic Debye solid near absolute zero",
+      "Show why a constant heat capacity down to T = 0 would violate the third law"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Nernst heat theorem and the third law: core result",
+    "label": "Absolute entropy integration from absolute zero",
+    "section": "Absolute entropy integration from absolute zero",
     "subgoals": [
-      "Explain the central statement for Nernst heat theorem and the third law in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Assemble absolute molar entropy by summing heat-capacity integrals and latent heat jumps",
+      "Combine solid heating, fusion Delta H_fus / T_m and liquid heating contributions",
+      "Check that S(0) = 0 fixes the previously arbitrary additive constant in Clausius entropy"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Nernst heat theorem and the third law: worked patterns",
+    "label": "Residual entropy and unattainability of zero kelvin",
+    "section": "Residual entropy and unattainability of zero kelvin",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Nernst heat theorem and the third law",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute molar residual entropy S_0 = R ln g for a g-fold degenerate ground state",
+      "Apply Nernst's theorem Delta S(T -> 0) -> 0 to isothermal parameter changes",
+      "Explain why adiabatic demagnetization cannot reach T = 0 in finitely many steps"
     ]
   }
 ]

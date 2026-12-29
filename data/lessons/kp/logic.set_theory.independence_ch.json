@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Independence of the continuum hypothesis: definitions and notation",
+    "label": "The two consistency directions",
+    "section": "The two consistency directions",
     "subgoals": [
-      "State the definitions and domain for Independence of the continuum hypothesis",
-      "Identify every hypothesis and quantifier in Independence of the continuum hypothesis",
-      "Write a finite instance using the notation"
+      "Obtain a model of ZFC + CH from any model of ZF by passing to the constructible universe L",
+      "Obtain a model of ZFC + not CH by forcing over a countable transitive model with Cohen forcing",
+      "Explain why the two constructions together establish independence rather than proving either sentence"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Independence of the continuum hypothesis: core result",
+    "label": "Why CH is not settled by ZFC axioms",
+    "section": "Why CH is not settled by ZFC axioms",
     "subgoals": [
-      "Explain the central statement for Independence of the continuum hypothesis in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Describe how forcing changes the number of reals without changing the ordinals",
+      "Identify the hypotheses on kappa that make Add(omega,kappa) set the continuum to kappa",
+      "List further independent statements beyond CH and explain the role of forcing axioms and large cardinals"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Independence of the continuum hypothesis: worked patterns",
+    "label": "Chain conditions and preservation of cardinals",
+    "section": "Chain conditions and preservation of cardinals",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Independence of the continuum hypothesis",
-      "Identify a boundary case where a hypothesis fails"
+      "Prove that the Cohen poset satisfies the countable chain condition by a delta-system argument",
+      "Count nice names for reals to bound the continuum from above by kappa to the aleph-zero",
+      "Check that ccc forcing preserves all cardinals and cofinalities in the extension"
     ]
   }
 ]

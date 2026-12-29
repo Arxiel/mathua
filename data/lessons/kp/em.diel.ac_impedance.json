@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Phasors and AC complex impedance: definitions and notation",
+    "label": "Inductive and capacitive reactances",
+    "section": "Inductive and capacitive reactances",
     "subgoals": [
-      "State the definitions and notation for Phasors and AC complex impedance",
-      "Identify the variables, constraints and hypotheses in Phasors and AC complex impedance",
-      "Write a finite instance using the notation"
+      "Compute inductive reactance X_L = omega L and capacitive reactance X_C = 1/(omega C)",
+      "Identify voltage-current phase lead or lag across ideal inductors and capacitors",
+      "Check DC and high-frequency asymptotic limits of X_L and X_C"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Phasors and AC complex impedance: core result",
+    "label": "Series RLC impedance magnitude and RMS current",
+    "section": "Series RLC impedance magnitude and RMS current",
     "subgoals": [
-      "Explain the central statement for Phasors and AC complex impedance in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate series impedance magnitude |Z| = sqrt(R^2 + (X_L - X_C)^2)",
+      "Compute RMS current from RMS driving voltage and impedance magnitude",
+      "Identify series resonance where X_L = X_C minimizes impedance to R"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Phasors and AC complex impedance: worked patterns",
+    "label": "Phase angle and average AC real power",
+    "section": "Phase angle and average AC real power",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Phasors and AC complex impedance",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the power factor cos(phi) = R / |Z| and phase angle phi",
+      "Evaluate average real power P_avg = V_rms I_rms cos(phi) = I_rms^2 R",
+      "Distinguish resistive real power from zero-net-average reactive power"
     ]
   }
 ]

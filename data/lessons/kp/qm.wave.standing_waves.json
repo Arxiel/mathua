@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Standing waves and boundary harmonics: definitions and notation",
+    "label": "Interference of counter-propagating waves",
+    "section": "Interference of counter-propagating waves",
     "subgoals": [
-      "State the definitions and notation for Standing waves and boundary harmonics",
-      "Identify the variables, constraints and hypotheses in Standing waves and boundary harmonics",
-      "Write a finite instance using the notation"
+      "Factor a counter-propagating wave sum into spatial envelope 2A sin(kx) and temporal oscillation cos(wt)",
+      "Locate node and antinode coordinates from wavenumber k and node spacing lambda/2",
+      "Compute maximum transverse speed at an antinode from standing-wave amplitude and angular frequency"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Standing waves and boundary harmonics: core result",
+    "label": "Fixed-end string harmonics",
+    "section": "Fixed-end string harmonics",
     "subgoals": [
-      "Explain the central statement for Standing waves and boundary harmonics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute harmonic frequencies f_n = n v / (2L) and wavelengths lambda_n = 2L/n for clamped strings",
+      "Determine harmonic index n from adjacent resonant frequencies or interior node counts",
+      "Relate string tension and mass density to the fundamental and overtone frequencies"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Standing waves and boundary harmonics: worked patterns",
+    "label": "Open-closed pipe resonances",
+    "section": "Open-closed pipe resonances",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Standing waves and boundary harmonics",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply odd-harmonic resonance condition f_m = (2m - 1) v / (4L) for closed-open acoustic pipes",
+      "Distinguish open-open and closed-open boundary spectra from measured adjacent resonance spacing",
+      "Compute pipe length required to resonate at a target acoustic frequency"
     ]
   }
 ]

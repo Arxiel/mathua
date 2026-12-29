@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Linearity, time invariance and memory: definitions and notation",
+    "label": "Superposition for linear systems",
+    "section": "Superposition for linear systems",
     "subgoals": [
-      "State the definitions and notation for Linearity, time invariance and memory",
-      "Identify the variables, constraints and hypotheses in Linearity, time invariance and memory",
-      "Write a finite instance using the notation"
+      "Apply linearity to a linear combination of two known responses",
+      "Verify additivity and homogeneity separately on a candidate system",
+      "Compute a scaled response with negative coefficients"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Linearity, time invariance and memory: core result",
+    "label": "Time invariance and shifted responses",
+    "section": "Time invariance and shifted responses",
     "subgoals": [
-      "Explain the central statement for Linearity, time invariance and memory in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate a shifted-response formula at a specified later time",
+      "Show that multiplication by t violates time invariance",
+      "Translate an input delay into an output delay"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Linearity, time invariance and memory: worked patterns",
+    "label": "Memoryless versus memory systems",
+    "section": "Memoryless versus memory systems",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Linearity, time invariance and memory",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute an FIR output from present and stored past inputs",
+      "Determine how many samples of memory a tapped delay uses",
+      "Distinguish a memoryless gain from a finite-memory filter"
     ]
   }
 ]

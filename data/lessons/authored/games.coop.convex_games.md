@@ -1,44 +1,50 @@
 # Supermodular convex cooperative games
 
-In a convex coalitional game marginal contributions grow with coalition size, ensuring a nonempty core whose center of gravity is the Shapley value. This lesson develops Supermodular convex cooperative games by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Convex cooperative games satisfy increasing returns to cooperation: adding a player to a larger coalition contributes at least as much as adding the same player to a smaller coalition. Supermodularity implies that the core is nonempty and that the Shapley value lies in the core. Convex games therefore combine attractive stability properties with a computable allocation rule.
 
-## Supermodular convex cooperative games: definitions and notation
+## Supermodularity and marginal contributions
 
-In a convex coalitional game marginal contributions grow with coalition size, ensuring a nonempty core whose center of gravity is the Shapley value. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+A TU game is convex or supermodular if for all coalitions $S\subseteq T$ and players $i\notin T$,
+$$v(S\cup\{i\})-v(S)\le v(T\cup\{i\})-v(T).$$
+For the quadratic game $v(S)=a|S|+b|S|^2$ with $b\ge0$, adding a player to a coalition of size $k$ contributes
+$$a+b\bigl((k+1)^2-k^2\bigr)=a+b(2k+1).$$
+This increases with $k$, confirming convexity. For example with $a=5$, $b=3$ and $k=2$, the marginal contribution is $5+3(5)=20$; adding the same player to a coalition of size 3 would contribute $5+3(7)=26$.
 
-## Supermodular convex cooperative games: core result
+## Shapley value of a convex quadratic game
 
-The central claim for Supermodular convex cooperative games is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. In a convex coalitional game marginal contributions grow with coalition size, ensuring a nonempty core whose center of gravity is the Shapley value. The derivation below records the structural reason this works.
+In the $n$-player convex game $v(S)=a|S|+b|S|^2$ with $b\ge0$, the Shapley value of each player is
+$$\phi_i=a+bn.$$
+Because marginals increase with coalition size, the average of $a+b(2k+1)$ over $k=0,\dots,n-1$ is $a+bn$. For example with $a=8$, $b=2$ and $n=5$, each player receives $8+2(5)=18$. Summing over players gives $n(a+bn)=an+bn^2=v(N)$, consistent with efficiency. The Shapley value lies in the core of a convex game.
 
-## Supermodular convex cooperative games: worked patterns
+## Coalition surplus in the core
 
-Practice for Supermodular convex cooperative games varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Under the Shapley allocation $x_i=a+bn$, a coalition $S$ of size $k$ receives $k(a+bn)$, while its own value is $a k+b k^2$. The surplus is
+$$x(S)-v(S)=k(a+bn)-(ak+bk^2)=bk(n-k)\ge0.$$
+For example with $b=3$, $n=7$ and $k=4$, the surplus is $3(4)(3)=36$. Nonnegative surplus for every coalition means the Shapley value lies in the core, which is a general property of convex games. Equality occurs only for the empty coalition, for the grand coalition or when $b=0$.
 
 ## Definition
 
-Supermodular convex cooperative games: In a convex coalitional game marginal contributions grow with coalition size, ensuring a nonempty core whose center of gravity is the Shapley value.
-
-## Theorem
-
-Under the definitions of Supermodular convex cooperative games, every finite instance satisfies the characterization summarized here: In a convex coalitional game marginal contributions grow with coalition size, ensuring a nonempty core whose center of gravity is the Shapley value.
+A TU game $v$ is convex (supermodular) if for all $S,T\subseteq N$,
+$$v(S\cup T)+v(S\cap T)\ge v(S)+v(T),$$
+equivalently $v(S\cup\{i\})-v(S)\ge v(T\cup\{i\})-v(T)$ whenever $S\subseteq T$ and $i\notin T$ up to the appropriate subset. For convex games the marginal contribution of a player is nondecreasing as the coalition grows. A standard parametric example is $v(S)=a|S|+b|S|^2$ with $b\ge0$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For $v(S)=a|S|+b|S|^2$, take $|S|=k$ and a player $i\notin S$. Then $|S\cup\{i\}|=k+1$, so
+$$v(S\cup\{i\})-v(S)=a+b\bigl((k+1)^2-k^2\bigr)=a+b(2k+1).$$
+If $S\subseteq T$ then $|S|\le|T|$, and with $b\ge0$ the expression $a+b(2|S|+1)\le a+b(2|T|+1)$ confirms supermodularity. In a random permutation the number of predecessors of player $i$ is uniformly distributed over $0,\dots,n-1$; the average of $2k+1$ over those values is $n$, so the Shapley value equals $a+bn$. For a coalition of size $k$ the difference between its Shapley receipts and its standalone value is $k(a+bn)-(ak+bk^2)=bk(n-k)$, which is nonnegative for $0\le k\le n$.
 
 ## Worked example
 
-A finite choice model for Supermodular convex cooperative games selects an unordered pair from 14 labeled items. How many pairs are possible?
-
-The answer is **91**. The number of unordered pairs from 14 items is 14 times 14 minus 1 divided by 2 = 91.
+Consider the five-player game $v(S)=4|S|+3|S|^2$. The marginal contribution of a player joining a coalition of size 2 is $4+3(5)=19$, while joining a coalition of size 4 contributes $4+3(9)=31$, illustrating increasing returns. The Shapley value of each player is $4+3(5)=19$, and output $5(19)=95$ equals $v(N)=4(5)+3(25)=20+75=95$. A three-player coalition receives 57 under the Shapley allocation while its standalone value is $4(3)+3(9)=39$, leaving surplus $18=3(3)(5-3)$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Supermodular convex cooperative games drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+A game with decreasing marginal contributions is not convex. Take a three-player cost-sharing game where $v(\{i\})=0$, each pair has value 10 and the grand coalition has value 15. Adding a player to a pair of size 2 contributes $15-10=5$, while adding a player to a singleton contributes $10-0=10$, so marginal contributions decrease and supermodularity fails. In such a non-convex game the Shapley value need not lie in the core if the core is even nonempty.
 
 ### Common mistake
 
-A common mistake in Supermodular convex cooperative games is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students sometimes check only $b\ge0$ without verifying the marginal inequality, or confuse the surplus formula $bk(n-k)$ with a coalition's total payoff. Keep standalone value and Shapley receipts separate when checking core constraints.
 
 ## Related concepts
 

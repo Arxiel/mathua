@@ -1,45 +1,34 @@
 # Hopf-Rinow theorem
 
-The Hopf-Rinow theorem equates metric completeness, geodesic completeness and properness, and guarantees that every pair of points is joined by a minimizing geodesic. This lesson develops Hopf-Rinow theorem by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Hopf-Rinow theorem: definitions and notation
-
-The Hopf-Rinow theorem equates metric completeness, geodesic completeness and properness, and guarantees that every pair of points is joined by a minimizing geodesic. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Hopf-Rinow theorem: core result
-
-The central claim for Hopf-Rinow theorem is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Hopf-Rinow theorem equates metric completeness, geodesic completeness and properness, and guarantees that every pair of points is joined by a minimizing geodesic. The proof below records the structural reason this works.
-
-## Hopf-Rinow theorem: worked patterns
-
-Practice for Hopf-Rinow theorem varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+The Hopf-Rinow theorem packages several global consequences of completeness on a connected Riemannian manifold. In particular every pair of points is joined by a minimizing geodesic.
 
 ## Definition
 
-Hopf-Rinow theorem: The Hopf-Rinow theorem equates metric completeness, geodesic completeness and properness, and guarantees that every pair of points is joined by a minimizing geodesic.
+A connected Riemannian manifold $(M,g)$ satisfies the Hopf-Rinow hypotheses when it is complete as a metric space or geodesically complete. For a point $p\in M$, the injectivity radius is the largest radius on which $\exp_p$ is a diffeomorphism onto its image, and the diameter is $\sup_{p,q}d_g(p,q)$ when finite. A cut point along a geodesic is the first point where the geodesic fails to minimize globally.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Hopf-Rinow theorem, every finite instance satisfies the characterization summarized here: The Hopf-Rinow theorem equates metric completeness, geodesic completeness and properness, and guarantees that every pair of points is joined by a minimizing geodesic.
+**Theorem.** Hopf-Rinow theorem: for a connected Riemannian manifold the following are equivalent:
+(1) $(M,d_g)$ is complete;
+(2) every geodesic extends for all real time;
+(3) every closed bounded subset of $M$ is compact;
+(4) for every pair $p,q\in M$ there exists a minimizing geodesic joining $p$ to $q$.
+Consequently a compact connected Riemannian manifold is complete, and a complete manifold has finite diameter only if it is bounded.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** The implication from metric completeness to geodesic extension uses local existence of geodesics and the fact that a maximal geodesic of finite lifetime would otherwise have parameter values forming a Cauchy sequence with an interior limit. Conversely geodesic completeness makes $\exp_p$ defined on all of $T_pM$. For any $q$, choose a minimizing sequence of curves from $p$ to $q$ and use the Arzelà-Ascoli theorem on a compact parameter interval after reparameterizing by arclength; a limit curve is a minimizing geodesic from $p$ to $q$. To prove closed balls are compact, show every sequence in a closed ball can be extended to a geodesic ray and use local compactness of the unit tangent sphere. Finally, compactness of closed balls gives boundedness and completeness of Cauchy sequences by compactness.
 
 ## Worked example
 
-A finite coordinate set in Hopf-Rinow theorem has 14 elements. How many subsets of size 3 does it contain?
-
-The answer is **364**. Choosing 3 elements from 14 gives the binomial coefficient for 14 choose 3, which is 364.
+The round sphere $S^n$ of radius $R$ is compact, hence complete. Its diameter is $\pi R$, and every pair of points is joined by a minimizing great-circle arc of length at most $\pi R$. For $R=2$ the diameter is $2\pi$ and the injectivity radius at every point is $\pi$. The flat square torus of side length 6 is complete with injectivity radius 3, because the shortest nonzero lattice vector has length 6 and half of it is the cut radius.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Hopf-Rinow theorem drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The open disk of radius 1 with the Euclidean metric is incomplete: a radial geodesic reaches the boundary in finite time and stops, and a closed bounded ball of radius $1/2$ inside the disk is compact, but there are closed bounded subsets near the boundary that are not compact in the disk. Also, an incomplete punctured plane has bounded closed balls that are not compact because they contain sequences converging to the removed origin. Thus completeness cannot be dropped from the equivalence.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Hopf-Rinow theorem is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Completeness does not mean compactness: $\mathbb R^n$ is complete and noncompact. Compactness implies completeness, but the converse fails. Also, a geodesic that is minimizing up to the cut point may stop minimizing beyond it, for example a great-circle arc longer than half a great circle on a sphere.
 
 ## Related concepts
 
-This lesson builds on Metric completeness of Riemannian manifolds, Normal coordinates and Gauss lemma and Compact sets.
+Builds on completeness, normal coordinates and compactness. It is used in comparison geometry, geodesic convexity and global Riemannian geometry.

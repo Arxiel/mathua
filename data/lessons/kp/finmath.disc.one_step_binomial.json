@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "One-step binomial replication and no-arbitrage: definitions and notation",
+    "label": "Definitions and no-arbitrage bounds",
+    "section": "One-step binomial replication and no-arbitrage: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for One-step binomial replication and no-arbitrage",
-      "Identify the variables, constraints and hypotheses in One-step binomial replication and no-arbitrage",
-      "Write a finite instance using the notation"
+      "Define the one-step stock states, bond gross return and the condition d < 1+r < u",
+      "Write the risk-neutral up probability in terms of u, d and r",
+      "State the complete-market, frictionless and no-dividend assumptions of the model"
     ]
   },
   {
-    "label": "Core result",
-    "section": "One-step binomial replication and no-arbitrage: core result",
+    "label": "Replication equations and pricing formula",
+    "section": "One-step binomial replication and no-arbitrage: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for One-step binomial replication and no-arbitrage in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Solve the two state equations for the replicating delta and bond position",
+      "Show that the cost of the replicating portfolio equals the risk-neutral discounted expectation",
+      "Explain why deviations between option price and replication cost create arbitrage"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "One-step binomial replication and no-arbitrage: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "One-step binomial replication and no-arbitrage: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for One-step binomial replication and no-arbitrage",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute risk-neutral probability, call payoffs and call price for a one-step tree",
+      "Compute replicating delta and bond position and verify they reproduce the option price",
+      "Construct a parameter set violating the no-arbitrage bounds and interpret the invalid probability"
     ]
   }
 ]

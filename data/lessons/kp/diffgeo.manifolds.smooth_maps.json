@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Smooth maps and diffeomorphisms: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Smooth maps and diffeomorphisms",
-      "Identify the spaces, equations and hypotheses in Smooth maps and diffeomorphisms",
-      "Write a finite instance using the notation"
+      "State the definition of Smooth maps and diffeomorphisms using chartwise smoothness and invertibility of differentials",
+      "Identify the ambient space, dimension and edge conditions in chartwise smoothness and invertibility of differentials",
+      "Distinguish the intrinsic notion in Smooth maps and diffeomorphisms from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Smooth maps and diffeomorphisms: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Smooth maps and diffeomorphisms in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Smooth maps and diffeomorphisms with every hypothesis on chartwise smoothness and invertibility of differentials",
+      "Reconstruct the proof step for chartwise smoothness and invertibility of differentials in Smooth maps and diffeomorphisms",
+      "Locate where each hypothesis on chartwise smoothness and invertibility of differentials is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Smooth maps and diffeomorphisms: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Smooth maps and diffeomorphisms",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Smooth maps and diffeomorphisms step by step",
+      "Test a limiting case or counterexample for chartwise smoothness and invertibility of differentials",
+      "Correct the misconception about chartwise smoothness and invertibility of differentials with explicit conditions"
     ]
   }
 ]

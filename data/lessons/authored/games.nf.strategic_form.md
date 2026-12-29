@@ -1,44 +1,44 @@
 # Normal-form games and payoff matrices
 
-A normal-form game specifies players, strategy sets and utility functions mapping every strategy profile to player payoffs. This lesson develops Normal-form games and payoff matrices by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+A normal-form game describes strategic interaction in one shot: a finite set of players, each player's set of available strategies and a payoff function that assigns a real number to every strategy profile. Because the payoff of each player can depend on the entire profile, a normal-form game is a compact encoding of incentives rather than a sequence of moves. Payoff matrices are the standard display for two-player games and make dominance, best responses and equilibrium easy to read.
 
-## Normal-form games and payoff matrices: definitions and notation
+## Payoff matrices and strategy profiles
 
-A normal-form game specifies players, strategy sets and utility functions mapping every strategy profile to player payoffs. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For a two-player game with row strategies $s_i$ and column strategies $t_j$, the entry $(u_1(s_i,t_j),u_2(s_i,t_j))$ records both players' payoffs at the profile $(s_i,t_j)$. With $m$ rows and $n$ columns the matrix has $mn$ cells and $2mn$ payoff numbers. For example, the matrix
+$$\begin{pmatrix}(3,1)&(0,0)\\(1,3)&(2,2)\end{pmatrix}$$
+has four pure profiles: $(R_1,C_1)$, $(R_1,C_2)$, $(R_2,C_1)$ and $(R_2,C_2)$, with payoffs read directly from the corresponding cell.
 
-## Normal-form games and payoff matrices: core result
+## Zero-sum payoff matrices and security levels
 
-The central claim for Normal-form games and payoff matrices is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A normal-form game specifies players, strategy sets and utility functions mapping every strategy profile to player payoffs. The derivation below records the structural reason this works.
+A zero-sum game satisfies $u_2(s,t)=-u_1(s,t)$ for every profile, so only the row player's payoff matrix $A=(a_{ij})$ is needed. The row player's security level is the maximin value $v_-=\max_i\min_j a_{ij}$: playing row $i$ guarantees at least $\min_j a_{ij}$ regardless of the column player. Dually the column player can hold the row player to the minimax value $v_+=\min_j\max_i a_{ij}$. Always $v_-\le v_+$, and equality holds exactly when a pure saddle point exists.
 
-## Normal-form games and payoff matrices: worked patterns
+## Payoff transformations and strategic equivalence
 
-Practice for Normal-form games and payoff matrices varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+A positive affine transformation $u_i'(s)=a\,u_i(s)+b$ with $a>0$ leaves every player's ordering of outcomes unchanged, so it does not change best responses, dominated strategies or Nash equilibria. If a payoff is $u$ then its transformed value is $au+b$, for instance multiplying 12 by 4 and adding 7 gives 55. Monotone transformations that are not affine can change mixed-strategy equilibria even when they preserve pure best responses, because expected payoffs combine payoffs linearly.
 
 ## Definition
 
-Normal-form games and payoff matrices: A normal-form game specifies players, strategy sets and utility functions mapping every strategy profile to player payoffs.
-
-## Theorem
-
-Under the definitions of Normal-form games and payoff matrices, every finite instance satisfies the characterization summarized here: A normal-form game specifies players, strategy sets and utility functions mapping every strategy profile to player payoffs.
+A finite $n$-player normal-form game is a triple $G=(N,(S_i)_{i\in N},(u_i)_{i\in N})$ where $N=\{1,\dots,n\}$ is a finite player set, each $S_i$ is a finite nonempty strategy set and $u_i\colon\prod_{j\in N}S_j\to\mathbb{R}$ is player $i$'s payoff function. A profile is an element $s=(s_1,\dots,s_n)$ of the product set $S=\prod_i S_i$. The number of pure profiles is $\prod_i |S_i|$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For a two-player game, list the row strategies along the rows and the column strategies along the columns. Each cell $(i,j)$ receives the pair $(u_1(s_i,t_j),u_2(s_i,t_j))$. For a zero-sum game set $u_2=-u_1$, so the row player's maximin guarantee is obtained by first taking the minimum entry in each row and then the maximum over rows, while the column player's minimax bound takes the maximum of each column and then the minimum over columns. Since every row minimum is at most every column maximum compared through the same entry, $\max_i\min_j a_{ij}\le \min_j\max_i a_{ij}$.
 
 ## Worked example
 
-A finite array in a model for Normal-form games and payoff matrices has 8 rows and 8 columns. How many entries does it contain?
-
-The answer is **64**. The array fills 8 rows of 8 entries, giving 8 times 8 = 64 entries.
+Consider the zero-sum matrix
+$$A=\begin{pmatrix}4&-1\\2&3\end{pmatrix}.$$
+Row minima are $\min(4,-1)=-1$ and $\min(2,3)=2$, so the maximin value is $\max(-1,2)=2$. Column maxima are $\max(4,2)=4$ and $\max(-1,3)=3$, so the minimax value is $\min(4,3)=3$. Since $2<3$ there is no pure saddle point and mixed play is needed. Applying the transformation $u'=4u+7$ to the entry 2 gives $4(2)+7=15$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Normal-form games and payoff matrices drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The game
+$$\begin{pmatrix}(1,1)&(0,0)\\(0,0)&(1,1)\end{pmatrix}$$
+shows that the number of pure profiles is not the same as the number of equilibria: it has four profile cells but two pure Nash equilibria. Likewise the transformation $u\mapsto u^3$ is strictly increasing yet not affine, and in a $2\times2$ matching-pennies game replacing payoffs $(1,-1)$ by $(1,-1)$ while transforming other entries nonlinearly can change the mixing probability even though the ordinal ranking of each player's payoffs is unchanged.
 
 ### Common mistake
 
-A common mistake in Normal-form games and payoff matrices is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A frequent error is to read the row player's payoff from the second coordinate of each cell, or to compute the maximin value by taking a column minimum. Fix the convention before any calculation: in this course the first coordinate belongs to the row player, the row guarantee uses row minima and the column guarantee uses column maxima.
 
 ## Related concepts
 

@@ -47,7 +47,7 @@ export default function ContactBox() {
     }
     if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type)) {
       setImage(null)
-      setImageError('Screenshot must be PNG, JPEG, GIF, or WebP.')
+      setImageError('Screenshot must be PNG, JPEG, GIF or WebP.')
       event.target.value = ''
       return
     }

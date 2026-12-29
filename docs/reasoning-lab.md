@@ -19,7 +19,7 @@ both `/api/reasoning/exercises` and `/api/reasoning/attempts`, so a hidden butto
 cannot unlock it.
 
 A signed-in Free account is not refused outright. It receives four sampler
-exercises, one per kind, and may answer only those. The response marks the set
+exercises (one per kind) and may answer only those. The response marks the set
 with `is_sampler` and reports `locked_total`. The page shows the sampler with a
 banner that names the size of the full catalogue and links to `/upgrade`.
 Submitting any other exercise id returns 403. Guests are rejected and asked to
@@ -114,7 +114,7 @@ exercise id, and public ids carry a random nonce and an HMAC over the exercise,
 the nonce and the private id. The private id never leaves the server.
 
 The explanation is two to four sentences of mathematics: why the counterexample
-works, which assumption was overstrong, or why each dependency is needed. It is
+works, which assumption was overstrong or why each dependency is needed. It is
 returned when the answer is correct, and also when the learner has already made
 two attempts at that exercise, so a stuck learner is never left without the
 reason. A first miss does not reveal it.

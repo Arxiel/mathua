@@ -1,46 +1,41 @@
 # Cones and categorical limits
 
-A cone over a diagram is a compatible family of morphisms from an apex, and a limit is a universal cone. This lesson develops Cones and categorical limits by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A cone over a diagram is a family of compatible morphisms from an apex to every object of the diagram. A limit is a universal cone, the best apex through which every other cone factors uniquely. Products, equalizers and pullbacks are special limits and cones package the compatibility conditions for arbitrary shapes. This lesson defines cones, counts them for discrete diagrams and cospans and proves uniqueness of limits.
 
-## Cones and categorical limits: definitions and notation
+## Definition and notation
 
-A cone over a diagram is a compatible family of morphisms from an apex, and a limit is a universal cone. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+Let $D:I\to\mathcal{C}$ be a diagram, that is, a functor from a small index category $I$ to $\mathcal{C}$. A **cone** over $D$ with apex $A$ is a family of morphisms $\lambda_i:A\to D(i)$ for objects $i$ of $I$ such that $D(u)\circ\lambda_i=\lambda_j$ for every morphism $u:i\to j$ in $I$. A **limit** is a cone $(L,\lambda_i)$ such that every cone $(A,\mu_i)$ factors uniquely through it: there is a unique $h:A\to L$ with $\lambda_i\circ h=\mu_i$ for all $i$.
 
-## Cones and categorical limits: core result
+## Cones over a diagram
 
-The central claim for Cones and categorical limits is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A cone over a diagram is a compatible family of morphisms from an apex, and a limit is a universal cone. The proof below records the structural reason this works.
+For a discrete index category with $n$ objects and no nonidentity morphisms, a cone with apex $A$ into a diagram of $n$ sets each of size $k$ is simply an independent choice of a function $A\to D(i)$ for each $i$. If $|A|=a$, each function has $k^a$ choices, so the number of cones is $(k^a)^n=k^{an}$. Compatibility with morphisms of the index category would impose equations reducing this count.
 
-## Cones and categorical limits: worked patterns
+## Cones over cospans
 
-Practice for Cones and categorical limits varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+For a cospan $X\to Z\leftarrow Y$ of sets where the fibers of both maps over each of $c$ base points have sizes $p$ and $q$, a cone from a singleton apex is a pair of elements $(x,y)$ with the same image in $Z$. Over each base point there are $p\cdot q$ such pairs, so the number of cones is $cpq$. The universal such cone is the pullback.
 
-## Definition
+## Limits of discrete diagrams
 
-Cones and categorical limits: A cone over a diagram is a compatible family of morphisms from an apex, and a limit is a universal cone.
+The limit of a discrete diagram of $n$ sets each of cardinality $k$ is their product, with cardinality $k^n$. Its elements are exactly the tuples choosing one element from each set and the projection maps give the limiting cone. More generally, limits over a diagram of sets are computed as compatible families of elements, one in each $D(i)$, agreeing along every morphism of the index category.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Cones and categorical limits, every finite instance satisfies the characterization summarized here: A cone over a diagram is a compatible family of morphisms from an apex, and a limit is a universal cone.
+**Theorem.** Limits are unique up to unique isomorphism and a cone $(L,\lambda_i)$ is a limit exactly when every cone factors uniquely through it.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Uniqueness is proved by the usual two-cone argument: if $(L,\lambda_i)$ and $(L',\lambda'_i)$ are limits, the universal property of $L$ applied to $L'$ gives $u:L'\to L$ with $\lambda_i\circ u=\lambda'_i$ and the property of $L'$ gives $v:L\to L'$ with $\lambda'_i\circ v=\lambda_i$. Then $\lambda_i\circ u\circ v=\lambda_i$ and $\lambda'_i\circ v\circ u=\lambda'_i$ and uniqueness of factorizations gives $u\circ v=1_L$ and $v\circ u=1_{L'}$. The characterization statement is simply the definition of a limit cone.
 
 ## Worked example
 
-In the category of sets, a cone for Cones and categorical limits over a discrete diagram of 4 sets each of size 3 from a singleton apex is determined by choosing one element from each set. How many such cones are there?
+In $\mathbf{Set}$ a cone from a 2-element apex into a discrete diagram of 3 sets each of size 4 has $(4^2)^3=4^6=4096$ choices. A cone from a singleton into a cospan with 3 base points and fibers of sizes 2 and 5 has $3\cdot2\cdot5=30$ choices. The limit of a discrete diagram of 4 sets each of size 3 has $3^4=81$ elements.
 
-The answer is **81**. For each of the 4 sets choose one of its 3 elements independently. The number of cones is 3 to the 4 = 81.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Cones and categorical limits drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Not every cone is a limiting cone. For a discrete diagram of 2 sets each with 3 elements, a cone from a singleton is a pair of elements, of which there are 9. These singleton cones are the elements of the product, but only the projection cone from the 9-element product is the limit; choosing a particular pair as the apex gives a cone that is not universal because most other pairs do not factor through it.
 
 ### Common mistake
 
-A common mistake in Cones and categorical limits is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to define a limit only for discrete diagrams and forget the compatibility equations for non-discrete shapes. For a cospan, a candidate cone requires $f\circ \lambda_X=g\circ \lambda_Z$, not just arbitrary maps into the three objects. Omitting the equations gives a cone over the wrong diagram, namely the discrete one.
 
 ## Related concepts
 
-This lesson builds on Covariant functors, Categorical products and Equalizers. It provides the foundation for Cocones and colimits and Preservation of limits.
-
+This lesson builds on universal properties and products. It leads to colimits, completeness and cocompleteness of categories and preservation of limits by functors.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Baker-Campbell-Hausdorff formula: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Baker-Campbell-Hausdorff formula",
-      "Identify the spaces, equations and hypotheses in Baker-Campbell-Hausdorff formula",
-      "Write a finite instance using the notation"
+      "State the definition of Baker-Campbell-Hausdorff formula using the Baker-Campbell-Hausdorff series and its commutator terms",
+      "Identify the ambient space, dimension and edge conditions in the Baker-Campbell-Hausdorff series and its commutator terms",
+      "Distinguish the intrinsic notion in Baker-Campbell-Hausdorff formula from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Baker-Campbell-Hausdorff formula: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Baker-Campbell-Hausdorff formula in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Baker-Campbell-Hausdorff formula with every hypothesis on the Baker-Campbell-Hausdorff series and its commutator terms",
+      "Reconstruct the proof step for the Baker-Campbell-Hausdorff series and its commutator terms in Baker-Campbell-Hausdorff formula",
+      "Locate where each hypothesis on the Baker-Campbell-Hausdorff series and its commutator terms is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Baker-Campbell-Hausdorff formula: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Baker-Campbell-Hausdorff formula",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Baker-Campbell-Hausdorff formula step by step",
+      "Test a limiting case or counterexample for the Baker-Campbell-Hausdorff series and its commutator terms",
+      "Correct the misconception about the Baker-Campbell-Hausdorff series and its commutator terms with explicit conditions"
     ]
   }
 ]

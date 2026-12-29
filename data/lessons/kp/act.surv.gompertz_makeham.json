@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Gompertz and Makeham mortality laws: definitions and notation",
+    "label": "Gompertz force of mortality B c to the x",
+    "section": "Gompertz force of mortality B c to the x",
     "subgoals": [
-      "State the definitions and notation for Gompertz and Makeham mortality laws",
-      "Identify the variables, constraints and hypotheses in Gompertz and Makeham mortality laws",
-      "Write a finite instance using the notation"
+      "Evaluate $Bc^x$ for a Gompertz force at a given age",
+      "Use two hazards to recover $c$ and $B$ from a Gompertz fit",
+      "Distinguish the growth factor $c$ from its logarithm $\\ln c$"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Gompertz and Makeham mortality laws: core result",
+    "label": "Makeham force with constant background A",
+    "section": "Makeham force with constant background A",
     "subgoals": [
-      "Explain the central statement for Gompertz and Makeham mortality laws in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Fit the Makeham parameters from three equally spaced hazards",
+      "Compute a Makeham force as $A+Bc^x$",
+      "Explain how $A$ shifts log mortality without changing its slope"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Gompertz and Makeham mortality laws: worked patterns",
+    "label": "Gompertz survival over an age interval",
+    "section": "Gompertz survival over an age interval",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Gompertz and Makeham mortality laws",
-      "Identify a boundary case where a hypothesis fails"
+      "Integrate $Bc^y$ over an age interval to get cumulative hazard",
+      "Evaluate interval survival for Gompertz and Makeham laws",
+      "Check the $A=0$ reduction from Makeham to Gompertz"
     ]
   }
 ]

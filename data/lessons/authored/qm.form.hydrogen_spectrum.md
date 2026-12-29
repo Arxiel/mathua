@@ -1,45 +1,47 @@
 # Hydrogen atom energy spectrum and degeneracy
 
-Solving the Coulomb radial equation gives inverse-square energy levels whose accidental orbital degeneracy yields n-squared spatial states per shell. This lesson develops Hydrogen atom energy spectrum and degeneracy by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The sharp optical emission lines of atomic hydrogen—the Lyman, Balmer and Paschen series—provided the decisive test of early quantum mechanics. Solving the radial Schrodinger equation for the attractive Coulomb potential $V(r) = -Z e^2/(4\pi\epsilon_0 r)$ predicts the exact Rydberg ladder $E_n = -13.6\,\mathrm{eV}\,Z^2/n^2$ ($n = 1, 2, 3, \dots$) with zero free parameters. Remarkably, nonrelativistic Coulomb energies depend ONLY on $n$, producing an accidental $\ell$-degeneracy of $n^2$ spatial states ($2n^2$ with spin) rooted in hidden $SO(4)$ Laplace-Runge-Lenz symmetry.
 
-## Hydrogen atom energy spectrum and degeneracy: definitions and notation
+## Bohr radius and Coulomb energy eigenvalues
 
-Solving the Coulomb radial equation gives inverse-square energy levels whose accidental orbital degeneracy yields n-squared spatial states per shell. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+The Bohr radius is $a_0 = 4\pi\epsilon_0\hbar^2/(m_e e^2) \approx 0.0529\,\mathrm{nm}$ and the Rydberg energy is $E_R = 13.606\,\mathrm{eV}$. For any hydrogen-like ion of nuclear charge $Ze$ ($\mathrm{H}, \mathrm{He}^+, \mathrm{Li}^{2+}$), bound energies obey $E_n = -13.6\,\mathrm{eV}\,Z^2/n^2$ relative to ionization ($E = 0$).
 
-## Hydrogen atom energy spectrum and degeneracy: core result
+## Rydberg transitions and spectral series
 
-The central claim for Hydrogen atom energy spectrum and degeneracy is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Solving the Coulomb radial equation gives inverse-square energy levels whose accidental orbital degeneracy yields n-squared spatial states per shell. The derivation below records the structural reason this works.
+Dropping from $n_i$ to $n_f < n_i$ emits a photon of energy $\Delta E = E_R Z^2(1/n_f^2 - 1/n_i^2)$ and wavelength $\lambda = hc/\Delta E$. Transitions ending on $n_f = 1, 2, 3$ form the Lyman (UV), Balmer (visible) and Paschen (IR) series.
 
-## Hydrogen atom energy spectrum and degeneracy: worked patterns
+## Quantum numbers and accidental $n^2$ degeneracy
 
-Practice for Hydrogen atom energy spectrum and degeneracy varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+For principal quantum number $n \ge 1$, allowed subshells run $\ell = 0, \dots, n - 1$ with $2\ell + 1$ states each. Summing $\sum_{\ell=0}^{n-1}(2\ell + 1) = n^2$ gives spatial degeneracy; multiplying by 2 electron spins produces periodic shell capacities $2n^2 = 2, 8, 18, 32, \dots$.
 
 ## Definition
 
-Hydrogen atom energy spectrum and degeneracy: Solving the Coulomb radial equation gives inverse-square energy levels whose accidental orbital degeneracy yields n-squared spatial states per shell.
-
-## Theorem
-
-Under the definitions of Hydrogen atom energy spectrum and degeneracy, every finite instance satisfies the characterization summarized here: Solving the Coulomb radial equation gives inverse-square energy levels whose accidental orbital degeneracy yields n-squared spatial states per shell.
+For reduced mass $\mu = m_e M/(m_e + M) \approx m_e$, nuclear charge $Z \in \mathbb{Z}^+$, $a_0 = 0.05292\,\mathrm{nm}$ and $E_R = 13.6\,\mathrm{eV}$:
+$$E_n = -\frac{E_R Z^2}{n^2}, \qquad \Delta E_{n_i \to n_f} = E_R Z^2\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right), \qquad g_{\text{orb}}(n) = n^2, \qquad g_{\text{tot}}(n) = 2n^2,$$
+with Coulomb virial values $\langle T\rangle_n = -E_n$ and $\langle V\rangle_n = 2 E_n$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Set $\kappa = \sqrt{-2\mu E}/\hbar$ and $\rho = \kappa r$ in the Coulomb radial TISE: $u'' = [1 - \rho_0/\rho + \ell(\ell + 1)/\rho^2]u$ with $\rho_0 = 2Z/(a_0\kappa)$. Substituting $u(\rho) = \rho^{\ell+1}e^{-\rho}\sum_{j=0}^\infty c_j\rho^j$ gives recursion
+$$c_{j+1} = \frac{2(j + \ell + 1) - \rho_0}{(j + 1)(j + 2\ell + 2)}\,c_j.$$
+Preventing exponential divergence $e^{+\rho}$ forces termination at $j_{\max} = n_r \ge 0$, setting $\rho_0 = 2(n_r + \ell + 1) = 2n$ ($n \ge \ell + 1$). Thus $\kappa = Z/(n a_0)$ and $E_n = -\hbar^2\kappa^2/(2\mu) = -E_R Z^2/n^2$.
 
 ## Worked example
 
-A finite decomposition for Hydrogen atom energy spectrum and degeneracy sums the first 13 positive odd integers. What is the total?
+An ion $\mathrm{Li}^{2+}$ ($Z = 3$) transitions from $n_i = 3$ to $n_f = 2$. Using $E_R = 13.6\,\mathrm{eV}$ and $hc = 1240\,\mathrm{eV\cdot nm}$, find $E_3$, $E_2$, $\Delta E$, $\lambda$ and $g_{\text{tot}}(3)$.
 
-The answer is **169**. The sum of the first 13 odd integers equals 13 squared, which is 169.
+1. Energies ($Z^2 = 9$): $E_3 = -13.6(9)/9 = -13.6\,\mathrm{eV}$ and $E_2 = -13.6(9)/4 = -30.6\,\mathrm{eV}$. Unit check: $\mathrm{eV}$.
+2. Photon: $\Delta E = -13.6 - (-30.6) = 17.0\,\mathrm{eV}$ and $\lambda = 1240/17.0 \approx 72.94\,\mathrm{nm}$.
+3. Total degeneracy ($n = 3$): $g_{\text{tot}}(3) = 2(3^2) = 18$ states.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Hydrogen atom energy spectrum and degeneracy drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+As $n \to \infty$, $E_n \to 0^-$ approaches ionization while adjacent spacing $\Delta E \approx 2 E_R Z^2/n^3$ matches classical Kepler orbital frequency. Reduced mass $\mu$ halves positronium energies ($\mu = m_e/2 \implies E_1 = -6.8\,\mathrm{eV}$). Relativistic kinematics, spin-orbit coupling and the QED Lamb shift lift the $\ell$-degeneracy at order $\alpha^2 \sim 10^{-4}$.
 
 ### Common mistake
 
-A common mistake in Hydrogen atom energy spectrum and degeneracy is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students frequently drop the minus sign on bound energies $E_n = -13.6 Z^2/n^2\,\mathrm{eV}$ or scale hydrogen-like ions linearly with $Z$ instead of $Z^2$. Remember also that $\ell$ reaches at most $n - 1$.
 
 ## Related concepts
 
-This lesson builds on Radial Schrodinger equation in central potentials and Electric potential and conservative electrostatic fields. It provides the foundation for Hydrogen radial wavefunctions and orbital nodes and Degenerate perturbation theory and fine structure.
+This lesson builds on Radial Schrodinger equation in central potentials and Electric potential and conservative electrostatic fields. It leads directly to Hydrogen radial wavefunctions and orbital nodes and Degenerate perturbation theory and fine structure.

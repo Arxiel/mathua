@@ -1,45 +1,46 @@
 # Multiple-access channel capacity region
 
-In a multiple-access channel two senders share one receiver, achieving a pentagonal rate region bounded by individual and sum mutual informations. This lesson develops Multiple-access channel capacity region by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+In a multiple-access channel two or more senders transmit simultaneously to a single receiver. Their signals interfere, so the achievable rate pairs satisfy individual bounds together with a sum-rate bound rather than forming a simple rectangle.
 
-## Multiple-access channel capacity region: definitions and notation
+## Gaussian multiple-access channel model
 
-In a multiple-access channel two senders share one receiver, achieving a pentagonal rate region bounded by individual and sum mutual informations. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+A two-user Gaussian multiple-access channel in real discrete time has output $Y=X_1+X_2+Z$ where $Z\sim N(0,N)$ and user $i$ has average power constraint $P_i$. Each user chooses an independent message and codebook. The receiver observes the superposition plus noise and jointly decodes both messages. The capacity region in bits per real channel use is the set of nonnegative pairs $(R_1,R_2)$ satisfying
+$$R_1\le \tfrac12\log_2\left(1+\frac{P_1}{N}\right),\qquad R_2\le\tfrac12\log_2\left(1+\frac{P_2}{N}\right),$$
+$$R_1+R_2\le \tfrac12\log_2\left(1+\frac{P_1+P_2}{N}\right).$$
+The region is a pentagon determined by these three inequalities and is convex.
 
-## Multiple-access channel capacity region: core result
+## Capacity region and corner points
 
-The central claim for Multiple-access channel capacity region is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. In a multiple-access channel two senders share one receiver, achieving a pentagonal rate region bounded by individual and sum mutual informations. The derivation below records the structural reason this works.
+The sum capacity is attained on the slanted sum-rate boundary:
+$$C_{\mathrm{sum}}=\tfrac12\log_2\left(1+\frac{P_1+P_2}{N}\right).$$
+One corner point of this boundary is
+$$R_1=\tfrac12\log_2\left(1+\frac{P_1}{N+P_2}\right),\qquad R_2=\tfrac12\log_2\left(1+\frac{P_2}{N}\right),$$
+and the other is obtained by swapping the users. At the first corner user 2 is decoded while user 1 is treated as noise, and then user 1 is decoded after user 2 is subtracted. Every boundary point is a convex combination of these two corner points, since the sum-rate constraint is linear.
 
-## Multiple-access channel capacity region: worked patterns
+## Achievability: successive cancellation and time sharing
 
-Practice for Multiple-access channel capacity region varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Multiple-access channel capacity region: In a multiple-access channel two senders share one receiver, achieving a pentagonal rate region bounded by individual and sum mutual informations.
-
-## Theorem
-
-Under the definitions of Multiple-access channel capacity region, every finite instance satisfies the characterization summarized here: In a multiple-access channel two senders share one receiver, achieving a pentagonal rate region bounded by individual and sum mutual informations.
+Achievability uses superposition of independent Gaussian codebooks. If user 1 is decoded last, the receiver first decodes user 2 treating user 1 as Gaussian noise, achieving $R_2\le\tfrac12\log_2(1+P_2/(N+P_1))$, then subtracts the decoded user 2 signal and decodes user 1 at rate $\tfrac12\log_2(1+P_1/N)$. Time sharing between the two corner points fills the straight sum-rate segment and covers the full pentagon. The converse uses the polymatroid inequalities from Fano's inequality and the entropy power inequality for Gaussian sums of independent powers.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For $Y=X_1+X_2+Z$ with $Z\sim N(0,N)$ and power constraints $P_1,P_2$, the polymatroid bounds from Fano's inequality and the entropy power inequality are
+$$R_1\le\tfrac12\log_2(1+P_1/N),\quad R_2\le\tfrac12\log_2(1+P_2/N),\quad R_1+R_2\le\tfrac12\log_2(1+(P_1+P_2)/N).$$
+Successive cancellation attains the corner where user 2 is decoded treating user 1 as noise and user 1 is decoded after subtraction; time sharing between the two corners fills the sum-rate edge.
 
 ## Worked example
 
-Two disjoint parts of a model for Multiple-access channel capacity region have sizes 13 and 13. What is the size of their union?
-
-The answer is **26**. Disjointness makes the union size 13 plus 13 = 26.
+Take two users with powers $P_1=4$, $P_2=1$ and noise variance $N=1$. The sum capacity is
+$$C_{\mathrm{sum}}=\tfrac12\log_2(1+5)=\tfrac12\log_2 6=1.292481\text{ bits per use}.$$
+The individual bounds are $R_1\le\tfrac12\log_2 5=1.160964$ and $R_2\le\tfrac12\log_2 2=0.5$. At the corner where user 2 is decoded last, $R_1=\tfrac12\log_2(1+4/(1+1))=\tfrac12\log_2 3=0.792481$ and $R_2=0.5$, whose sum is 1.292481. Swapping roles gives $R_1=1.160964$ and $R_2=\tfrac12\log_2(1+1/5)=0.131517$, again summing to 1.292481.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Multiple-access channel capacity region drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Adding the single-user capacities overestimates the achievable sum rate. The individual maxima in the example are 1.160964 and 0.5 bits per use, with sum 1.660964 bits. The sum-rate bound is only 1.292481 bits per use, so simultaneously transmitting both users at their single-user rates is impossible because each user's signal acts as interference to the other. Treating the MAC as two independent point-to-point channels violates the sum-rate inequality.
 
 ### Common mistake
 
-A common mistake in Multiple-access channel capacity region is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to assume that each user can independently achieve its single-user capacity regardless of the other user's power, or to use time sharing as the only way to share the channel. Successive interference cancellation with superposition achieves the entire pentagon without needing orthogonal time or frequency separation. Another error is to mix up which user is decoded first at a given corner point.
 
 ## Related concepts
 
-This lesson builds on Shannon's noisy-channel coding achievability. It provides the foundation for Distributed source coding and Slepian-Wolf theorem and Degraded broadcast channels and superposition coding.
+This lesson builds on Gaussian channel capacity and Fano's inequality and connects to Slepian-Wolf distributed source coding and broadcast channels.

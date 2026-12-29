@@ -1,6 +1,6 @@
 # Wave 7 candidate ledger
 
-Status: approved, authored and closed on 2026-11-09. The first ten concepts passed independent review, and the remaining forty were authored after that approval.
+Status: approved, authored and closed on 2026-11-09. The first ten concepts passed independent review; the remaining forty were authored after that approval.
 
 Date: 2026-11-09. Current corpus: 1,800 concepts. Frozen additive baseline: 1,500 concepts. Wave 7
 target: 1,850 concepts.

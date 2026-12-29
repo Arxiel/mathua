@@ -1,45 +1,51 @@
 # Isothermal processes and reversible work
 
-Along an ideal-gas isothermal path temperature and internal energy stay constant, so all absorbed heat converts directly into expansion work. This lesson develops Isothermal processes and reversible work by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+When a gas expands or compresses slowly while remaining in continuous diathermal contact with a large thermal reservoir at fixed temperature $T$, heat flows across the walls fast enough to keep the gas temperature constant. Because an ideal gas stores internal energy solely in thermal motion, its internal energy does not change along an isotherm: every joule of work done during expansion must be supplied immediately as heat from the reservoir. This process forms two of the four legs of the reversible Carnot cycle.
 
-## Isothermal processes and reversible work: definitions and notation
+## Boyle relation along an isotherm
 
-Along an ideal-gas isothermal path temperature and internal energy stay constant, so all absorbed heat converts directly into expansion work. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Holding temperature $T$ and mole count $n$ constant in $PV = nRT$ gives a hyperbola in the $P$-$V$ plane:
+$$P_1 V_1 = P_2 V_2 = nRT.$$
+Because $U = U(T)$ for an ideal gas, $\Delta U = 0$ along any isothermal transition between equilibrium states at temperature $T$.
 
-## Isothermal processes and reversible work: core result
+## Reversible isothermal work and heat
 
-The central claim for Isothermal processes and reversible work is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Along an ideal-gas isothermal path temperature and internal energy stay constant, so all absorbed heat converts directly into expansion work. The derivation below records the structural reason this works.
+Integrating $P(V) = nRT/V$ along a quasistatic isotherm from $V_1$ to $V_2$ gives the reversible work done by the gas:
+$$W = \int_{V_1}^{V_2} \frac{nRT}{V}\,dV = nRT \ln\!\left(\frac{V_2}{V_1}\right) = nRT \ln\!\left(\frac{P_1}{P_2}\right).$$
+By the first law ($\Delta U = Q - W = 0$), the heat absorbed from the reservoir equals the work performed: $Q = W$. Expansion ($V_2 > V_1$) gives $W = Q > 0$; compression ($V_2 < V_1$) gives $W = Q < 0$.
 
-## Isothermal processes and reversible work: worked patterns
+## Isothermal bulk modulus and compressibility
 
-Practice for Isothermal processes and reversible work varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+The stiffness of a fluid against constant-temperature compression is measured by the **isothermal bulk modulus** $B_T$ and its reciprocal, the **isothermal compressibility** $\kappa_T$:
+$$B_T = -V\left(\frac{\partial P}{\partial V}\right)_T, \qquad \kappa_T = \frac{1}{B_T} = -\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_T.$$
+For an ideal gas, differentiating $P = nRT/V$ yields $B_T = P$ and $\kappa_T = 1/P$.
 
 ## Definition
 
-Isothermal processes and reversible work: Along an ideal-gas isothermal path temperature and internal energy stay constant, so all absorbed heat converts directly into expansion work.
-
-## Theorem
-
-Under the definitions of Isothermal processes and reversible work, every finite instance satisfies the characterization summarized here: Along an ideal-gas isothermal path temperature and internal energy stay constant, so all absorbed heat converts directly into expansion work.
+An **isothermal process** is a thermodynamic transformation carried out at constant temperature $T$ ($\text{K}$). For a quasistatic isothermal path, mechanical work is $W = \int P\,dV$ ($\text{J}$), isothermal compressibility $\kappa_T$ has SI units $\text{Pa}^{-1}$ (dimension $\text{M}^{-1}\text{L}\text{T}^2$) and bulk modulus $B_T$ has SI units $\text{Pa}$. The first law remains $\Delta U = Q - W$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Along a reversible isotherm of an ideal gas, $T$ is constant and $P(V) = nRT / V$ at every point of the path. Substituting into the boundary work integral gives
+$$W = \int_{V_1}^{V_2} P\,dV = nRT \int_{V_1}^{V_2} \frac{dV}{V} = nRT \left[\ln V\right]_{V_1}^{V_2} = nRT \ln\!\left(\frac{V_2}{V_1}\right).$$
+Since $P_1 V_1 = P_2 V_2$, we may replace $V_2/V_1$ by $P_1/P_2$. Finally, because $dU = n C_V\,dT = 0$ for an ideal gas at constant $T$, the first law $dU = \delta Q - \delta W$ reduces to $\delta Q = \delta W$, integrating to $Q = W$.
 
 ## Worked example
 
-A quantitative rule for Isothermal processes and reversible work has value 7 times a parameter plus 10. What is the value when the parameter equals 13?
+Two moles ($n = 2.0\text{ mol}$) of an ideal gas at $T = 300\text{ K}$ expand reversibly and isothermally from $V_1 = 0.010\text{ m}^3$ to $V_2 = 0.020\text{ m}^3$. Using $R = 8.314\text{ J/(mol}\cdot\text{K)}$ and $\ln 2 \approx 0.69315$, find $W$ and $Q$.
 
-The answer is **101**. Substitute the parameter value 13: 7 times 13 plus 10 = 101.
+Substitute directly into the isothermal work formula:
+$$W = nRT\ln\!\left(\frac{V_2}{V_1}\right) = (2.0\text{ mol})(8.314\text{ J/(mol}\cdot\text{K)})(300\text{ K})\ln 2 = 4988.4 \times 0.69315 = 3457.7\text{ J}.$$
+Since $\Delta U = 0$, the heat absorbed from the thermal reservoir is $Q = W = 3457.7\text{ J}$. Dimensional check: $\text{mol}\cdot[\text{J/(mol}\cdot\text{K)}]\cdot\text{K} = \text{J}$ and $\ln(V_2/V_1)$ is dimensionless.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Isothermal processes and reversible work drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+In the small-expansion limit $\Delta V = V_2 - V_1 \ll V_1$, $\ln(1 + \Delta V / V_1) \approx \Delta V / V_1$, so $W \approx (nRT/V_1)\Delta V = P_1 \Delta V$, smoothly matching constant-pressure work. In the opposite rapid-compression limit, heat cannot cross the container walls fast enough to keep $T$ fixed, so the process becomes nearly adiabatic rather than isothermal. For non-ideal (real) gases, $(\partial U/\partial V)_T \neq 0$, so $\Delta U \neq 0$ even at constant $T$ and $Q \neq W$.
 
 ### Common mistake
 
-A common mistake in Isothermal processes and reversible work is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Using base-10 logarithm $\log_{10}(V_2/V_1)$ instead of the natural logarithm $\ln(V_2/V_1)$ underestimates isothermal work by a factor of $\ln 10 \approx 2.303$. Another frequent error is assuming $\Delta U = 0$ during an isothermal phase change (such as boiling water), where latent heat alters microscopic potential energy at constant $T$.
 
 ## Related concepts
 
-This lesson builds on Heat, internal energy and the first law and Ideal gas equation of state. It provides the foundation for Carnot cycle and reversible efficiency.
+This lesson builds on Heat, internal energy and the first law and Ideal gas equation of state. It is essential for Carnot cycle and reversible efficiency.

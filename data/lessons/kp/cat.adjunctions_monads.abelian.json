@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Additive functors and abelian categories: definitions and notation",
+    "label": "Additive functors and biproducts",
+    "section": "Additive functors and biproducts",
     "subgoals": [
-      "State the definitions and notation for Additive functors and abelian categories",
-      "Identify the objects, morphisms and hypotheses in Additive functors and abelian categories",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in additive functors and biproducts",
+      "Compute the finite count or construction in additive functors and biproducts",
+      "Test a boundary case or counterexample for additive functors and biproducts"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Additive functors and abelian categories: core result",
+    "label": "Kernels and rank-nullity",
+    "section": "Kernels and rank-nullity",
     "subgoals": [
-      "Explain the central statement for Additive functors and abelian categories in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in kernels and rank-nullity",
+      "Compute the finite count or construction in kernels and rank-nullity",
+      "Test a boundary case or counterexample for kernels and rank-nullity"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Additive functors and abelian categories: worked patterns",
+    "label": "Pullbacks in vector spaces",
+    "section": "Pullbacks in vector spaces",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Additive functors and abelian categories",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in pullbacks in vector spaces",
+      "Compute the finite count or construction in pullbacks in vector spaces",
+      "Test a boundary case or counterexample for pullbacks in vector spaces"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Trigger strategies and patience thresholds: definitions and notation",
+    "label": "Patience threshold for grim trigger",
+    "section": "Patience threshold for grim trigger",
     "subgoals": [
-      "State the definitions and notation for Trigger strategies and patience thresholds",
-      "Identify the variables, constraints and hypotheses in Trigger strategies and patience thresholds",
-      "Write a finite instance using the notation"
+      "Derive the grim-trigger patience threshold",
+      "Check whether a given discount factor sustains cooperation",
+      "Interpret the roles of deviation gain and punishment severity"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Trigger strategies and patience thresholds: core result",
+    "label": "Value of deviating then serving punishment",
+    "section": "Value of deviating then serving punishment",
     "subgoals": [
-      "Explain the central statement for Trigger strategies and patience thresholds in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the present value of deviating once",
+      "Evaluate continuation punishment streams",
+      "Connect deviation value to the sustainability inequality"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Trigger strategies and patience thresholds: worked patterns",
+    "label": "Net gain from deviating and punishment severity",
+    "section": "Net gain from deviating and punishment severity",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Trigger strategies and patience thresholds",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the net gain from a one-period deviation",
+      "Relate punishment severity to incentive compatibility",
+      "Determine the sign of the deviation gain from given payoffs"
     ]
   }
 ]

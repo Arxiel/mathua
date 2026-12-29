@@ -1,45 +1,45 @@
 # Coherent states of the harmonic oscillator
 
-Eigenstates of the annihilation operator saturate the Heisenberg uncertainty bound and oscillate without changing width like a classical oscillator. This lesson develops Coherent states of the harmonic oscillator by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Stationary Fock eigenstates $|n\rangle$ of a harmonic oscillator have fixed energy and permanently zero mean displacement $\langle x\rangle = 0$, looking nothing like a swinging classical pendulum. Erwin Schrodinger and Roy Glauber constructed the most classical-like quantum states of an oscillator or laser mode: coherent states $|\alpha\rangle$, defined as eigenstates of the annihilation operator $\hat{a}|\alpha\rangle = \alpha|\alpha\rangle$ for any complex number $\alpha$. A coherent state preserves minimum uncertainty $\sigma_x\sigma_p = \hbar/2$ forever without spreading while its centroid executes exact classical sinusoidal motion.
 
-## Coherent states of the harmonic oscillator: definitions and notation
+## Annihilation eigenstates and Poisson Fock statistics
 
-Eigenstates of the annihilation operator saturate the Heisenberg uncertainty bound and oscillate without changing width like a classical oscillator. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Solving $\hat{a}|\alpha\rangle = \alpha|\alpha\rangle$ in the Fock basis gives $|\alpha\rangle = e^{-|\alpha|^2/2}\sum_{n=0}^\infty (\alpha^n/\sqrt{n!})|n\rangle$. Photon or phonon counts follow a Poisson distribution $P(n) = e^{-\bar{n}}\bar{n}^n/n!$ with mean $\bar{n} = |\alpha|^2$ and standard deviation $\Delta N = |\alpha|$.
 
-## Coherent states of the harmonic oscillator: core result
+## Minimum uncertainty and non-spreading time evolution
 
-The central claim for Coherent states of the harmonic oscillator is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Eigenstates of the annihilation operator saturate the Heisenberg uncertainty bound and oscillate without changing width like a classical oscillator. The derivation below records the structural reason this works.
+Under $\hat{H} = \hbar\omega(\hat{N} + \frac{1}{2})$, each Fock component gains $e^{-i(n+1/2)\omega t}$, rotating the eigenvalue to $|\alpha(t)\rangle = e^{-i\omega t/2}|\alpha e^{-i\omega t}\rangle$. Centroids oscillate classically as $\langle x\rangle(t) = \sqrt{2}\,x_0|\alpha|\cos(\omega t - \phi)$ while $\sigma_x = x_0/\sqrt{2}$ and $\sigma_p = p_0/\sqrt{2}$ remain frozen.
 
-## Coherent states of the harmonic oscillator: worked patterns
+## Overcompleteness and coherent-state overlap
 
-Practice for Coherent states of the harmonic oscillator varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Because $\hat{a}$ is non-Hermitian, distinct coherent states are NOT orthogonal: $|\langle\beta|\alpha\rangle|^2 = \exp(-|\alpha - \beta|^2)$. Two coherent states approach orthogonality only when phase-space separation $|\alpha - \beta| \gg 1$.
 
 ## Definition
 
-Coherent states of the harmonic oscillator: Eigenstates of the annihilation operator saturate the Heisenberg uncertainty bound and oscillate without changing width like a classical oscillator.
-
-## Theorem
-
-Under the definitions of Coherent states of the harmonic oscillator, every finite instance satisfies the characterization summarized here: Eigenstates of the annihilation operator saturate the Heisenberg uncertainty bound and oscillate without changing width like a classical oscillator.
+For complex $\alpha \in \mathbb{C}$, the normalized coherent state $\hat{a}|\alpha\rangle = \alpha|\alpha\rangle$ satisfies
+$$|\alpha\rangle = e^{-|\alpha|^2/2}\sum_{n=0}^\infty \frac{\alpha^n}{\sqrt{n!}}|n\rangle, \qquad P(n) = e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!}, \qquad |\langle\beta|\alpha\rangle|^2 = e^{-|\alpha - \beta|^2},$$
+with $\langle\hat{N}\rangle = |\alpha|^2$, $\Delta N = |\alpha|$, $\langle\hat{H}\rangle = \hbar\omega(|\alpha|^2 + \frac{1}{2})$ and $\Delta H = \hbar\omega|\alpha|$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Putting $|\alpha\rangle = \sum c_n|n\rangle$ into $\hat{a}|\alpha\rangle = \alpha|\alpha\rangle$ gives $c_{n+1}\sqrt{n+1} = \alpha c_n \implies c_n = (\alpha^n/\sqrt{n!})c_0$; normalization $|c_0|^2 e^{|\alpha|^2} = 1$ sets $c_0 = e^{-|\alpha|^2/2}$. Normal-ordering $\hat{N}^2 = (\hat{a}^\dagger)^2\hat{a}^2 + \hat{a}^\dagger\hat{a}$ gives $\langle\hat{N}^2\rangle = |\alpha|^4 + |\alpha|^2 \implies \Delta N = |\alpha|$. Summing $\langle\beta|\alpha\rangle = e^{-(|\alpha|^2+|\beta|^2)/2}e^{\beta^*\alpha}$ yields $|\langle\beta|\alpha\rangle|^2 = e^{-|\alpha - \beta|^2}$.
 
 ## Worked example
 
-A finite model for Coherent states of the harmonic oscillator orders 7 distinct labeled items in a row. How many orderings are possible?
+An optical cavity mode ($\hbar\omega = 2.0\,\mathrm{eV}$) is in coherent state $|\alpha = 3.0\rangle$. Find $\bar{n}$, $\Delta N$, $\langle H\rangle$, $\Delta H$ and $|\langle 2.0|3.0\rangle|^2$.
 
-The answer is **5040**. The number of orderings is 7 factorial, which equals 5040.
+1. Number statistics: $\bar{n} = |\alpha|^2 = 9.0$ and $\Delta N = |\alpha| = 3.0$.
+2. Energy statistics: $\langle H\rangle = 2.0(9.0 + 0.5) = 19.0\,\mathrm{eV}$ and $\Delta H = 2.0(3.0) = 6.0\,\mathrm{eV}$. Unit check: $\mathrm{eV}$.
+3. Overlap: $|\langle 2.0|3.0\rangle|^2 = e^{-|3.0 - 2.0|^2} = e^{-1} \approx 0.3679$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Coherent states of the harmonic oscillator drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+As $|\alpha| \to 0$, $|\alpha\rangle \to |0\rangle$ recovers the vacuum ground state. As $|\alpha| \to \infty$ (classical laser), relative fluctuation $\Delta N/\bar{n} = 1/|\alpha| \to 0$ vanishes. Non-spreading evolution requires strictly harmonic $\hat{H}$; Kerr nonlinearities distort coherent states into nonclassical squeezed states.
 
 ### Common mistake
 
-A common mistake in Coherent states of the harmonic oscillator is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often assume distinct coherent states are orthogonal or confuse $|\alpha = 2\rangle$ with Fock state $|n = 2\rangle$. Coherent states always overlap with $|\langle\beta|\alpha\rangle|^2 = e^{-|\alpha-\beta|^2} > 0$, and $|\alpha = 2\rangle$ has mean $\bar{n} = 4$ spread across all $n \ge 0$.
 
 ## Related concepts
 
-This lesson builds on Creation and annihilation ladder operators.
+This lesson builds on Creation and annihilation ladder operators and underpins shot-noise limits in laser interferometry.

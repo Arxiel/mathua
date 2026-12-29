@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Halting problem undecidability: definitions and notation",
+    "label": "The halting set and the diagonal argument",
+    "section": "The halting set and the diagonal argument",
     "subgoals": [
-      "State the definitions and domain for Halting problem undecidability",
-      "Identify every hypothesis and quantifier in Halting problem undecidability",
-      "Write a finite instance using the notation"
+      "Define the halting set K from an effective enumeration of Turing machines",
+      "Construct the diagonal machine D that contradicts an assumed halting decider H",
+      "Check both cases of D on its own index to derive a contradiction"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Halting problem undecidability: core result",
+    "label": "Reduction and undecidability of related problems",
+    "section": "Reduction and undecidability of related problems",
     "subgoals": [
-      "Explain the central statement for Halting problem undecidability in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Build a many-one reduction from the halting problem to uniform halting, emptiness or equivalence",
+      "Verify that the reduction map is total computable and preserves yes and no answers",
+      "Prove K is r.e.-complete by mapping any r.e. set to halting instances"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Halting problem undecidability: worked patterns",
+    "label": "The recursion theorem and self-reference",
+    "section": "The recursion theorem and self-reference",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Halting problem undecidability",
-      "Identify a boundary case where a hypothesis fails"
+      "State Kleene's recursion theorem and apply it to a program that needs its own index",
+      "Use the recursion theorem to give a short contradiction proof of halting undecidability",
+      "Explain the diagonal cases in a program-input table and why finite bounded tables cannot decide halting"
     ]
   }
 ]

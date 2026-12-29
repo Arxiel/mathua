@@ -1,45 +1,37 @@
 # Period doubling and chaos in the discrete logistic map
 
-Increasing intrinsic growth rate in the discrete logistic map drives a cascade of period-doubling bifurcations culminating in deterministic chaos. This lesson develops Period doubling and chaos in the discrete logistic map by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The discrete logistic map $x_{t+1}=r x_t(1-x_t)$ is a classic model of density-dependent regulation with non-overlapping generations. As the growth parameter $r$ increases, the stable fixed point loses stability and a cascade of period doublings produces cycles of period 2, 4 and 8 before chaotic orbits appear. The same map shows why simple biological rules can generate complicated dynamics.
 
-## Period doubling and chaos in the discrete logistic map: definitions and notation
+## Model assumptions
 
-Increasing intrinsic growth rate in the discrete logistic map drives a cascade of period-doubling bifurcations culminating in deterministic chaos. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Let $x_t\in[0,1]$ be population density scaled by carrying capacity and let $r\in[0,4]$ be the discrete growth parameter. The map is $x_{t+1}=r x_t(1-x_t)$. This is the Verhulst form normalized to $x=1$ carrying capacity with $r=1+r_{\text{continuous}}$ at low density. No age structure, migration, noise or time delay is included.
 
-## Period doubling and chaos in the discrete logistic map: core result
+## Discrete logistic map and period doubling
 
-The central claim for Period doubling and chaos in the discrete logistic map is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Increasing intrinsic growth rate in the discrete logistic map drives a cascade of period-doubling bifurcations culminating in deterministic chaos. The derivation below records the structural reason this works.
-
-## Period doubling and chaos in the discrete logistic map: worked patterns
-
-Practice for Period doubling and chaos in the discrete logistic map varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Period doubling and chaos in the discrete logistic map: Increasing intrinsic growth rate in the discrete logistic map drives a cascade of period-doubling bifurcations culminating in deterministic chaos.
-
-## Theorem
-
-Under the definitions of Period doubling and chaos in the discrete logistic map, every finite instance satisfies the characterization summarized here: Increasing intrinsic growth rate in the discrete logistic map drives a cascade of period-doubling bifurcations culminating in deterministic chaos.
+For $0<r<1$ the only fixed point in $[0,1]$ is $x=0$ and it is stable because the multiplier is $r<1$. For $1<r<3$ the nonzero fixed point $x^*=1-1/r$ exists and is stable because $f'(x^*)=r(1-2x^*)=2-r$ has magnitude less than one. At $r=3$ the multiplier is $-1$ and a period-doubling bifurcation occurs: $x^*$ becomes unstable and a stable two-cycle appears. Further period doublings occur at $r\approx 3.449$, 3.544 and so on with intervals shrinking by a factor near 4.669 until the accumulation point $r_\infty\approx 3.5699$, beyond which chaotic orbits exist.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+### Fixed points and two-cycles
+
+Fixed points solve $x=r x(1-x)$. Factoring gives $x[r(1-x)-1]=0$, so $x=0$ and $x^*=1-1/r$ for $r>1$. A two-cycle consists of distinct points $a$ and $b$ with $b=f(a)$ and $a=f(b)$. Algebraically these are roots of $f(f(x))-x=0$ other than fixed points. Dividing out the fixed-point factor yields the quadratic $r^2 x^2 - r(r+1)x + (r+1)=0$. Its discriminant is $(r+1)(r-3)$, so real two-cycle points exist exactly when $r\ge 3$, matching the period-doubling threshold. At $r=3$ the two-cycle is born at the fixed point $x^*=2/3$.
+
+## Chaos and sensitive dependence
+
+A chaotic orbit is bounded and nonperiodic and exhibits sensitive dependence on initial conditions. For the logistic map the Lyapunov exponent is $\lambda=\lim_{T\to\infty}\frac{1}{T}\sum_{t=0}^{T-1}\ln|f'(x_t)|=\lim\frac{1}{T}\sum\ln|r(1-2x_t)|$. A positive exponent means nearby initial conditions separate exponentially as $|\delta x_T|\approx |\delta x_0|e^{\lambda T}$. At $r=4$ the substitution $x=\sin^2(\pi\theta)$ conjugates the map to the tent map $\theta_{t+1}=2\theta_t\pmod 1$, which is a standard example of deterministic chaos with positive Lyapunov exponent $\ln 2$. Because the map is nonlinear, chaos does not mean randomness: the future is determined by the exact initial condition.
 
 ## Worked example
 
-A finite encoding for Period doubling and chaos in the discrete logistic map uses words of length 5 over an alphabet of 5 symbols. How many words are possible?
+Take $r=3.2$ and $x_0=0.25$. Then $x_1=3.2(0.25)(0.75)=0.6$. The next iterate is $x_2=3.2(0.6)(0.4)=0.768$. At $r=3.2$ the nonzero fixed point is $x^*=1-1/3.2=0.6875$ with multiplier $2-3.2=-1.2$, whose magnitude exceeds one, so the fixed point is unstable and orbits are attracted to a two-cycle. For comparison, $r=2.5$ gives $x^*=0.6$ and multiplier $-0.5$, so orbits converge to the fixed point.
 
-The answer is **3125**. Each of the 5 positions has 5 choices, giving 5 to the 5 = 3125 words.
+## Counterexample and limitations
 
-## Counterexample
-
-A counterexample to an overbroad version of Period doubling and chaos in the discrete logistic map drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Chaos in this map requires $r$ in the chaotic regime and exact arithmetic; finite floating point precision produces an eventual periodic orbit for rational computer arithmetic. Chaos is not the same as unboundedness: for $0\le r\le 4$ the interval $[0,1]$ is forward invariant because $x(1-x)\le 1/4$ gives $f(x)\le r/4\le 1$. For $r>4$ some orbits leave $[0,1]$ and the biological interpretation as a density proportion fails unless a cap or return rule is added.
 
 ### Common mistake
 
-A common mistake in Period doubling and chaos in the discrete logistic map is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often say the map is chaotic at $r=3$ because a cycle has appeared; at $r=3$ the two-cycle is just born and the fixed point is only neutrally stable at the bifurcation. They also confuse the continuous logistic growth rate with the map parameter $r$, leading to wrong units and thresholds. Finally, they may think a positive Lyapunov exponent is incompatible with a deterministic rule; determinism and sensitive dependence can coexist.
 
 ## Related concepts
 
-This lesson builds on Discrete-time Ricker and Beverton-Holt models.
+This lesson builds on Ricker and Beverton-Holt maps. It connects to cobweb stability, bifurcation theory and chaos in ecological models.

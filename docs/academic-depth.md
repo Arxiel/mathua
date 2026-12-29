@@ -32,7 +32,7 @@ Which dimensions apply depends on the band:
   optimization and the applied domains. Definitions, derivations, worked examples,
   conditions of use, practice. Formal proofs apply only where the concept is a theorem.
 - **Proof**: real analysis, abstract algebra, topology. Definitions, theorem statements,
-  proofs or proof sketches, counterexamples, assumptions, and exercises that ask for
+  proofs or proof sketches, counterexamples, assumptions and exercises that ask for
   reasoning rather than a number.
 
 A concept can be promoted to the proof band without changing its domain. The override

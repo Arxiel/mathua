@@ -1,45 +1,39 @@
 # Nyquist-Shannon sampling theorem
 
-A bandlimited signal with maximum frequency B is reconstructed exactly from uniform samples whenever the sampling rate strictly exceeds 2B. This lesson develops Nyquist-Shannon sampling theorem by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
-
-## Nyquist-Shannon sampling theorem: definitions and notation
-
-A bandlimited signal with maximum frequency B is reconstructed exactly from uniform samples whenever the sampling rate strictly exceeds 2B. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
-
-## Nyquist-Shannon sampling theorem: core result
-
-The central claim for Nyquist-Shannon sampling theorem is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A bandlimited signal with maximum frequency B is reconstructed exactly from uniform samples whenever the sampling rate strictly exceeds 2B. The derivation below records the structural reason this works.
-
-## Nyquist-Shannon sampling theorem: worked patterns
-
-Practice for Nyquist-Shannon sampling theorem varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+The Nyquist-Shannon sampling theorem states when a continuous-time bandlimited signal can be reconstructed exactly from its samples. It sets a lower bound on the sampling rate in terms of the highest signal frequency. In practice engineers also need an anti-aliasing filter and often choose an oversampling factor above the theoretical limit.
 
 ## Definition
 
-Nyquist-Shannon sampling theorem: A bandlimited signal with maximum frequency B is reconstructed exactly from uniform samples whenever the sampling rate strictly exceeds 2B.
+A real signal $x(t)$ is bandlimited to $f_{\max}$ when its Fourier transform vanishes for $|f|>f_{\max}$. Ideal point sampling at rate $f_s=1/T_s$ produces the sequence $x[n]=x(nT_s)$. The sampling theorem states that if $f_s>2f_{\max}$, then $x(t)$ is uniquely determined by its samples and can be reconstructed by sinc interpolation $x(t)=\sum_{n}x[n]\,\mathrm{sinc}((t-nT_s)/T_s)$. The Nyquist rate is $2f_{\max}$ and the Nyquist frequency is $f_s/2$.
 
-## Theorem
+## Minimum sampling rate
 
-Under the definitions of Nyquist-Shannon sampling theorem, every finite instance satisfies the characterization summarized here: A bandlimited signal with maximum frequency B is reconstructed exactly from uniform samples whenever the sampling rate strictly exceeds 2B.
+The minimum rate that avoids spectral overlap is twice the highest frequency: $f_{s,\min}=2f_{\max}$. Sampling above this rate leaves a guard band between replicated spectral copies. For example, a signal bandlimited to 12 kHz requires at least 24 kHz sampling. Sampling below the bound causes the copies to overlap and high-frequency energy folds into lower frequencies.
+
+## Sample count over an interval
+
+At the minimum rate $2f_{\max}$ samples per second, a duration $T$ contains $N=2f_{\max}T$ samples. For $f_{\max}=20$ kHz and $T=25$ ms, the count is $2\times20\times25=1000$ samples because kilohertz times milliseconds is dimensionless. Doubling the observation time doubles the sample count at the same rate.
+
+## Oversampling ratio and guard band
+
+The oversampling ratio is $f_s/(2f_{\max})$, which equals one at the Nyquist rate and exceeds one for oversampling. If an anti-aliasing filter requires a transition guard band $g$ below the Nyquist frequency, the maximum usable passband edge becomes $f_s/2-g$. Choosing a larger sampling rate widens the available transition band and relaxes the analog filter order.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Sampling multiplies $x(t)$ by an impulse train of period $T_s$, whose Fourier transform is another impulse train at integer multiples of $f_s$. Multiplication in time becomes convolution in frequency, so the spectrum of the sampled signal is $X_s(f)=\frac{1}{T_s}\sum_{k}X(f-kf_s)$. The copies centered at $kf_s$ each have width $2f_{\max}$. They are disjoint exactly when $f_s- f_{\max}>f_{\max}$, that is $f_s>2f_{\max}$, and then an ideal low-pass filter at $f_s/2$ recovers $X(f)$.
 
 ## Worked example
 
-A quantitative rule for Nyquist-Shannon sampling theorem has value 7 times a parameter plus 10. What is the value when the parameter equals 13?
-
-The answer is **101**. Substitute the parameter value 13: 7 times 13 plus 10 = 101.
+A signal bandlimited to 12 kHz requires a minimum sampling rate of $2\times12=24$ kHz. A signal with $f_{\max}=20$ kHz sampled at its Nyquist rate for 25 ms yields $2\times20\times25=1000$ samples. If a signal with highest frequency 40 kHz is sampled at 100 kHz, the oversampling ratio is $100/(2\times40)=1.25$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Nyquist-Shannon sampling theorem drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+At the boundary $f_s=2f_{\max}$ reconstruction can fail even though the formula gives equality. Take $f_{\max}=500$ Hz and $f_s=1000$ Hz with $x(t)=\sin(2\pi\cdot500t)$. Every sample at $t=n/1000$ is $\sin(\pi n)=0$, so the sample sequence is identically zero and cannot distinguish the nonzero sinusoid from the zero signal. Strict inequality or careful treatment of the boundary is required for robust reconstruction.
 
 ### Common mistake
 
-A common mistake in Nyquist-Shannon sampling theorem is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common error is to use $f_s=f_{\max}$ instead of $2f_{\max}$, or to confuse the Nyquist rate $2f_{\max}$ with the Nyquist frequency $f_s/2$. Another mistake is to believe that post-sampling digital processing can remove aliasing; once high-frequency content folds into the baseband it is indistinguishable from genuine low-frequency signal. Anti-aliasing must occur before sampling.
 
 ## Related concepts
 
-This lesson builds on Continuous-time Fourier transform and duality and Discrete-time Fourier transform and spectral periodicity. It provides the foundation for Spectral aliasing and anti-aliasing filters.
+This lesson builds on Continuous-time Fourier transform and duality and Discrete-time Fourier transform and spectral periodicity. It prepares Spectral aliasing and anti-aliasing filters and Decimation, interpolation and polyphase resampling.

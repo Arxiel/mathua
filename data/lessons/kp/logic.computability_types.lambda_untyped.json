@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Untyped lambda calculus: definitions and notation",
+    "label": "Syntax, free variables and substitution",
+    "section": "Syntax, free variables and substitution",
     "subgoals": [
-      "State the definitions and domain for Untyped lambda calculus",
-      "Identify every hypothesis and quantifier in Untyped lambda calculus",
-      "Write a finite instance using the notation"
+      "Parse a lambda term respecting left associativity of application and right extent of abstraction",
+      "Compute the set of free variables and identify bound occurrences under each lambda",
+      "Perform capture-avoiding substitution with alpha-renaming when a bound variable would capture a free variable"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Untyped lambda calculus: core result",
+    "label": "Church numerals, booleans and recursion",
+    "section": "Church numerals, booleans and recursion",
     "subgoals": [
-      "Explain the central statement for Untyped lambda calculus in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Reduce a Church numeral application to f repeated n times on an argument x",
+      "Compute addition, multiplication and exponentiation of Church numerals by beta reduction",
+      "Encode booleans and pairs and use the fixed-point combinator Y to define a recursive function"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Untyped lambda calculus: worked patterns",
+    "label": "Fixed points, recursion and undecidable equivalence",
+    "section": "Fixed points, recursion and undecidable equivalence",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Untyped lambda calculus",
-      "Identify a boundary case where a hypothesis fails"
+      "Verify the beta reduction Y F to beta F (Y F) for the fixed-point combinator",
+      "Count syntax tree nodes and substitution sizes for lambda terms",
+      "Explain why normalization of closed terms and equivalence of terms are undecidable via the halting reduction"
     ]
   }
 ]

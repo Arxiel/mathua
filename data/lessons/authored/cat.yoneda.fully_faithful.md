@@ -1,46 +1,41 @@
 # Fully faithful Yoneda embedding
 
-The Yoneda embedding is fully faithful, so every natural transformation between representables comes from a unique source morphism. This lesson develops Fully faithful Yoneda embedding by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The Yoneda embedding is the prototype of a fully faithful functor: it gives a bijection between morphisms in the original category and natural transformations between representable presheaves. Full faithfulness is the nontrivial half of the Yoneda lemma and is the categorical form of the Cayley representation. This lesson proves full faithfulness, computes it on finite categories and groups and relates it to fully faithful functors between discrete categories.
 
-## Fully faithful Yoneda embedding: definitions and notation
+## Definition and notation
 
-The Yoneda embedding is fully faithful, so every natural transformation between representables comes from a unique source morphism. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+A functor $F:\mathcal{C}\to\mathcal{D}$ is **fully faithful** when for every pair of objects $x,y$ the map $F_{x,y}:\operatorname{Hom}_{\mathcal{C}}(x,y)\to\operatorname{Hom}_{\mathcal{D}}(F(x),F(y))$ is bijective. The Yoneda embedding $y:\mathcal{C}\to[\mathcal{C}^{\mathrm{op}},\mathbf{Set}]$ sends $A$ to $\operatorname{Hom}(-,A)$ and is fully faithful.
 
-## Fully faithful Yoneda embedding: core result
+## Fully faithful Yoneda embedding on hom-sets
 
-The central claim for Fully faithful Yoneda embedding is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Yoneda embedding is fully faithful, so every natural transformation between representables comes from a unique source morphism. The proof below records the structural reason this works.
+Because the Yoneda embedding is fully faithful, natural transformations $y(A)\Rightarrow y(B)$ are in bijection with morphisms $A\to B$. In a finite category with $n$ objects, $k$ endomorphisms at each object and $m$ morphisms between any two distinct objects, choosing distinct objects $A$ and $B$ gives exactly $m$ natural transformations from $y(A)$ to $y(B)$. This is a direct finite check of full faithfulness.
 
-## Fully faithful Yoneda embedding: worked patterns
+## Fully faithful functors between discrete categories
 
-Practice for Fully faithful Yoneda embedding varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+A functor between discrete categories is fully faithful if and only if it is injective on objects. Faithfulness is automatic on discrete categories because hom-sets have at most one element and fullness forbids mapping two distinct source objects to the same target object since then the empty hom-set between them would have to map onto a singleton identity hom-set in the target. Thus fully faithful functors from an $n$-object discrete category to an $m$-object discrete category number the injections of an $n$-element set into an $m$-element set.
 
-## Definition
+## Fully faithful functors between groups
 
-Fully faithful Yoneda embedding: The Yoneda embedding is fully faithful, so every natural transformation between representables comes from a unique source morphism.
+View a cyclic group as a one-object category. A functor between one-object group categories is a group homomorphism and it is fully faithful exactly when the homomorphism is injective because the only hom-set is the whole group and bijectivity on that hom-set is injectivity. An injective homomorphism from the cyclic group of order $m$ to the cyclic group of order $n$ exists exactly when $m$ divides $n$ and then its generator may map to any element of order $m$ in the target group, giving the Euler totient $\varphi(m)$ functors.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Fully faithful Yoneda embedding, every finite instance satisfies the characterization summarized here: The Yoneda embedding is fully faithful, so every natural transformation between representables comes from a unique source morphism.
+**Theorem.** The Yoneda embedding is fully faithful: the map $\operatorname{Hom}(A,B)\to\operatorname{Nat}(y(A),y(B))$ given by postcomposition is a bijection.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Given $f:A\to B$, define the natural transformation $y(f)$ with component at $X$ sending $g:X\to A$ to $f\circ g:X\to B$. Associativity of composition gives naturality. For injectivity, if $y(f)=y(f')$ then evaluating at $X=A$ on $1_A$ gives $f=f'$. For surjectivity, let $\alpha:y(A)\Rightarrow y(B)$ be a natural transformation and set $f=\alpha_A(1_A)\in\operatorname{Hom}(A,B)$. For any $g:X\to A$, the naturality square for $g$ gives $\alpha_X\circ y(A)(g)=y(B)(g)\circ\alpha_A$. Since $y(A)(g)(1_A)=1_A\circ g=g$ and $y(B)(g)(f)=f\circ g$, evaluating at $1_A$ yields $\alpha_X(g)=f\circ g$. Thus $\alpha=y(f)$.
 
 ## Worked example
 
-In the category of finite sets, how many monomorphisms go from a 3-element set to an 6-element set in a check for Fully faithful Yoneda embedding?
+On a finite category with 5 objects, 2 endomorphisms at each object and 3 morphisms between distinct objects, natural transformations y(A) to y(B) for distinct A,B number 3. Fully faithful functors from a 3-object discrete category to a 5-object discrete category number $5\cdot4\cdot3=60$. Fully faithful functors from the cyclic group $C_3$ to $C_6$ number $\varphi(3)=2$, corresponding to sending the generator to either element of order 3 in $C_6$.
 
-The answer is **120**. A monomorphism in the category of sets is an injection. Choose distinct images for the 3 elements in order: 6 times 6 minus 1 and so on for 3 factors, giving 120 injections.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Fully faithful Yoneda embedding drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+A fully faithful functor need not be injective on objects when distinct objects are isomorphic. For example, let $\mathcal{C}$ be the connected groupoid with two objects $x,y$ and exactly one morphism in each hom-set, so the morphisms $x\to y$ and $y\to x$ are inverse isomorphisms. Let $\mathcal{S}$ be the one-object category with only its identity morphism. The functor sending both $x$ and $y$ to the unique object and both isomorphisms to the identity is fully faithful because it induces bijections on every hom-set, yet it identifies two distinct objects. Fully faithful functors reflect isomorphisms up to isomorphism but are injective on objects only up to isomorphism.
 
 ### Common mistake
 
-A common mistake in Fully faithful Yoneda embedding is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to believe that a fully faithful functor must be injective on objects. The example of two isomorphic objects mapping to one representative shows that fully faithful functors need only reflect isomorphisms; the Yoneda embedding $y$ itself is injective on objects because the hom-sets $y(A)(A)$ and $y(A)(B)$ have different codomain constraints, so equality $y(A)=y(B)$ forces $A=B$.
 
 ## Related concepts
 
-This lesson builds on Yoneda embedding, Full functors and Faithful functors.
-
+This lesson builds on the Yoneda embedding and full and faithful functors. It leads to equivalences of categories, the Cayley embedding and the embedding of any category into presheaves.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Linear and quadratic fluid drag: definitions and notation",
+    "label": "Linear drag, relaxation time and exponential approach",
+    "section": "Linear drag, relaxation time and exponential approach",
     "subgoals": [
-      "State the definitions and notation for Linear and quadratic fluid drag",
-      "Identify the variables, constraints and hypotheses in Linear and quadratic fluid drag",
-      "Write a finite instance using the notation"
+      "Compute linear terminal velocity v_t = mg/b and relaxation time tau = m/b",
+      "Evaluate velocity v(t) = v_t(1 minus exp(-t/tau)) or exponential horizontal decay",
+      "Calculate the finite stopping distance x_max = m v_0 / b under linear fluid drag"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Linear and quadratic fluid drag: core result",
+    "label": "Quadratic drag and terminal velocity",
+    "section": "Quadratic drag and terminal velocity",
     "subgoals": [
-      "Explain the central statement for Linear and quadratic fluid drag in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate quadratic terminal velocity v_t = sqrt(mg/c) from mass, g and drag parameter c",
+      "Determine how terminal velocity scales with mass or cross-sectional area",
+      "Compute the drag coefficient c from a measured terminal speed and weight"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Linear and quadratic fluid drag: worked patterns",
+    "label": "Instantaneous acceleration and Reynolds-number regime choice",
+    "section": "Instantaneous acceleration and Reynolds-number regime choice",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Linear and quadratic fluid drag",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate instantaneous downward acceleration a = g(1 - v/v_t) or g(1 - (v/v_t)^2)",
+      "Compute upward deceleration under combined gravity and fluid drag with correct signs",
+      "Check dimensional consistency of linear coefficient b (kg/s) and quadratic coefficient c (kg/m)"
     ]
   }
 ]

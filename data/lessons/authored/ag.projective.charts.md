@@ -1,45 +1,29 @@
 # Affine charts of projective space
 
-Projective space is covered by standard affine charts where one homogeneous coordinate is nonzero and the remaining ratios give affine coordinates. This lesson develops Affine charts of projective space by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Affine charts decompose projective space into patches that look like ordinary affine space. On overlaps the patches are glued by rational transition functions, and these transition functions encode all global information about the projective space. The chart decomposition is the basic tool for turning a homogeneous problem into affine equations that can be analyzed one coordinate at a time.
 
-## Affine charts of projective space: definitions and notation
+## Definitions and hypotheses
 
-Projective space is covered by standard affine charts where one homogeneous coordinate is nonzero and the remaining ratios give affine coordinates. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+On $\mathbb{P}^n_k$ the standard chart $U_i=\{ [x_0:\dots:x_n] : x_i\neq 0\}$ is identified with $\mathbb{A}^n_k$ by the coordinates
+$$t_j^{(i)}=\frac{x_j}{x_i}\quad(j\neq i).$$
+**Definition.** On the overlap $U_i\cap U_j$ one has $t_j^{(i)}=x_j/x_i\neq0$ and the transition from chart $i$ to chart $j$ is
+$$t_k^{(j)}=\frac{x_k}{x_j}=\frac{x_k/x_i}{x_j/x_i}=\frac{t_k^{(i)}}{t_j^{(i)}},\qquad t_i^{(j)}=\frac{1}{t_j^{(i)}}.$$
+This is a rational map regular on the principal open set $t_j^{(i)}\neq0$, and the transition functions satisfy the cocycle identity on triple overlaps. Geometrically each projective variety is analyzed by intersecting it with these charts and passing to the affine defining equations obtained by setting $x_i=1$.
 
-## Affine charts of projective space: core result
+## Theorem and proof
 
-The central claim for Affine charts of projective space is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Projective space is covered by standard affine charts where one homogeneous coordinate is nonzero and the remaining ratios give affine coordinates. The proof below records the structural reason this works.
+**Theorem.** The standard charts $U_0,\dots,U_n$ form an affine open cover of $\mathbb{P}^n_k$, and for each $i$ the map $\varphi_i:U_i\to\mathbb{A}^n_k$ above is an isomorphism of algebraic varieties. On the overlap $U_i\cap U_j$ the transition map is an isomorphism between principal open subsets of $\mathbb{A}^n_k$.
 
-## Affine charts of projective space: worked patterns
+**Proof sketch.** A point $[x]$ has at least one nonzero coordinate, so it belongs to at least one $U_i$, which gives the covering. The inverse of $\varphi_i$ sends $(t_j)_{j\neq i}$ to $[t_0:\dots:1:\dots:t_n]$ with 1 inserted in position $i$; composing in either order returns the original coordinates because rescaling by $x_i$ normalizes that position to 1. For the overlap, fixing $x_i\neq0$ and $x_j\neq0$ corresponds under $\varphi_i$ to $t_j^{(i)}\neq0$, so the transition formula is a quotient of regular functions with nonzero denominator on that principal open set. This derivation shows that projective space is locally affine and that denominators record the points at infinity.
 
-Practice for Affine charts of projective space varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+## Worked example and failure modes
 
-## Definition
+**Worked example.** Take $\mathbb{P}^1_{\mathbb{F}_5}$ with homogeneous coordinates $[x_0:x_1]$. The chart $U_0$ has coordinate $t=x_1/x_0$ and five points $t\in\mathbb{F}_5$. The chart $U_1$ has coordinate $s=x_0/x_1$ and five points $s\in\mathbb{F}_5$. Their overlap is $U_0\cap U_1$ where $t\neq0$ and $s=1/t$, which has the four points $t\in\mathbb{F}_5^\times$. The union has $5+5-4=6$ points, matching $|\mathbb{P}^1(\mathbb{F}_5)|=5+1=6$. The missing point from $U_0$ is the point at infinity $[0:1]$, where $t$ has a pole in the transition to $s$.
 
-Affine charts of projective space: Projective space is covered by standard affine charts where one homogeneous coordinate is nonzero and the remaining ratios give affine coordinates.
+**Counterexample.** A single affine chart never covers all of projective space. On $\mathbb{P}^1$ the point $[0:1]$ lies in $U_1$ but not in $U_0$. Any polynomial in the coordinate $t=x_1/x_0$ is not a globally regular function on $\mathbb{P}^1$ unless it is constant, because it cannot extend regularly across the pole at $[0:1]$. This shows that $\mathbb{P}^1$ is not affine.
 
-## Theorem
-
-Under the definitions of Affine charts of projective space, every finite instance satisfies the characterization summarized here: Projective space is covered by standard affine charts where one homogeneous coordinate is nonzero and the remaining ratios give affine coordinates.
-
-## Proof
-
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-An affine space in Affine charts of projective space has dimension 2 over a finite field with 4 elements. How many affine points does it contain?
-
-The answer is **16**. Each of the 2 coordinates chooses one of 4 field elements independently, giving 4 to the 2 = 16 points.
-
-## Counterexample
-
-A counterexample to an overbroad version of Affine charts of projective space drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Affine charts of projective space is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** Students often substitute $x_i=1$ in a homogeneous equation and forget that points with $x_i=0$ are omitted from that chart. For example the equation $x_0x_1=0$ in $\mathbb{P}^1$ cuts out two points $[1:0]$ and $[0:1]$, whereas setting $x_0=1$ gives $x_1=0$ and sees only the first point. One must examine all charts to recover the full projective intersection.
 
 ## Related concepts
 
-This lesson builds on Projective space.
+This lesson builds on projective space. It prepares projective varieties, homogenization and intersection counts such as Bezout's theorem that require checking points at infinity.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Streamlines, pathlines and streaklines: definitions and notation",
+    "label": "Streamlines of a steady planar flow",
+    "section": "Streamlines of a steady planar flow",
     "subgoals": [
-      "State the definitions and notation for Streamlines, pathlines and streaklines",
-      "Identify the variables, constraints and hypotheses in Streamlines, pathlines and streaklines",
-      "Write a finite instance using the notation"
+      "Solve dy/dx = v/u for a streamline in a planar velocity field",
+      "Evaluate a streamline height at a given downstream position",
+      "Explain why streamlines can change shape in unsteady flow"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Streamlines, pathlines and streaklines: core result",
+    "label": "Pathlines in unsteady flow",
+    "section": "Pathlines in unsteady flow",
     "subgoals": [
-      "Explain the central statement for Streamlines, pathlines and streaklines in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Integrate velocity components along a pathline in unsteady flow",
+      "Distinguish a pathline from an instantaneous streamline",
+      "Compute the position or distance of a particle at a specified time"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Streamlines, pathlines and streaklines: worked patterns",
+    "label": "Streaklines and release time",
+    "section": "Streaklines and release time",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Streamlines, pathlines and streaklines",
-      "Identify a boundary case where a hypothesis fails"
+      "Locate a tracer parcel released at a given time in steady flow",
+      "Compute streakline extent from release time and observation time",
+      "Explain why a streakline is the locus of continuously released particles"
     ]
   }
 ]

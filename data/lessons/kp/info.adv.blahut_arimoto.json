@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Blahut-Arimoto alternating optimization: definitions and notation",
+    "label": "Blahut-Arimoto iteration for channel capacity",
+    "section": "Blahut-Arimoto iteration for channel capacity",
     "subgoals": [
-      "State the definitions and notation for Blahut-Arimoto alternating optimization",
-      "Identify the variables, constraints and hypotheses in Blahut-Arimoto alternating optimization",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Blahut-Arimoto iteration for channel capacity",
+      "Work through the derivation or bound in Blahut-Arimoto iteration for channel capacity",
+      "Apply Blahut-Arimoto iteration for channel capacity to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Blahut-Arimoto alternating optimization: core result",
+    "label": "Alternating optimization and convergence",
+    "section": "Alternating optimization and convergence",
     "subgoals": [
-      "Explain the central statement for Blahut-Arimoto alternating optimization in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Alternating optimization and convergence",
+      "Work through the derivation or bound in Alternating optimization and convergence",
+      "Apply Alternating optimization and convergence to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Blahut-Arimoto alternating optimization: worked patterns",
+    "label": "Output update and auxiliary posterior",
+    "section": "Output update and auxiliary posterior",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Blahut-Arimoto alternating optimization",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Output update and auxiliary posterior",
+      "Work through the derivation or bound in Output update and auxiliary posterior",
+      "Apply Output update and auxiliary posterior to a concrete finite instance"
     ]
   }
 ]

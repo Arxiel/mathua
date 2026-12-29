@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Fermi-Dirac statistics and Fermi energy: definitions and notation",
+    "label": "Fermi-Dirac occupation probability around mu",
+    "section": "Fermi-Dirac occupation probability around mu",
     "subgoals": [
-      "State the definitions and notation for Fermi-Dirac statistics and Fermi energy",
-      "Identify the variables, constraints and hypotheses in Fermi-Dirac statistics and Fermi energy",
-      "Write a finite instance using the notation"
+      "Evaluate f(E) = 1 / (exp((E - mu)/(k_B T)) + 1) at arbitrary energy and temperature",
+      "Verify f(mu) = 1/2 exactly at every positive temperature T > 0",
+      "Solve for energy E - mu given a target occupation probability f(E)"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Fermi-Dirac statistics and Fermi energy: core result",
+    "label": "Zero-temperature Fermi wavevector and Fermi energy",
+    "section": "Zero-temperature Fermi wavevector and Fermi energy",
     "subgoals": [
-      "Explain the central statement for Fermi-Dirac statistics and Fermi energy in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute k_F = (3 pi^2 n)^(1/3) and E_F = (hbar^2 / (2m)) (3 pi^2 n)^(2/3) for spin-1/2 fermions",
+      "Scale Fermi energy E_F proportional to n^(2/3) / m across density or mass changes",
+      "Interpret E_F as the sharp step-function cutoff of occupied orbitals at T = 0"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Fermi-Dirac statistics and Fermi energy: worked patterns",
+    "label": "Fermi temperature and particle-hole symmetry",
+    "section": "Fermi temperature and particle-hole symmetry",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Fermi-Dirac statistics and Fermi energy",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate Fermi temperature T_F = E_F / k_B to judge quantum degeneracy (T << T_F)",
+      "Apply particle-hole symmetry f(mu + delta) + f(mu - delta) = 1",
+      "Estimate the thermal smearing width of order k_B T around the Fermi surface"
     ]
   }
 ]

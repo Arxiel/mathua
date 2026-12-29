@@ -1,45 +1,37 @@
 # Sheaves and gluing
 
-A sheaf is a presheaf whose sections glue uniquely over open covers whenever they agree on overlaps. This lesson develops Sheaves and gluing by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A sheaf is a presheaf whose local sections determine global sections and whose compatible local sections always glue uniquely. The sheaf axiom formalizes the idea that local data can be assembled without ambiguity. Important sheaves in geometry include the sheaf of regular functions on a variety, constant sheaves and skyscraper sheaves supported at a point.
 
-## Sheaves and gluing: definitions and notation
+## Definitions and hypotheses
 
-A sheaf is a presheaf whose sections glue uniquely over open covers whenever they agree on overlaps. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $X$ be a topological space. A sheaf of sets (or abelian groups or rings) is a presheaf $\mathcal{F}$ such that for every open cover $U=\bigcup_{i\in I}U_i$:
+1. Locality: if $s,t\in\mathcal{F}(U)$ satisfy $s|_{U_i}=t|_{U_i}$ for all $i$, then $s=t$.
+2. Gluing: if $s_i\in\mathcal{F}(U_i)$ with $s_i|_{U_i\cap U_j}=s_j|_{U_i\cap U_j}$ for all $i,j$, then there exists a unique $s\in\mathcal{F}(U)$ with $s|_{U_i}=s_i$.
 
-## Sheaves and gluing: core result
+**Definition.** A morphism of sheaves $\varphi:\mathcal{F}\to\mathcal{G}$ is a morphism of presheaves. Its kernel is the sheaf $U\mapsto\ker(\varphi_U)$ and its cokernel is the sheafification of $U\mapsto\operatorname{coker}(\varphi_U)$. A sequence of sheaves of abelian groups is exact when it is exact on every stalk; equivalently kernels and images agree as sheaves rather than merely sectionwise.
 
-The central claim for Sheaves and gluing is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A sheaf is a presheaf whose sections glue uniquely over open covers whenever they agree on overlaps. The proof below records the structural reason this works.
+The sheaf of regular functions $\mathcal{O}_X$ on a variety sends an open $U$ to regular functions $U\to k$ and has restriction maps by restriction of functions. On a discrete space the sheaf condition reduces to independent choices over points.
 
-## Sheaves and gluing: worked patterns
+## Theorem and proof
 
-Practice for Sheaves and gluing varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+**Theorem.** Let $\mathcal{F}$ be a sheaf on a topological space $X$. Then:
+1. $\mathcal{F}(\emptyset)$ is a singleton (or the zero object in an additive category).
+2. Sections of $\mathcal{F}$ over a disjoint union of open sets decompose as a product: $\mathcal{F}(U\sqcup V)\cong\mathcal{F}(U)\times\mathcal{F}(V)$.
+3. If $U=\bigcup_i U_i$ and each section $s_i$ is specified compatibly, the glued section $s$ is unique.
+4. A morphism of sheaves of abelian groups is an isomorphism if and only if it induces an isomorphism on every stalk.
 
-## Definition
+**Proof sketch.** Apply locality to the empty cover of the empty open set to see that any two sections of $\mathcal{F}(\emptyset)$ agree, giving uniqueness; gluing over the empty family supplies existence of the unique empty section. For disjoint $U,V$, incompatibility on $U\cap V=\emptyset$ is vacuous, so gluing gives a map $\mathcal{F}(U)\times\mathcal{F}(V)\to\mathcal{F}(U\sqcup V)$ whose inverse is restriction, yielding the product decomposition. Uniqueness of glued sections is locality. For stalkwise isomorphisms, injectivity and surjectivity of a sheaf morphism are local properties on opens, and a sectionwise local inverse glues by the sheaf axiom because the inverse is locally unique. This derivation shows that sheaves are local objects and that stalks detect equality of morphisms.
 
-Sheaves and gluing: A sheaf is a presheaf whose sections glue uniquely over open covers whenever they agree on overlaps.
+On a finite discrete space with $n$ points and stalks of size $k$, the product formula iterated gives $k^n$ global sections, matching independent choices at the points.
 
-## Theorem
+## Worked example and failure modes
 
-Under the definitions of Sheaves and gluing, every finite instance satisfies the characterization summarized here: A sheaf is a presheaf whose sections glue uniquely over open covers whenever they agree on overlaps.
+**Worked example.** Let $X=\{p,q\}$ be a discrete space with two points and let $\mathcal{F}$ be a sheaf of sets with $\mathcal{F}(\{p\})=A$, $\mathcal{F}(\{q\})=B$ and stalks of sizes $k_1,k_2$. Then the sheaf condition forces $\mathcal{F}(X)\cong A\times B$. If $k_1=3$ and $k_2=4$, then $|\mathcal{F}(X)|=3\cdot4=12$. Every pair of local sections on $\{p\}$ and $\{q\}$ glues uniquely because the intersection is empty, and there are 12 such pairs.
 
-## Proof
+**Counterexample.** The presheaf of bounded continuous real-valued functions on $\mathbb{R}$ with ordinary restriction is not a sheaf. Cover $\mathbb{R}$ by the open intervals $U_n=(n-1,n+1)$ for $n\in\mathbb{Z}$ and let $f_n(x)=x$ on each $U_n$. Each $f_n$ is bounded on the bounded interval $U_n$ because $|x|\le |n|+1$ there. The restrictions agree on every overlap $U_m\cap U_n$ because both equal the function $x$. A glued global section would have to be a bounded continuous function on $\mathbb{R}$ restricting to $x$ on each $U_n$, hence equal to $x$ everywhere, which is unbounded. Thus compatible local bounded sections do not glue to a bounded global section.
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A sheaf for Sheaves and gluing on a discrete space with 3 points has stalks of size 3. How many global sections does it have?
-
-The answer is **27**. A global section on a discrete space is an independent choice of a stalk element at each of the 3 points, giving 3 to the 3 = 27 sections.
-
-## Counterexample
-
-A counterexample to an overbroad version of Sheaves and gluing drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Sheaves and gluing is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** A student may treat sheaf surjectivity as sectionwise surjectivity. A morphism of sheaves $\varphi:\mathcal{F}\to\mathcal{G}$ is surjective when every stalk is surjective, which means every local section of $\mathcal{G}$ lifts only after shrinking its domain, not necessarily on the original open set. The exact sequence is measured by cohomology, and $H^1$ can obstruct lifting a global section to a global section of $\mathcal{F}$.
 
 ## Related concepts
 
-This lesson builds on Presheaves on topological spaces. It provides the foundation for Stalks and germs and Ringed spaces.
+This lesson builds on presheaves. It leads to stalks, sheafification, ringed spaces, schemes and sheaf cohomology, where local-to-global obstructions are measured.

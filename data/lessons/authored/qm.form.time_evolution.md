@@ -1,45 +1,43 @@
 # Unitary time evolution and Heisenberg picture
 
-The Hamiltonian generates unitary time-evolution operators that can evolve either state kets in the Schrodinger picture or operators in the Heisenberg picture. This lesson develops Unitary time evolution and Heisenberg picture by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+In Schrodinger's picture, state vectors $|\psi(t)\rangle$ rotate through Hilbert space while operators stay fixed. Preserving all inner products $\langle\phi(t)|\psi(t)\rangle = \langle\phi(0)|\psi(0)\rangle$ requires time evolution by a unitary operator $\hat{U}(t) = e^{-i\hat{H}t/\hbar}$ ($\hat{U}^\dagger\hat{U} = \hat{I}$). Werner Heisenberg showed that we can equivalently hold states fixed at $|\psi(0)\rangle$ and rotate the operators via $\hat{A}_H(t) = \hat{U}^\dagger(t)\hat{A}_S\hat{U}(t)$, yielding identical experimental predictions plus operator equations of motion directly paralleling classical mechanics and quantum field theory.
 
-## Unitary time evolution and Heisenberg picture: definitions and notation
+## Unitary time-evolution operator
 
-The Hamiltonian generates unitary time-evolution operators that can evolve either state kets in the Schrodinger picture or operators in the Heisenberg picture. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For time-independent $\hat{H}$, $\hat{U}(t) = \exp(-i\hat{H}t/\hbar) = \sum_n e^{-i E_n t/\hbar}|E_n\rangle\langle E_n|$ maps $|\psi(0)\rangle$ to $|\psi(t)\rangle$. Unitarity $\hat{U}^\dagger\hat{U} = \hat{I}$ enforces norm conservation and exact time reversal $\hat{U}(-t) = \hat{U}^\dagger(t)$.
 
-## Unitary time evolution and Heisenberg picture: core result
+## Heisenberg picture and operator equations of motion
 
-The central claim for Unitary time evolution and Heisenberg picture is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Hamiltonian generates unitary time-evolution operators that can evolve either state kets in the Schrodinger picture or operators in the Heisenberg picture. The derivation below records the structural reason this works.
+Defining $\hat{A}_H(t) = \hat{U}^\dagger(t)\hat{A}_S\hat{U}(t)$ leaves all expectation values unchanged and yields $\frac{\mathrm{d}\hat{A}_H}{\mathrm{d}t} = \frac{i}{\hbar}[\hat{H}, \hat{A}_H] + (\frac{\partial\hat{A}}{\partial t})_H$. Every static operator commuting with $\hat{H}$ is an exact constant of motion.
 
-## Unitary time evolution and Heisenberg picture: worked patterns
+## Exact operator solutions via Baker-Campbell-Hausdorff
 
-Practice for Unitary time evolution and Heisenberg picture varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Simple Hamiltonians yield closed Heisenberg solutions: free particle $\hat{x}_H(t) = \hat{x}_0 + (\hat{p}_0/m)t$; harmonic oscillator $\hat{a}_H(t) = \hat{a}_0 e^{-i\omega t}$; precessing spin in $\hat{H} = \omega_0\hat{S}_z$ obeys $\hat{S}_{x,H}(t) = \hat{S}_x\cos(\omega_0 t) - \hat{S}_y\sin(\omega_0 t)$.
 
 ## Definition
 
-Unitary time evolution and Heisenberg picture: The Hamiltonian generates unitary time-evolution operators that can evolve either state kets in the Schrodinger picture or operators in the Heisenberg picture.
-
-## Theorem
-
-Under the definitions of Unitary time evolution and Heisenberg picture, every finite instance satisfies the characterization summarized here: The Hamiltonian generates unitary time-evolution operators that can evolve either state kets in the Schrodinger picture or operators in the Heisenberg picture.
+For static Hermitian $\hat{H}$ ($\mathrm{J}$ or $\mathrm{eV}$) and time $t \in \mathbb{R}$ ($\mathrm{s}$), $\hat{U}(t) = e^{-i\hat{H}t/\hbar}$ obeys $\hat{U}^\dagger\hat{U} = \hat{I}$ and
+$$|\psi_S(t)\rangle = \hat{U}(t)|\psi_H\rangle, \qquad \hat{A}_H(t) = \hat{U}^\dagger(t)\hat{A}_S\hat{U}(t), \qquad \frac{\mathrm{d}\hat{A}_H}{\mathrm{d}t} = \frac{i}{\hbar}[\hat{H}, \hat{A}_H] + \left(\frac{\partial\hat{A}}{\partial t}\right)_H.$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Differentiating $\hat{U}(t) = e^{-i\hat{H}t/\hbar}$ yields $i\hbar\dot{\hat{U}} = \hat{H}\hat{U}$ and $-i\hbar\dot{\hat{U}}^\dagger = \hat{U}^\dagger\hat{H}$. Applying the product rule to $\hat{A}_H(t) = \hat{U}^\dagger\hat{A}_S\hat{U}$ with $[\hat{H}, \hat{U}] = 0$ immediately gives $\frac{\mathrm{d}\hat{A}_H}{\mathrm{d}t} = \frac{i}{\hbar}[\hat{H}, \hat{A}_H] + (\partial_t\hat{A})_H$.
 
 ## Worked example
 
-An iterated construction for Unitary time evolution and Heisenberg picture branches into 4 branches for 5 stages. How many leaves are produced?
+A spin-1/2 in $\hat{H} = \omega_0\hat{S}_z$ ($\omega_0 = 4.0 \times 10^8\,\mathrm{rad/s}$) starts in $|+x\rangle$. Find $T_L$, $\langle S_x(t)\rangle/(\hbar/2)$ at $\omega_0 t = \pi/3$ and survival probability $|\langle +x|\psi(t)\rangle|^2$.
 
-The answer is **1024**. Each of the 5 stages multiplies the count by 4, giving 4 to the 5 = 1024 leaves.
+1. Larmor period: $T_L = 2\pi/\omega_0 \approx 15.7\,\mathrm{ns}$ (unit $\mathrm{s}$).
+2. Precession: $\langle S_x(t)\rangle/(\hbar/2) = \cos(\pi/3) = 0.50$; survival: $\cos^2(\omega_0 t/2) = \cos^2(\pi/6) = 0.75$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Unitary time evolution and Heisenberg picture drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+As $t \to 0$, $\hat{U}(t) = \hat{I} - \frac{it}{\hbar}\hat{H} + \mathcal{O}(t^2)$ identifies $\hat{H}/\hbar$ as the infinitesimal time-translation generator. When $[\hat{H}(t_1), \hat{H}(t_2)] \neq 0$, a time-ordered Dyson exponential replaces $e^{-i\int\hat{H}\,\mathrm{d}t/\hbar}$; open dissipative systems require non-unitary Lindblad evolution.
 
 ### Common mistake
 
-A common mistake in Unitary time evolution and Heisenberg picture is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A frequent sign error is writing $\frac{\mathrm{d}\hat{A}_H}{\mathrm{d}t} = -\frac{i}{\hbar}[\hat{H}, \hat{A}_H]$ instead of $+\frac{i}{\hbar}[\hat{H}, \hat{A}_H] = \frac{1}{i\hbar}[\hat{A}_H, \hat{H}]$. Remember $1/i = -i$ and swapping commutator arguments flips sign.
 
 ## Related concepts
 
-This lesson builds on Commutators and generalized uncertainty and Time-dependent Schrodinger equation. It provides the foundation for Time-dependent perturbations and Fermi's golden rule.
+This lesson builds on Commutators and generalized uncertainty and Time-dependent Schrodinger equation. It leads directly to Time-dependent perturbations and Fermi's golden rule and Stone's theorem and strongly continuous unitary groups.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Velocity potentials and Laplace flow: definitions and notation",
+    "label": "Velocity potential and Laplace equation",
+    "section": "Velocity potential and Laplace equation",
     "subgoals": [
-      "State the definitions and notation for Velocity potentials and Laplace flow",
-      "Identify the variables, constraints and hypotheses in Velocity potentials and Laplace flow",
-      "Write a finite instance using the notation"
+      "Define velocity potential and derive Laplace's equation from incompressibility",
+      "Compute velocity components from a planar harmonic potential",
+      "Verify irrotationality and harmonicity of a potential field"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Velocity potentials and Laplace flow: core result",
+    "label": "Superposition of uniform flow and a point source",
+    "section": "Superposition of uniform flow and a point source",
     "subgoals": [
-      "Explain the central statement for Velocity potentials and Laplace flow in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Write velocity potentials for uniform flow and a point source",
+      "Superpose potentials and evaluate a velocity component at a point",
+      "Explain the physical meaning of source strength m"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Velocity potentials and Laplace flow: worked patterns",
+    "label": "Flow past a circular cylinder",
+    "section": "Flow past a circular cylinder",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Velocity potentials and Laplace flow",
-      "Identify a boundary case where a hypothesis fails"
+      "Use radial and tangential components for potential flow past a cylinder",
+      "Check the no-penetration condition at the cylinder surface",
+      "Explain why ideal potential flow predicts zero drag"
     ]
   }
 ]

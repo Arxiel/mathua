@@ -62,4 +62,4 @@ Author and inspect ten first: four trigonometry, three arithmetic and three frac
 
 ## Closeout
 
-The full wave runs `make validate`, `go test ./...` and `git diff --check`, regenerates mastery units, graph, flow, docs and the variety baseline, records defects in `docs/expansion-waves/wave-8-review.md`, and commits locally with a message such as `Add Wave 8: 50 concepts to 1,900`. Nothing is pushed or deployed.
+The full wave runs `make validate`, `go test ./...` and `git diff --check`, regenerates mastery units, graph, flow, docs and the variety baseline, records defects in `docs/expansion-waves/wave-8-review.md`, then commits locally with a message such as `Add Wave 8: 50 concepts to 1,900`. Nothing is pushed or deployed.

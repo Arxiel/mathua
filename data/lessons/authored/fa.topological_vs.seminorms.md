@@ -1,45 +1,39 @@
 # Seminorms and gauges
 
-A seminorm is a nonnegative homogeneous subadditive functional, and a gauge recovers a seminorm from a convex absorbing set. This lesson develops Seminorms and gauges by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Seminorms are the building blocks of locally convex analysis: they are homogeneous and subadditive functions that may vanish on a nontrivial subspace. Gauges turn convex balanced absorbing sets into seminorms and turn seminorms back into unit balls.
 
-## Seminorms and gauges: definitions and notation
+## Seminorm axioms and kernels
 
-A seminorm is a nonnegative homogeneous subadditive functional, and a gauge recovers a seminorm from a convex absorbing set. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+A function $p:X\to[0,\infty)$ on a real or complex vector space is a **seminorm** when $p(\lambda x)=|\lambda|p(x)$ for all scalars $\lambda$ and all $x\in X$, and $p(x+y)\le p(x)+p(y)$ for all $x,y\in X$. Setting $\lambda=0$ gives $p(0)=0$, and the reverse triangle inequality $|p(x)-p(y)|\le p(x-y)$ follows from subadditivity. The kernel $N=\{x:p(x)=0\}$ is a linear subspace: if $p(x)=p(y)=0$ then $p(x+y)=0$ and $p(\lambda x)=0$. Thus $p$ induces a norm on the quotient $X/N$ by $\|x+N\|=p(x)$ exactly when $N$ is closed if topological completeness is wanted. A seminorm is a norm precisely when $N=\{0\}$. The triangle inequality must hold for every pair, not only for basis vectors.
 
-## Seminorms and gauges: core result
+## Minkowski gauges of balanced absorbing sets
 
-The central claim for Seminorms and gauges is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A seminorm is a nonnegative homogeneous subadditive functional, and a gauge recovers a seminorm from a convex absorbing set. The proof below records the structural reason this works.
-
-## Seminorms and gauges: worked patterns
-
-Practice for Seminorms and gauges varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Seminorms and gauges: A seminorm is a nonnegative homogeneous subadditive functional, and a gauge recovers a seminorm from a convex absorbing set.
+Conversely, let $A\subseteq X$ be absorbing, balanced and convex.
 
 ## Theorem
 
-Under the definitions of Seminorms and gauges, every finite instance satisfies the characterization summarized here: A seminorm is a nonnegative homogeneous subadditive functional, and a gauge recovers a seminorm from a convex absorbing set.
+Then $p_A$ is a seminorm and $A$ is recovered from its gauge up to the boundary: $\{p_A<1\}\subseteq A\subseteq\{p_A\le 1\}$.
 
-## Proof
+### Proof sketch
 
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+The proof uses three quantifier steps. Absorption gives, for each $x$, a scalar $t_x>0$ with $x\in t_xA$, so $p_A(x)<\infty$. Balancedness gives $p_A(\lambda x)=|\lambda|p_A(x)$ for every nonzero scalar. Convexity gives: if $x\in sA$ and $y\in tA$ with $s,t>0$, then $x+y\in (s+t)A$, hence $p_A(x+y)\le s+t$, and taking infima yields subadditivity. Without convexity the subadditivity step can fail; without balancedness homogeneity can fail.
+
+## Weighted box and l1 gauges
+
+Two explicit families make the axioms concrete.
 
 ## Worked example
 
-A symmetric matrix in a finite check for Seminorms and gauges has 8 rows and 8 columns. How many independent entries does it have?
-
-The answer is **36**. A symmetric matrix is fixed by its diagonal and upper triangle, giving 8 times 8 plus 1 divided by 2 = 36 entries.
+On $\mathbb{R}^2$ take $p(x,y)=|a x-y|$ with $a=8$ at $(-7,11)$: the value is $|-56-11|=67$, and its kernel is the line $y=ax$. For the weighted box gauge $p(x,y)=\max(|x|/a,|y|/b)$ with $a=5$, $b=5$ at the scaled point $(a u,b v)$ with $(u,v)=(-2,-8)$ the value is $\max(2,8)=8$. For the weighted $\ell^1$ gauge $p(x,y)=a|x|+b|y|$ with $a=7$, $b=7$ at $(8,7)$ the value is $7\cdot 8+7\cdot 7=105$. In each case the homogeneity and triangle inequality can be checked term by term.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Seminorms and gauges drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The function $p(x,y)=|xy|^{1/2}$ on $\mathbb{R}^2$ is nonnegative and homogeneous of degree one because $p(\lambda x,\lambda y)=|\lambda|p(x,y)$. It is not a seminorm: $p(1,0)=0$ and $p(0,1)=0$, while $p((1,0)+(0,1))=p(1,1)=1>0+0$, so subadditivity fails. This shows that homogeneity alone does not produce a seminorm.
 
 ### Common mistake
 
-A common mistake in Seminorms and gauges is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Assuming that a seminorm must vanish only at the origin, or checking only $p(x+y)=p(x)+p(y)$ on coordinate axes. A seminorm may have a large kernel, and subadditivity must be tested on arbitrary pairs of vectors.
 
 ## Related concepts
 
-This lesson builds on Locally convex spaces. It provides the foundation for Frechet spaces.
+This lesson builds on Locally convex spaces and normed vector spaces. It prepares Frechet spaces, dual pairs and the Minkowski functional constructions used in separation theorems.

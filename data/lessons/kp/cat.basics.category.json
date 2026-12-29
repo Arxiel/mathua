@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Categories and composition: definitions and notation",
+    "label": "Objects, hom-sets and total morphism counts",
+    "section": "Objects, hom-sets and total morphism counts",
     "subgoals": [
-      "State the definitions and notation for Categories and composition",
-      "Identify the objects, morphisms and hypotheses in Categories and composition",
-      "Write a finite instance using the notation"
+      "Define the objects and morphisms involved in objects, hom-sets and total morphism counts",
+      "Apply the stated property in objects, hom-sets and total morphism counts to a finite configuration",
+      "Check a boundary case or counterexample for objects, hom-sets and total morphism counts"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Categories and composition: core result",
+    "label": "Composition and associativity",
+    "section": "Composition and associativity",
     "subgoals": [
-      "Explain the central statement for Categories and composition in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Define the objects and morphisms involved in composition and associativity",
+      "Apply the stated property in composition and associativity to a finite configuration",
+      "Check a boundary case or counterexample for composition and associativity"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Categories and composition: worked patterns",
+    "label": "Finite models in the category of sets",
+    "section": "Finite models in the category of sets",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Categories and composition",
-      "Identify a boundary case where a hypothesis fails"
+      "Define the objects and morphisms involved in finite models in the category of sets",
+      "Apply the stated property in finite models in the category of sets to a finite configuration",
+      "Check a boundary case or counterexample for finite models in the category of sets"
     ]
   }
 ]

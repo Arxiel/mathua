@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Exponential population growth and doubling time: definitions and notation",
+    "label": "Continuous exponential law and doubling time",
+    "section": "Continuous exponential law and doubling time",
     "subgoals": [
-      "State the definitions and notation for Exponential population growth and doubling time",
-      "Identify the variables, constraints and hypotheses in Exponential population growth and doubling time",
-      "Write a finite instance using the notation"
+      "Write N(t)=N0 exp(rt) from the rate equation and identify the sign of r",
+      "Solve exp(r t_d)=2 for the doubling time and show N0 cancels",
+      "Compute N(t) from N0, r and t with correct units"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Exponential population growth and doubling time: core result",
+    "label": "Discrete geometric growth",
+    "section": "Discrete geometric growth",
     "subgoals": [
-      "Explain the central statement for Exponential population growth and doubling time in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Iterate N_{t+1} = lambda N_t to obtain N_t = N0 lambda^t",
+      "Relate the finite factor lambda to the continuous rate through r=ln lambda",
+      "Distinguish geometric growth from constant absolute increments"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Exponential population growth and doubling time: worked patterns",
+    "label": "Net growth rate and half-life",
+    "section": "Net growth rate and half-life",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Exponential population growth and doubling time",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute half-life from a negative per-capita rate",
+      "Convert between percentage growth per unit time and the decimal rate r",
+      "Check that doubling time is halved when r is doubled"
     ]
   }
 ]

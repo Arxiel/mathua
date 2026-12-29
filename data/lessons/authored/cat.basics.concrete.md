@@ -1,46 +1,41 @@
 # Concrete categories
 
-A concrete category comes with a faithful functor to sets, so its morphisms are functions that preserve the chosen structure. This lesson develops Concrete categories by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A concrete category is equipped with a faithful forgetful functor to the category of sets, so each object has an underlying set and each morphism has an underlying function. The forgetful functor remembers enough to distinguish morphisms but need not preserve injectivity or surjectivity in both directions. This lesson studies the forgetful functor, monomorphisms and isomorphisms in concrete categories.
 
-## Concrete categories: definitions and notation
+## Definition and notation
 
-A concrete category comes with a faithful functor to sets, so its morphisms are functions that preserve the chosen structure. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+A **concrete category** is a pair $(\mathcal{C},U)$ where $\mathcal{C}$ is a category and $U:\mathcal{C}\to\mathbf{Set}$ is a faithful functor. The set $U(x)$ is the **underlying set** of an object $x$ and $U(f)$ is the **underlying function** of a morphism $f$. Faithfulness means that if $U(f)=U(g)$ for morphisms with the same domain and codomain, then $f=g$.
 
-## Concrete categories: core result
+## Concrete categories and the forgetful functor
 
-The central claim for Concrete categories is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A concrete category comes with a faithful functor to sets, so its morphisms are functions that preserve the chosen structure. The proof below records the structural reason this works.
+The category of sets with its identity functor is the prototypical concrete category; the category of groups with its forgetful functor to sets is another. For finite sets, the underlying function of a morphism from an $n$-element set to an $m$-element set is simply a function, so there are $m^n$ morphisms. Faithfulness guarantees that two distinct morphisms cannot have the same underlying function, so counting underlying functions counts morphisms.
 
-## Concrete categories: worked patterns
+## Monomorphisms under a faithful forgetful functor
 
-Practice for Concrete categories varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+In a concrete category, a morphism whose underlying function is injective is always a monomorphism. If $U(f)$ is injective and $f\circ g=f\circ h$, then $U(f)\circ U(g)=U(f)\circ U(h)$, so injectivity of $U(f)$ gives $U(g)=U(h)$ and faithfulness of $U$ gives $g=h$. In the concrete category of finite sets every monomorphism has injective underlying function, so monomorphisms from an $a$-element set to a $b$-element set number the falling factorial $b(b-1)\cdots(b-a+1)$.
 
-## Definition
+## Isomorphisms in concrete categories
 
-Concrete categories: A concrete category comes with a faithful functor to sets, so its morphisms are functions that preserve the chosen structure.
+An isomorphism in a concrete category has a bijective underlying function, but the converse can fail when the bijection does not respect the extra structure. In the concrete category of finite sets, structure is trivial, so isomorphisms are exactly bijections. An isomorphism from an $n$-element set to an $m$-element set exists exactly when $n=m$ and then there are $n!$ isomorphisms.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Concrete categories, every finite instance satisfies the characterization summarized here: A concrete category comes with a faithful functor to sets, so its morphisms are functions that preserve the chosen structure.
+**Proposition.** Let $(\mathcal{C},U)$ be a concrete category. If $f:x\to y$ is a morphism whose underlying function $U(f)$ is injective, then $f$ is a monomorphism of $\mathcal{C}$.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Let $g,h:z\to x$ satisfy $f\circ g=f\circ h$. Applying the functor $U$ gives $U(f)\circ U(g)=U(f)\circ U(h)$. Since $U(f)$ is an injective function, composing on the left by $U(f)$ cancels and yields $U(g)=U(h)$. Faithfulness of $U$ now implies $g=h$. Hence $f$ is left-cancellable, which is the definition of a monomorphism.
 
 ## Worked example
 
-In the category of finite sets, how many monomorphisms go from a 3-element set to an 6-element set in a check for Concrete categories?
+In the concrete category of finite sets, consider morphisms from a 3-element set to a 7-element set. The number of monomorphisms is $7\cdot 6\cdot 5=210$, since the first input has 7 possible images, the second has 6 and the third has 5. The number of isomorphisms from a 4-element set to another 4-element set is $4!=24$.
 
-The answer is **120**. A monomorphism in the category of sets is an injection. Choose distinct images for the 3 elements in order: 6 times 6 minus 1 and so on for 3 factors, giving 120 injections.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Concrete categories drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The forgetful functor from groups to sets is faithful, yet a group homomorphism with bijective underlying function is an isomorphism only because the inverse function automatically respects multiplication: if $\varphi(ab)=\varphi(a)\varphi(b)$ and $\varphi$ is bijective, then $\varphi^{-1}(xy)=\varphi^{-1}(x)\varphi^{-1}(y)$. For a category of topological spaces, however, a continuous bijection need not have continuous inverse, so not every bijective underlying map is an isomorphism.
 
 ### Common mistake
 
-A common mistake in Concrete categories is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to assume that a faithful forgetful functor reflects every categorical property in the strongest possible sense. Faithfulness gives injectivity on each hom-set, so monomorphisms with injective underlying function are monomorphisms, but monomorphisms in the concrete category need not always have injective underlying function; stronger conditions such as the existence of a free object are needed for that reflection.
 
 ## Related concepts
 
-This lesson builds on Subcategories and full subcategories and Definition of a group. It provides the foundation for Free-forgetful adjunctions.
-
+This lesson builds on subcategories and the definition of a group. It leads to free-forgetful adjunctions, representable functors and the Yoneda embedding, which turns any category into a concrete category of presheaves.

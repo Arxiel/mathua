@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Mutation-selection balance and quasispecies error threshold: definitions and notation",
+    "label": "Haploid mutation-selection balance",
+    "section": "Haploid mutation-selection balance",
     "subgoals": [
-      "State the definitions and notation for Mutation-selection balance and quasispecies error threshold",
-      "Identify the variables, constraints and hypotheses in Mutation-selection balance and quasispecies error threshold",
-      "Write a finite instance using the notation"
+      "Balance mutation input mu against selection loss s q to obtain q*=mu/s",
+      "Explain why larger selection coefficient lowers equilibrium mutant frequency",
+      "State the weak-mutation approximation mu << s"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Mutation-selection balance and quasispecies error threshold: core result",
+    "label": "Diploid partial dominance and mutation load",
+    "section": "Diploid partial dominance and mutation load",
     "subgoals": [
-      "Explain the central statement for Mutation-selection balance and quasispecies error threshold in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply q*=mu/(h s) for a partially dominant deleterious allele",
+      "Contrast partial dominance with the recessive square-root balance sqrt(mu/s)",
+      "Explain why dominance changes the equilibrium mutation load"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Mutation-selection balance and quasispecies error threshold: worked patterns",
+    "label": "Eigen error threshold for quasispecies",
+    "section": "Eigen error threshold for quasispecies",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Mutation-selection balance and quasispecies error threshold",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the error threshold condition sigma(1-u)^L=1",
+      "Solve for u_c=ln(sigma)/L in the small-u approximation",
+      "Explain why longer genomes have smaller per-site error thresholds"
     ]
   }
 ]

@@ -9,7 +9,7 @@ var classicalMechanicsCatalogue = []Exercise{
 		ConceptLabel: "Acceleration and constant-acceleration kinematics",
 		Domain:       "classical_mechanics",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Instantaneous and average acceleration",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for the position formula $s(t) = s_0 + v_0 t + \\frac{1}{2} a t^2$ to describe one-dimensional motion at constant acceleration.",
 		Origin: Provenance{
@@ -39,7 +39,7 @@ var classicalMechanicsCatalogue = []Exercise{
 		ConceptLabel: "Torque and angular momentum of a particle",
 		Domain:       "classical_mechanics",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Cross-product torque and lever arm",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for the angular momentum of a rigid body about a fixed axis to have magnitude $L = I \\omega$.",
 		Origin: Provenance{
@@ -69,7 +69,7 @@ var classicalMechanicsCatalogue = []Exercise{
 		ConceptLabel: "Mechanical work and the work-energy theorem",
 		Domain:       "classical_mechanics",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Work done by variable forces and springs",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: the work done by a constant force is always positive. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -97,7 +97,7 @@ var classicalMechanicsCatalogue = []Exercise{
 		ConceptLabel: "Simple harmonic oscillator dynamics",
 		Domain:       "classical_mechanics",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Energy exchange and phase-space ellipses",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: the maximum kinetic energy of a simple harmonic oscillator is linear in its amplitude with value $k A / 2$. Choose one oscillator that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -126,7 +126,7 @@ var classicalMechanicsCatalogue = []Exercise{
 		ConceptLabel:     "Conservation of mechanical energy and turning points",
 		Domain:           "classical_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Energy balance with nonconservative work",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove mechanical energy is conserved when gravity is the only force doing work on a mass moving without friction.",
 		Origin: Provenance{
@@ -154,7 +154,7 @@ var classicalMechanicsCatalogue = []Exercise{
 		ConceptLabel:     "Linear momentum and impulse",
 		Domain:           "classical_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Variable force-time profiles and vector rebounds",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove the total linear momentum of two interacting particles is conserved when their mutual forces cancel.",
 		Origin: Provenance{

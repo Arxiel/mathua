@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Kermack-McKendrick SIR epidemic model: definitions and notation",
+    "label": "Kermack-McKendrick SIR equations",
+    "section": "Kermack-McKendrick SIR equations",
     "subgoals": [
-      "State the definitions and notation for Kermack-McKendrick SIR epidemic model",
-      "Identify the variables, constraints and hypotheses in Kermack-McKendrick SIR epidemic model",
-      "Write a finite instance using the notation"
+      "Write the three SIR balance equations and verify conservation of N",
+      "Interpret beta S I / N as the incidence rate",
+      "Explain why R is determined by S and I"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Kermack-McKendrick SIR epidemic model: core result",
+    "label": "Incidence, recovery and infected balance",
+    "section": "Incidence, recovery and infected balance",
     "subgoals": [
-      "Explain the central statement for Kermack-McKendrick SIR epidemic model in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute incidence and recovery from beta, gamma, S, I and N",
+      "Sign dI/dt from the infected balance",
+      "Explain why an epidemic cannot start without initial infected individuals"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Kermack-McKendrick SIR epidemic model: worked patterns",
+    "label": "Epidemic peak and threshold susceptibility",
+    "section": "Epidemic peak and threshold susceptibility",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Kermack-McKendrick SIR epidemic model",
-      "Identify a boundary case where a hypothesis fails"
+      "Set dI/dt=0 to obtain the susceptible fraction at the epidemic peak",
+      "Relate the peak condition to R0=beta/gamma",
+      "Explain why susceptibles remain at the end of an outbreak"
     ]
   }
 ]

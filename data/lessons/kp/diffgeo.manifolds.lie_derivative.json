@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Lie derivative and flows: definitions and notation",
+    "label": "Definition and hypotheses",
+    "section": "Definition",
     "subgoals": [
-      "State the definitions and notation for Lie derivative and flows",
-      "Identify the spaces, equations and hypotheses in Lie derivative and flows",
-      "Write a finite instance using the notation"
+      "State the definition of Lie derivative and flows using flows, brackets and Cartan's magic formula",
+      "Identify the ambient space, dimension and edge conditions in flows, brackets and Cartan's magic formula",
+      "Distinguish the intrinsic notion in Lie derivative and flows from a coordinate description"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Lie derivative and flows: core result",
+    "label": "Theorem and proof",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Lie derivative and flows in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the theorem for Lie derivative and flows with every hypothesis on flows, brackets and Cartan's magic formula",
+      "Reconstruct the proof step for flows, brackets and Cartan's magic formula in Lie derivative and flows",
+      "Locate where each hypothesis on flows, brackets and Cartan's magic formula is used in the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Lie derivative and flows: worked patterns",
+    "label": "Worked example and pitfalls",
+    "section": "Worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Lie derivative and flows",
-      "Identify a boundary case where a hypothesis fails"
+      "Carry out the worked computation for Lie derivative and flows step by step",
+      "Test a limiting case or counterexample for flows, brackets and Cartan's magic formula",
+      "Correct the misconception about flows, brackets and Cartan's magic formula with explicit conditions"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Vorticity transport, stretching and viscous diffusion: definitions and notation",
+    "label": "Vorticity stretching by velocity gradients",
+    "section": "Vorticity stretching by velocity gradients",
     "subgoals": [
-      "State the definitions and notation for Vorticity transport, stretching and viscous diffusion",
-      "Identify the variables, constraints and hypotheses in Vorticity transport, stretching and viscous diffusion",
-      "Write a finite instance using the notation"
+      "Write the incompressible vorticity transport equation with stretching and diffusion",
+      "Compute the vortex stretching term for axial vorticity and axial strain",
+      "Explain why stretching amplifies vorticity in three dimensions but not in pure 2D"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Vorticity transport, stretching and viscous diffusion: core result",
+    "label": "Viscous diffusion of a vorticity mode",
+    "section": "Viscous diffusion of a vorticity mode",
     "subgoals": [
-      "Explain the central statement for Vorticity transport, stretching and viscous diffusion in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Solve the vorticity diffusion equation for a Fourier mode",
+      "Compute the remaining fraction of a diffusing vorticity mode",
+      "Explain why viscosity damps high-wavenumber structures faster"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Vorticity transport, stretching and viscous diffusion: worked patterns",
+    "label": "Viscous vorticity diffusion time",
+    "section": "Viscous vorticity diffusion time",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Vorticity transport, stretching and viscous diffusion",
-      "Identify a boundary case where a hypothesis fails"
+      "Estimate viscous vorticity diffusion time as L\u00b2/nu",
+      "Use consistent units when length is in millimetres and viscosity in mm\u00b2/s",
+      "Compare diffusion times across fluids with different kinematic viscosity"
     ]
   }
 ]

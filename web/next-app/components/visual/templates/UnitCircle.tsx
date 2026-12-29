@@ -90,10 +90,10 @@ export default function UnitCircle({ params, title, caption }: TemplateProps) {
   return (
     <FigureFrame
       title={title ?? 'One angle, one point, two graphs'}
-      hint="Drag the point around the circle, or change the angle. Sine is the height, cosine is the horizontal coordinate, and both reappear on the graph below."
+      hint="Drag the point around the circle, or change the angle. Sine is the height, cosine is the horizontal coordinate. Both reappear on the graph below."
       caption={
         caption ??
-        'A point on the unit circle has coordinates (cos θ, sin θ). The angle turns counterclockwise from the positive x-axis, and the same angle marks the sine and cosine values on the graph below. Adding 360° returns to the same point.'
+        'A point on the unit circle has coordinates (cos θ, sin θ). The angle turns counterclockwise from the positive x-axis. The same angle marks the sine and cosine values on the graph below. Adding 360° returns to the same point.'
       }
       onReset={reset}
       controls={

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Continuous-review (Q, R) policies and safety stock: definitions and notation",
+    "label": "Continuous-review policy and safety-stock definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Continuous-review (Q, R) policies and safety stock",
-      "Identify the variables, constraints and hypotheses in Continuous-review (Q, R) policies and safety stock",
-      "Write a finite instance using the notation"
+      "Define order quantity Q, reorder point R, safety factor z and safety stock",
+      "Write safety stock, reorder point and average inventory formulas",
+      "State the cycle service level interpretation of the safety factor"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Continuous-review (Q, R) policies and safety stock: core result",
+    "label": "Lead-time volatility derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Continuous-review (Q, R) policies and safety stock in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive lead-time demand mean and variance from per-period demand parameters",
+      "Show how z sets the normal cycle service level through the standardized threshold",
+      "Describe when random lead times or correlated demand break the variance formula"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Continuous-review (Q, R) policies and safety stock: worked patterns",
+    "label": "Q,R parameter calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Continuous-review (Q, R) policies and safety stock",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute safety stock from safety factor, demand standard deviation and lead time",
+      "Calculate reorder point from mean demand, lead time and safety stock",
+      "Compute average inventory from order quantity and safety stock"
     ]
   }
 ]

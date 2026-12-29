@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Cones and categorical limits: definitions and notation",
+    "label": "Cones over a diagram",
+    "section": "Cones over a diagram",
     "subgoals": [
-      "State the definitions and notation for Cones and categorical limits",
-      "Identify the objects, morphisms and hypotheses in Cones and categorical limits",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in cones over a diagram",
+      "Compute the finite count or construction in cones over a diagram",
+      "Test a boundary case or counterexample for cones over a diagram"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Cones and categorical limits: core result",
+    "label": "Cones over cospans",
+    "section": "Cones over cospans",
     "subgoals": [
-      "Explain the central statement for Cones and categorical limits in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in cones over cospans",
+      "Compute the finite count or construction in cones over cospans",
+      "Test a boundary case or counterexample for cones over cospans"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Cones and categorical limits: worked patterns",
+    "label": "Limits of discrete diagrams",
+    "section": "Limits of discrete diagrams",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Cones and categorical limits",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in limits of discrete diagrams",
+      "Compute the finite count or construction in limits of discrete diagrams",
+      "Test a boundary case or counterexample for limits of discrete diagrams"
     ]
   }
 ]

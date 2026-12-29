@@ -1,45 +1,52 @@
 # Canonical ensemble and Boltzmann weights
 
-A system exchanging energy with a heat bath occupies microstates with probability proportional to the exponential Boltzmann factor. This lesson develops Canonical ensemble and Boltzmann weights by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Most physical systems are not isolated at fixed energy; they exchange heat freely with a large reservoir held at fixed temperature $T$. In this **canonical ensemble**, the probability of finding the small system in any microstate $i$ of energy $E_i$ drops exponentially with energy via the **Boltzmann factor** $e^{-E_i / (k_B T)}$. That single exponential weight governs atomic spectroscopy, paramagnetism, chemical activation rates and every finite-temperature statistical model.
 
-## Canonical ensemble and Boltzmann weights: definitions and notation
+## Boltzmann factor and relative state probabilities
 
-A system exchanging energy with a heat bath occupies microstates with probability proportional to the exponential Boltzmann factor. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For a system in thermal equilibrium with a reservoir at temperature $T$ ($\beta = 1/(k_B T)$), the probability of microstate $i$ with energy $E_i$ is
+$$P_i = \frac{e^{-\beta E_i}}{Z}, \qquad Z = \sum_j e^{-\beta E_j}, \qquad \frac{P_2}{P_1} = \exp\!\left(-\frac{E_2 - E_1}{k_B T}\right).$$
 
-## Canonical ensemble and Boltzmann weights: core result
+## Two-level system thermal populations and Schottky energy
 
-The central claim for Canonical ensemble and Boltzmann weights is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A system exchanging energy with a heat bath occupies microstates with probability proportional to the exponential Boltzmann factor. The derivation below records the structural reason this works.
+Consider a two-state system with energies 0 and $\Delta > 0$. Its partition function is $Z = 1 + e^{-\beta \Delta}$, giving excited probability and mean energy
+$$P_{\text{exc}} = \frac{e^{-\beta \Delta}}{1 + e^{-\beta \Delta}} = \frac{1}{e^{\beta \Delta} + 1}, \qquad \langle E \rangle = \frac{\Delta}{e^{\beta \Delta} + 1}.$$
+For symmetric levels $-\varepsilon$ and $+\varepsilon$ (a spin-$1/2$ dipole in a magnetic field), $\langle E \rangle = -\varepsilon \tanh(\beta \varepsilon)$.
 
-## Canonical ensemble and Boltzmann weights: worked patterns
+## Degenerate energy level occupation ratios
 
-Practice for Canonical ensemble and Boltzmann weights varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+When energy level $E_i$ comprises $g_i$ distinct microstates of identical energy, summing equal Boltzmann weights gives the level population ratio
+$$\frac{P(E_2)}{P(E_1)} = \frac{g_2}{g_1}\exp\!\left(-\frac{E_2 - E_1}{k_B T}\right).$$
+If $g_2 > g_1$ and $k_B T$ is large enough that $g_2 e^{-\beta \Delta E} > g_1$, the higher energy *level* can hold more total population than the ground level even though each individual excited microstate remains less probable.
 
 ## Definition
 
-Canonical ensemble and Boltzmann weights: A system exchanging energy with a heat bath occupies microstates with probability proportional to the exponential Boltzmann factor.
-
-## Theorem
-
-Under the definitions of Canonical ensemble and Boltzmann weights, every finite instance satisfies the characterization summarized here: A system exchanging energy with a heat bath occupies microstates with probability proportional to the exponential Boltzmann factor.
+The **canonical ensemble** fixes $(T, V, N)$ with inverse temperature $\beta = 1/(k_B T)$ (SI unit $\text{J}^{-1}$). The **Boltzmann factor** $e^{-\beta E_i}$, **degeneracy** $g_i$ and **probability** $P_i$ are dimensionless, with $\sum_i P_i = 1$. In atomic physics, $k_B \approx 8.617 \times 10^{-5}\text{ eV/K}$ allows energies in $\text{eV}$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Place a small system $S$ in thermal contact with a huge reservoir $R$ so that $E_{\text{tot}} = E_S + E_R$ is fixed. By the microcanonical postulate, the probability $P_i$ of $S$ occupying a single microstate of energy $E_i$ is proportional to the reservoir's remaining multiplicity $\Omega_R(E_{\text{tot}} - E_i) = \exp[S_R(E_{\text{tot}} - E_i)/k_B]$. Since $E_i \ll E_{\text{tot}}$, Taylor-expand $S_R$ to first order:
+$$S_R(E_{\text{tot}} - E_i) \approx S_R(E_{\text{tot}}) - \left(\frac{\partial S_R}{\partial E_R}\right)_{V,N} E_i = S_R(E_{\text{tot}}) - \frac{E_i}{T}.$$
+Exponentiating yields $P_i \propto \Omega_R(E_{\text{tot}}) e^{-E_i/(k_B T)}$. Normalizing $\sum_i P_i = 1$ gives $P_i = e^{-\beta E_i}/Z$.
 
 ## Worked example
 
-An iterated construction for Canonical ensemble and Boltzmann weights branches into 4 branches for 5 stages. How many leaves are produced?
+An atom has a non-degenerate ground state ($g_1 = 1$, $E_1 = 0$) and a triply degenerate excited state ($g_2 = 3$, $E_2 = \Delta$). At temperature $T$ where $\beta \Delta = \ln 6$, find the population ratio $P(E_2)/P(E_1)$ and the excited-level probability $P(E_2)$.
 
-The answer is **1024**. Each of the 5 stages multiplies the count by 4, giving 4 to the 5 = 1024 leaves.
+Evaluate $e^{-\beta \Delta} = e^{-\ln 6} = 1/6$. Including degeneracies:
+$$\frac{P(E_2)}{P(E_1)} = \frac{g_2}{g_1}e^{-\beta \Delta} = \frac{3}{1}\cdot\frac{1}{6} = \frac{1}{2} = 0.50.$$
+The partition function is $Z = 1 + 3(1/6) = 3/2 = 1.50$, so
+$$P(E_2) = \frac{3(1/6)}{1.50} = \frac{0.50}{1.50} = \frac{1}{3} \approx 0.333.$$
+Dimensional check: $\beta \Delta$ is dimensionless, and $P(E_1) + P(E_2) = 2/3 + 1/3 = 1$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Canonical ensemble and Boltzmann weights drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+As $T \to 0$ ($\beta \to \infty$), $e^{-\beta \Delta} \to 0$ and the system freezes into its ground state ($P_1 \to 1$, $\langle E \rangle \to 0$). As $T \to \infty$ ($\beta \to 0$), all Boltzmann factors approach 1 and every microstate becomes equally likely ($P_{\text{exc}} \to g_2/(g_1 + g_2)$). The derivation assumes the bath is far larger than the system ($E_i \ll E_{\text{tot}}$) and interactions across the boundary are weak.
 
 ### Common mistake
 
-A common mistake in Canonical ensemble and Boltzmann weights is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Forgetting to multiply by level degeneracy $g_i$ when comparing *energy levels* (such as hydrogen $n = 2$ with $g_2 = 8$ versus $n = 1$ with $g_1 = 2$) undercounts the excited level population by $g_2/g_1$. Always check whether a problem specifies a single microstate or a degenerate energy level.
 
 ## Related concepts
 
-This lesson builds on Microcanonical ensemble and phase-space volume and Helmholtz free energy and constant-T equilibrium. It provides the foundation for Canonical partition function and free energy and Ising model and mean-field phase transitions.
+This lesson builds on Microcanonical ensemble and phase-space volume and Helmholtz free energy and constant-T equilibrium. It prepares directly for Canonical partition function and free energy and Ising model and mean-field phase transitions.

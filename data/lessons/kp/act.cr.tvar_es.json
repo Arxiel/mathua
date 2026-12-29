@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Tail Value-at-Risk and expected shortfall: definitions and notation",
+    "label": "TVaR under a normal loss distribution",
+    "section": "TVaR under a normal loss distribution",
     "subgoals": [
-      "State the definitions and notation for Tail Value-at-Risk and expected shortfall",
-      "Identify the variables, constraints and hypotheses in Tail Value-at-Risk and expected shortfall",
-      "Write a finite instance using the notation"
+      "Apply $\\operatorname{TVaR}_\\alpha=\\mu+\\sigma\\phi(z_\\alpha)/(1-\\alpha)$ for a normal loss",
+      "Evaluate the standard normal density at the one-sided quantile",
+      "Compare TVaR with VaR at the same confidence level"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Tail Value-at-Risk and expected shortfall: core result",
+    "label": "Exponential TVaR and memoryless excess",
+    "section": "Exponential TVaR and memoryless excess",
     "subgoals": [
-      "Explain the central statement for Tail Value-at-Risk and expected shortfall in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive exponential TVaR using memorylessness",
+      "Compute $\\theta(1-\\ln(1-\\alpha))$ for given $\\theta,\\alpha$",
+      "Explain why TVaR minus VaR equals the mean severity $\\theta$"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Tail Value-at-Risk and expected shortfall: worked patterns",
+    "label": "Expected shortfall of a two-point loss",
+    "section": "Expected shortfall of a two-point loss",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Tail Value-at-Risk and expected shortfall",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute expected shortfall for a two-point loss with $\\alpha<p_0$",
+      "Account for the conditional probability $(1-p_0)/(1-\\alpha)$ in the tail",
+      "Identify failure when $\\alpha\\ge p_0$ requires a different branch"
     ]
   }
 ]

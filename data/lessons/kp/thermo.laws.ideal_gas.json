@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Ideal gas equation of state: definitions and notation",
+    "label": "Macroscopic ideal gas state relation",
+    "section": "Macroscopic ideal gas state relation",
     "subgoals": [
-      "State the definitions and notation for Ideal gas equation of state",
-      "Identify the variables, constraints and hypotheses in Ideal gas equation of state",
-      "Write a finite instance using the notation"
+      "Relate pressure, volume, amount of substance and absolute temperature via PV = nRT",
+      "Convert non-SI units such as liters, atmospheres and kilopascals into coherent SI units",
+      "Solve for any single state variable when the remaining three are fixed"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Ideal gas equation of state: core result",
+    "label": "Combined gas law across state transitions",
+    "section": "Combined gas law across state transitions",
     "subgoals": [
-      "Explain the central statement for Ideal gas equation of state in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Form the invariant ratio PV/T for a fixed amount of ideal gas",
+      "Predict final pressure, volume or temperature after multi-variable equilibrium shifts",
+      "Identify Boyle, Charles and Gay-Lussac laws as single-variable slices"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Ideal gas equation of state: worked patterns",
+    "label": "Molecular number density and partial pressure",
+    "section": "Molecular number density and partial pressure",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Ideal gas equation of state",
-      "Identify a boundary case where a hypothesis fails"
+      "Switch between molar form PV = nRT and molecular form P = n_num k_B T",
+      "Apply Dalton's law of partial pressures to non-reacting ideal gas mixtures",
+      "Compute mole fractions and total pressure from component mole counts"
     ]
   }
 ]

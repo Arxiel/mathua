@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Natural deduction: definitions and notation",
+    "label": "Assumptions, open contexts and discharge",
+    "section": "Assumptions, open contexts and discharge",
     "subgoals": [
-      "State the definitions and domain for Natural deduction",
-      "Identify every hypothesis and quantifier in Natural deduction",
-      "Write a finite instance using the notation"
+      "Identify open assumption leaves in a natural deduction tree and decide which rule discharges each leaf",
+      "Apply implication introduction and elimination while tracking the exact multiset of open assumptions",
+      "State the eigenvariable conditions for universal introduction and existential elimination"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Natural deduction: core result",
+    "label": "Normalization and the subformula property",
+    "section": "Normalization and the subformula property",
     "subgoals": [
-      "Explain the central statement for Natural deduction in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Spot maximal formulas where an introduction is immediately followed by the matching elimination",
+      "Execute the beta reduction that substitutes a derivation for a discharged assumption",
+      "Prove termination by a lexicographic cut-rank and maximal-formula measure and infer the subformula property"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Natural deduction: worked patterns",
+    "label": "Worked example and quantifier rules",
+    "section": "Worked example and quantifier rules",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Natural deduction",
-      "Identify a boundary case where a hypothesis fails"
+      "Construct a closed derivation of a boolean tautology by discharging assumptions in reverse order",
+      "Check a quantified derivation for capture and eigenvariable violations",
+      "Count leaves and internal nodes of a full binary proof tree from the tree identity"
     ]
   }
 ]

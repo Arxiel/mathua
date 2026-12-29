@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Quanta of light and the photoelectric effect: definitions and notation",
+    "label": "Photon energy and frequency-wavelength conversion",
+    "section": "Photon energy and frequency-wavelength conversion",
     "subgoals": [
-      "State the definitions and notation for Quanta of light and the photoelectric effect",
-      "Identify the variables, constraints and hypotheses in Quanta of light and the photoelectric effect",
-      "Write a finite instance using the notation"
+      "Compute single-photon energy E = hf = hc/lambda in joules and electronvolts",
+      "Calculate photon arrival rate (photons per second) from optical beam power and wavelength",
+      "Convert freely between optical frequency, vacuum wavelength and photon energy"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Quanta of light and the photoelectric effect: core result",
+    "label": "Work function and threshold frequency",
+    "section": "Work function and threshold frequency",
     "subgoals": [
-      "Explain the central statement for Quanta of light and the photoelectric effect in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute cutoff wavelength lambda_0 = hc/phi and threshold frequency f_0 = phi/h for a metal",
+      "Test whether a given incident wavelength ejects photoelectrons from a specified work function",
+      "Determine a metal's work function from two stopping-potential measurements at different wavelengths"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Quanta of light and the photoelectric effect: worked patterns",
+    "label": "Stopping potential and maximum kinetic energy",
+    "section": "Stopping potential and maximum kinetic energy",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Quanta of light and the photoelectric effect",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate maximum photoelectron kinetic energy K_max = hf - phi and stopping potential V_0 = K_max / e",
+      "Compute maximum photoelectron exit speed from nonrelativistic K_max = (1/2) m_e v_max^2",
+      "Predict how photocurrent and stopping potential respond separately to changes in intensity versus frequency"
     ]
   }
 ]

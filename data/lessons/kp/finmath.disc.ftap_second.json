@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Market completeness and Second Fundamental Theorem: definitions and notation",
+    "label": "Definitions of completeness and rank",
+    "section": "Market completeness and the second fundamental theorem: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Market completeness and Second Fundamental Theorem",
-      "Identify the variables, constraints and hypotheses in Market completeness and Second Fundamental Theorem",
-      "Write a finite instance using the notation"
+      "Define replicability of a contingent claim as membership of its payoff vector in the column space of the asset payoff matrix",
+      "State that a finite market is complete if and only if the payoff matrix has rank equal to the number of states",
+      "State the second fundamental theorem relating completeness to uniqueness of the risk-neutral measure"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Market completeness and Second Fundamental Theorem: core result",
+    "label": "Linear algebra derivation and replication",
+    "section": "Market completeness and the second fundamental theorem: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Market completeness and Second Fundamental Theorem in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Relate replicability to the column space of the payoff matrix and derive the rank condition for completeness",
+      "Solve the state-price linear system and explain when a positive solution is unique",
+      "Construct the replicating portfolio in a complete two-state market from stock and bond payoffs"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Market completeness and Second Fundamental Theorem: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Market completeness and the second fundamental theorem: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Market completeness and Second Fundamental Theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve for the unique risk-neutral probability in a complete two-state market",
+      "Compute a two-asset replicating portfolio for a digital payoff and verify its cost",
+      "Show that two proportional assets in a two-state market are rank deficient and incomplete"
     ]
   }
 ]

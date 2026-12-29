@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Resolvent set and resolvent: definitions and notation",
+    "label": "Resolvent set and the resolvent identity",
+    "section": "Resolvent set and the resolvent identity",
     "subgoals": [
-      "State the definitions and notation for Resolvent set and resolvent",
-      "Identify the spaces, equations and hypotheses in Resolvent set and resolvent",
-      "Write a finite instance using the notation"
+      "Define the resolvent set and the resolvent function",
+      "Prove the resolvent identity from telescoping inverses",
+      "Relate the distance to the spectrum to the resolvent domain"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Resolvent set and resolvent: core result",
+    "label": "Resolvent norm bounds away from the spectrum",
+    "section": "Resolvent norm bounds away from the spectrum",
     "subgoals": [
-      "Explain the central statement for Resolvent set and resolvent in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the Neumann bound for ||(lambda-a)^(-1)|| outside ||a||",
+      "Apply the bound to compute r/(M-r)",
+      "Explain why the strict inequality M > r is needed"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Resolvent set and resolvent: worked patterns",
+    "label": "Finite-dimensional resolvent determinants",
+    "section": "Finite-dimensional resolvent determinants",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Resolvent set and resolvent",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute a 2 by 2 triangular resolvent determinant",
+      "Write the resolvent entries in terms of diagonal eigenvalues",
+      "Locate the poles of the resolvent from the spectrum"
     ]
   }
 ]

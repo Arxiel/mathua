@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Representable functors: definitions and notation",
+    "label": "Representable functors and representing objects",
+    "section": "Representable functors and representing objects",
     "subgoals": [
-      "State the definitions and notation for Representable functors",
-      "Identify the objects, morphisms and hypotheses in Representable functors",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in representable functors and representing objects",
+      "Compute the finite count or construction in representable functors and representing objects",
+      "Test a boundary case or counterexample for representable functors and representing objects"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Representable functors: core result",
+    "label": "Yoneda counts natural transformations",
+    "section": "Yoneda counts natural transformations",
     "subgoals": [
-      "Explain the central statement for Representable functors in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in yoneda counts natural transformations",
+      "Compute the finite count or construction in yoneda counts natural transformations",
+      "Test a boundary case or counterexample for yoneda counts natural transformations"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Representable functors: worked patterns",
+    "label": "Uniqueness of representing objects",
+    "section": "Uniqueness of representing objects",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Representable functors",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in uniqueness of representing objects",
+      "Compute the finite count or construction in uniqueness of representing objects",
+      "Test a boundary case or counterexample for uniqueness of representing objects"
     ]
   }
 ]

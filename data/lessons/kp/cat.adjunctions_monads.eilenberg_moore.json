@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Eilenberg-Moore category: definitions and notation",
+    "label": "Free Eilenberg-Moore algebras",
+    "section": "Free Eilenberg-Moore algebras",
     "subgoals": [
-      "State the definitions and notation for Eilenberg-Moore category",
-      "Identify the objects, morphisms and hypotheses in Eilenberg-Moore category",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in free eilenberg-moore algebras",
+      "Compute the finite count or construction in free eilenberg-moore algebras",
+      "Test a boundary case or counterexample for free eilenberg-moore algebras"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Eilenberg-Moore category: core result",
+    "label": "The reader monad algebra cardinality",
+    "section": "The reader monad algebra cardinality",
     "subgoals": [
-      "Explain the central statement for Eilenberg-Moore category in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in the reader monad algebra cardinality",
+      "Compute the finite count or construction in the reader monad algebra cardinality",
+      "Test a boundary case or counterexample for the reader monad algebra cardinality"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Eilenberg-Moore category: worked patterns",
+    "label": "Algebra homomorphisms between free algebras",
+    "section": "Algebra homomorphisms between free algebras",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Eilenberg-Moore category",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in algebra homomorphisms between free algebras",
+      "Compute the finite count or construction in algebra homomorphisms between free algebras",
+      "Test a boundary case or counterexample for algebra homomorphisms between free algebras"
     ]
   }
 ]

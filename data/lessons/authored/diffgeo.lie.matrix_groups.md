@@ -1,45 +1,36 @@
 # Matrix Lie groups
 
-A matrix Lie group is a smooth subgroup of a general linear group of matrices, such as rotations, unitary matrices or the Lorentz group. This lesson develops Matrix Lie groups by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Matrix Lie groups: definitions and notation
-
-A matrix Lie group is a smooth subgroup of a general linear group of matrices, such as rotations, unitary matrices or the Lorentz group. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Matrix Lie groups: core result
-
-The central claim for Matrix Lie groups is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A matrix Lie group is a smooth subgroup of a general linear group of matrices, such as rotations, unitary matrices or the Lorentz group. The proof below records the structural reason this works.
-
-## Matrix Lie groups: worked patterns
-
-Practice for Matrix Lie groups varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+Matrix Lie groups are closed subgroups of general linear groups. They combine smooth manifold structure with group multiplication and their dimensions are computed from matrix constraints.
 
 ## Definition
 
-Matrix Lie groups: A matrix Lie group is a smooth subgroup of a general linear group of matrices, such as rotations, unitary matrices or the Lorentz group.
+A matrix Lie group is a closed subgroup $G\subseteq\mathrm{GL}(n,\mathbb R)$ or $\mathrm{GL}(n,\mathbb C)$ equipped with the subspace topology and smooth manifold structure. The standard examples are $\mathrm{GL}(n,\mathbb R)$, $\mathrm{SL}(n,\mathbb R)=\{A:\det A=1\}$, $\mathrm{O}(n)=\{A:A^TA=I\}$, $\mathrm{SO}(n)=\{A\in\mathrm{O}(n):\det A=1\}$, $\mathrm{U}(n)=\{A:A^*A=I\}$, $\mathrm{SU}(n)=\{A\in\mathrm{U}(n):\det A=1\}$ and the Heisenberg group of upper-triangular matrices with diagonal entries 1. Smoothness of multiplication and inversion holds because they are rational operations restricted to the closed subgroup.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Matrix Lie groups, every finite instance satisfies the characterization summarized here: A matrix Lie group is a smooth subgroup of a general linear group of matrices, such as rotations, unitary matrices or the Lorentz group.
+**Theorem.** Cartan's closed subgroup theorem: every closed subgroup $G\subseteq\mathrm{GL}(n,\mathbb R)$ is an embedded Lie subgroup. Its Lie algebra is
+$$\mathfrak g=\{X\in M_n(\mathbb R):\exp(tX)\in G\text{ for all }t\in\mathbb R\},$$
+a vector subspace closed under the matrix commutator. The dimensions are
+$$\dim\mathrm{GL}(n,\mathbb R)=n^2,\quad \dim\mathrm{SL}(n,\mathbb R)=n^2-1,$$
+$$\dim\mathrm{U}(n)=n^2,\quad \dim\mathrm{SU}(n)=n^2-1,\quad \dim\mathrm{SO}(n)=\dim\mathrm{O}(n)=\frac{n(n-1)}2.$$
+The group $\mathrm{O}(n)$ has two connected components distinguished by the sign of the determinant, while $\mathrm{SO}(n)$ is the identity component.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** The proof applies the implicit function theorem to the defining matrix equations. For $\mathrm{SL}(n)$, the determinant is a submersion at the identity with derivative $\operatorname{tr}$ on matrix tangent spaces, so the level set $\det=1$ has dimension $n^2-1$. For $\mathrm{O}(n)$, the map $A\mapsto A^TA$ is a submersion near $I$ onto symmetric matrices, whose space has dimension $n(n+1)/2$; hence $\dim\mathrm{O}(n)=n^2-n(n+1)/2=n(n-1)/2$. The unitary group is the fixed set of conjugation and transpose in the complex setting and has real dimension $n^2$, with determinant level cutting one real dimension for $\mathrm{SU}(n)$. The Lie algebra is the tangent space at the identity; differentiating the defining equations shows it consists of traceless matrices for $\mathrm{SL}(n)$, skew-symmetric matrices for $\mathrm{SO}(n)$ and skew-Hermitian traceless matrices for $\mathrm{SU}(n)$, with the commutator preserving these conditions. The determinant is continuous and its nonzero values are $\mathbb R^\times$ in two components, and every orthogonal matrix with positive determinant is connected to the identity by a path of rotations.
 
 ## Worked example
 
-A skew-symmetric matrix in a finite model for Matrix Lie groups has 8 rows and 8 columns. How many independent entries does it have?
-
-The answer is **28**. A skew-symmetric matrix is fixed by its strict upper triangle, giving 8 times 8 minus 1 divided by 2 = 28 entries.
+For $n=3$, the dimension of $\mathrm{SO}(3)$ is
+$$\frac{3\cdot2}{2}=3,$$
+and the dimension of $\mathrm{SU}(3)$ is $3^2-1=8$. The group $\mathrm{SU}(2)\cong S^3$ has dimension 3 and is simply connected, while $\mathrm{SO}(3)\cong\mathbb{RP}^3$ has dimension 3 with fundamental group $\mathbb Z_2$. The center of $\mathrm{SU}(2)$ is $\{\pm I\}$ of order 2; for general $\mathrm{SU}(n)$ the center consists of scalar matrices $\lambda I$ with $\lambda^n=1$, an order-$n$ cyclic group.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Matrix Lie groups drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Take the dense subgroup $H=\{(\theta,\alpha\theta)\in T^2:\theta\in\mathbb R\}$ with $\alpha$ irrational. It is an abstract subgroup and is abstractly isomorphic to $\mathbb R$, but it is not closed in $T^2$: its closure is all of $T^2$. With the subspace topology it is not a Lie subgroup of $T^2$ in the closed-subgroup sense. The group $\mathrm{GL}(n,\mathbb Q)$ is another dense non-closed subgroup of $\mathrm{GL}(n,\mathbb R)$.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Matrix Lie groups is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Not every subgroup of a matrix group is a closed Lie subgroup with the subspace topology; closedness or properness is needed. Also, $\mathrm{O}(n)$ has dimension $n(n-1)/2$ per component, not $n^2$, and it has two connected components rather than one when $n\ge1$.
 
 ## Related concepts
 
-This lesson builds on Definition of a group, Matrices: rows, columns, and entries and Smooth atlases and transition maps. It provides the foundation for Abstract Lie groups and Lie algebras and Lie bracket.
+Builds on group definitions, matrices and smooth atlases. It leads to abstract Lie groups, Lie algebras and the exponential map.

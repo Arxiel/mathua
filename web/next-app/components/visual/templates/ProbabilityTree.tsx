@@ -50,7 +50,7 @@ export default function ProbabilityTree({ params, title, caption }: TemplateProp
   return (
     <FigureFrame
       title={title ?? 'A test result updates a prior'}
-      hint="Change the prior, the sensitivity or the specificity. The four leaves are the joint probabilities, and the posterior is read from the positive leaves."
+      hint="Change the prior, the sensitivity or the specificity. The four leaves are the joint probabilities. The posterior is read from the positive leaves."
       caption={
         caption ??
         'The tree is the sample space split first by disease status and then by test result. Each leaf is a product of the branches above it. P(D | +) is the disease-positive leaf divided by all positive leaves, so a rare disease can stay rare after a positive test.'

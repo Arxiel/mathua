@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Heath-Jarrow-Morton forward-rate drift condition: definitions and notation",
+    "label": "Definitions of the HJM framework",
+    "section": "Heath-Jarrow-Morton forward-rate framework: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Heath-Jarrow-Morton forward-rate drift condition",
-      "Identify the variables, constraints and hypotheses in Heath-Jarrow-Morton forward-rate drift condition",
-      "Write a finite instance using the notation"
+      "Write the HJM forward-rate SDE with initial forward curve and volatility function",
+      "State the no-arbitrage drift condition relating drift to the volatility integral",
+      "Define zero-coupon bond price and its volatility from the forward curve and volatility"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Heath-Jarrow-Morton forward-rate drift condition: core result",
+    "label": "No-arbitrage drift derivation",
+    "section": "Heath-Jarrow-Morton forward-rate framework: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Heath-Jarrow-Morton forward-rate drift condition in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Express the bond price dynamics in terms of the integrated forward-rate volatility",
+      "Match Ito differentials of the bond price and forward curve to derive the HJM drift condition",
+      "Explain why an independent choice of drift creates an arbitrage portfolio across maturities"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Heath-Jarrow-Morton forward-rate drift condition: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Heath-Jarrow-Morton forward-rate framework: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Heath-Jarrow-Morton forward-rate drift condition",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the HJM drift and bond volatility for constant forward-rate volatility",
+      "Compute the drift for linear volatility sigma(t,T) = a(T-t) at a given horizon",
+      "Check the zero-volatility deterministic limit and the short-maturity vanishing of the drift"
     ]
   }
 ]

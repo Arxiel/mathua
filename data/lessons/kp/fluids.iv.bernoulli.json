@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Bernoulli's equation along streamlines: definitions and notation",
+    "label": "Bernoulli's equation between two stations",
+    "section": "Bernoulli's equation between two stations",
     "subgoals": [
-      "State the definitions and notation for Bernoulli's equation along streamlines",
-      "Identify the variables, constraints and hypotheses in Bernoulli's equation along streamlines",
-      "Write a finite instance using the notation"
+      "Apply Bernoulli's equation between two points on a streamline",
+      "Compute downstream pressure from velocity change and elevation change",
+      "Convert dynamic and hydrostatic head contributions to pressure in kPa"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Bernoulli's equation along streamlines: core result",
+    "label": "Torricelli efflux speed and discharge",
+    "section": "Torricelli efflux speed and discharge",
     "subgoals": [
-      "Explain the central statement for Bernoulli's equation along streamlines in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive Torricelli efflux speed from Bernoulli without losses",
+      "Compute discharge flow rate including a discharge coefficient",
+      "State the large-tank and atmospheric-pressure assumptions"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Bernoulli's equation along streamlines: worked patterns",
+    "label": "Venturi meter flow rate",
+    "section": "Venturi meter flow rate",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Bernoulli's equation along streamlines",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the Venturi flow-rate formula from Bernoulli and continuity",
+      "Compute ideal flow rate from throat diameter, pressure drop and density",
+      "Explain why a discharge coefficient lowers the ideal flow rate"
     ]
   }
 ]

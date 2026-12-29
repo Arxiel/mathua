@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Optimal stopping and the secretary problem: definitions and notation",
+    "label": "Stopping times and secretary definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Optimal stopping and the secretary problem",
-      "Identify the variables, constraints and hypotheses in Optimal stopping and the secretary problem",
-      "Write a finite instance using the notation"
+      "Define stopping time, stop payoff and finite-horizon optimal stopping value recursion",
+      "Define secretary threshold policy and success probability P_n(r)",
+      "State no-information, random-order and no-recall assumptions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Optimal stopping and the secretary problem: core result",
+    "label": "Dynamic stopping and threshold derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Optimal stopping and the secretary problem in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the two-stage stopping maximum of stop payoff and continuation expectation",
+      "Derive the secretary success probability by conditioning on the best applicant position",
+      "Explain why the optimal cutoff scales as n/e for large n"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Optimal stopping and the secretary problem: worked patterns",
+    "label": "Optimal stopping numerical calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Optimal stopping and the secretary problem",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute secretary success probability for given n and cutoff r",
+      "Find the optimal cutoff for a small secretary instance",
+      "Evaluate a two-stage stopping decision by comparing offer and continuation mean"
     ]
   }
 ]

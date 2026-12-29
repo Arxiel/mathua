@@ -38,7 +38,7 @@ That changes what "a direct look-alike" means for these figures. Their *drawing*
 Mathua's: they are fetched rather than redrawn, so the line work, the labels and the layout are
 OpenStax's and none of it is a redraw.
 
-**Their color, though, goes, and this reverses an earlier decision.** The paragraph that stood here
+**Their color, though, goes; this reverses an earlier decision.** The paragraph that stood here
 said a re-fetched figure keeps the OpenStax look and does not need to match Algebrica. That was
 wrong for the reason the style doc already gives about redrawn figures: a lesson page shows several
 figures from the same source, and one figure that does not match its neighbours is worse than no
@@ -68,7 +68,7 @@ was reclaimed rather than left standing. Both lessons cite figures by number thr
 is closed off as well. What they needed first was the disposition step section 4 describes: open the
 upstream section and read the figure's `alt` text, because the caption is the wrong text to classify
 from, that is the correction the first fetch batch forced. That step is done. Section 6 lists all
-one that remains, the photograph, and none of them is a redraw.
+one that remains, the photograph; none of them is a redraw.
 
 ## 4. Dispositions
 
@@ -77,14 +77,14 @@ one that remains, the photograph, and none of them is a redraw.
 | schematic, redraw | 0 | Draw in the Algebrica cool dialect from section 4 of the style doc. Graphs, number lines, regions and solids are fully determined by their captions, so no upstream fetch is needed and the result is Mathua's own work. |
 | illustration, fetch | 0 | Fetch the OpenStax original into `web/next-app/public/diagrams/<book>/` and put it on the dialect's greys. The license is CC BY-NC-SA 4.0 and the credit line is already in the lesson header. |
 | unidentified | 0 | Empty since 2026-10-16: every bare caption was classified by opening its upstream section and looking at the image, and each of the seventeen is a `schematic, redraw` or an `illustration, fetch` now. |
-| photo, third-party credit | 0 | Fetch under the credit line the caption already carries, which names a photographer or agency (`credit: modification of work by Steve Jurvetson, Wikimedia Commons` and similar); a photograph cannot be redrawn as a line figure, so a replacement was never the alternative. All five rows were fetched by 2026-10-16, and the last, §6.1's rainbow, landed on 2026-12-02. |
+| photo, third-party credit | 0 | Fetch under the credit line the caption already carries, which names a photographer or agency (`credit: modification of work by Steve Jurvetson, Wikimedia Commons` and similar); a photograph cannot be redrawn as a line figure, so a replacement was never the alternative. All five rows were fetched by 2026-10-16; the last, §6.1's rainbow, landed on 2026-12-02. |
 
 **One correction the first batch forced.** Figures 1.7, 1.8 and 1.9 were assigned
 `illustration, fetch` when this table was drawn, because the assignment read the caption and
 nothing else: *76 is closer to 80 than to 70* describes a picture of a number line, and a picture
 of a number line is an illustration. Opening Prealgebra 1.1 shows all three are the same 70..80
 number line as Figure 1.2 under a different mark, which makes them schematics. They were redrawn
-(section 7), so the redraw row gained three figures and then lost the same three, and the fetch
+(section 7), so the redraw row gained three figures and then lost the same three; the fetch
 row lost three: when that batch landed the table above read 43 redraw and 37 fetch, where reading
 the caption alone had suggested 35 and 38, and the classification below moved those counts on
 again to 53 and 44, of which section 7 has since landed one hundred and two.
@@ -108,7 +108,7 @@ a drawing or a photograph. So each of the seventeen images was downloaded and lo
 disposition below is the reading of the picture with the alt as its check.
 
 **Where the line falls: ten redraw, seven fetch.** A figure is a schematic when its content is a
-number line, a graph, a geometric block, tile, circle or region, or a table of words and numbers, 
+number line, a graph, a geometric block, tile, circle, region or a table of words and numbers,
 a redraw of that is faithful and is Mathua's own work. It is an illustration when the subject is a
 photograph (three stacks of dollar bills, 24 pennies, 28 cookies in three of the figures, two
 pizzas) or when it is a table whose cells are formulas and small plots (6.34), which an SVG cannot
@@ -122,7 +122,7 @@ image rather than for every photograph.
 **What lands with them.** All seventeen keep `(none)` in the Caption column, because upstream's
 `figcaption` holds only the label for these figures, the alt is the only description there is. It
 is also what a landed figure will carry: the rule that a lesson figure's alt is its caption's
-words, never a paraphrase, has nothing to copy here, and the same document's alt is still the
+words, never a paraphrase, has nothing to copy here; the same document's alt is still the
 author's words.
 
 **Ten of the figures below were invisible until 2026-10-15**, because of a defect in this plan's own
@@ -206,7 +206,7 @@ mangling is not mechanical, so re-authoring every expression by hand is the same
 to be wrong, and both lessons were re-ingested instead. `trig.radians` comes from §5.1 Angles,
 unchanged. `trig.period` comes from §6.1 Graphs of the Sine and Cosine Functions, because that is the
 section carrying amplitude, period and phase shift; it had been mapped to §5.4 Right Triangle
-Trigonometry, whose lesson has none of the three, and `docs/content-expansion.md` is where the
+Trigonometry, whose lesson has none of the three; `docs/content-expansion.md` is where the
 mapping target is recorded. Back matter was stripped at the first apparatus heading, as rule 12
 requires, and the circled part markers became `(a)` … `(e)` through the same normalisation the
 paragraph above records, this time written into the ingester, so every future run gets it.
@@ -241,14 +241,14 @@ other rows are not listed here because no disposition was ever assigned to them 
 removed and that measurement belongs to `scripts/audit_lesson_media.py`.
 
 **The Figure column repeats itself because the book does.** Precalculus 2e's web pages number figures
-per section, so both §6.1 and §5.1 open at `Figure 1`, and the caption text the corpus carries uses
+per section, so both §6.1 and §5.1 open at `Figure 1`; the caption text the corpus carries uses
 the same page-local label. In print the book numbers them per chapter (`Figure 6.1`, `Figure 5.1`),
 which is the form to give a reader who wants the upstream image.
 
 | Figure | Caption (repaired) | Book | Section | Lessons | Disposition |
 | --- | --- | --- | --- | --- | --- |
 
-**The tally is no redraws, no fetches and no third-party photographs, and no `unidentified`
+**The tally is no redraws, no fetches and no third-party photographs and no `unidentified`
 row.** Three of the calls are worth recording, because a later reader will meet them again:
 
 * **§5.1 Figure 24, the water wheel, is the one `illustration, fetch` of the batch** even though it is
@@ -258,10 +258,10 @@ row.** Three of the calls are worth recording, because a later reader will meet 
   its caption, and this one is not determined by anything but the picture. It was fetched on 2026-12-02
   and now sits in the lesson with the credit line the header already carries.
 * **§6.1 Figure 25, the spring, is `schematic, redraw`** for the reason the water wheel is not: the
-  render is shaded and pictorial, but what it carries is one measured length, `y`, and the exercise
+  render is shaded and pictorial, but what it carries is one measured length, `y`; the exercise
   states the setup in prose, a weight on a spring hung from a board. A coil between two boards with a
   dimension arrow is the entire content.
-* **§6.1 Figure 1 is the only `photo, third-party credit`**, and its caption already carries
+* **§6.1 Figure 1 is the only `photo, third-party credit`**; its caption already carries
   `(credit: "wonderferret"/ Flickr)`. Where that credit renders is not settled: the decision of
   2026-10-17 is that attribution for a third-party photograph does not sit on the lesson page until
   the placement question is answered. The row is fetch-ready and placement-blocked, and it blocks
@@ -321,7 +321,7 @@ candidates to 306, and 220 in the certain tier to 202. The ceiling for orphan ca
 
 **Figure 1.12** (a 2-by-3 rectangle of unit squares, its area 6 square feet) landed on 2026-10-16 in
 the six `arith.mult.*` lessons, as `rectangle-area.svg`. It is upstream's layout kept whole: `2 ft`
-against the left edge, `3 ft` under the bottom edge, and `2 · 3 = 6 ft²` to the right, which is where
+against the left edge, `3 ft` under the bottom edge and `2 · 3 = 6 ft²` to the right, which is where
 upstream puts it. Upstream's words are set at the family's 13px label size and the blocks are sized
 to fill the canvas, so the blocks are larger than upstream's against the same words, a re-drawn
 figure cannot carry upstream's text-to-shape ratio without breaking the size the other arithmetic
@@ -365,7 +365,7 @@ is `240x180`, a lone circle in a `460`-wide canvas would be mostly empty panel a
 figures are `420x180`, the tiles and the rectangles being `360` wide with the same margin the number
 lines leave. All three carry the opaque white background rect, so they read on the dark panel.
 
-Their alt text is upstream's `data-alt` verbatim, all three being bare-label captions, and it was
+Their alt text is upstream's `data-alt` verbatim, all three being bare-label captions; it was
 read out of the scrape rather than retyped. That scrape is double-encoded, decoded as latin-1 while
 holding UTF-8, so a curly quote arrives as three characters and the wiring inverts exactly that
 error rather than transcribing around it, which is also why Figure 4.3's alt is one 530-character
@@ -411,7 +411,7 @@ in the certain tier. The ceiling for orphan captions in `internal/lessons/assets
 step) landed on 2026-10-16 in the four `dec.ops.*` lessons, as `decimal-number-line.svg`. It is the
 first reclaim in the plan that reuses a dialect already in the tree rather than starting one: the
 `number-line-*.svg` files have drawn the same axis, ticks, arrowheads and 13px labels since the
-arithmetic set was placed, so this adds one primitive to that vocabulary, the bracket, and inherits
+arithmetic set was placed, so this adds one primitive, the bracket, to that vocabulary and inherits
 the rest.
 
 The bracket is where the drawing and upstream disagree about the figure's own text. Upstream's image
@@ -485,13 +485,13 @@ Those five captions held five rows, and the regenerated audit dropped all of the
 101, and the ceiling for orphan captions in `internal/lessons/assets_test.go` follows, to 264.
 
 **Figure 2.12** (three graphs of three functions at `x = 2`: a line with a hole where its denominator
-vanishes, the half-lines `y = 1` and `y = -1` whose ends are both holes, and `1/(x - 2)^2` running off
+vanishes, the half-lines `y = 1` and `y = -1` whose ends are both holes and `1/(x - 2)^2` running off
 the top either side of the asymptote) landed on 2026-10-16 in `calc.limit.numeric`, as
 `calculus/limit-behavior.svg`. It is the first graph and the first y axis in the local set, and the
 first figure under the calculus directory.
 
 The dialect had what a graph needs. Axes and their arrowheads are `#BABABA` at 1.5, their unit ticks
-belong to the axis so they are the same color, the curve is ink at 2, and the hollow marker is a
+belong to the axis so they are the same color, the curve is ink at 2 and the hollow marker is a
 `fill="white"` circle with an ink stroke -- the shape the vendored set already uses for a point that
 is not on the graph, and the one place a figure carries white inside itself.
 
@@ -499,12 +499,12 @@ Three things upstream does not settle, and the choices are visible. The three pa
 range, so their x axes land on one row and they read as small multiples of a single question. Each
 panel's x range is its own, because panel (b) has to carry the segment out to `x = 4` without leaving
 its hole at the frame's edge, and panel (c) has nothing to show left of `x = -2.5`. And no tick
-carries a number: the caption names the functions, the holes are drawn where they are, and nine
+carries a number: the caption names the functions, the holes are drawn where they are and nine
 labeled ticks in a 153px panel would be a table rather than a picture.
 
 This figure has a caption, so its alt is that caption minus its `Figure 2.12 ` label, the rule Figures
-1.2 and 1.5 follow. Upstream's `data-alt` also exists, is longer, and is wrong in a way that matters:
-it puts the second graph's holes at `(2, 1)` and `(-2, 1)`, and the second of those is not a point of
+1.2 and 1.5 follow. Upstream's `data-alt` also exists, is longer and is wrong in a way that matters:
+it puts the second graph's holes at `(2, 1)` and `(-2, 1)`; the second of those is not a point of
 that graph, whose lower half-line is `y = -1`. Figures 5.5 and 6.5 record the same disagreement
 between a drawing and its own description and resolve it toward the description, because there the
 description was a figure that could be drawn. Here it cannot: no hole belongs at `(-2, 1)`. The
@@ -524,17 +524,17 @@ labels are the only new thing the dialect needed: 11px, ink, every even integer 
 every twentieth on the y axis of 2.13.
 
 The break in 2.14's y axis is the figure's real decision. Upstream runs 0.25 to 0.50 through about
-two thirds of the frame, jogs under a zigzag, and gives the last thirteenth to 0.25 down to 0; the
+two thirds of the frame, jogs under a zigzag and gives the last thirteenth to 0.25 down to 0; the
 curve is drawn through the same two-piece mapping, 364px per unit above the break and 72 below it.
 The alternative, one linear axis from 0 to 0.5, puts the whole curve in the top sixth of an empty
 frame and hides the flat tail -- which is the part that says the limit is 0. A break says the scale
-changes here, which is true, and the zigzag is where it says it.
+changes here, which is true; the zigzag is where it says it.
 
 Both captions are mostly math, and an alt is plain text, so the caption's math is rendered into the
 words it is made of by a small converter: `\frac{a}{b}` becomes `(a)/(b)`, `\sqrt{x}` becomes
-`sqrt(x)`, `\text{sin}` becomes `sin`, and grouping braces and `$` come off. The converter asserts
+`sqrt(x)`, `\text{sin}` becomes `sin`, while grouping braces and `$` come off. The converter asserts
 on a macro it does not know, so no caption reaches a lesson as a backslash. For 2.14 the result is
-`(sqrt(x) - 2)/(x - 4)`, which is how upstream's own `data-alt` writes that same function, and an
+`(sqrt(x) - 2)/(x - 4)`, which is how upstream's own `data-alt` writes that same function; an
 independent rendering that agrees with the author's is the check that this is a rendering and not a
 paraphrase. 2.13's alt reads "The graph of f(x) = (sin x)/x confirms the estimate from Table 2.2."
 
@@ -566,7 +566,7 @@ one: 259 there and 260 here, on the same corpus. Section 1 quotes the audit, so 
 wrong one. The pattern now mirrors `imageRe` in both `IMAGE_RE` and `IMAGE_OPEN_RE`, and the four
 vendored bracketed alts move no count at all: none of their captions is a row that a bracket is the
 reason for. That the drift was invisible is the other half of the finding -- the ceiling is an upper
-bound, so 259 and 260 both pass it, and the disagreement was only found by recomputing both plans
+bound, so 259 and 260 both pass it; the disagreement was only found by recomputing both plans
 while adding a figure.
 
 2.15 has a caption, so its alt is that caption minus its `Figure 2.15 ` label, with the `$g(x)$`
@@ -604,7 +604,7 @@ The alts split three ways here, and the third way is new. 2.17 and 2.19 have cap
 with a formula in them, so their alts are the caption minus the label with the formula rendered by
 the converter 2.13 and 2.14 needed; the `*x*` stays, because the emphasis is the author's and the
 renderer flattens it in the attribute. 2.18's caption is not prose at all: it is
-`f(x) = \left\{ ... \right.`, a piecewise definition inside a matrix, and the converter refuses a
+`f(x) = \left\{ ... \right.`, a piecewise definition inside a matrix; the converter refuses a
 `\begin` rather than inventing words for a formula, which is the assert doing what it was written to
 do. So 2.18 takes upstream's `data-alt` verbatim, and that alt describes the figure rather than
 restating it: "The first piece is f(x) = x+1 if x < 2. ... There is an open circle at (2,3), where the
@@ -624,13 +624,13 @@ figures of Calculus 2.2.
 
 2.21 is drawn in the alt's order rather than as one function, because that is what it is: a spline
 below `x = -2` ending at an open circle at `(-2, 3)`, a second spline from there to a filled dot at
-`(1, 6)`, an open circle at `(1, 3)` with a branch running down to `-infinity` along `x = 3`, and the
+`(1, 6)`, an open circle at `(1, 3)` with a branch running down to `-infinity` along `x = 3` and the
 mirror branch on the other side of the asymptote, which comes back up through the concavity change
 the alt names in the first quadrant. Only the two interesting y values are numbered, 3 and 6, and
 only the four x values the exercise asks about -- upstream's choice, and the right one: numbers
 everywhere would have a reader checking the graph instead of reading it.
 
-2.23's axes are named for its quantities, `v/c` and `m/m0`, and the formula is written inside the
+2.23's axes are named for its quantities, `v/c` and `m/m0`; the formula is written inside the
 frame the way upstream writes it, as a fraction with a bar and the root below it. That covers the
 whole figure: there is no tick label above 5 and no second series. `m0` is written with a plain
 zero and not U+2080, because no theme font carries a subscript zero and a substituted face would sit
@@ -660,7 +660,7 @@ Three of the four needed the same layout fix, which makes it a rule: the frame h
 last tick label, or the label, the arrowhead and the axis name pile up on top of each other. 3.25
 runs to `2pi + 0.7`, 3.27 to `2pi + 0.55` and 3.33 to `0.72`.
 
-3.25 draws `D(x) = (sin(x + 0.01) - sin x)/0.01` over `[-2pi, 2pi]`, and repeats the formula below
+3.25 draws `D(x) = (sin(x + 0.01) - sin x)/0.01` over `[-2pi, 2pi]` and repeats the formula below
 the frame rather than inside it, because the lesson writes it as a display equation and upstream
 prints it under the plot.
 
@@ -730,7 +730,7 @@ is the reason this row was classified redraw while its neighbour 4.43, whose cap
 function *and* whose prose names it only in the surrounding paragraph, was classified fetch.
 
 **Both 4.40 and 4.42 draw one path per branch, from analytic domains, with no clip path.** The
-right branch of `2 + 1/x` starts where the curve leaves the top of the frame, at `x = 1/3`, and the
+right branch of `2 + 1/x` starts where the curve leaves the top of the frame, at `x = 1/3`; the
 left branch ends where it leaves the bottom, at `x = -1/7`; 4.42's branches end where the curve
 leaves the frame at `y = 2.2` and `y = -1.4`, found by bisection. That is how `reciprocal.svg` drew
 `1/x` and it means no path ever leaves the box, which is visible rather than merely contained.
@@ -749,7 +749,7 @@ landed on the "2" and "3" tick labels, which sit at row+15.
 
 **Three new macros and one rule in the alt converter.** 4.40's caption ends
 `$\text{\pm}\infty$` and 4.45's reads `$x = \text{\pm}\frac{\pi}{2}$`, so the converter now
-renders `\pm`, `\infty` and `\pi` instead of asserting on them, and it no longer brackets a
+renders `\pm`, `\infty` and `\pi` instead of asserting on them; it no longer brackets a
 fraction whose numerator and denominator are each a single token: 4.45's alt reads `x = +-pi/2`,
 not `x = +-(pi)/(2)`. A part with an operator inside keeps its parentheses, so 2.14's committed alt
 is unchanged and the wire script checks that against the string in the lesson rather than against a
@@ -791,7 +791,7 @@ both ends, that is the caption's statement, so they are told apart by the ladder
 labels, and each label says which function it belongs to.
 
 **The pair shares one x scale, and that is what buys the labels their room.** Both frames are 420px
-wide over `[-5, 5]`, or 36.6px per unit against upstream's 38.4. 4.51 needed it: at `y = 10` the
+wide over `[-5, 5]`, which is 36.6px per unit against upstream's 38.4. 4.51 needed it: at `y = 10` the
 `x^5` curve's right branch is 58px from the y axis, so a 46px label fits beside it, where at a
 360px canvas the gap was 45px and the label had to overlap the axis's own name. 4.50's three labels
 are stacked in the bottom-right wedge instead of upstream's top-right corner, by the same kind of
@@ -816,7 +816,7 @@ the ceiling in `internal/lessons/assets_test.go` follows, to 244.
 
 **Both frames ended on a labeled tick, and the last label ran into the axis name.** 4.50's and
 4.51's x axes were drawn over `[-5, 5]` with every integer labeled, so the last label sat on the
-frame's right edge, centred under the arrowhead, and the axis's own `x` -- 3px past the arrow --
+frame's right edge, centred under the arrowhead; the axis's own `x` -- 3px past the arrow --
 landed on it. At 600% the render reads `5x`, one word. The rule the 3.25-3.33 batch derived is that
 the frame runs past its last tick label, and 4.40 and 4.42 obey it: their frames reach `+-9` and
 `31.5` while their labels stop at `+-8` and `30`. Both figures now label `-4` to `4` and leave
@@ -836,7 +836,7 @@ is the same: the indent is read off the caption line and written back, never ass
 **4.54 carries no guide, because its asymptote is the x axis.** The caption says the asymptote is
 `y = 0`, and a dashed line drawn on the axis would be a second line drawn on the first. Upstream
 draws none either. The curve's visible features are the pole at the cubic's only real root (about
-`-1.546`), where the left branch leaves the bottom and the right branch leaves the top, and a hump
+`-1.546`), where the left branch leaves the bottom and the right branch leaves the top, along with a hump
 of about `0.85` at `x = 1`.
 
 **4.56 is the first asymptote here that is not axis-aligned**, so its guide is a dashed path along
@@ -871,14 +871,14 @@ decoration.** Upstream writes `-3pi/2` as a fraction with a bar, and inline it i
 The frame has to stop at about `+-4.93`: left of `-4.931` the branch before `-3pi/2` is above the
 frame, and right of `5.093` the branch after `3pi/2` is below it, so a wider frame shows a fourth
 branch that upstream's figure does not have. At that width a five-character label on the last tick
-runs into the axis's own `x`. Stacked, the widest numerator is `3pi` plus its sign, and the bar is
+runs into the axis's own `x`. Stacked, the widest numerator is `3pi` plus its sign; the bar is
 as wide as the numerator plus a little, which is how upstream's bars look. The single-line labels
 `-pi`, `pi` and `0` sit on the fraction bars' row, which is also how upstream aligns them.
 
 **4.59 draws no asymptote guides.** A full-height guide at `pi/2` runs through the stacked label
 that names it, and the branches' own vertical runs already mark the asymptotes; upstream draws none
-either. 4.45, the lesson's other tangent figure, does draw them, and the difference is not
-inconsistency: its tick labels are integers, so its guides are clear, and its caption is about the
+either. 4.45, the lesson's other tangent figure, does draw them; the difference is not
+inconsistency: its tick labels are integers, so its guides are clear; its caption is about the
 asymptotes where this one is about the limit.
 
 **4.58 labels the axes in `pi`, not in integers.** Upstream labels `-4` to `4` under a sine of
@@ -888,7 +888,7 @@ labels `pi` and `2pi`, and this figure is more useful agreeing with it.
 Both captions carry `\ ` and neither ends in a full stop, so neither alt does either.
 
 Those two captions held two rows: the report went from 241 to 239, and the certain tier from 137 to
-135. The lesson keeps eleven other orphan captions, so the lesson count stays at 100, and the
+135. The lesson keeps eleven other orphan captions, so the lesson count stays at 100; the
 ceiling in `internal/lessons/assets_test.go` follows, to 239.
 
 **Figures 4.3, 5.32 and 5.33** (the airplane triangle; speed against time with the two rectangles of
@@ -899,7 +899,7 @@ area; a linear velocity whose area changes sign at `t = 5/3`) landed on 2026-10-
 **4.3 is a schematic, not a copy.** The upstream image is a drawing of a person, an airplane and a
 radio tower, and the disposition for this tier is Mathua's own work, so the figure is the right
 triangle the caption describes: `x` on the ground, `4000 ft` up the tower, `s` along the
-hypotenuse, the ground drawn past the triangle because it is the ground, and an arrow at the
+hypotenuse, the ground drawn past the triangle because it is the ground and an arrow at the
 airplane's vertex because the height is constant and the horizontal distance is not. The three
 quantities are named in the caption, so the caption is the alt.
 
@@ -917,7 +917,7 @@ invisible.
 
 Those three captions held three rows: the report went from 239 to 236, and the certain tier from 135
 to 132. Both lessons keep other orphan captions, four in the related-rates lesson and three in the
-power-rule lesson, so the lesson count stays at 100, and the ceiling in
+power-rule lesson, so the lesson count stays at 100; the ceiling in
 `internal/lessons/assets_test.go` follows, to 236.
 
 **Figures 5.35 and 5.36** (3x^8 - 2 at two scales, where the area is positive outside its roots and
@@ -933,7 +933,7 @@ two y scales, which is what makes the caption's claim about positive and negativ
 once, and the dashed guides at `x = +-2` in (b) mark the interval (a) is drawn over.
 
 **5.35 carries one function label, in (a).** (b) has no room: its y tick labels march down the axis
-at 15.5px, the `y` name sits at 454, and the guides at `-2` and `2` leave 64px between them for a
+at 15.5px, the `y` name sits at 454 and the guides at `-2` and `2` leave 64px between them for a
 92px label. The label in (a) sits at row 44, which clears the `y` name above it and the curve's
 exit beside it, the curve reaching row 44 at `x = 1.89`.
 
@@ -944,7 +944,7 @@ area is between 0 and `pi`. The figure follows the lesson, as 4.54 followed the 
 over upstream's `4x^2` in its alt text.
 
 Those two captions held two rows: the report went from 236 to 234, and the certain tier from 132 to
-130. The lesson keeps one other orphan caption, so the lesson count stays at 100, and the ceiling
+130. The lesson keeps one other orphan caption, so the lesson count stays at 100; the ceiling
 in `internal/lessons/assets_test.go` follows, to 234.
 
 **Figures 6.25 and 6.27** (the region and the solid it sweeps, and the strip that generates one
@@ -974,10 +974,10 @@ under a curve. 5.32's rectangles stay fill-only because their top edges *are* th
 also draws no ticks: its two ends are named `x_(i-1)` and `x_i`, so there are no numbers to place.
 
 Those two captions held two rows: the report went from 234 to 232, and the certain tier from 130 to
-128. The lesson keeps ten other orphan captions, so the lesson count stays at 100, and the
+128. The lesson keeps ten other orphan captions, so the lesson count stays at 100; the
 ceiling in `internal/lessons/assets_test.go` follows, to 232.
 
-**Figure 6.26** (the rectangle, the shell it sweeps, and all the shells together) landed on
+**Figure 6.26** (the rectangle, the shell it sweeps and all the shells together) landed on
 2026-10-16 in `calc.integral.volume` as `calculus/shell-approximation.svg`, and it adds the tree's
 second rule for a solid.
 
@@ -987,7 +987,7 @@ wall is indistinguishable from a grey body, so the tube stops reading as hollow,
 its own alt text ("a cylindrical shell, hollow in the middle"). So the hole is the inner cylinder's
 whole silhouette filled white -- not just the rim ellipse, because the region between the inner
 rim's near arc and the inner base's near arc is part of the hole -- and two ellipses are drawn in
-it: the inner rim in ink, because it is the edge of the hole, and the inner base in annotation grey,
+it: the inner rim in ink, because it is the edge of the hole, while the inner base is in annotation grey,
 because it is the bottom opening seen through the hole. So (b) is the outer silhouette, one white
 fill, and two ellipses.
 
@@ -1003,7 +1003,7 @@ original solid". Upstream's own (c) is hard to read at this size and may draw it
 caption decides it.
 
 That caption held one row: the report went from 232 to 231, and the certain tier from 128 to 127.
-The lesson keeps nine other orphan captions, so the lesson count stays at 100, and the ceiling in
+The lesson keeps nine other orphan captions, so the lesson count stays at 100; the ceiling in
 `internal/lessons/assets_test.go` follows, to 231.
 
 **Figures 6.28 and 6.29** (the shell cut open and flattened, and the solid that `1/x` generates about
@@ -1037,14 +1037,14 @@ the hole's radius, because `1/x` at `x = 1` is the region's height and `x = 1` i
 the outer wall meets the hole's wall on one circle. The top ellipse is therefore both the outer
 surface's edge and the hole's rim, and Figure 6.26's rule -- a full rim ellipse plus a white hole --
 collapses to a single ellipse here. The outer wall is not a cylinder either: it is vertical to
-`y = 1/3`, where the region reaches `x = 3`, and then follows `1/y` in to the hole.
+`y = 1/3`, where the region reaches `x = 3` and then follows `1/y` in to the hole.
 
 **6.29 is the first caption in the corpus to close an interval**, and its alt spells `[1,3]` where
 the LaTeX writes `\left\lbrack {1,3} \right\rbrack`.
 
 Those two captions held two rows: the report went from 231 to 229, and the certain tier from 127 to
 125. Distinct figures go from 57 to 55 and redraws from 8 to 6. The lesson keeps seven other orphan
-captions, so the lesson count stays at 100, and the ceiling in `internal/lessons/assets_test.go`
+captions, so the lesson count stays at 100; the ceiling in `internal/lessons/assets_test.go`
 follows, to 229.
 
 **Figure 6.30** (the region under `f(x) = 2x - x^2` and the solid it sweeps about the y-axis)
@@ -1065,7 +1065,7 @@ crosses the white.
 
 That caption held one row: the report went from 229 to 228, and the certain tier from 125 to 124.
 Distinct figures go from 55 to 54 and redraws from 6 to 5. The lesson keeps six other orphan
-captions, so the lesson count stays at 100, and the ceiling in `internal/lessons/assets_test.go`
+captions, so the lesson count stays at 100; the ceiling in `internal/lessons/assets_test.go`
 follows, to 228.
 
 **Figure 6.31** (the region Q to the left of `g(y) = 2 sqrt(y)` and the solid it sweeps about the
@@ -1080,7 +1080,7 @@ perpendicular to x projects to a vertical segment, which is why a horizontal cyl
 drawn at all in the first reading, and 6.31(b) is the tree's first figure with a horizontal axis.
 
 **The hole's whole silhouette is filled white, and the far end's disc with it.** The hole is the
-paraboloid of radius `x^2/4`: it closes at `x = 0`, where the inner radius is 0, and its radius at
+paraboloid of radius `x^2/4`: it closes at `x = 0`, where the inner radius is 0; its radius at
 `x = 4` equals the cylinder's, so the far end is a knife ring whose disc is the hole's mouth and not
 material, while the near end is a full disc and stays grey. The two silhouette curves are
 `y = +-x^2/4`; upstream dashes the upper and strokes the lower, and that is kept -- the upper is the
@@ -1123,7 +1123,7 @@ which a filled panel would redraw as a deep bowl.
 
 That caption held one row: the report went from 227 to 226, and the certain tier from 123 to 122.
 Distinct figures go from 53 to 52 and redraws from 4 to 3. The lesson keeps four other orphan
-captions, so the lesson count stays at 100, and the ceiling in `internal/lessons/assets_test.go`
+captions, so the lesson count stays at 100; the ceiling in `internal/lessons/assets_test.go`
 follows, to 226.
 
 **Figure 6.33** (R between `f(x) = sqrt(x)` and `g(x) = 1/x` over [1, 4], revolved about the
@@ -1150,7 +1150,7 @@ across and 1 3/4 tall, which a filled panel would redraw as a tall shell.
 
 That caption held one row: the report went from 226 to 225, and the certain tier from 122 to 121.
 Distinct figures go from 52 to 51 and redraws from 3 to 2. The lesson keeps three other orphan
-captions, so the lesson count stays at 100, and the ceiling in `internal/lessons/assets_test.go`
+captions, so the lesson count stays at 100; the ceiling in `internal/lessons/assets_test.go`
 follows, to 225.
 
 **Figures 6.35 and 6.36** (6.35: the region between `y = x` and `y = 2 - x`, a triangle whose apexes
@@ -1167,7 +1167,7 @@ tall, which a filled panel would redraw as a squat lens.
 
 **The bicone is the one solid here with a circle to draw.** Its surface turns at `x = 1`, so that
 cross-section's circle is drawn: a vertical circle of radius 1 projects to an ellipse with
-`rx = (2/7) s` and `ry = s`, its near half is the left half on screen and stays ink, and its far half
+`rx = (2/7) s` and `ry = s`, its near half is the left half on screen and stays ink; its far half
 is inside the solid and goes dashed in annotation grey. 6.36's lens has no such turn, so it has no
 cross-section to draw.
 
@@ -1179,7 +1179,7 @@ of the frame.
 
 The two captions held one row each: the report went from 225 to 223, the certain tier from 121 to
 119, distinct figures from 51 to 49 and redraws from 2 to 0, which empties the tier. The lesson
-keeps one other orphan caption, so the lesson count stays at 100, and the ceiling in
+keeps one other orphan caption, so the lesson count stays at 100; the ceiling in
 `internal/lessons/assets_test.go` follows, to 223. The lesson's e2e case count moves to eleven.
 
 **Ten Prealgebra upstream drawings** (Figures 1.3, 1.11, 1.13, 1.14, 1.15 and 2.6 to 2.10) landed
@@ -1210,7 +1210,7 @@ The ten captions held 47 rows between them: the report went from 223 to 176, the
 referenced counts both move by ten, to 653 and 347, because the figures are files under
 `public/diagrams/` that lesson bodies now reference. The lesson count drops from 100 to 79, since
 twenty-one lessons no longer carry an orphan. The ceiling in `internal/lessons/assets_test.go`
-follows, to 176, and the e2e case counts move to eight and two.
+follows, to 176; the e2e case counts move to eight and two.
 
 **Nine more Prealgebra upstream drawings** (Figures 4.4, 4.6, 4.7, 5.2, 5.3, 5.4, 6.2, 6.6 and 6.7)
 landed on 2026-10-16 in twenty-five lessons, as
@@ -1232,7 +1232,7 @@ The nine captions held 31 rows between them: the report went from 176 to 145, th
 72 to 41, distinct figures from 39 to 30 and the fetch tier from 34 to 25. The audit's shipped and
 referenced counts both move by nine, to 662 and 356. The lesson count drops from 79 to 59, since
 twenty of the twenty-five lessons no longer carry an orphan and the five percent lessons still
-carry another. The ceiling in `internal/lessons/assets_test.go` follows, to 145, and the e2e case
+carry another. The ceiling in `internal/lessons/assets_test.go` follows, to 145; the e2e case
 counts move to three and three, because Figure 4.4 landed in `frac.basics.parts` and Figure 6.2 in
 `pct.convert.to_dec`, which are two of the spec's cases.
 
@@ -1262,14 +1262,14 @@ as `.png` and sixteen of the nineteen were not PNGs at all: byte-identical to Op
 resource, which is a CMYK JPEG with an Adobe APP14 marker, named `.png`. The image CDN serves that
 original while its `f=png` transform is cold and answers `content-type: image/jpeg`, and the guard in
 the fetch script tested the header's prefix, `image/`, which `image/jpeg` satisfies, so the lie was
-stored. The guard now tests the PNG signature, the download retries six times, and it raises rather
+stored. The guard now tests the PNG signature, the download retries six times; it raises rather
 than storing a fallback. All nineteen re-downloaded through `f=png` as lossless palette PNGs: 1896 KB
 of CMYK became 387 KB of PNG, and the sixteen that were JPEGs went 1819 KB to 311 KB.
 
 **One hash does not transform at all**, which is why the guard raises instead of falling back
 silently: Figure 1.2's number line, `5ac935f7de7aea3f4f9f847d30f647fca6a89942`, still answered
 `image/jpeg` after six retries, because the CDN 302s to its image API and that 302s again to the
-archive resource. It is not in the fetched set yet, so nothing here depends on it, and a later batch
+archive resource. It is not in the fetched set yet, so nothing here depends on it; a later batch
 that meets it needs a deliberate local CMYK-to-sRGB conversion with a note saying so.
 
 **A review montage is not evidence about a CMYK file.** ImageMagick's `montage` renders an Adobe CMYK
@@ -1293,7 +1293,7 @@ already do.
 **The `\|` this batch was told to add to `plain` does not exist.** Section 6 renders Figure 4.48's
 caption as `$\left\| {f(x) - L} \right\| < \varepsilon$`, and that `\|` is the table escaping its own
 column separator: the caption in the lesson is `$\left| {f(x) - L} \right| < \varepsilon$`, a single
-bar, which `\left` and `\right` already skip. What the caption did need is `\varepsilon`, and Figure
+bar, which `\left` and `\right` already skip. What the caption did need is `\varepsilon`; Figure
 4.5's needs `\theta`; the assertion on an unknown macro is what found both.
 
 **The CDN generates the `f=png` transform on demand, and twenty-five cold assets need more patience
@@ -1310,12 +1310,12 @@ untouched rather than half-wired, which is what let the first attempt fail on Fi
 lesson changed.
 
 The twenty-five captions held 33 rows across nine lessons: the report went from 145 to 112, the
-certain tier from 41 to 8, distinct figures from 30 to 5, and the fetch tier from 25 to 0. The
-audit's shipped count moves by twenty-five, to 687, and the referenced count by the same twenty-five
+certain tier from 41 to 8, distinct figures from 30 to 5 and the fetch tier from 25 to 0. The
+audit's shipped count moves by twenty-five, to 687; the referenced count by the same twenty-five
 distinct URLs, to 381, because 33 rows reference 25 files. The lesson count drops from 59 to 52:
 seven of the nine lessons no longer carry an orphan, and `calc.limit.numeric` and
 `calc.deriv.related_rates` still carry the photo captions 2.22 and 4.4. The ceiling in
-`internal/lessons/assets_test.go` follows, to 112, and the e2e case counts to eleven and twelve,
+`internal/lessons/assets_test.go` follows, to 112; the e2e case counts to eleven and twelve,
 because Figure 2.20 landed in `calc.limit.numeric` and Figure 6.34 in `calc.integral.volume`.
 
 **Three Calculus photographs** (2.22, `credit: NASA`; 4.4, Steve Jurvetson; 5.34, Carter Brown)
@@ -1337,7 +1337,7 @@ figure question open, and this is the decision it was waiting for on the fetch s
 The three captions held 3 rows across three lessons: the report went from 112 to 109, the certain
 tier from 8 to 5, and the audit's shipped and referenced counts from 687 to 690 and 381 to 384. All
 three lessons lose their last orphan, so the lesson count drops from 52 to 49. The ceiling in
-`internal/lessons/assets_test.go` follows, to 109, and `calc.limit.numeric`'s e2e count to twelve,
+`internal/lessons/assets_test.go` follows, to 109; `calc.limit.numeric`'s e2e count to twelve,
 because Figure 2.22 is the only fetched photograph in the corpus so far.
 
 **Two Prealgebra photographs** (6.4, `credit: Riles32807`; 6.8, `credit: Charleston's TheDigitel`)
@@ -1356,7 +1356,7 @@ to an asset that already exists or removed and it is measured rather than planne
 
 The two captions held 5 rows across five lessons: the report went from 109 to 104, the certain tier
 from 5 to 0, and the audit's shipped and referenced counts from 690 to 692 and 384 to 386. All five
-lessons lose their last orphan, so the lesson count drops from 49 to 44, and the ceiling in
+lessons lose their last orphan, so the lesson count drops from 49 to 44; the ceiling in
 `internal/lessons/assets_test.go` follows, to 104. `pct.convert.to_dec`'s e2e count moves to four.
 
 **The ceiling's first bucket is empty too.** The comment above `TestOrphanCaptionsDoNotGrow` used to
@@ -1371,18 +1371,18 @@ only two lessons the retired hand-rolled converter produced, and it dropped thei
 along with their images; re-ingesting both from the curated source restores both halves, so the
 captions came back with the text. The regenerated audit moved 104 rows to 153 and 0 in the certain
 tier to 49, 25 from §6.1 and 24 from §5.1 and the ceiling in `internal/lessons/assets_test.go`
-follows, to 153. That is the one movement of that ceiling which is up rather than down, and its
+follows, to 153. That is the one movement of that ceiling which is up rather than down; its
 reason is a content decision rather than an ingestion accident: the record in section 5 says why the
 sections were replaced rather than repaired, and section 3 says why their captions are work and not a
 judgement. The row count also rises because the two lessons are longer than the mangled pair, so
 `docs/lesson-media.md`'s per-lesson line numbers and its lesson count move with it. Section 6 assigns
 each of the forty-nine its disposition at the time: forty-seven are `schematic, redraw`, the water wheel is
-`illustration, fetch`, and the chapter's rainbow photograph is the one `photo, third-party credit`,
+`illustration, fetch`; the chapter's rainbow photograph is the one `photo, third-party credit`,
 which waits on where a credit line renders rather than on the fetch.
 
 **The radian core, 2026-12-02.** Figures 10 to 15 of §5.1 landed first, the six that carry the
 degree-to-radian argument: the six radii around the circumference, the arc equal to the radius, the
-one-, two- and full-revolution comparison, the 45° angle on two circles, and the two circles labeled
+one-, two- and full-revolution comparison, the 45° angle on two circles and the two circles labeled
 in degrees and in radians. They are `fig-10-radians-around-circle.svg` through `fig-15-radians.svg`
 under `public/diagrams/precalculus/angles/`. The certain tier moves from 49 to 43 and the redraw row
 from 47 to 41.
@@ -1401,7 +1401,7 @@ the only asset in the set that is not Mathua's own drawing.
 the 24 redrawn graphs: the sine and cosine curves, the unit-circle correspondence, odd and even
 symmetry, period and amplitude changes, phase shifts, midlines, the transformed sinusoids, the
 Ferris wheel and the spring. The certain tier moves from 25 to 1, leaving only the rainbow
-photograph, still placement-blocked. The redraw row empties, the audit moves by twenty-four, to 83, and the
+photograph, still placement-blocked. The redraw row empties, the audit moves by twenty-four, to 83; the
 shipped count moves by the same twenty-four.
 
 **The standard-form intercepts, 2026-12-02.** The two `Intercepts of $2x-3y=-6$` captions in
@@ -1414,7 +1414,7 @@ in that tier is a false positive and no redraw work remains outside the one phot
 
 **The generic rectangles, 2026-12-02.** Seven area-model diagrams landed in `alg.poly.mult_mono`:
 the monomial rectangle for `2x(3x+4)`, the four cells of `(x+2)(x+3)` tagged F, O, I and L, the
-empty and filled grids for that product, the same pair for `(2x-3y)(4x-5y)`, and the two by three
+empty and filled grids for that product, the same pair for `(2x-3y)(4x-5y)` and the two by three
 grid for `(x+5)(x^2-4x+6)`. They are `generic-rectangle-*.svg` under
 `public/diagrams/algebra/`. The likely tier moves from 51 to 44 and the orphan total from 81 to 74.
 
@@ -1441,7 +1441,7 @@ from 34 to 32 because both files lose their last caption.
 
 **The function diagrams, 2026-12-02.** The three lessons `alg.func.evaluate`, `alg.func.notation` and
 `alg.seq.sum_arith` share one body and three dropped captions. The first caption became a Markdown
-table of square roots, the second a sentence that reads `sqrt(49)` as 7, and the third a line graph
+table of square roots, the second a sentence that reads `sqrt(49)` as 7 and the third a line graph
 of the United States unemployment rate from 2000 to 2012, `unemployment-rate.svg` under
 `public/diagrams/algebra/`. Only the graph is a picture; the values of a square root are a table.
 The likely tier moves from 25 to 16 and the orphan total from 55 to 46; the lesson count drops from
@@ -1473,13 +1473,13 @@ origin, the restaurant at `(2,3)` and the pet shop at `(-2,-4)`. The savings gra
 `500 + 150m` with the target at 1700 for the two word-problem lessons, the two twelve-square
 rectangles show `3 · 4 = 4 · 3`, and the standard-form line gains its slope triangles. The
 false-positive `*Solution*` in the points-and-lines lesson becomes bold text. The likely tier
-empties, 8 to 0, and the orphan total falls from 38 to 30; the remaining rows are all the
+empties, 8 to 0; the orphan total falls from 38 to 30; the remaining rows are all the
 same `Solution` false positive.
 
 **The rainbow photograph, 2026-12-02.** The last `certain` row, §6.1's Figure 1, landed in
 `trig.graph.period` as `fig-1-rainbow.png` under `public/diagrams/precalculus/period/`, fetched from
 the OpenStax CDN and credited to "wonderferret"/Flickr under the lesson's CC BY-NC-SA 4.0 license.
-The certain tier moves from 1 to 0, the orphan total from 30 to 29, and the remaining 29 rows are
+The certain tier moves from 1 to 0, the orphan total from 30 to 29; the remaining 29 rows are
 `Solution` false positives. Those 29 rows and two stripped graph captions were resolved on 2026-12-21.
 
 ## 8. Order of work
@@ -1491,7 +1491,7 @@ here as its own step, and section 4 records that it was emptied on 2026-10-16, s
 figures sit inside items 1 and 2 by their new dispositions.
 
 1. **The schematics.** Highest value and no license question: they are redrawn as Mathua's own
-   work, in the dialect the style doc fixes, and they land under `source: local`. Nothing is left in
+   work, in the dialect the style doc fixes; they land under `source: local`. Nothing is left in
    this tier: the last twenty-four, all of §6.1, landed on 2026-12-02.
 2. **The illustrations.** Fetch, put on the dialect's greys (section 2) and credit. None is left:
    the §5.1 water wheel landed on 2026-12-02.

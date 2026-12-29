@@ -12,7 +12,7 @@ var gameTheory = []Exercise{
 		ConceptLabel: "Normal-form games and payoff matrices",
 		Domain:       "game_theory",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Payoff matrices and strategy profiles",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a strategy profile to be a pure-strategy Nash equilibrium in a normal-form game.",
 		Origin: Provenance{
@@ -42,7 +42,7 @@ var gameTheory = []Exercise{
 		ConceptLabel: "Strict dominance and dominant-strategy equilibria",
 		Domain:       "game_theory",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Elimination of strictly dominated strategies",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a strategy to be strictly dominant for a player in a normal-form game.",
 		Origin: Provenance{
@@ -72,7 +72,7 @@ var gameTheory = []Exercise{
 		ConceptLabel: "Normal-form games and payoff matrices",
 		Domain:       "game_theory",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Zero-sum payoff matrices and security levels",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every pure-strategy Nash equilibrium is Pareto efficient. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -101,7 +101,7 @@ var gameTheory = []Exercise{
 		ConceptLabel: "Best-response correspondences",
 		Domain:       "game_theory",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Best responses to a mixed opponent strategy",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every best response to a mixed opponent strategy is a pure strategy. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -131,7 +131,7 @@ var gameTheory = []Exercise{
 		ConceptLabel:     "Pure-strategy Nash equilibrium",
 		Domain:           "game_theory",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Dominant-strategy equilibrium payoff",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that show a profile is a pure Nash equilibrium exactly when every player chooses a best response to the others.",
 		Origin: Provenance{
@@ -159,7 +159,7 @@ var gameTheory = []Exercise{
 		ConceptLabel:     "Mixed strategies and expected payoffs",
 		Domain:           "game_theory",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Uniform mixing and average payoffs",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that show a mixed-strategy expected payoff equals a weighted average of pure-strategy payoffs.",
 		Origin: Provenance{

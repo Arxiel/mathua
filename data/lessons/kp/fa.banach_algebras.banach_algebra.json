@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Banach algebras: definitions and notation",
+    "label": "Algebra norms and submultiplicativity",
+    "section": "Algebra norms and submultiplicativity",
     "subgoals": [
-      "State the definitions and notation for Banach algebras",
-      "Identify the spaces, equations and hypotheses in Banach algebras",
-      "Write a finite instance using the notation"
+      "State the submultiplicativity and completeness axioms",
+      "Check that multiplication is continuous for a submultiplicative norm",
+      "Give two standard examples of Banach algebras"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Banach algebras: core result",
+    "label": "The Neumann series and inverse bounds",
+    "section": "The Neumann series and inverse bounds",
     "subgoals": [
-      "Explain the central statement for Banach algebras in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove the Neumann series identity for 1-x",
+      "Estimate the inverse norm from ||x|| < 1",
+      "Identify where completeness enters the proof"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Banach algebras: worked patterns",
+    "label": "Finite-dimensional examples: upper triangular matrix algebras",
+    "section": "Finite-dimensional examples: upper triangular matrix algebras",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Banach algebras",
-      "Identify a boundary case where a hypothesis fails"
+      "Count entries of upper triangular matrices",
+      "Verify closure under multiplication by index inequalities",
+      "Compute dimensions of direct sums of triangular matrix algebras"
     ]
   }
 ]

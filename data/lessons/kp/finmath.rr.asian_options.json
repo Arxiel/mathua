@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Asian arithmetic and geometric average options: definitions and notation",
+    "label": "Definitions of Asian averages and payoffs",
+    "section": "Asian arithmetic and geometric average options: definition and assumptions",
     "subgoals": [
-      "State the definitions and notation for Asian arithmetic and geometric average options",
-      "Identify the variables, constraints and hypotheses in Asian arithmetic and geometric average options",
-      "Write a finite instance using the notation"
+      "Define arithmetic and geometric averages over n observation dates and their fixed-strike call payoffs",
+      "State the risk-neutral geometric Brownian motion and equal-weight observation assumptions",
+      "Identify the n = 1 vanilla boundary and the all-equal observation boundary"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Asian arithmetic and geometric average options: core result",
+    "label": "Log-average distribution and variance derivation",
+    "section": "Asian arithmetic and geometric average options: derivation and core formulas",
     "subgoals": [
-      "Explain the central statement for Asian arithmetic and geometric average options in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Express the log geometric average as a linear combination of independent Brownian increments",
+      "Derive the variance factor (n+1)(2n+1)/(6n^2) for equally spaced discrete observations",
+      "Explain why the arithmetic average is not lognormal and why AM-GM bounds its payoff"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Asian arithmetic and geometric average options: worked patterns",
+    "label": "Worked example and boundaries",
+    "section": "Asian arithmetic and geometric average options: worked example and boundary cases",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Asian arithmetic and geometric average options",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute arithmetic and geometric averages for a four-observation price path",
+      "Compute the standard deviation of the average log price for n four observations and take the continuous limit",
+      "Compare arithmetic and geometric Asian call payoffs at a strike between the two averages"
     ]
   }
 ]

@@ -1,46 +1,41 @@
 # Dedekind-MacNeille completion via Yoneda
 
-The Dedekind-MacNeille completion embeds a poset into its lattice of lower sets, the Yoneda embedding viewed in the thin-category setting. This lesson develops Dedekind-MacNeille completion via Yoneda by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The Dedekind-MacNeille completion embeds a poset into its smallest complete lattice and it can be described as a restricted Yoneda embedding for order categories. For a finite lattice the completion is the lattice itself, while for a finite poset the completion is the lattice of MacNeille cuts. This lesson defines cuts, computes completions of Boolean lattices and products with chains and distinguishes principal and proper cuts.
 
-## Dedekind-MacNeille completion via Yoneda: definitions and notation
+## Definition and notation
 
-The Dedekind-MacNeille completion embeds a poset into its lattice of lower sets, the Yoneda embedding viewed in the thin-category setting. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+A **Galois connection** between posets $P$ and $Q$ is a pair of order-preserving maps $f:P\to Q$ and $g:Q\to P$ with $f(p)\le q$ if and only if $p\le g(q)$. A **MacNeille cut** or closed subset of a poset $P$ is a subset $A$ such that $A=A^{ul}$, where $A^u$ is the set of upper bounds of $A$ and $A^l$ is the set of lower bounds. The **Dedekind-MacNeille completion** of $P$ is the complete lattice of such cuts ordered by inclusion.
 
-## Dedekind-MacNeille completion via Yoneda: core result
+## MacNeille completion and finite lattices
 
-The central claim for Dedekind-MacNeille completion via Yoneda is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Dedekind-MacNeille completion embeds a poset into its lattice of lower sets, the Yoneda embedding viewed in the thin-category setting. The proof below records the structural reason this works.
+The Dedekind-MacNeille completion of a complete lattice $L$ is $L$ itself: every element $a\in L$ corresponds to the principal cut $\{x:x\le a\}$ and the map $a\mapsto\{x:x\le a\}$ is an isomorphism of complete lattices. For a finite product of a Boolean lattice $B_n$ (subsets of an $n$-element set) and a chain $C_m$ with $m$ elements, the lattice is already finite and hence complete and has $2^n\cdot m$ elements.
 
-## Dedekind-MacNeille completion via Yoneda: worked patterns
+## Boolean lattices and cuts
 
-Practice for Dedekind-MacNeille completion via Yoneda varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+The Boolean lattice $B_n$ of all subsets of an $n$-element set is a complete lattice, so its MacNeille completion has exactly $2^n$ elements. Concretely every subset $A\subseteq X$ is the principal cut of the element $A$ itself and no new subsets of $B_n$ are added because all joins and meets already exist in $B_n$. This is the finite prototype of the Dedekind-MacNeille construction of real numbers from rationals, where new cuts appear because the rational order is not complete.
 
-## Definition
+## Principal and proper cuts
 
-Dedekind-MacNeille completion via Yoneda: The Dedekind-MacNeille completion embeds a poset into its lattice of lower sets, the Yoneda embedding viewed in the thin-category setting.
+A cut is **principal** when it is of the form $\{x:x\le a\}$ for some element $a$ of the original poset. In a complete lattice every element gives a principal cut and every cut is principal. For $B_n$, there are $2^n$ principal cuts corresponding to all subsets. Among these, the empty subset and the whole set are the two trivial cuts, leaving $2^n-2$ nonempty proper cuts.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Dedekind-MacNeille completion via Yoneda, every finite instance satisfies the characterization summarized here: The Dedekind-MacNeille completion embeds a poset into its lattice of lower sets, the Yoneda embedding viewed in the thin-category setting.
+**Proposition.** For a finite lattice $L$, the Dedekind-MacNeille completion of $L$ is isomorphic to $L$ and its elements correspond to principal cuts.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. In a complete lattice every subset $A\subseteq L$ has a least upper bound $\bigvee A$ and greatest lower bound $\bigwedge A$. The Galois connection gives $A^{ul}=\{x:x\le\bigwedge A^u\}$; using $\bigwedge\{u:a\le u\text{ for all }a\in A\}=\bigvee A$, one obtains $A^{ul}=\{x:x\le\bigvee A\}$, which is the principal ideal generated by $\bigvee A$. Thus every cut is principal and the map $a\mapsto\{x:x\le a\}$ is a bijection between $L$ and the cut lattice preserving order and all joins and meets.
 
 ## Worked example
 
-A finite category for Dedekind-MacNeille completion via Yoneda has 8 objects. How many full subcategories does it have?
+In the Boolean lattice on a 3-element set, the completion has $2^3=8$ elements. The product $B_2\times C_3$ has $2^2\cdot3=12$ elements and is its own MacNeille completion. In $B_3$ there are $8-2=6$ nonempty proper cuts, all principal, given by the six nonempty proper subsets of the 3-element set.
 
-The answer is **256**. A full subcategory is determined by choosing any subset of the 8 objects, so there are 2 to the 8 = 256 full subcategories.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Dedekind-MacNeille completion via Yoneda drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The Dedekind-MacNeille completion of a poset can strictly add elements when the poset is not complete. For the rational numbers with the usual order, the completion is the lattice of cuts representing the real numbers plus the two infinite cuts and irrational numbers arise as new nonprincipal cuts. So the finite-lattice fact that the completion is the original lattice is special to completeness.
 
 ### Common mistake
 
-A common mistake in Dedekind-MacNeille completion via Yoneda is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to think every subset of a poset is a MacNeille cut. A subset $A$ is a cut only when it equals $A^{ul}$; in a noncomplete poset many subsets fail this closure condition and must be closed before they become elements of the completion. Also excluding empty and whole cuts is only a convention about proper cuts, not part of the definition of the completion.
 
 ## Related concepts
 
-This lesson builds on Yoneda embedding and Galois correspondence.
-
+This lesson builds on Galois connections and the Yoneda embedding. It leads to closure operators, locales, formal concept analysis and the completion of categories via presheaves.

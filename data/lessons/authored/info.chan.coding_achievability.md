@@ -1,45 +1,41 @@
 # Shannon's noisy-channel coding achievability
 
-Random block coding with joint-typicality decoding drives error probability to zero at every transmission rate strictly below channel capacity. This lesson develops Shannon's noisy-channel coding achievability by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Shannon's noisy-channel coding theorem shows that every rate below capacity is achievable with vanishing block error probability. The proof uses random codebooks and jointly typical decoding, turning the packing lemma into an explicit existence statement.
 
-## Shannon's noisy-channel coding achievability: definitions and notation
+## Achievability and random coding
 
-Random block coding with joint-typicality decoding drives error probability to zero at every transmission rate strictly below channel capacity. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For a discrete memoryless channel with capacity $C$ every rate $R<C$ is achievable: for any $\epsilon>0$ there is a sequence of block codes with $2^{nR}$ messages and average error probability tending to zero as $n\to\infty$. The random-coding proof does not construct a deterministic code directly. Instead it draws $M=2^{nR}$ codewords independently from a capacity-achieving input distribution, shows that the average error probability over random codebooks tends to zero, and deduces that at least one deterministic codebook also has small error.
 
-## Shannon's noisy-channel coding achievability: core result
+## Rate, block length and message count
 
-The central claim for Shannon's noisy-channel coding achievability is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Random block coding with joint-typicality decoding drives error probability to zero at every transmission rate strictly below channel capacity. The derivation below records the structural reason this works.
+A block code of block length $n$ and $M$ messages has rate
+$$R=\frac{\log_2 M}{n}\text{ bits per channel use}.$$
+For a target rate $R$ and message exponent $k=\log_2 M$ the minimum block length in whole uses is $n=\lceil k/R\rceil$. Conversely a block of length $n$ at rate $R$ can carry about $2^{nR}$ messages. The capacity theorem concerns rates in bits per channel use, so message counts and block lengths must be converted through this formula before comparing a code with $C$.
 
-## Shannon's noisy-channel coding achievability: worked patterns
+## Joint typical decoding and the union bound
 
-Practice for Shannon's noisy-channel coding achievability varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Shannon's noisy-channel coding achievability: Random block coding with joint-typicality decoding drives error probability to zero at every transmission rate strictly below channel capacity.
-
-## Theorem
-
-Under the definitions of Shannon's noisy-channel coding achievability, every finite instance satisfies the characterization summarized here: Random block coding with joint-typicality decoding drives error probability to zero at every transmission rate strictly below channel capacity.
+The decoder observes $y^n$ and searches for a message $m$ such that $(x^n(m),y^n)$ is jointly typical. By the joint AEP the correct message passes the test with probability approaching one. An incorrect message passes with probability at most $2^{-n(I(X;Y)-\epsilon)}$ for large $n$. A union bound over the $M-1$ wrong messages gives an error upper bound that vanishes when $M\le 2^{n(I(X;Y)-2\epsilon)}$. Choosing the input law near capacity proves that all rates below $C$ are achievable.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Draw $M=2^{nR}$ codewords independently from $p_X$. For the correct message, joint typicality fails with probability tending to zero. For each of the $M-1$ wrong messages, the probability of joint typicality with the received output is at most $2^{-n(I(X;Y)-\epsilon)}$ for large $n$. The union bound gives
+$$P_e\le (M-1)2^{-n(I(X;Y)-\epsilon)}+o(1),$$
+which tends to zero when $R<I(X;Y)$. Maximizing over input laws recovers every rate $R<C$.
 
 ## Worked example
 
-An iterated construction for Shannon's noisy-channel coding achievability branches into 4 branches for 5 stages. How many leaves are produced?
-
-The answer is **1024**. Each of the 5 stages multiplies the count by 4, giving 4 to the 5 = 1024 leaves.
+Suppose a code carries $M=16$ messages in blocks of $n=8$ channel uses. Its rate is
+$$R=\frac{\log_2 M}{n}=\frac{4}{8}=0.5\text{ bits per channel use}.$$
+If the channel is a BSC with crossover $\epsilon=1/4$, capacity is $C=1-h_2(1/4)=0.188722$ bits per use, so $R=0.5>C$ is above capacity and no vanishing-error code exists at that rate. For a noiseless binary channel capacity is 1 bit per use, so $R=0.5<C$ is achievable. To send $k=6$ bits at rate $R=1.5$ bits per use the minimum block length is $n=\lceil 6/1.5\rceil=4$ uses.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Shannon's noisy-channel coding achievability drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+A random codebook does not work at rates above capacity. If one draws $M=2^{nR}$ codewords with $R>C$ and uses jointly typical decoding, the union bound bound $M\,2^{-n(I-\epsilon)}$ grows exponentially rather than shrinking, and the true error probability tends to one for memoryless channels. Randomness of the codebook cannot overcome the converse bound that limits every code at that rate.
 
 ### Common mistake
 
-A common mistake in Shannon's noisy-channel coding achievability is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to report rate as $\log_2 M$ without dividing by block length $n$, or to demand zero error at finite $n$ from the achievability theorem. Achievability gives error probability below any prescribed positive threshold for sufficiently large $n$, while zero-error codes are a separate restrictive subclass. Another error is to confuse the message count exponent $nR$ with the number of uses $n$.
 
 ## Related concepts
 
-This lesson builds on Jointly typical sequences and packing lemma. It provides the foundation for Channel coding converse via Fano's inequality, Random-coding error exponents and reliability function and Multiple-access channel capacity region.
+This lesson builds on joint typicality and leads to the Fano converse, error exponents and source-channel separation.

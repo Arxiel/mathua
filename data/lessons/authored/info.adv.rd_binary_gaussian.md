@@ -1,45 +1,43 @@
 # Binary and Gaussian rate-distortion curves
 
-For a Bernoulli source under Hamming loss and a Gaussian source under squared-error loss, rate-distortion admits exact reverse water-filling formulas. This lesson develops Binary and Gaussian rate-distortion curves by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Two rate-distortion curves recur throughout lossy compression: the fair binary source under Hamming distortion and the Gaussian source under squared-error distortion. They have different distortion geometries and different domains but share the same convex decreasing shape and an exponential relation between rate and distortion in the Gaussian case.
 
-## Binary and Gaussian rate-distortion curves: definitions and notation
+## Binary rate-distortion curve
 
-For a Bernoulli source under Hamming loss and a Gaussian source under squared-error loss, rate-distortion admits exact reverse water-filling formulas. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For a fair binary source under Hamming distortion $D\in[0,1/2]$ the curve is
+$$R_{\mathrm{bin}}(D)=1-h_2(D),\qquad D(R)=\frac12\bigl(1-\sqrt{1-2^{1-2R}}\bigr)$$
+for $0\le R\le1$. At $D=0$ the rate is 1 bit per symbol, at $D=1/4$ the rate is $1-h_2(1/4)=0.188722$ bits and at $D=1/2$ the rate is zero. For a biased source with $p\ne1/2$ the formula shifts to $R(D)=h_2(p)-h_2(D)$ on $0\le D\le\min(p,1-p)$, so the maximum rate at zero distortion is $h_2(p)$ rather than one bit.
 
-## Binary and Gaussian rate-distortion curves: core result
+## Gaussian rate-distortion curve
 
-The central claim for Binary and Gaussian rate-distortion curves is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. For a Bernoulli source under Hamming loss and a Gaussian source under squared-error loss, rate-distortion admits exact reverse water-filling formulas. The derivation below records the structural reason this works.
+For a Gaussian source with variance $\sigma^2$ and squared-error distortion the curve is
+$$R_{\mathrm{G}}(D)=\frac12\log_2\frac{\sigma^2}{D},\qquad D\in(0,\sigma^2],$$
+with inverse $D(R)=\sigma^2 2^{-2R}$. Each extra bit of rate reduces the allowed squared error by a factor of four, or about 6.02 dB of distortion-to-signal ratio. At variance 16 the rate at distortion $D=1$ is 2 bits per symbol, while at rate $R=1$ the distortion is $16\cdot 2^{-2}=4$.
 
-## Binary and Gaussian rate-distortion curves: worked patterns
+## Comparing curves and designing quantizers
 
-Practice for Binary and Gaussian rate-distortion curves varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Binary and Gaussian rate-distortion curves: For a Bernoulli source under Hamming loss and a Gaussian source under squared-error loss, rate-distortion admits exact reverse water-filling formulas.
-
-## Theorem
-
-Under the definitions of Binary and Gaussian rate-distortion curves, every finite instance satisfies the characterization summarized here: For a Bernoulli source under Hamming loss and a Gaussian source under squared-error loss, rate-distortion admits exact reverse water-filling formulas.
+Both curves satisfy the same operational meaning, but their distortion measures differ. Binary Hamming distortion counts a symbol error and its zero-rate threshold is $1/2$ for the fair source; squared-error distortion is continuous and its zero-rate threshold is the variance $\sigma^2$. Neither formula estimates the other. A quantizer designed for a bounded binary alphabet should be evaluated with Hamming distortion while a continuous Gaussian source under mean squared error uses the logarithmic Gaussian curve. High-rate quantization theory approximates any smooth source by $R\approx h(X)-\tfrac12\log_2(12D)$ under squared error, which differs from the Gaussian rate by the entropy gap constant.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For a fair binary source $H(X)=1$ and Fano's inequality bounds $H(X\mid\hat X)\le h_2(D)$ when the Hamming distortion is $D$, so $R(D)\ge 1-h_2(D)$; the binary symmetric test channel with crossover $D$ attains equality. Inverting $R=1-h_2(D)$ gives $D(R)=\tfrac12(1-\sqrt{1-2^{1-2R}})$. For a Gaussian source the test channel $X=\hat X+Z$ with error variance $D$ gives $R(D)=h(X)-\tfrac12\log_2(2\pi e D)=\tfrac12\log_2(\sigma^2/D)$, whose inverse is $D(R)=\sigma^2 2^{-2R}$.
 
 ## Worked example
 
-A quadratic model for Binary and Gaussian rate-distortion curves has value 4 times the square of a parameter plus 10. What is the value when the parameter equals 10?
-
-The answer is **410**. Substitute the parameter 10: 4 times 10 squared plus 10 = 410.
+Take the fair binary source at Hamming distortion $D=1/8$. The binary entropy is $h_2(1/8)=0.543564$ bits, so
+$$R_{\mathrm{bin}}(1/8)=1-0.543564=0.456436\text{ bits per symbol}.$$
+For a Gaussian source of variance 8 at squared-error distortion $D=1$ the rate is
+$$R_{\mathrm{G}}(1)=\tfrac12\log_2 8=\tfrac12\cdot 3=1.5\text{ bits per symbol}.$$
+Conversely at rate $R=1.5$ bits per symbol the Gaussian distortion is $D=8\cdot 2^{-3}=1$, matching the forward computation. At $D=1/4$ the fair binary source requires $1-h_2(1/4)=0.188722$ bits, showing that binary distortion near its threshold is cheap in rate.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Binary and Gaussian rate-distortion curves drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Applying the Gaussian entropy formula to a binary source gives inconsistent numbers. A fair binary variable with error probability $D=1/8$ under Hamming distortion has true rate 0.456436 bits, but if one substitutes variance $1/4$ and distortion $1/8$ into the Gaussian formula, one obtains $\tfrac12\log_2((1/4)/(1/8))=\tfrac12\log_2 2=0.5$ bits. The distortion measures and source geometries are different, so the mismatch is not a rounding error.
 
 ### Common mistake
 
-A common mistake in Binary and Gaussian rate-distortion curves is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to treat the two curves as interchangeable formulas for the same problem, or to plug a Hamming distortion into the Gaussian logarithm and vice versa. Another error is to forget that the fair binary curve stops at distortion $1/2$ while the Gaussian curve extends up to the source variance, and that biased binary sources have a lower maximum rate $h_2(p)$.
 
 ## Related concepts
 
-This lesson builds on Lossy compression and the rate-distortion function and Gaussian maximizes differential entropy.
+This lesson builds on the rate-distortion function and quantization and leads to practical lossy codecs, source-channel separation with distortion and rate allocation.

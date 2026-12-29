@@ -1,45 +1,51 @@
 # Production lot size and quantity discounts
 
-Finite replenishment rates and all-unit price breaks modify EOQ by checking interior stationary points alongside discount-tier breakpoints. This lesson develops Production lot size and quantity discounts by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Production lot sizing replaces instantaneous orders with a production process that builds inventory while meeting simultaneous demand. Quantity discounts replace a constant unit price with price breaks tied to order size, so total annual cost includes purchase cost and the holding cost of the higher inventory needed to qualify. Both extensions preserve the balance of fixed setup cost against holding cost but change the relevant cost expressions.
 
-## Production lot size and quantity discounts: definitions and notation
+## Definition and notation
 
-Finite replenishment rates and all-unit price breaks modify EOQ by checking interior stationary points alongside discount-tier breakpoints. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+In the economic production quantity model, annual demand is $D$, daily demand rate is $d$, daily production rate is $p$ with $p > d$, setup cost is $K$ and holding cost is $h$ per unit per year. While production runs, inventory builds at net rate $p - d$, so the maximum inventory is $Q(1 - d/p)$ and average inventory is $\frac{Q}{2}(1 - d/p)$. Total annual cost is
+$$TC(Q) = K\frac{D}{Q} + h\frac{Q}{2}\left(1 - \frac{d}{p}\right),$$
+whose minimizer is the economic production quantity
+$$Q^* = \sqrt{\frac{2DK}{h(1 - d/p)}} = \sqrt{\frac{2DKp}{h(p-d)}}.$$
 
-## Production lot size and quantity discounts: core result
+For an all-units quantity discount, let $P$ be the unit purchase price, $h$ a holding rate expressed as a percent of item value and $Q$ an order size qualifying for that price. Total annual cost is
+$$TC_{\text{discount}}(Q) = DP + K\frac{D}{Q} + \frac{h}{100}\frac{PQ}{2}.$$
+If the discount requires a minimum order quantity $Q_{\min}$, the number of orders needed to cover annual demand is $\lceil D/Q_{\min} \rceil$.
 
-The central claim for Production lot size and quantity discounts is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Finite replenishment rates and all-unit price breaks modify EOQ by checking interior stationary points alongside discount-tier breakpoints. The derivation below records the structural reason this works.
+## Assumptions and derivation
 
-## Production lot size and quantity discounts: worked patterns
+The production lot model assumes constant production and demand rates, uninterrupted production runs, no capacity interruption and linearly accumulating inventory with no backlogging. It assumes the holding cost applies to the average physical inventory, which is reduced by the factor $1 - d/p$ because some production is consumed immediately rather than stored.
 
-Practice for Production lot size and quantity discounts varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Differentiating $TC(Q)$ gives
+$$TC'(Q) = -\frac{KD}{Q^2} + \frac{h}{2}\left(1 - \frac{d}{p}\right).$$
+Setting this to zero gives $Q^2 = 2DK/[h(1-d/p)]$ and the positive root is the EPQ. The second derivative is positive, so the critical point minimizes cost. When $p \to \infty$, the factor $1-d/p \to 1$ and the formula reduces to the EOQ square-root law.
 
-## Definition
+For quantity discounts, the discount decision compares total annual costs on each price segment, not only ordering and holding costs. A discount lowers purchase cost per unit but larger qualifying orders raise holding cost and may reduce ordering cost. For each price break, the candidate optimal quantity is either the unconstrained minimizer within the interval or the interval's lower breakpoint if the unconstrained minimizer lies below it. Evaluate total cost at every candidate and choose the smallest total.
 
-Production lot size and quantity discounts: Finite replenishment rates and all-unit price breaks modify EOQ by checking interior stationary points alongside discount-tier breakpoints.
+## Algorithm and worked example
 
-## Theorem
+For EPQ, compute $p$, $d$, $D$, $K$ and $h$, form the utilization factor $d/p$, evaluate $1-d/p$, then compute the square root and check $p > d$. For a discount schedule, list price breaks, for each break compute the economic quantity with that price and holding rate, clamp it to the break's eligible interval, then compare annual purchase plus ordering plus holding cost across all breaks.
 
-Under the definitions of Production lot size and quantity discounts, every finite instance satisfies the characterization summarized here: Finite replenishment rates and all-unit price breaks modify EOQ by checking interior stationary points alongside discount-tier breakpoints.
+Worked example. A production line has daily demand $d = 10$, daily production rate $p = 50$, annual demand $D = 1000$, setup cost $K = 50$ and holding cost $h = 2$ per unit per year. The economic production quantity is
+$$Q^* = \sqrt{\frac{2 \times 1000 \times 50 \times 50}{2 \times (50 - 10)}} = \sqrt{\frac{5{,}000{,}000}{80}} = \sqrt{62{,}500} = 250 \text{ units}.$$
 
-## Derivation
+For an all-units discount with unit price $P = 20$, demand $D = 1000$, ordering cost $K = 100$, holding rate $h = 10$ percent and order size $Q = 200$, annual purchase cost is $1000 \times 20 = 20{,}000$, ordering cost is $100 \times 1000/200 = 500$ and holding cost is $(10/100) \times 20 \times 200/2 = 200$. Total annual cost is $20{,}000 + 500 + 200 = 20{,}700$.
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A two-variable contribution to Production lot size and quantity discounts equals 6 times first count plus 6 times second count. What is the total when the counts are 11 and 8?
-
-The answer is **114**. Substitute the counts: 6 times 11 plus 6 times 8 = 114.
+If a discount requires a minimum order quantity $Q_{\min} = 200$ for annual demand $D = 1000$ and ordering cost $K = 100$, at least $\lceil 1000/200 \rceil = 5$ orders are needed, so the minimum annual ordering cost is $5 \times 100 = 500$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Production lot size and quantity discounts drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Ignoring holding cost on the discounted unit price can recommend an order size that is too large. A price reduction saves on every unit purchased, but if the qualifying quantity is much larger than demand requires, the extra holding cost and possibly leftover inventory can outweigh the purchase savings. The correct comparison includes purchase, ordering and holding cost at the same service level.
 
-### Common mistake
+The EPQ formula also fails if production rate does not exceed demand rate. If $p \le d$, the denominator $p - d$ is zero or negative, the production factor is unbounded or invalid and inventory cannot build to cover demand during production. The model requires $p > d$ strictly.
 
-A common mistake in Production lot size and quantity discounts is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+## Common mistakes
+
+Students confuse the EPQ factor and write $1/p$ or $1 - p/d$ instead of $1 - d/p$. Since $p > d$, only $1 - d/p$ lies in $(0,1)$ and reduces holding cost relative to EOQ. Another mistake treats a holding rate in percent as a dollar amount, forgetting to multiply by unit price $P$ and divide by 100.
+
+With discounts, a common error compares only the unit prices across breaks instead of total annual cost. Students also apply the EOQ formula unchanged when price changes with quantity or compare an incremental discount as if it applied to all units when the schedule is all-units.
 
 ## Related concepts
 
-This lesson builds on Economic order quantity and square-root law.
+Production lot sizing is the finite-production-rate version of EOQ and uses the same square-root optimization. Quantity discounts introduce piecewise cost functions and connect to dynamic lot sizing, while the tradeoff between fixed order cost and inventory holding cost reappears in $(s,S)$ policies.

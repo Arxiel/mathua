@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Variance of insurance present value and rule of moments: definitions and notation",
+    "label": "Second moment of whole-life insurance present value",
+    "section": "Second moment of whole-life insurance present value",
     "subgoals": [
-      "State the definitions and notation for Variance of insurance present value and rule of moments",
-      "Identify the variables, constraints and hypotheses in Variance of insurance present value and rule of moments",
-      "Write a finite instance using the notation"
+      "Apply the rule of moments to get $qv^2/(1-pv^2)$ for whole life",
+      "Evaluate the second moment for given $p$ and $i$",
+      "Explain why only the discount factor is squared"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Variance of insurance present value and rule of moments: core result",
+    "label": "Variance of whole-life insurance present value",
+    "section": "Variance of whole-life insurance present value",
     "subgoals": [
-      "Explain the central statement for Variance of insurance present value and rule of moments in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the variance as second moment minus mean squared",
+      "Check that the variance is nonnegative",
+      "Express the second moment as insurance at interest $i^{(2)}=(1+i)^2-1$"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Variance of insurance present value and rule of moments: worked patterns",
+    "label": "Variance of term insurance with benefit scaling",
+    "section": "Variance of term insurance with benefit scaling",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Variance of insurance present value and rule of moments",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive first and second moments for term insurance",
+      "Scale a unit variance by $B^2$ for a face amount $B$",
+      "Identify the error of squaring mortality probabilities in the second moment"
     ]
   }
 ]

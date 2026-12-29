@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Kraft and McMillan codeword-length inequalities: definitions and notation",
+    "label": "Kraft inequality for prefix codes",
+    "section": "Kraft inequality for prefix codes",
     "subgoals": [
-      "State the definitions and notation for Kraft and McMillan codeword-length inequalities",
-      "Identify the variables, constraints and hypotheses in Kraft and McMillan codeword-length inequalities",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Kraft inequality for prefix codes",
+      "Work through the derivation or bound in Kraft inequality for prefix codes",
+      "Apply Kraft inequality for prefix codes to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Kraft and McMillan codeword-length inequalities: core result",
+    "label": "McMillan extension to uniquely decodable codes",
+    "section": "McMillan extension to uniquely decodable codes",
     "subgoals": [
-      "Explain the central statement for Kraft and McMillan codeword-length inequalities in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for McMillan extension to uniquely decodable codes",
+      "Work through the derivation or bound in McMillan extension to uniquely decodable codes",
+      "Apply McMillan extension to uniquely decodable codes to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Kraft and McMillan codeword-length inequalities: worked patterns",
+    "label": "Expected length and the entropy lower bound",
+    "section": "Expected length and the entropy lower bound",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Kraft and McMillan codeword-length inequalities",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Expected length and the entropy lower bound",
+      "Work through the derivation or bound in Expected length and the entropy lower bound",
+      "Apply Expected length and the entropy lower bound to a concrete finite instance"
     ]
   }
 ]

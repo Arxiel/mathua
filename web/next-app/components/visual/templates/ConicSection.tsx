@@ -285,10 +285,10 @@ export default function ConicSection({ params, title, caption }: TemplateProps) 
   return (
     <FigureFrame
       title={title ?? 'The general equation covers every conic'}
-      hint="Change A to F. B turns the axes, D and E move the centre, and a linear term is what makes a parabola. Drag the probe or use its slider to move a point along the curve."
+      hint="Change A to F. B turns the axes, D and E move the centre, while a linear term is what makes a parabola. Drag the probe or use its slider to move a point along the curve."
       caption={
         caption ??
-        'The general equation covers every conic. A and C set the quadratic shape, B turns the axes, and D and E move the centre. Past the balance point |B| = 2√(AC) an ellipse becomes a hyperbola; a parabola needs a linear term.'
+        'The general equation covers every conic. A and C set the quadratic shape, B turns the axes while D and E move the centre. Past the balance point |B| = 2√(AC) an ellipse becomes a hyperbola; a parabola needs a linear term.'
       }
       onReset={reset}
       readout={[

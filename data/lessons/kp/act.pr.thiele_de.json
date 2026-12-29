@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Thiele's differential equation for continuous reserves: definitions and notation",
+    "label": "Thiele derivative at a policy duration",
+    "section": "Thiele derivative at a policy duration",
     "subgoals": [
-      "State the definitions and notation for Thiele's differential equation for continuous reserves",
-      "Identify the variables, constraints and hypotheses in Thiele's differential equation for continuous reserves",
-      "Write a finite instance using the notation"
+      "Write Thiele's equation $V'=\\delta V+P-\\mu(B-V)$ and explain each term",
+      "Evaluate the reserve derivative for given $V,\\delta,P,\\mu,B$",
+      "Identify the net amount at risk $B-V$ in the mortality term"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Thiele's differential equation for continuous reserves: core result",
+    "label": "Equilibrium reserve of Thiele equation",
+    "section": "Equilibrium reserve of Thiele equation",
     "subgoals": [
-      "Explain the central statement for Thiele's differential equation for continuous reserves in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Set $V'=0$ and solve for the equilibrium reserve $V^*$",
+      "Compute $V^*$ and interpret positive or negative values",
+      "Explain how premium above or below $\\mu B$ shifts the equilibrium"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Thiele's differential equation for continuous reserves: worked patterns",
+    "label": "Thiele solution over time under constant forces",
+    "section": "Thiele solution over time under constant forces",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Thiele's differential equation for continuous reserves",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve the constant-force linear ODE with initial reserve $V_0$",
+      "Evaluate $V(t)=V^*+(V_0-V^*)e^{(\\mu+\\delta)t}$ at a stated time",
+      "Check the solution by differentiating and substituting into Thiele's equation"
     ]
   }
 ]

@@ -9,7 +9,7 @@ var functionalAnalysisCatalogue = []Exercise{
 		ConceptLabel: "Seminorms and gauges",
 		Domain:       "functional_analysis",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Seminorm axioms and kernels",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a function $p : V \\to \\mathbb{R}$ to be a seminorm on a real vector space.",
 		Origin: Provenance{
@@ -39,7 +39,7 @@ var functionalAnalysisCatalogue = []Exercise{
 		ConceptLabel: "Seminorms and gauges",
 		Domain:       "functional_analysis",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Minkowski gauges of balanced absorbing sets",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every seminorm on $\\mathbb{R}^2$ is a norm. Choose one function that satisfies the seminorm axioms and breaks positive definiteness.",
 		Origin: Provenance{
@@ -68,7 +68,7 @@ var functionalAnalysisCatalogue = []Exercise{
 		ConceptLabel:     "Seminorms and gauges",
 		Domain:           "functional_analysis",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Weighted box and l1 gauges",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove every seminorm value $p(x)$ is nonnegative using only subadditivity and absolute homogeneity.",
 		Origin: Provenance{
@@ -95,7 +95,7 @@ var functionalAnalysisCatalogue = []Exercise{
 		ConceptLabel: "Hilbert-Schmidt operators",
 		Domain:       "functional_analysis",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Hilbert-Schmidt norm and trace",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition on a bilinear form $B$ on a real vector space that is needed for the Cauchy-Schwarz inequality $(B(x, y))^2 \\le B(x, x) B(y, y)$.",
 		Origin: Provenance{
@@ -125,7 +125,7 @@ var functionalAnalysisCatalogue = []Exercise{
 		ConceptLabel: "Self-adjoint operators",
 		Domain:       "functional_analysis",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Quadratic forms and Rayleigh quotients",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: for every symmetric bilinear form $B$ on $\\mathbb{R}^2$ and vectors $x$ and $y$, $(B(x, y))^2 \\le B(x, x) B(y, y)$. Choose one form and pair of vectors that satisfies the symmetry hypothesis and breaks the inequality.",
 		Origin: Provenance{
@@ -154,7 +154,7 @@ var functionalAnalysisCatalogue = []Exercise{
 		ConceptLabel:     "Frechet spaces",
 		Domain:           "functional_analysis",
 		KPOrdinal:        2,
-		KPLabel:          "Core result",
+		KPLabel:          "Completeness and the Frechet metric",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove the parallelogram identity for $u = (a, b)$ and $v = (c, d)$ in $\\mathbb{R}^2$.",
 		Origin: Provenance{

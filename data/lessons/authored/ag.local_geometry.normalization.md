@@ -1,45 +1,33 @@
 # Normalization of curves and varieties
 
-Normalization replaces a variety by an integral normal cover that separates branches at singular points and is birational to the original. This lesson develops Normalization of curves and varieties by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+Normalization replaces a variety by its integral closure in its function field, producing a normal variety that is finite and birational over the original. For curves normalization is always a smooth curve and it separates branches at singular points. The difference between the original curve and its normalization is measured by delta invariants and by the drop from arithmetic genus to geometric genus.
 
-## Normalization of curves and varieties: definitions and notation
+## Definitions and hypotheses
 
-Normalization replaces a variety by an integral normal cover that separates branches at singular points and is birational to the original. The notation fixes the spaces, equations and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant field or coordinate ring and $n$ denotes a finite size when counting points or monomials.
+Let $X$ be an irreducible affine variety over a field $k$ with coordinate ring $A=k[X]$ and fraction field $K=k(X)$. An element $b\in K$ is integral over $A$ if it satisfies a monic polynomial equation
+$$b^m+a_{m-1}b^{m-1}+\dots+a_0=0,\qquad a_i\in A.$$
+The integral closure $\overline{A}=\{b\in K:b\text{ integral over }A\}$ is a normal domain, and the normalization of $X$ is the affine variety $X^\nu$ with coordinate ring $\overline{A}$.
 
-## Normalization of curves and varieties: core result
+**Definition.** A ring $A$ is normal if it is integrally closed in its fraction field. A variety is normal when all its local rings are integrally closed domains. For a curve over an algebraically closed field, normal is equivalent to smooth. Normalization comes with a finite birational morphism $\nu:X^\nu\to X$. At a singular point $P\in X$ the fiber $\nu^{-1}(P)$ is finite and its cardinality equals the number of analytic branches through $P$.
 
-The central claim for Normalization of curves and varieties is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Normalization replaces a variety by an integral normal cover that separates branches at singular points and is birational to the original. The proof below records the structural reason this works.
+## Theorem and proof
 
-## Normalization of curves and varieties: worked patterns
+**Theorem.** Let $C$ be an irreducible affine plane curve over an algebraically closed field. Then its normalization $C^\nu$ is a smooth affine curve and the normalization map $\nu:C^\nu\to C$ is finite and birational. If $C$ has arithmetic genus $p_a(C)$ and total delta invariant $\delta(C)=\sum_{P\in C}\delta_P$, where $2\delta_P$ is the drop in dimension of the local ring from its normalization, then
+$$g(C)=p_a(C)-\delta(C)$$
+is the geometric genus of $C$. For a plane curve of degree $d$, $p_a(C)=(d-1)(d-2)/2$.
 
-Practice for Normalization of curves and varieties varies the sizes of the ambient spaces, the equation counts and the finite fields, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+**Proof sketch.** The integral closure of a finitely generated domain in its fraction field is again finitely generated and module-finite over the original ring by the theorem of Emmy Noether and the Krull-Akizuki theorem in dimension one. Localizing at a maximal ideal gives semi-local normal rings, each of whose localizations is a discrete valuation ring, hence smooth. The normalization is birational because it has the same fraction field $K$, and finite because the coordinate ring is module-finite. At each singular point the local conductor ideal measures the defect; the sum of lengths of normalization quotients gives $2\delta_P$, and the genus formula follows from Riemann-Roch compared on $C$ and $C^\nu$. This derivation explains why normalization does not change the function field but removes singularities.
 
-## Definition
+## Worked example and failure modes
 
-Normalization of curves and varieties: Normalization replaces a variety by an integral normal cover that separates branches at singular points and is birational to the original.
+**Worked example.** Let $C=V(y^2-x^3)\subset\mathbb{A}^2_k$ over an algebraically closed field of characteristic not equal to 2 or 3. The coordinate ring $A=k[x,y]/(y^2-x^3)$ sits inside $K=k(t)$ via $x=t^2$ and $y=t^3$. The element $t=y/x\in K$ satisfies the monic equation $t^2-x=0$ with $x\in A$, so $t$ is integral over $A$. Hence $\overline{A}=k[t]$ and the normalization map is
+$$\nu:\mathbb{A}^1_k\to C,\qquad t\mapsto(t^2,t^3).$$
+It is finite because $k[t]$ is generated as an $A$-module by 1 and $t$: every power $t^n$ with $n\ge2$ lies in $A=k[t^2,t^3]$, so $A+tA=k[t]$. The map is bijective on points yet not an isomorphism.
 
-## Theorem
+**Counterexample.** The normalization map need not be an isomorphism. For the cusp above, $A=k[t^2,t^3]$ is a proper subring of $\overline{A}=k[t]$, and the inverse expression $t=y/x$ is not a regular function on $C$ at the origin. Another example is the node $V(y^2-x^2(x+1))$: its normalization has two distinct preimages over the singular origin, separating the two analytic branches, so normalization is not injective on points at singularities.
 
-Under the definitions of Normalization of curves and varieties, every finite instance satisfies the characterization summarized here: Normalization replaces a variety by an integral normal cover that separates branches at singular points and is birational to the original.
-
-## Proof
-
-Unpack the definition. The spaces, equations and morphisms described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
-
-## Worked example
-
-A singular curve point in Normalization of curves and varieties is an ordinary 5-fold point over an algebraically closed field. How many analytic branches meet there?
-
-The answer is **5**. An ordinary point of multiplicity 5 has one smooth branch for each distinct tangent direction, so it has 5 = 5 branches.
-
-## Counterexample
-
-A counterexample to an overbroad version of Normalization of curves and varieties drops one of the hypotheses in its definition or uses a space where the algebraic condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
-
-### Common mistake
-
-A common mistake in Normalization of curves and varieties is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+**Common mistake.** Students often think normalization changes the singular points by deleting them or by changing the function field. Normalization is birational and keeps the same function field; it replaces a singular point by finitely many smooth points, one for each branch. For a cusp there is one branch and the normalization map is bijective on points, while for a node the two branches produce two distinct points over the singularity.
 
 ## Related concepts
 
-This lesson builds on Smooth and singular points and Integral closure. It provides the foundation for Singular curves and geometric genus.
+This lesson builds on smooth points, local rings and function fields. It feeds geometric genus of singular curves, Riemann-Roch and the study of valuations on function fields of curves.

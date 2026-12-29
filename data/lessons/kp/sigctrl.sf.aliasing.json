@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Spectral aliasing and anti-aliasing filters: definitions and notation",
+    "label": "Folding a single tone",
+    "section": "Folding a single tone",
     "subgoals": [
-      "State the definitions and notation for Spectral aliasing and anti-aliasing filters",
-      "Identify the variables, constraints and hypotheses in Spectral aliasing and anti-aliasing filters",
-      "Write a finite instance using the notation"
+      "Reduce an input tone frequency modulo the sample rate",
+      "Reflect a remainder above fs/2 to fs minus the remainder",
+      "Compute the alias frequency inside the baseband interval"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Spectral aliasing and anti-aliasing filters: core result",
+    "label": "Odd sample rates and half-bin folding",
+    "section": "Odd sample rates and half-bin folding",
     "subgoals": [
-      "Explain the central statement for Spectral aliasing and anti-aliasing filters in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Handle half-integer Nyquist boundaries with decimals",
+      "Apply modulo folding when the sample rate is odd",
+      "Compare folded frequencies with the half-sample-rate limit"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Spectral aliasing and anti-aliasing filters: worked patterns",
+    "label": "Guard band and anti-alias cutoff",
+    "section": "Guard band and anti-alias cutoff",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Spectral aliasing and anti-aliasing filters",
-      "Identify a boundary case where a hypothesis fails"
+      "Subtract a stated guard band from the Nyquist frequency",
+      "Relate stopband position to passband edge",
+      "Explain why a nonzero transition band requires oversampling"
     ]
   }
 ]

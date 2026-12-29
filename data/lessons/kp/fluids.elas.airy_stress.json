@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Plane stress, plane strain and Airy stress function: definitions and notation",
+    "label": "Airy stress function and stress components",
+    "section": "Airy stress function and stress components",
     "subgoals": [
-      "State the definitions and notation for Plane stress, plane strain and Airy stress function",
-      "Identify the variables, constraints and hypotheses in Plane stress, plane strain and Airy stress function",
-      "Write a finite instance using the notation"
+      "Derive stress components from an Airy stress function by partial differentiation",
+      "Verify that Airy stresses satisfy equilibrium without body force",
+      "Evaluate shear stress at a point from a cubic Airy polynomial"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Plane stress, plane strain and Airy stress function: core result",
+    "label": "Biharmonic condition for Airy stress",
+    "section": "Biharmonic condition for Airy stress",
     "subgoals": [
-      "Explain the central statement for Plane stress, plane strain and Airy stress function in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the biharmonic operator on a quartic Airy polynomial",
+      "Relate compatibility to the biharmonic equation for phi",
+      "Recognise which low-degree Airy polynomials are biharmonic"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Plane stress, plane strain and Airy stress function: worked patterns",
+    "label": "Plane stress versus plane strain effective modulus",
+    "section": "Plane stress versus plane strain effective modulus",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Plane stress, plane strain and Airy stress function",
-      "Identify a boundary case where a hypothesis fails"
+      "Distinguish plane stress from plane strain assumptions and their engineering settings",
+      "Compute plane-strain effective modulus E/(1-nu^2)",
+      "Explain why plane strain is stiffer than plane stress for the same in-plane loading"
     ]
   }
 ]

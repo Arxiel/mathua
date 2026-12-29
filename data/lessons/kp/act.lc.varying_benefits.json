@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Increasing and decreasing insurances and annuities: definitions and notation",
+    "label": "Increasing whole-life insurance present value",
+    "section": "Increasing whole-life insurance present value",
     "subgoals": [
-      "State the definitions and notation for Increasing and decreasing insurances and annuities",
-      "Identify the variables, constraints and hypotheses in Increasing and decreasing insurances and annuities",
-      "Write a finite instance using the notation"
+      "Differentiate the geometric series to evaluate $\\sum(k+1)r^k$",
+      "Compute $(IA)_x=qv/(1-pv)^2$ for specified $p$ and $i$",
+      "Explain why the increasing insurance is not the average benefit times level insurance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Increasing and decreasing insurances and annuities: core result",
+    "label": "Increasing life annuity-due present value",
+    "section": "Increasing life annuity-due present value",
     "subgoals": [
-      "Explain the central statement for Increasing and decreasing insurances and annuities in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate $(I\\ddot a)_x=1/(1-pv)^2$ for an increasing annuity-due",
+      "Compare the increasing annuity-due and increasing insurance values",
+      "Check the constant-survival ratio $(I\\ddot a)_x/(IA)_x=1/(qv)$"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Increasing and decreasing insurances and annuities: worked patterns",
+    "label": "Decreasing term insurance present value",
+    "section": "Decreasing term insurance present value",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Increasing and decreasing insurances and annuities",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the finite arithmetic-geometric sum for decreasing term insurance",
+      "Evaluate $(DA)^1_{x:\\overline{n}|}$ for given $n,p,i$",
+      "Identify the error of omitting the $qv$ factor in the decreasing term formula"
     ]
   }
 ]

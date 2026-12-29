@@ -1,45 +1,41 @@
 # Entropy rate of stationary stochastic processes
 
-The entropy rate measures asymptotic bits per symbol of a stationary process and equals conditional entropy given the past for finite-order Markov sources. This lesson develops Entropy rate of stationary stochastic processes by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The entropy rate measures the average uncertainty per symbol in a long stationary sequence. For iid sources it is the single-symbol entropy while for Markov sources it is the stationary-weighted average of conditional row entropies.
 
-## Entropy rate of stationary stochastic processes: definitions and notation
+## Entropy rate of a stationary process
 
-The entropy rate measures asymptotic bits per symbol of a stationary process and equals conditional entropy given the past for finite-order Markov sources. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For a stationary discrete-time stochastic process $\{X_n\}$ the entropy rate is
+$$H(\mathcal X)=\lim_{n\to\infty}\frac1n H(X_1,\dots,X_n),$$
+and by subadditivity the limit exists and equals $\lim_{n\to\infty}H(X_n\mid X^{n-1})$. Stationarity makes the conditional entropy nonincreasing in $n$ because conditioning on more past variables cannot increase entropy. For a finite-state process the rate lies between 0 and $\log_2|\mathcal X|$ bits per symbol.
 
-## Entropy rate of stationary stochastic processes: core result
+## Entropy rate of iid and Markov sources
 
-The central claim for Entropy rate of stationary stochastic processes is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The entropy rate measures asymptotic bits per symbol of a stationary process and equals conditional entropy given the past for finite-order Markov sources. The derivation below records the structural reason this works.
+If the symbols are iid with distribution $p$ then $H(\mathcal X)=H(X_1)$ and for a uniform alphabet of size $K$ the rate is $\log_2 K$. For a first-order stationary Markov chain with transition matrix $P$ and stationary distribution $\pi$ the chain rule and stationarity give
+$$H(\mathcal X)=\sum_i \pi_i H(P_{i\cdot}),$$
+where $H(P_{i\cdot})$ is the entropy of row $i$. For a two-state chain with flip probabilities $a=P(1\mid 0)$ and $b=P(0\mid 1)$ stationarity gives $\pi_0=b/(a+b)$ and $\pi_1=a/(a+b)$.
 
-## Entropy rate of stationary stochastic processes: worked patterns
+## Block entropy and the chain rule limit
 
-Practice for Entropy rate of stationary stochastic processes varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Entropy rate of stationary stochastic processes: The entropy rate measures asymptotic bits per symbol of a stationary process and equals conditional entropy given the past for finite-order Markov sources.
-
-## Theorem
-
-Under the definitions of Entropy rate of stationary stochastic processes, every finite instance satisfies the characterization summarized here: The entropy rate measures asymptotic bits per symbol of a stationary process and equals conditional entropy given the past for finite-order Markov sources.
+For any finite block the chain rule states $H(X_1,\dots,X_n)=\sum_{i=1}^n H(X_i\mid X^{i-1})$. If every conditional term after the first equals $r$ bits and $H(X_1)=h_1$, this gives $H(X_1,\dots,X_n)=h_1+(n-1)r$. Dividing by $n$ and taking the limit recovers $H(\mathcal X)=r$. For a stationary Markov chain the conditional entropy of each new symbol given its immediate predecessor is already $r$, so notation should distinguish the single-symbol entropy $H(X_1)$ from the rate.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+By the chain rule $H(X_1,\dots,X_n)=\sum_{i=1}^n H(X_i\mid X^{i-1})$. For a stationary process the terms $H(X_n\mid X^{n-1})$ are nonincreasing in $n$ because conditioning on more past variables cannot increase entropy. Their Cesaro average therefore converges to $\lim_{n\to\infty}H(X_n\mid X^{n-1})$, which proves both the existence of the entropy rate and its equality with the block-entropy limit. For iid symbols every term is $H(X_1)$; for a stationary Markov chain it is $H(X_2\mid X_1)=\sum_i\pi_i H(P_{i\cdot})$.
 
 ## Worked example
 
-A quantitative rule for Entropy rate of stationary stochastic processes has value 7 times a parameter plus 10. What is the value when the parameter equals 13?
-
-The answer is **101**. Substitute the parameter value 13: 7 times 13 plus 10 = 101.
+Consider a stationary binary Markov chain with $P(1\mid 0)=1/4$ and $P(0\mid 1)=1/2$. The stationary probabilities solve $\pi_0=2\pi_1$ together with $\pi_0+\pi_1=1$, giving $\pi_0=2/3$ and $\pi_1=1/3$. The row entropies are $h_2(1/4)=0.811278$ and $h_2(1/2)=1$. The entropy rate is therefore
+$$H(\mathcal X)=\tfrac23(0.811278)+\tfrac13(1)=0.540852+0.333333=0.874185\text{ bits per symbol}.$$
+A uniform average of the two rows would give 0.905639 bits and would be wrong because the chain spends twice as much time in state 0.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Entropy rate of stationary stochastic processes drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Entropy rate is not equal to the entropy of a single symbol. A deterministic two-state chain that always flips, so $a=b=1$, has stationary uniform marginals with $H(X_1)=1$ bit but conditional entropy $h_2(1)=0$, hence entropy rate 0. Conversely an iid source over the same states has rate 1 bit. Reporting $H(X_1)$ in place of the rate overstates the information per symbol.
 
 ### Common mistake
 
-A common mistake in Entropy rate of stationary stochastic processes is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to average Markov row entropies with equal weights instead of the stationary distribution. Another error is to assume the entropy rate equals $H(X_n\mid X_{n-1})$ for every finite $n$ when the order of dependence is higher than one. For first-order stationary chains the equality holds while for higher-order sources the conditioning must include enough past symbols.
 
 ## Related concepts
 
-This lesson builds on Chain rules for entropy and information and Stationary distributions. It provides the foundation for Asymptotic equipartition property and Dictionary parsing and Lempel-Ziv compression.
+This lesson builds on chain rules and stationary processes and leads to the asymptotic equipartition property, typical sets and source coding for Markov sources.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Michaelis-Menten enzyme kinetics and QSSA: definitions and notation",
+    "label": "Michaelis-Menten mechanism and QSSA",
+    "section": "Michaelis-Menten mechanism and QSSA",
     "subgoals": [
-      "State the definitions and notation for Michaelis-Menten enzyme kinetics and QSSA",
-      "Identify the variables, constraints and hypotheses in Michaelis-Menten enzyme kinetics and QSSA",
-      "Write a finite instance using the notation"
+      "Write the mass-action ODE for [ES] and impose d[ES]/dt=0",
+      "Solve for [ES] and identify Km=(k_{-1}+k_2)/k_1 and Vmax=k_2 E_T",
+      "State the excess-substrate condition for the QSSA to hold"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Michaelis-Menten enzyme kinetics and QSSA: core result",
+    "label": "Velocity law and substrate saturation",
+    "section": "Velocity law and substrate saturation",
     "subgoals": [
-      "Explain the central statement for Michaelis-Menten enzyme kinetics and QSSA in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate v=Vmax S/(Km+S) and the half-saturation point S=Km",
+      "Identify first-order and zero-order regimes at low and high substrate",
+      "Interpret Vmax/Km as low-substrate catalytic efficiency"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Michaelis-Menten enzyme kinetics and QSSA: worked patterns",
+    "label": "Inverting the velocity law for Km",
+    "section": "Inverting the velocity law for Km",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Michaelis-Menten enzyme kinetics and QSSA",
-      "Identify a boundary case where a hypothesis fails"
+      "Rearrange v=Vmax S/(Km+S) to express Km from Vmax, v and S",
+      "Use f=v/Vmax to find S=Km f/(1-f)",
+      "Recognize non-identifiability when v equals Vmax"
     ]
   }
 ]

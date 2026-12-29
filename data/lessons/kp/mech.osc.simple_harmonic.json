@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Simple harmonic oscillator dynamics: definitions and notation",
+    "label": "Sinusoidal trajectory and phase kinematics",
+    "section": "Sinusoidal trajectory and phase kinematics",
     "subgoals": [
-      "State the definitions and notation for Simple harmonic oscillator dynamics",
-      "Identify the variables, constraints and hypotheses in Simple harmonic oscillator dynamics",
-      "Write a finite instance using the notation"
+      "Compute angular frequency omega = sqrt(k/m), period T and frequency f for a spring oscillator",
+      "Calculate maximum speed omega A and maximum acceleration omega^2 A from amplitude and omega",
+      "Find amplitude A = sqrt(x_0^2 + (v_0/omega)^2) from initial position and initial velocity"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Simple harmonic oscillator dynamics: core result",
+    "label": "Energy exchange and phase-space ellipses",
+    "section": "Energy exchange and phase-space ellipses",
     "subgoals": [
-      "Explain the central statement for Simple harmonic oscillator dynamics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute total mechanical energy E = 1/2 k A^2 and split kinetic versus potential energy at x",
+      "Evaluate oscillator speed v = omega sqrt(A^2 - x^2) at an intermediate displacement",
+      "Determine the displacement where kinetic energy equals a specified fraction of total energy"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Simple harmonic oscillator dynamics: worked patterns",
+    "label": "Pendula and compound harmonic systems",
+    "section": "Pendula and compound harmonic systems",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Simple harmonic oscillator dynamics",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute small-angle angular frequency and period of a simple pendulum sqrt(g/l)",
+      "Compute angular frequency sqrt(mgd/I) of a physical pendulum using the parallel-axis theorem",
+      "Verify that adding a constant gravity load shifts a vertical spring's equilibrium without changing omega"
     ]
   }
 ]

@@ -1,44 +1,42 @@
 # Social choice rules and Condorcet paradox
 
-Social choice functions aggregate individual preference rankings into collective outcomes, where pairwise majority cycles expose the Condorcet paradox. This lesson develops Social choice rules and Condorcet paradox by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Social choice theory studies how individual preferences are aggregated into a collective decision. A social welfare function ranks alternatives for every profile of individual rankings, while a social choice function selects a single alternative. Majority voting is intuitive but can cycle: the Condorcet paradox shows that pairwise majority preference may be intransitive even when every voter is perfectly rational.
 
-## Social choice rules and Condorcet paradox: definitions and notation
+## Pairwise majority contests
 
-Social choice functions aggregate individual preference rankings into collective outcomes, where pairwise majority cycles expose the Condorcet paradox. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+With $m$ alternatives there are $\binom{m}{2}=m(m-1)/2$ unordered pairs to compare by majority rule. For example with $m=4$ alternatives there are 6 pairwise contests: each of the four alternatives is compared with the other three but each comparison is counted once. A Condorcet winner is an alternative that beats every other alternative in pairwise majority voting. A Condorcet cycle occurs when the pairwise majority relation has a directed cycle such as $A\succ B\succ C\succ A$.
 
-## Social choice rules and Condorcet paradox: core result
+## Borda count and positional scoring
 
-The central claim for Social choice rules and Condorcet paradox is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Social choice functions aggregate individual preference rankings into collective outcomes, where pairwise majority cycles expose the Condorcet paradox. The derivation below records the structural reason this works.
+In a Borda count election with $m$ candidates, each voter awards $m-1$ points for first place, $m-2$ for second and so on down to 0 for last. The candidate ranked at position $r$ from the top receives
+$$m-r$$
+points from that voter. For example with $m=5$ candidates the ranks receive 4,3,2,1,0 points, so the candidate ranked $r=2$ receives $5-2=3$ points. Summing over voters gives each candidate a Borda score and the highest score wins. Borda can select a different winner from plurality or pairwise majority.
 
-## Social choice rules and Condorcet paradox: worked patterns
+## Condorcet margins from a preference profile
 
-Practice for Social choice rules and Condorcet paradox varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Suppose a three-alternative profile has $a$ percent ranking $A\succ B\succ C$, $b$ percent ranking $B\succ C\succ A$ and $c$ percent ranking $C\succ A\succ B$, with $a+b+c=100$. In a pairwise contest between $A$ and $B$, voters of the first and third types prefer $A$ to $B$, while voters of the second type prefer $B$ to $A$. Thus $A$'s majority margin over $B$ is
+$$(a+c)-b.$$
+For example with $a=40$, $b=35$ and $c=25$, $A$ beats $B$ by $40+25-35=30$ percentage points. This profile is a Condorcet cycle: $A$ beats $B$, $B$ beats $C$ and $C$ beats $A$.
 
 ## Definition
 
-Social choice rules and Condorcet paradox: Social choice functions aggregate individual preference rankings into collective outcomes, where pairwise majority cycles expose the Condorcet paradox.
-
-## Theorem
-
-Under the definitions of Social choice rules and Condorcet paradox, every finite instance satisfies the characterization summarized here: Social choice functions aggregate individual preference rankings into collective outcomes, where pairwise majority cycles expose the Condorcet paradox.
+Let $N$ be a finite set of voters and $X$ a finite set of at least two alternatives. Each voter $i$ has a strict preference relation $\succ_i$ on $X$. A profile is a tuple $(\succ_i)_{i\in N}$. A social welfare function maps each profile to a weak or strict ordering of $X$; a social choice function maps each profile to a winning alternative. Majority rule declares $x\succ_M y$ if more voters rank $x$ above $y$ than rank $y$ above $x$. A Condorcet winner is an alternative defeating every other alternative under majority rule.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+For any pair of alternatives the voters split into those preferring the first, those preferring the second and possibly indifferent voters if weak preferences are allowed. With strict preferences and no ties in the count, the majority winner is the one with more than half the votes. In the three-type cyclic profile, count $A$ versus $B$: types 1 and 3 put $A$ above $B$ and type 2 puts $B$ above $A$, so support for $A$ is $a+c$ and support for $B$ is $b$, giving margin $a+c-b$. Doing the same for $B$ versus $C$ gives $b+a-c$ and for $C$ versus $A$ gives $c+b-a$. When each of $a,b,c$ is less than 50 and sums to 100, these margins can all be positive, producing the cycle $A\succ_M B\succ_M C\succ_M A$.
 
 ## Worked example
 
-A finite model for Social choice rules and Condorcet paradox orders 7 distinct labeled items in a row. How many orderings are possible?
-
-The answer is **5040**. The number of orderings is 7 factorial, which equals 5040.
+Voters divide into three types with percentages 40, 35 and 25 as in the cyclic profile. For $A$ versus $B$, supporters of $A$ are types 1 and 3 with total 65 percent and supporters of $B$ are type 2 with 35 percent, so the margin is 30 points. For $B$ versus $C$, types 2 and 1 support $B$ with 75 percent against $C$ with 25 percent, margin 50 points. For $C$ versus $A$, types 3 and 2 support $C$ with 60 percent against $A$ with 40 percent, margin 20 points. Thus $A$ beats $B$ by 30, $B$ beats $C$ by 50 and $C$ beats $A$ by 20: a Condorcet cycle.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Social choice rules and Condorcet paradox drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Majority rule need not be transitive, as the cyclic profile demonstrates. Pairwise majority can produce $A\succ_M B$, $B\succ_M C$ and $C\succ_M A$ with no Condorcet winner. A different voting rule, such as plurality or Borda count, can still select a unique alternative on the same profile, showing that the aggregation rule matters and cannot be reduced to pairwise majority without loss of information.
 
 ### Common mistake
 
-A common mistake in Social choice rules and Condorcet paradox is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students sometimes count a pairwise comparison as two ordered contests or forget that cyclic voters can support a candidate in one pairwise race and its opponent in another. Count each unordered pair once and tally support for each side across all voter types carefully.
 
 ## Related concepts
 

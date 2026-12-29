@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Mixed strategies and expected payoffs: definitions and notation",
+    "label": "Expected payoff of a mixed strategy",
+    "section": "Expected payoff of a mixed strategy",
     "subgoals": [
-      "State the definitions and notation for Mixed strategies and expected payoffs",
-      "Identify the variables, constraints and hypotheses in Mixed strategies and expected payoffs",
-      "Write a finite instance using the notation"
+      "Evaluate a mixed strategy against a pure column",
+      "Convert a percentage probability to a weight",
+      "Interpret expected payoff as a probability-weighted average"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Mixed strategies and expected payoffs: core result",
+    "label": "Mixing against a mixed opponent",
+    "section": "Mixing against a mixed opponent",
     "subgoals": [
-      "Explain the central statement for Mixed strategies and expected payoffs in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute expected payoffs for a pair of mixed strategies",
+      "Multiply independent mixing probabilities across cell profiles",
+      "Check that the probabilities of the four cells sum to one"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Mixed strategies and expected payoffs: worked patterns",
+    "label": "Uniform mixing and average payoffs",
+    "section": "Uniform mixing and average payoffs",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Mixed strategies and expected payoffs",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute average payoff under uniform mixing",
+      "Use the arithmetic progression formula for equally spaced payoffs",
+      "Verify that uniform mixing weights sum to one"
     ]
   }
 ]

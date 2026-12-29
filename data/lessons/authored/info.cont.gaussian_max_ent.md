@@ -1,45 +1,45 @@
 # Gaussian maximizes differential entropy
 
-Among all continuous distributions with fixed covariance matrix, the multivariate Gaussian uniquely maximizes differential entropy by nonnegativity of KL divergence. This lesson develops Gaussian maximizes differential entropy by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Among all continuous distributions with a fixed variance the Gaussian has the largest differential entropy. Under support or moment constraints the maximizing distribution changes to uniform, exponential or another exponential family member.
 
-## Gaussian maximizes differential entropy: definitions and notation
+## Maximum entropy under variance constraint
 
-Among all continuous distributions with fixed covariance matrix, the multivariate Gaussian uniquely maximizes differential entropy by nonnegativity of KL divergence. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Let $X$ have mean $\mu$ and variance $\sigma^2$ and let $g$ be the Gaussian density with the same mean and variance. Then
+$$h(X)\le \tfrac12\log_2(2\pi e\sigma^2),$$
+with equality if and only if $X$ is Gaussian almost surely. The proof evaluates the KL divergence $D(f\Vert g)\ge 0$. Since $\log_2 g(x)$ is a quadratic function of $x$ and $f$ has the same first two moments as $g$,
+$$\int f\log_2 g=\int g\log_2 g=-h(g).$$
+Thus $0\le D(f\Vert g)=-h(f)-\int f\log_2 g=h(g)-h(f)$.
 
-## Gaussian maximizes differential entropy: core result
+## Maximum entropy under support constraints
 
-The central claim for Gaussian maximizes differential entropy is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Among all continuous distributions with fixed covariance matrix, the multivariate Gaussian uniquely maximizes differential entropy by nonnegativity of KL divergence. The derivation below records the structural reason this works.
+If $X$ is confined to an interval $[a,b]$ then $h(X)\le\log_2(b-a)$ with equality for the uniform distribution. This follows from the same relative entropy argument with $g$ uniform on the interval, because $\log_2 g$ is constant there and the constraint has total probability one. If $X\ge 0$ and $\mathbb E[X]=\mu$ then $h(X)\le\log_2(e\mu)$ with equality for the exponential density with mean $\mu$. For integer-valued random variables with nonnegative integer support and mean $\mu$ the maximizer is geometric with entropy $(1+\mu)\log_2(1+\mu)-\mu\log_2\mu$.
 
-## Gaussian maximizes differential entropy: worked patterns
+## KL divergence and relative entropy geometry
 
-Practice for Gaussian maximizes differential entropy varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Gaussian maximizes differential entropy: Among all continuous distributions with fixed covariance matrix, the multivariate Gaussian uniquely maximizes differential entropy by nonnegativity of KL divergence.
-
-## Theorem
-
-Under the definitions of Gaussian maximizes differential entropy, every finite instance satisfies the characterization summarized here: Among all continuous distributions with fixed covariance matrix, the multivariate Gaussian uniquely maximizes differential entropy by nonnegativity of KL divergence.
+The maximum-entropy principles are instances of information projection: minimizing $D(f\Vert g_0)$ over a set of densities subject to moment constraints yields a density of exponential-family form $g(x)\propto g_0(x)\exp(\sum_i\lambda_i T_i(x))$. The Gaussian with fixed mean and variance, the exponential with fixed mean on $\mathbb R_+$ and the uniform on a bounded interval are all of this form with appropriate reference measures and constraints. The dual problem is maximizing entropy directly over the constrained class.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Let $g$ be the Gaussian density with the same mean and variance as $f$. Since $\log_2 g(x)$ is quadratic in $x$ and $f$ has the same first two moments as $g$, $\int f\log_2 g=\int g\log_2 g=-h(g)$. Gibbs' inequality then gives
+$$0\le D(f\Vert g)=-h(f)-\int f\log_2 g=h(g)-h(f),$$
+so $h(f)\le h(g)=\tfrac12\log_2(2\pi e\sigma^2)$ with equality only when $f=g$. The same relative-entropy argument with the uniform density on $[a,b]$ or the exponential density on $[0,\infty)$ gives the support-constrained maxima.
 
 ## Worked example
 
-A symmetric table in a finite model for Gaussian maximizes differential entropy has 12 rows and 12 columns. How many independent entries does it have?
-
-The answer is **78**. A symmetric table is fixed by its diagonal and upper triangle, giving 12 times 12 plus 1 divided by 2 = 78 entries.
+A Gaussian variable with variance 9 has differential entropy
+$$h=\tfrac12\log_2(2\pi e\cdot9)=\tfrac12\log_2(18\pi e)=3.632058\text{ bits}.$$
+A Laplace variable with scale $b$ has variance $2b^2$, so matching variance 9 requires $b=3/\sqrt2$ and gives entropy
+$$h=\log_2(2eb)=\log_2(3\sqrt2\,e)=3.527658\text{ bits}.$$
+The Gaussian exceeds the Laplace value by $3.632058-3.527658=0.104400$ bits while having the same variance, confirming the maximum-entropy theorem. For the support constraint, a uniform variable on $[0,8]$ has $h=3$ bits, which is the maximum possible for any density supported on that interval of length 8.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Gaussian maximizes differential entropy drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The Gaussian bound requires the variance constraint. Without any constraint on variance or support, differential entropy is unbounded: the uniform distribution on $[0,L]$ has entropy $\log_2 L$, which tends to infinity as $L\to\infty$. With a support constraint the Gaussian is not the maximizer either. On $[0,8]$ the uniform distribution achieves 3 bits while a truncated Gaussian on the same interval has strictly fewer than $\log_2 8$ bits because its density is nonconstant.
 
 ### Common mistake
 
-A common mistake in Gaussian maximizes differential entropy is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to claim that the Gaussian maximizes differential entropy over all continuous distributions without mentioning the fixed variance hypothesis. Another error is to compare entropies of distributions with different variances or supports and conclude that Gaussian maximization fails. The theorem compares distributions with the same first two moments and equals the variance-constrained entropy power bound.
 
 ## Related concepts
 
-This lesson builds on Differential entropy of continuous random variables and Kullback-Leibler divergence and Gibbs' inequality. It provides the foundation for Additive white Gaussian noise channel, Entropy power inequality and Binary and Gaussian rate-distortion curves.
+This lesson builds on differential entropy and KL divergence and leads to quantization, AWGN capacity and the entropy power inequality.

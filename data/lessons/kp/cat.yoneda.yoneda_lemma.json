@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Yoneda lemma: definitions and notation",
+    "label": "The Yoneda bijection",
+    "section": "The Yoneda bijection",
     "subgoals": [
-      "State the definitions and notation for Yoneda lemma",
-      "Identify the objects, morphisms and hypotheses in Yoneda lemma",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in the yoneda bijection",
+      "Compute the finite count or construction in the yoneda bijection",
+      "Test a boundary case or counterexample for the yoneda bijection"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Yoneda lemma: core result",
+    "label": "Contravariant Yoneda for presheaves",
+    "section": "Contravariant Yoneda for presheaves",
     "subgoals": [
-      "Explain the central statement for Yoneda lemma in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in contravariant yoneda for presheaves",
+      "Compute the finite count or construction in contravariant yoneda for presheaves",
+      "Test a boundary case or counterexample for contravariant yoneda for presheaves"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Yoneda lemma: worked patterns",
+    "label": "Natural transformations between representables",
+    "section": "Natural transformations between representables",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Yoneda lemma",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in natural transformations between representables",
+      "Compute the finite count or construction in natural transformations between representables",
+      "Test a boundary case or counterexample for natural transformations between representables"
     ]
   }
 ]

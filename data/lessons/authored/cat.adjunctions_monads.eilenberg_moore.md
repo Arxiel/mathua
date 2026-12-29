@@ -1,46 +1,41 @@
 # Eilenberg-Moore category
 
-The Eilenberg-Moore category has algebras for a monad as objects and monad-algebra morphisms as morphisms, giving the terminal resolution. This lesson develops Eilenberg-Moore category by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The Eilenberg-Moore category of a monad consists of algebras for that monad and their homomorphisms. Free algebras are images of sets under the monad and the free-forgetful adjunction between algebras and the base category induces the monad. This lesson defines Eilenberg-Moore algebras, counts the underlying sets of free algebras for the powerset and reader monads and counts algebra homomorphisms between free algebras.
 
-## Eilenberg-Moore category: definitions and notation
+## Definition and notation
 
-The Eilenberg-Moore category has algebras for a monad as objects and monad-algebra morphisms as morphisms, giving the terminal resolution. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+For a monad $(T,\eta,\mu)$ on a category $\mathcal{C}$, a **T-algebra** is an object $X$ together with a morphism $a:T(X)\to X$ satisfying $a\circ\eta_X=1_X$ and $a\circ\mu_X=a\circ T(a)$. A morphism of algebras from $(X,a)$ to $(Y,b)$ is a morphism $f:X\to Y$ in $\mathcal{C}$ with $f\circ a=b\circ T(f)$. The **Eilenberg-Moore category** $\mathcal{C}^T$ has T-algebras as objects and algebra morphisms as morphisms.
 
-## Eilenberg-Moore category: core result
+## Free Eilenberg-Moore algebras
 
-The central claim for Eilenberg-Moore category is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Eilenberg-Moore category has algebras for a monad as objects and monad-algebra morphisms as morphisms, giving the terminal resolution. The proof below records the structural reason this works.
+For any object $X$, the pair $(T(X),\mu_X)$ is the free T-algebra on $X$. For the covariant powerset monad on sets, the free algebra on an $n$-element set is $(\mathcal{P}(X),\cup)$, whose underlying set is the power set of $X$ and therefore has $2^n$ elements. The unit $\eta_X$ sends $x$ to the singleton $\{x\}$ and the algebra structure is union of families of subsets.
 
-## Eilenberg-Moore category: worked patterns
+## The reader monad algebra cardinality
 
-Practice for Eilenberg-Moore category varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+For the reader monad $T(X)=X^A$ with $|A|=a$, the free algebra on an $n$-element set $X$ is the set $X^A$ of functions from $A$ to $X$, with evaluation as algebra structure. It has $n^a$ elements. The algebra laws express that evaluation at the diagonal is associative and that constant functions are units for the evaluation operation.
 
-## Definition
+## Algebra homomorphisms between free algebras
 
-Eilenberg-Moore category: The Eilenberg-Moore category has algebras for a monad as objects and monad-algebra morphisms as morphisms, giving the terminal resolution.
+By the free-forgetful adjunction between $\mathcal{C}^T$ and $\mathcal{C}$, algebra homomorphisms from the free algebra $T(X)$ to the free algebra $T(Y)$ are in bijection with arbitrary morphisms $X\to U(T(Y))=T(Y)$ in $\mathcal{C}$. For the powerset monad, with $|X|=a$ and $|Y|=b$, such a morphism is a function $X\to\mathcal{P}(Y)$. Since $|\mathcal{P}(Y)|=2^b$, there are $(2^b)^a=2^{ab}$ algebra homomorphisms from $F(X)$ to $F(Y)$.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Eilenberg-Moore category, every finite instance satisfies the characterization summarized here: The Eilenberg-Moore category has algebras for a monad as objects and monad-algebra morphisms as morphisms, giving the terminal resolution.
+**Proposition.** Free T-algebras $(T(X),\mu_X)$ satisfy the algebra laws and the free-forgetful adjunction between $\mathcal{C}^T$ and $\mathcal{C}$ induces the monad $T$. Moreover $\operatorname{Hom}_{\mathcal{C}^T}(T(X),T(Y))\cong\operatorname{Hom}_{\mathcal{C}}(X,T(Y))$.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. The unit law for $(T(X),\mu_X)$ is $\mu_X\circ\eta_{T(X)}=1_{T(X)}$, which is one of the monad unit laws. The associativity law is $\mu_X\circ\mu_{T(X)}=\mu_X\circ T(\mu_X)$, which is the monad associativity law. Thus $(T(X),\mu_X)$ is an algebra. The forgetful functor $U:\mathcal{C}^T\to\mathcal{C}$ sends $(X,a)$ to $X$ and a free functor $F$ sends $X$ to $(T(X),\mu_X)$; $F\dashv U$ is witnessed by the bijection sending an algebra homomorphism $h:(T(X),\mu_X)\to(Y,b)$ to $h\circ\eta_X:X\to Y$, with inverse $g\mapsto b\circ T(g)$. Composing $U\circ F$ gives $T$, so the induced monad is the original one. The hom-set formula for free algebras is the same adjunction bijection.
 
 ## Worked example
 
-A functor category for Eilenberg-Moore category has as objects functors from the discrete category on 3 objects to a discrete category with 3 objects. How many objects does the functor category have?
+For the powerset monad on an $n=4$ element set, the free algebra has $2^4=16$ elements. For the reader monad with $|A|=2$ and an $n=3$ element set, the free algebra has $3^2=9$ elements. Between free algebras on a 2-element set and a 3-element set for the powerset monad there are $2^{2\cdot3}=2^6=64$ algebra homomorphisms.
 
-The answer is **27**. Each of the 3 source objects chooses one of the 3 target objects, and there are no morphism constraints. The functor category therefore has 3 to the 3 = 27 objects.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Eilenberg-Moore category drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Not every T-algebra structure on a set is free. For the powerset monad, a finite T-algebra structure on a set $X$ is essentially a sup-lattice structure and many such structures exist on a fixed underlying set; only the free algebra $(\mathcal{P}(X),\cup)$ is free on the generator set $X$. Being an algebra is weaker than being free and the forgetful functor from algebras to sets is not an equivalence.
 
 ### Common mistake
 
-A common mistake in Eilenberg-Moore category is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to think that every object of the base category underlies a unique T-algebra. For the powerset monad there can be multiple distinct union-semilattice structures on the same set, so the Eilenberg-Moore category is not simply a category with the same objects as the base. The algebra structure $a:T(X)\to X$ is extra data that must satisfy the laws.
 
 ## Related concepts
 
-This lesson builds on Monads and Kleisli category of a monad.
-
+This lesson builds on monads and adjunctions. It leads to the comparison functor from Kleisli to Eilenberg-Moore, monadic adjunctions, algebraic theories and universal algebra.

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Full functors: definitions and notation",
+    "label": "Fullness as surjectivity on hom-sets",
+    "section": "Fullness as surjectivity on hom-sets",
     "subgoals": [
-      "State the definitions and notation for Full functors",
-      "Identify the objects, morphisms and hypotheses in Full functors",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in fullness as surjectivity on hom-sets",
+      "Compute the finite count or construction in fullness as surjectivity on hom-sets",
+      "Test a boundary case or counterexample for fullness as surjectivity on hom-sets"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Full functors: core result",
+    "label": "Fully faithful functors between chains",
+    "section": "Fully faithful functors between chains",
     "subgoals": [
-      "Explain the central statement for Full functors in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in fully faithful functors between chains",
+      "Compute the finite count or construction in fully faithful functors between chains",
+      "Test a boundary case or counterexample for fully faithful functors between chains"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Full functors: worked patterns",
+    "label": "Fullness on discrete categories",
+    "section": "Fullness on discrete categories",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Full functors",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in fullness on discrete categories",
+      "Compute the finite count or construction in fullness on discrete categories",
+      "Test a boundary case or counterexample for fullness on discrete categories"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Random-coding error exponents and reliability function: definitions and notation",
+    "label": "Random-coding error exponent",
+    "section": "Random-coding error exponent",
     "subgoals": [
-      "State the definitions and notation for Random-coding error exponents and reliability function",
-      "Identify the variables, constraints and hypotheses in Random-coding error exponents and reliability function",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Random-coding error exponent",
+      "Work through the derivation or bound in Random-coding error exponent",
+      "Apply Random-coding error exponent to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Random-coding error exponents and reliability function: core result",
+    "label": "Bhattacharyya parameter and cutoff rate",
+    "section": "Bhattacharyya parameter and cutoff rate",
     "subgoals": [
-      "Explain the central statement for Random-coding error exponents and reliability function in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Bhattacharyya parameter and cutoff rate",
+      "Work through the derivation or bound in Bhattacharyya parameter and cutoff rate",
+      "Apply Bhattacharyya parameter and cutoff rate to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Random-coding error exponents and reliability function: worked patterns",
+    "label": "Union bound and reliability function",
+    "section": "Union bound and reliability function",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Random-coding error exponents and reliability function",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Union bound and reliability function",
+      "Work through the derivation or bound in Union bound and reliability function",
+      "Apply Union bound and reliability function to a concrete finite instance"
     ]
   }
 ]

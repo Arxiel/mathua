@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Nyquist-Shannon sampling theorem: definitions and notation",
+    "label": "Minimum sampling rate",
+    "section": "Minimum sampling rate",
     "subgoals": [
-      "State the definitions and notation for Nyquist-Shannon sampling theorem",
-      "Identify the variables, constraints and hypotheses in Nyquist-Shannon sampling theorem",
-      "Write a finite instance using the notation"
+      "Double a stated highest frequency to obtain the Nyquist rate",
+      "Distinguish Nyquist rate from Nyquist frequency",
+      "Test a sampling rate against the strict bandlimit inequality"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Nyquist-Shannon sampling theorem: core result",
+    "label": "Sample count over an interval",
+    "section": "Sample count over an interval",
     "subgoals": [
-      "Explain the central statement for Nyquist-Shannon sampling theorem in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Multiply Nyquist rate by duration with kHz and ms units",
+      "Scale sample count when duration or bandwidth doubles",
+      "Convert milliseconds to seconds consistently in the rate calculation"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Nyquist-Shannon sampling theorem: worked patterns",
+    "label": "Oversampling ratio and guard band",
+    "section": "Oversampling ratio and guard band",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Nyquist-Shannon sampling theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute fs divided by twice the maximum signal frequency",
+      "Subtract transition guard band from Nyquist frequency",
+      "Explain why oversampling relaxes analog filter requirements"
     ]
   }
 ]

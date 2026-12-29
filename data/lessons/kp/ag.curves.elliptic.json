@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Elliptic curves as group varieties: definitions and notation",
+    "label": "Weierstrass elliptic curves and chord-tangent group law",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Elliptic curves as group varieties",
-      "Identify the spaces, equations and hypotheses in Elliptic curves as group varieties",
-      "Write a finite instance using the notation"
+      "Define elliptic curve as smooth genus-one curve with origin O",
+      "Write the Weierstrass equation and nonzero discriminant condition",
+      "State the divisor condition defining P plus Q equals R"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Elliptic curves as group varieties: core result",
+    "label": "Picard identification, multiplication degree and torsion",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Elliptic curves as group varieties in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Identify E(k) with Pic^0(E) via P maps to P minus O",
+      "Prove multiplication by n has degree n squared",
+      "Count n-torsion points as n squared over an algebraically closed field"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Elliptic curves as group varieties: worked patterns",
+    "label": "Order-two point calculation and nodal cubic failure",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Elliptic curves as group varieties",
-      "Identify a boundary case where a hypothesis fails"
+      "Check that (0,0) is a point of order two on y^2 equals x^3 minus x",
+      "Find the three two-torsion points from roots of x^3 minus x",
+      "Explain why nodal cubic smooth locus is not an elliptic curve"
     ]
   }
 ]

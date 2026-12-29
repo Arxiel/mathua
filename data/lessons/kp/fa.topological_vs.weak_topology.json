@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Weak topology: definitions and notation",
+    "label": "Weak topology from a dual pairing",
+    "section": "Weak topology from a dual pairing",
     "subgoals": [
-      "State the definitions and notation for Weak topology",
-      "Identify the spaces, equations and hypotheses in Weak topology",
-      "Write a finite instance using the notation"
+      "Describe a basic weak neighborhood using finitely many functionals",
+      "Use Hahn-Banach to prove weak separation of points",
+      "Compare weak closedness of convex sets with norm closedness"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Weak topology: core result",
+    "label": "Finite intersections and weak seminorms",
+    "section": "Finite intersections and weak seminorms",
     "subgoals": [
-      "Explain the central statement for Weak topology in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Translate weak convergence of nets into pairing convergence for every functional",
+      "Compute a weak seminorm from two coordinate functionals",
+      "Prove that weak and norm topologies agree in finite dimension"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Weak topology: worked patterns",
+    "label": "Weak versus norm convergence",
+    "section": "Weak versus norm convergence",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Weak topology",
-      "Identify a boundary case where a hypothesis fails"
+      "Use the l^2 basis to separate weak convergence from norm convergence",
+      "Compute coordinate pairings against a fixed vector",
+      "Evaluate ratio norms on vectors with constant coordinates"
     ]
   }
 ]

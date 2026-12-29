@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Conics and quadrics: definitions and notation",
+    "label": "Quadratic forms, symmetric matrices and rank",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Conics and quadrics",
-      "Identify the spaces, equations and hypotheses in Conics and quadrics",
-      "Write a finite instance using the notation"
+      "Write a quadratic form as a symmetric matrix and define its rank",
+      "Connect smoothness of a quadric to nonsingularity of the matrix",
+      "Count quadratic monomials in n plus one homogeneous variables"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Conics and quadrics: core result",
+    "label": "Diagonalization and smoothness criteria",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Conics and quadrics in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Diagonalize a quadratic form over an algebraically closed field of characteristic not two",
+      "Relate smooth quadric dimension to the number of variables",
+      "Count rational points on a smooth conic over a finite field"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Conics and quadrics: worked patterns",
+    "label": "Smooth conic tangent line and degenerate line pair",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Conics and quadrics",
-      "Identify a boundary case where a hypothesis fails"
+      "Determine the tangent line intersection multiplicity on a smooth conic",
+      "Show xy equals zero splits into two lines with a node",
+      "Distinguish complex smoothness from real points on a quadric"
     ]
   }
 ]

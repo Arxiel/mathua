@@ -47,7 +47,7 @@ CI runs both engines. A method that behaves differently on Postgres fails the `S
 
 The concept graph lives in per-domain files under `data/concepts/`. Generators live in `internal/generator/`. Here are the kinds of contributions that move the needle:
 
-- New concepts, the single most impactful thing you can add. A pinned SymPy service checks equivalence for `polynomial`, `expression`, `symbolic` and `complex` grading. The service is `grading/sympy_service.py`, and its version is in `grading/requirements.txt`. The production image ships it. There is no pure-Go equivalence fallback. Run `go test ./...` and the grader tests with SymPy installed.
+- New concepts, the single most impactful thing you can add. A pinned SymPy service checks equivalence for `polynomial`, `expression`, `symbolic` and `complex` grading. The service is `grading/sympy_service.py`; its version is in `grading/requirements.txt`. The production image ships it. There is no pure-Go equivalence fallback. Run `go test ./...` and the grader tests with SymPy installed.
 - New generators, make existing or new concepts produce better problems.
 - Bug fixes in the scheduling engine or graders.
 - Documentation and diagram improvements.
@@ -150,7 +150,7 @@ for documentation and never answers.
 
 The export also cannot reach any other origin. `e2e/fixtures.ts` registers a net
 on the browser context. A request to an origin that is not the export is
-recorded, refused, and the test fails. The message names the method and the URL:
+recorded and refused, and the test fails. The message names the method and the URL:
 
 ```
 this test reached an origin outside the static export:

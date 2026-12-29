@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Haar and multiresolution wavelet filter banks: definitions and notation",
+    "label": "Haar approximation coefficients",
+    "section": "Haar approximation coefficients",
     "subgoals": [
-      "State the definitions and notation for Haar and multiresolution wavelet filter banks",
-      "Identify the variables, constraints and hypotheses in Haar and multiresolution wavelet filter banks",
-      "Write a finite instance using the notation"
+      "Compute (a+b)/sqrt(2) from a two-sample input pair",
+      "Interpret approximation as local averaging at scale two",
+      "Evaluate approximation coefficients when both samples are equal"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Haar and multiresolution wavelet filter banks: core result",
+    "label": "Haar detail coefficients",
+    "section": "Haar detail coefficients",
     "subgoals": [
-      "Explain the central statement for Haar and multiresolution wavelet filter banks in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute (a-b)/sqrt(2) from a two-sample input pair",
+      "Identify zero detail for a locally constant pair",
+      "Interpret large detail magnitude as a local jump"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Haar and multiresolution wavelet filter banks: worked patterns",
+    "label": "Detail subband energy conservation",
+    "section": "Detail subband energy conservation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Haar and multiresolution wavelet filter banks",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute squared sum of level-one detail coefficients",
+      "Verify total energy split between approximation and detail",
+      "Explain why orthonormal normalization is required for energy equality"
     ]
   }
 ]

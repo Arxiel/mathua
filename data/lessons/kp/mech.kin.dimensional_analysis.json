@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Dimensional analysis and physical scaling: definitions and notation",
+    "label": "Dimensional homogeneity and exponent matching",
+    "section": "Dimensional homogeneity and exponent matching",
     "subgoals": [
-      "State the definitions and notation for Dimensional analysis and physical scaling",
-      "Identify the variables, constraints and hypotheses in Dimensional analysis and physical scaling",
-      "Write a finite instance using the notation"
+      "Express derived mechanical quantities in terms of base dimensions M, L and T",
+      "Solve the 3 by 3 exponent system to determine power-law exponents in a physical formula",
+      "Determine the dimensions of unknown constants inside algebraic or transcendental expressions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Dimensional analysis and physical scaling: core result",
+    "label": "Power-law scaling ratios",
+    "section": "Power-law scaling ratios",
     "subgoals": [
-      "Explain the central statement for Dimensional analysis and physical scaling in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the ratio of a physical observable when input parameters are scaled by integer factors",
+      "Predict period, speed or force scaling without needing the dimensionless proportionality constant",
+      "Verify dimensional consistency of scaling predictions across regimes"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Dimensional analysis and physical scaling: worked patterns",
+    "label": "Buckingham Pi groups in mechanics",
+    "section": "Buckingham Pi groups in mechanics",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Dimensional analysis and physical scaling",
-      "Identify a boundary case where a hypothesis fails"
+      "Count independent dimensionless Pi groups from the number of variables and matrix rank",
+      "Construct a dimensionless ratio from given mechanical quantities",
+      "Identify when a parameter drops out because its base dimension appears nowhere else"
     ]
   }
 ]

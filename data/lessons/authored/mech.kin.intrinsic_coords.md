@@ -1,45 +1,55 @@
 # Tangential and normal acceleration components
 
-Intrinsic path coordinates decompose acceleration into a tangential rate of change of speed and a normal component scaled by path curvature. This lesson develops Tangential and normal acceleration components by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
-
-## Tangential and normal acceleration components: definitions and notation
-
-Intrinsic path coordinates decompose acceleration into a tangential rate of change of speed and a normal component scaled by path curvature. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
-
-## Tangential and normal acceleration components: core result
-
-The central claim for Tangential and normal acceleration components is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Intrinsic path coordinates decompose acceleration into a tangential rate of change of speed and a normal component scaled by path curvature. The derivation below records the structural reason this works.
-
-## Tangential and normal acceleration components: worked patterns
-
-Practice for Tangential and normal acceleration components varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+When a roller coaster climbs a loop or a race car negotiates a winding chicane, the most informative way to resolve acceleration is not along fixed north-south axes but along the curve itself. Intrinsic (path or Frenet-Serret) coordinates attach a moving unit tangent vector directly along the instantaneous direction of travel and a principal normal vector pointing toward the center of curvature. This decomposition separates acceleration into one piece that changes the particle's speed and a perpendicular piece that bends the trajectory.
 
 ## Definition
 
-Tangential and normal acceleration components: Intrinsic path coordinates decompose acceleration into a tangential rate of change of speed and a normal component scaled by path curvature.
+Let $s(t)$ be the arc length ($\text{m}$, dimension $[L]$) measured along a smooth space curve $\mathbf{r}(s)$ and let $v(t) = ds/dt > 0$ be the speed ($\text{m/s}$). The unit tangent vector is $\hat{\mathbf{T}} = \mathbf{v}/v = d\mathbf{r}/ds$. Where the path bends, the curvature is $\kappa = \|d\hat{\mathbf{T}}/ds\| \ge 0$ ($\text{m}^{-1}$, dimension $[L]^{-1}$), the radius of curvature is $\rho = 1/\kappa$ ($\text{m}$, dimension $[L]$) and the principal unit normal vector is $\hat{\mathbf{N}} = (1/\kappa)\,d\hat{\mathbf{T}}/ds$, pointing strictly toward the concave side of the bend. Acceleration decomposes as $\mathbf{a} = a_T\hat{\mathbf{T}} + a_N\hat{\mathbf{N}}$ in $\text{m/s}^2$.
 
-## Theorem
+## Tangential acceleration and speed change
 
-Under the definitions of Tangential and normal acceleration components, every finite instance satisfies the characterization summarized here: Intrinsic path coordinates decompose acceleration into a tangential rate of change of speed and a normal component scaled by path curvature.
+The tangential component is simply the time derivative of scalar speed:
+$$a_T = \frac{dv}{dt} = \frac{\mathbf{a}\cdot\mathbf{v}}{v}.$$
+Positive $a_T$ means the particle is speeding up along its path, negative $a_T$ means it is slowing down and $a_T = 0$ means the speed is instantaneously stationary (constant speed or a local extremum of speed).
+
+## Normal acceleration and radius of curvature
+
+The normal component is always nonnegative and depends on speed and local curvature:
+$$a_N = \kappa v^2 = \frac{v^2}{\rho} = \frac{\|\mathbf{v} \times \mathbf{a}\|}{v}.$$
+Because $\hat{\mathbf{T}} \perp \hat{\mathbf{N}}$, total acceleration satisfies $a^2 = a_T^2 + a_N^2$, which provides the practical algebraic formula $a_N = \sqrt{\|\mathbf{a}\|^2 - a_T^2}$ whenever $\mathbf{v}$ and $\mathbf{a}$ are known in Cartesian components.
+
+## Curvature of planar paths from Cartesian coordinates
+
+For a planar trajectory $y = f(x)$, the local radius of curvature is
+$$\rho = \frac{\left[1 + (y')^2\right]^{3/2}}{|y''|}.$$
+At a crest or trough where $y' = 0$, this simplifies cleanly to $\rho = 1/|y''|$, allowing immediate evaluation of $a_N = v^2|y''|$ at the apex of a projectile parabola or hilltop.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Write the velocity as $\mathbf{v}(t) = v(t)\hat{\mathbf{T}}(s(t))$. Differentiate with respect to time using the product rule and the chain rule $d/dt = (ds/dt)\,d/ds = v\,d/ds$:
+$$\mathbf{a} = \frac{d\mathbf{v}}{dt} = \frac{dv}{dt}\hat{\mathbf{T}} + v\frac{d\hat{\mathbf{T}}}{ds}\frac{ds}{dt} = \frac{dv}{dt}\hat{\mathbf{T}} + v^2(\kappa\hat{\mathbf{N}}) = \frac{dv}{dt}\hat{\mathbf{T}} + \frac{v^2}{\rho}\hat{\mathbf{N}}.$$
+Taking the dot product with $\hat{\mathbf{T}} = \mathbf{v}/v$ isolates $a_T = (\mathbf{a}\cdot\mathbf{v})/v$, and taking the cross product with $\mathbf{v} = v\hat{\mathbf{T}}$ yields $\mathbf{v}\times\mathbf{a} = v a_N (\hat{\mathbf{T}}\times\hat{\mathbf{N}})$, so $a_N = \|\mathbf{v}\times\mathbf{a}\|/v$.
 
 ## Worked example
 
-A paired construction for Tangential and normal acceleration components offers 9 choices in the first slot and 9 choices in the second. How many ordered pairs are possible?
+At a certain instant, a drone flies with Cartesian velocity $\mathbf{v} = (6, 8, 0)\text{ m/s}$ and acceleration $\mathbf{a} = (5, 0, 0)\text{ m/s}^2$. Find its tangential acceleration $a_T$, normal acceleration $a_N$ and instantaneous radius of curvature $\rho$.
 
-The answer is **81**. Independent choices multiply, giving 9 times 9 = 81 ordered pairs.
+First compute the speed: $v = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\text{ m/s}$. Project $\mathbf{a}$ onto $\hat{\mathbf{T}}$:
+$$a_T = \frac{\mathbf{a}\cdot\mathbf{v}}{v} = \frac{5(6) + 0(8)}{10} = \frac{30}{10} = 3\text{ m/s}^2.$$
+Compute the normal component from $\|\mathbf{a}\| = 5\text{ m/s}^2$:
+$$a_N = \sqrt{a^2 - a_T^2} = \sqrt{5^2 - 3^2} = \sqrt{16} = 4\text{ m/s}^2.$$
+Finally, solve $a_N = v^2/\rho$ for the radius of curvature:
+$$\rho = \frac{v^2}{a_N} = \frac{10^2}{4} = 25\text{ m}.$$
+Dimensional check: $(\text{m/s})^2/(\text{m/s}^2) = \text{m}$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Tangential and normal acceleration components drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+On a straight line, $\kappa = 0$ ($\rho \to \infty$), so $a_N = 0$ and $\mathbf{a} = (dv/dt)\hat{\mathbf{T}}$. On a circle of constant radius $R$, $\rho = R$ everywhere, recovering $a_N = v^2/R$ and $a_T = R\alpha$. The Frenet frame $(\hat{\mathbf{T}}, \hat{\mathbf{N}})$ breaks down at inflection points where $\kappa = 0$ (where $\hat{\mathbf{N}}$ flips discontinuously) and at moments of rest $v = 0$ where $\hat{\mathbf{T}}$ is undefined.
 
 ### Common mistake
 
-A common mistake in Tangential and normal acceleration components is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students frequently confuse $dv/dt$ (the derivative of scalar speed, which is $a_T$) with $\|d\mathbf{v}/dt\|$ (the magnitude of the acceleration vector, $\sqrt{a_T^2 + a_N^2}$). In uniform circular motion, $dv/dt = 0$ even though $\|d\mathbf{v}/dt\| = v^2/R > 0$.
 
 ## Related concepts
 
-This lesson builds on Uniform and nonuniform circular motion and Curvature.
+This lesson builds on Uniform and nonuniform circular motion and Curvature. It reinforces polar kinematics and rigid-body path constraints across classical mechanics.

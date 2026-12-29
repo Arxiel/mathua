@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Peano axioms: definitions and notation",
+    "label": "The axioms and the induction schema",
+    "section": "The axioms and the induction schema",
     "subgoals": [
-      "State the definitions and domain for Peano axioms",
-      "Identify every hypothesis and quantifier in Peano axioms",
-      "Write a finite instance using the notation"
+      "Write the successor, addition and multiplication axioms of first-order PA in the language with 0, S, + and times",
+      "Instantiate the induction schema for a chosen formula with and without parameters",
+      "Verify numeral equalities such as m+n and m*n by applying the recursion axioms step by step"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Peano axioms: core result",
+    "label": "Standard and nonstandard models",
+    "section": "Standard and nonstandard models",
     "subgoals": [
-      "Explain the central statement for Peano axioms in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Construct a nonstandard model of PA using compactness with a fresh element above every numeral",
+      "Distinguish first-order induction over definable sets from second-order induction over all subsets",
+      "Explain why the order type of a nonstandard model is N followed by copies of Z and why full induction blocks them"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Peano axioms: worked patterns",
+    "label": "Recursive arithmetic and finite verification",
+    "section": "Recursive arithmetic and finite verification",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Peano axioms",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate finite sums or products using the recursive definitions of addition and multiplication",
+      "Count the induction instances in a finite PA fragment from predicate and formula parameters",
+      "Connect primitive recursive definitions to representability inside first-order arithmetic"
     ]
   }
 ]

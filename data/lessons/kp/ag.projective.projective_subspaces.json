@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Projective subspaces and incidence: definitions and notation",
+    "label": "Projective subspaces from vector subspaces",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Projective subspaces and incidence",
-      "Identify the spaces, equations and hypotheses in Projective subspaces and incidence",
-      "Write a finite instance using the notation"
+      "Define P(W) for a linear subspace W and relate dimensions",
+      "Express a projective subspace as common zeros of homogeneous linear forms",
+      "Compute the point count over F_q"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Projective subspaces and incidence: core result",
+    "label": "Dimension formula and incidence bound",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Projective subspaces and incidence in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply the vector-space dimension formula to projective subspaces",
+      "Derive the incidence bound r+s-n",
+      "Distinguish when the bound guarantees a nonempty intersection"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Projective subspaces and incidence: worked patterns",
+    "label": "Two-line intersection and skew lines in P^3",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Projective subspaces and incidence",
-      "Identify a boundary case where a hypothesis fails"
+      "Find the intersection of V(x_0) and V(x_1) in P^2",
+      "List rational points of a projective line over F_3",
+      "Show V(x_0,x_1) and V(x_2,x_3) are disjoint in P^3"
     ]
   }
 ]

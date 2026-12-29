@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Inverse Z-transform via partial fractions and residues: definitions and notation",
+    "label": "Two simple causal poles",
+    "section": "Two simple causal poles",
     "subgoals": [
-      "State the definitions and notation for Inverse Z-transform via partial fractions and residues",
-      "Identify the variables, constraints and hypotheses in Inverse Z-transform via partial fractions and residues",
-      "Write a finite instance using the notation"
+      "Decompose Az over a product of two linear poles into simple fractions",
+      "Apply the inverse formula with the pole-separation denominator",
+      "Evaluate a causal sequence value at a specified sample index"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Inverse Z-transform via partial fractions and residues: core result",
+    "label": "Repeated poles and the n factor",
+    "section": "Repeated poles and the n factor",
     "subgoals": [
-      "Explain the central statement for Inverse Z-transform via partial fractions and residues in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Expand Az/(z-r)^2 into a squared geometric series",
+      "Derive the sequence An r^{n-1} for n at least one",
+      "Evaluate a repeated-pole inverse at a specified index"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Inverse Z-transform via partial fractions and residues: worked patterns",
+    "label": "Residue coefficients and partial fractions",
+    "section": "Residue coefficients and partial fractions",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Inverse Z-transform via partial fractions and residues",
-      "Identify a boundary case where a hypothesis fails"
+      "Sum residues at causal poles for X(z) z^{n-1}",
+      "Handle transforms with no numerator z factor and delayed first sample",
+      "Check the first nonzero coefficient by series expansion"
     ]
   }
 ]

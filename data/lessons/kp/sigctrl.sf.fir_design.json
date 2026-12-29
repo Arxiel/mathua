@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Linear-phase FIR digital filters: definitions and notation",
+    "label": "Symmetry and constant group delay",
+    "section": "Symmetry and constant group delay",
     "subgoals": [
-      "State the definitions and notation for Linear-phase FIR digital filters",
-      "Identify the variables, constraints and hypotheses in Linear-phase FIR digital filters",
-      "Write a finite instance using the notation"
+      "Recall the constant group delay of a symmetric length-L FIR",
+      "Distinguish odd-length integer delay from even-length half-sample delay",
+      "Verify symmetry of a given tap sequence"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Linear-phase FIR digital filters: core result",
+    "label": "Low-pass sinc center tap",
+    "section": "Low-pass sinc center tap",
     "subgoals": [
-      "Explain the central statement for Linear-phase FIR digital filters in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute center tap as twice the normalized cutoff frequency",
+      "State the definition of normalized cycles-per-sample cutoff",
+      "Explain how truncation preserves the center tap value"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Linear-phase FIR digital filters: worked patterns",
+    "label": "Moving-average frequency nulls",
+    "section": "Moving-average frequency nulls",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Linear-phase FIR digital filters",
-      "Identify a boundary case where a hypothesis fails"
+      "Locate the first positive null at fs divided by L",
+      "Explain the effect of averaging length on passband width",
+      "Relate equal tap weights to a Dirichlet-kernel response"
     ]
   }
 ]

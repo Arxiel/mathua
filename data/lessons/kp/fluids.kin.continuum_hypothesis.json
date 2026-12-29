@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Continuum hypothesis and Knudsen number: definitions and notation",
+    "label": "Mean free path from kinetic theory",
+    "section": "Mean free path from kinetic theory",
     "subgoals": [
-      "State the definitions and notation for Continuum hypothesis and Knudsen number",
-      "Identify the variables, constraints and hypotheses in Continuum hypothesis and Knudsen number",
-      "Write a finite instance using the notation"
+      "Compute the mean free path from molecular diameter, temperature and pressure",
+      "Explain why mean free path is inversely proportional to pressure",
+      "Check dilute-gas validity against the mean molecular spacing"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Continuum hypothesis and Knudsen number: core result",
+    "label": "Knudsen number regimes",
+    "section": "Knudsen number regimes",
     "subgoals": [
-      "Explain the central statement for Continuum hypothesis and Knudsen number in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Convert mean free path and body length to the same unit before forming Kn",
+      "Classify a flow as continuum, slip, transition or free molecular from Kn",
+      "Explain why micro-devices require lower pressure or larger Kn than full-scale bodies"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Continuum hypothesis and Knudsen number: worked patterns",
+    "label": "Continuum breakdown pressure",
+    "section": "Continuum breakdown pressure",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Continuum hypothesis and Knudsen number",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve the mean-free-path relation for pressure at a given Knudsen number",
+      "Compute the pressure where a gas reaches a specified continuum limit",
+      "State the assumptions of dilute-gas kinetic theory used in the inversion"
     ]
   }
 ]

@@ -1,46 +1,41 @@
 # Adjoint functors
 
-An adjunction between functors pairs left and right adjoints through natural bijections on hom-sets and equivalent universal properties. This lesson develops Adjoint functors by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+An adjunction consists of functors $F:\mathcal{C}\to\mathcal{D}$ and $G:\mathcal{D}\to\mathcal{C}$ together with a natural bijection between hom-sets or equivalently unit and counit transformations. Adjoints are ubiquitous in algebra and topology, turning free constructions into left adjoints and forgetful functors into right adjoints. This lesson defines adjunctions, works with the product-exponential adjunction in sets and counts adjunctions between discrete categories.
 
-## Adjoint functors: definitions and notation
+## Definition and notation
 
-An adjunction between functors pairs left and right adjoints through natural bijections on hom-sets and equivalent universal properties. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+Functors $F:\mathcal{C}\to\mathcal{D}$ and $G:\mathcal{D}\to\mathcal{C}$ form an **adjunction** $F\dashv G$ when there is a natural bijection $$\operatorname{Hom}_{\mathcal{D}}(F(x),y)\cong\operatorname{Hom}_{\mathcal{C}}(x,G(y))$$ for all objects $x,y$. The functor $F$ is the **left adjoint** and $G$ is the **right adjoint**. The bijection is natural in $x$ and $y$ with respect to morphisms in the two categories.
 
-## Adjoint functors: core result
+## Definition and hom-set characterization of adjunctions
 
-The central claim for Adjoint functors is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. An adjunction between functors pairs left and right adjoints through natural bijections on hom-sets and equivalent universal properties. The proof below records the structural reason this works.
+Adjunction can be stated by a bijection of hom-sets natural in both arguments. In the category of finite sets, if $F(A)$ has $n$ elements and $Y$ has $m$ elements, then $\operatorname{Hom}(F(A),Y)$ has $m^n$ elements: a function from an $n$-element set to an $m$-element set. The adjunction bijection says the same set has the cardinality of $\operatorname{Hom}(A,G(Y))$, which constrains $G(Y)$ to have size compatible with this formula.
 
-## Adjoint functors: worked patterns
+## Product-exponential adjunction in sets
 
-Practice for Adjoint functors varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+The functor $F(X)=A\times X$ is left adjoint to the functor $G(Y)=Y^A$ of functions from $A$ to $Y$. The bijection sends a function $f:A\times X\to Y$ to the curried function $\widetilde{f}:X\to Y^A$ given by $\widetilde{f}(x)(a)=f(a,x)$. If $A$ has $a$ elements, $X$ has $x$ elements and $Y$ has $y$ elements, then $Y^A$ has $y^a$ elements and the number of morphisms $X\to Y^A$ is $(y^a)^x=y^{ax}$.
 
-## Definition
+## Adjunctions between discrete categories
 
-Adjoint functors: An adjunction between functors pairs left and right adjoints through natural bijections on hom-sets and equivalent universal properties.
+Let $D_n$ and $D_m$ be discrete categories on $n$ and $m$ objects. A functor $F:D_n\to D_m$ has a right adjoint exactly when $F$ is a bijection on objects. Indeed in a discrete category each hom-set is either empty or a singleton, so the adjunction bijections force $F(x)=y$ if and only if $x=G(y)$, making $G$ inverse to $F$. Thus adjoint functors exist only when $n=m$ and there are $n!$ functors with a right adjoint.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Adjoint functors, every finite instance satisfies the characterization summarized here: An adjunction between functors pairs left and right adjoints through natural bijections on hom-sets and equivalent universal properties.
+**Theorem.** A functor $F:\mathcal{C}\to\mathcal{D}$ has a right adjoint if and only if for every $y\in\mathcal{D}$ the functor $\operatorname{Hom}_{\mathcal{D}}(F(-),y)$ is representable and then the representing objects can be chosen to define $G$.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Note that $\operatorname{Hom}_{\mathcal{D}}(F(-),y)$ is a contravariant functor on $\mathcal{C}$. If $F\dashv G$, then by the adjunction bijection it is naturally isomorphic to $\operatorname{Hom}_{\mathcal{C}}(-,G(y))$, which is representable by $G(y)$. Conversely, if each $\operatorname{Hom}(F(-),y)$ is represented by some object $G(y)$, the choices are unique up to isomorphism by Yoneda and assemble into a functor $G$ on morphisms using naturality; the representing isomorphisms then give the adjunction bijections natural in both variables.
 
 ## Worked example
 
-By the Yoneda lemma for Adjoint functors, a functor takes value of size 7 at a representing object. How many natural transformations go from the corresponding representable functor to that functor?
+In $\mathbf{Set}$ let $A$ have 2 elements, $X$ have 3 elements and $Y$ have 4 elements. The set $Y^A$ has $4^2=16$ functions from $A$ to $Y$ and the number of morphisms $X\to Y^A$ is $16^3=4096=4^{2\cdot3}$. On the other side, $A\times X$ has $2\cdot3=6$ elements and there are $4^6=4096$ functions $A\times X\to Y$, matching the adjunction. Between discrete categories on 3 objects, there are $3!=6$ functors with a right adjoint.
 
-The answer is **7**. The Yoneda lemma identifies those natural transformations with elements of the value set. Since that set has 7 = 7 elements, there are 7 natural transformations.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Adjoint functors drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The inclusion of a non-full subcategory does not automatically have a right or left adjoint. For example the forgetful functor from the category of fields and ring homomorphisms to the category of rings does not have a left adjoint: there is no free field on the zero ring or on a ring with zero divisors that can receive a unique ring homomorphism from that ring into every field. Existence of adjoints is a strong condition, not a formal consequence of being a forgetful functor.
 
 ### Common mistake
 
-A common mistake in Adjoint functors is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to write the adjunction bijection with the functors reversed, $\operatorname{Hom}(G(y),x)\cong\operatorname{Hom}(y,F(x))$. The left adjoint appears on the left of the source hom-set and the right adjoint on the right of the target hom-set in the standard formula $\operatorname{Hom}(F(x),y)\cong\operatorname{Hom}(x,G(y))$. Reversing the roles changes which functor is left adjoint and usually yields a false statement.
 
 ## Related concepts
 
-This lesson builds on Covariant functors and Universal elements. It provides the foundation for Unit and counit of an adjunction, Hom-set definition of adjunction, Free-forgetful adjunctions, Right adjoints preserve limits, Kan extensions and Monads.
-
+This lesson builds on functors and universal elements. It leads to unit and counit, the hom-set definition, free-forgetful adjunctions, preservation of limits by right adjoints and Kan extensions.

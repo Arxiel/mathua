@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Dispersion relations, phase velocity and group velocity: definitions and notation",
+    "label": "Dispersion relations across physical media",
+    "section": "Dispersion relations across physical media",
     "subgoals": [
-      "State the definitions and notation for Dispersion relations, phase velocity and group velocity",
-      "Identify the variables, constraints and hypotheses in Dispersion relations, phase velocity and group velocity",
-      "Write a finite instance using the notation"
+      "Evaluate angular frequency w(k) for power-law, waveguide and matter-wave dispersion relations",
+      "Distinguish nondispersive media (w linear in k) from dispersive media using d^2 w/dk^2",
+      "Determine cutoff frequency or wavenumber bounds for waveguide and plasma dispersion laws"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Dispersion relations, phase velocity and group velocity: core result",
+    "label": "Phase velocity versus group velocity",
+    "section": "Phase velocity versus group velocity",
     "subgoals": [
-      "Explain the central statement for Dispersion relations, phase velocity and group velocity in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute phase velocity v_p = w/k and group velocity v_g = dw/dk from a given dispersion relation",
+      "Evaluate the ratio v_g / v_p for power-law dispersion relations w = alpha k^p",
+      "Verify the waveguide and Klein-Gordon identity v_p * v_g = c^2"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Dispersion relations, phase velocity and group velocity: worked patterns",
+    "label": "Optical dispersion and refractive index",
+    "section": "Optical dispersion and refractive index",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Dispersion relations, phase velocity and group velocity",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate group refractive index n_g = n + w dn/dw or n - lambda dn/dlambda",
+      "Compute optical pulse group velocity v_g = c / n_g and pulse transit time in a dispersive medium",
+      "Classify normal versus anomalous dispersion from the sign of dn/dw and compare v_g with v_p"
     ]
   }
 ]

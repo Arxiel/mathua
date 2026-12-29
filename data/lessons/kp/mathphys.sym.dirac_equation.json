@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Dirac equation, spinors and antiparticles: definitions and notation",
+    "label": "Covariant Dirac equation and positive probability current",
+    "section": "Covariant Dirac equation and positive probability current",
     "subgoals": [
-      "State the definitions and notation for Dirac equation, spinors and antiparticles",
-      "Identify the variables, constraints and hypotheses in Dirac equation, spinors and antiparticles",
-      "Write a finite instance using the notation"
+      "Verify Klein-Gordon factorization (Box + m^2) psi = 0 from the first-order Dirac operator",
+      "Check four-current conservation partial_mu (psi_bar gamma^mu psi) = 0 and positivity of j^0 = psi^dagger psi",
+      "Explain why psi_bar psi is Lorentz-invariant whereas psi^dagger psi transforms as a four-vector density"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Dirac equation, spinors and antiparticles: core result",
+    "label": "Plane-wave eigenspaces and positive/negative energy projectors",
+    "section": "Plane-wave eigenspaces and positive/negative energy projectors",
     "subgoals": [
-      "Explain the central statement for Dirac equation, spinors and antiparticles in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute Dirac Hamiltonian eigenvalues +/- sqrt(|p|^2 + m^2) and prove equal multiplicity two from Tr(H_D) = 0",
+      "Verify the on-shell Dirac equations (p_slash - m)u(p) = 0 and (p_slash + m)v(p) = 0",
+      "Evaluate positive- and negative-energy projection operators Lambda_+/- = (m +/- p_slash)/(2m)"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Dirac equation, spinors and antiparticles: worked patterns",
+    "label": "Spin completeness sums and chirality decomposition",
+    "section": "Spin completeness sums and chirality decomposition",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Dirac equation, spinors and antiparticles",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute spin-summed traces Tr((p_slash + m)(q_slash + m)) = 4(p dot q + m^2) for relativistic scattering",
+      "Decompose a four-component Dirac spinor into left- and right-handed Weyl components via P_{L,R} = (1 +/- gamma_5)/2",
+      "Verify that a nonzero Dirac mass couples psi_L and psi_R while massless Weyl equations decouple"
     ]
   }
 ]

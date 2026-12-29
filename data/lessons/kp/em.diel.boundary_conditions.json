@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Electrostatic boundary conditions across dielectrics: definitions and notation",
+    "label": "Normal displacement jump across a charged interface",
+    "section": "Normal displacement jump across a charged interface",
     "subgoals": [
-      "State the definitions and notation for Electrostatic boundary conditions across dielectrics",
-      "Identify the variables, constraints and hypotheses in Electrostatic boundary conditions across dielectrics",
-      "Write a finite instance using the notation"
+      "Apply D_2perp - D_1perp = sigma_f across a dielectric boundary",
+      "Compute normal electric field scaling E_2perp = (kappa_1/kappa_2) E_1perp at a charge-free interface",
+      "Determine bound surface charge density induced at a dielectric junction"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Electrostatic boundary conditions across dielectrics: core result",
+    "label": "Tangential field continuity across a dielectric boundary",
+    "section": "Tangential field continuity across a dielectric boundary",
     "subgoals": [
-      "Explain the central statement for Electrostatic boundary conditions across dielectrics in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Enforce E_2parallel = E_1parallel across an interface from conservative electrostatics",
+      "Compute the jump in tangential electric displacement D_parallel between media",
+      "Reconstruct total field magnitude in medium 2 from orthogonal components"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Electrostatic boundary conditions across dielectrics: worked patterns",
+    "label": "Refraction of electrostatic field lines at an interface",
+    "section": "Refraction of electrostatic field lines at an interface",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Electrostatic boundary conditions across dielectrics",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply the tangent refraction law tan(theta_2)/tan(theta_1) = kappa_2/kappa_1",
+      "Predict whether static field lines bend toward or away from the normal",
+      "Check the conductor limit kappa_2 to infinity and matched-medium limit kappa_2 = kappa_1"
     ]
   }
 ]

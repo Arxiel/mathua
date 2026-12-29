@@ -1,45 +1,50 @@
 # Lame parameters, Young's modulus and Poisson's ratio
 
-Young's modulus, Poisson's ratio, bulk modulus, shear modulus and Lame constants are pairwise interconvertible parameterizations of isotropic linear elasticity. This lesson develops Lame parameters, Young's modulus and Poisson's ratio by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+The isotropic linear elastic solid has two independent elastic constants. The Lame parameters $\lambda$ and $\mu$ are convenient because they appear directly in the stress-strain law and in the elastic wave equations. Young's modulus $E$, Poisson's ratio $\nu$, shear modulus $G$ and bulk modulus $K$ are algebraically equivalent combinations of the same two constants. Converting among them correctly is essential for comparing material data, wave speeds and structural stiffness.
 
-## Lame parameters, Young's modulus and Poisson's ratio: definitions and notation
+## Lame first parameter and shear modulus
 
-Young's modulus, Poisson's ratio, bulk modulus, shear modulus and Lame constants are pairwise interconvertible parameterizations of isotropic linear elasticity. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+For an isotropic elastic solid with Young's modulus $E$ and Poisson's ratio $\nu$, the first Lame parameter is
+$$\lambda = \frac{E\nu}{(1+\nu)(1-2\nu)}.$$
+With $E = 200\text{ GPa}$ and $\nu = 0.30$, $\lambda = 200(0.30)/[(1.30)(0.40)] = 115.38\text{ GPa}$. The second Lame parameter is the shear modulus $\mu = G = E/[2(1+\nu)] = 76.92\text{ GPa}$ for the same values. A positive $\lambda$ requires $0 < \nu < 0.5$; negative Poisson ratio auxetics can have negative $\lambda$ yet remain stable if $\mu > 0$ and $K > 0$.
 
-## Lame parameters, Young's modulus and Poisson's ratio: core result
+## Young's modulus from Lame constants
 
-The central claim for Lame parameters, Young's modulus and Poisson's ratio is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Young's modulus, Poisson's ratio, bulk modulus, shear modulus and Lame constants are pairwise interconvertible parameterizations of isotropic linear elasticity. The derivation below records the structural reason this works.
+Inverting the Lame relations gives
+$$E = \frac{\mu(3\lambda + 2\mu)}{\lambda + \mu}.$$
+For $\lambda = 100\text{ GPa}$ and $\mu = 80\text{ GPa}$, $3\lambda + 2\mu = 300 + 160 = 460\text{ GPa}$ and $\lambda + \mu = 180\text{ GPa}$, so $E = 80(460)/180 = 204.44\text{ GPa}$. The corresponding Poisson's ratio is $\nu = \lambda/[2(\lambda+\mu)] = 100/360 = 0.278$. These conversions let structural beam formulas stated in $E$ be evaluated from seismic or ultrasonic measurements expressed as $\lambda$ and $\mu$.
 
-## Lame parameters, Young's modulus and Poisson's ratio: worked patterns
+## Bulk modulus and incompressibility limit
 
-Practice for Lame parameters, Young's modulus and Poisson's ratio varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+The bulk modulus is the resistance to hydrostatic compression,
+$$K = \lambda + \frac{2}{3}\mu = \frac{E}{3(1-2\nu)}.$$
+For $E = 200\text{ GPa}$ and $\nu = 0.30$, $K = 200/[3(0.40)] = 166.67\text{ GPa}$. As $\nu$ approaches 0.50, the denominator tends to zero and $K$ diverges while shear modulus $G$ remains finite for fixed $E$. Rubber has $\nu$ close to 0.5 and a large bulk modulus relative to its shear modulus, which is why rubber is easy to shear but very difficult to compress.
 
-## Definition
+## Definitions and governing equations
 
-Lame parameters, Young's modulus and Poisson's ratio: Young's modulus, Poisson's ratio, bulk modulus, shear modulus and Lame constants are pairwise interconvertible parameterizations of isotropic linear elasticity.
-
-## Theorem
-
-Under the definitions of Lame parameters, Young's modulus and Poisson's ratio, every finite instance satisfies the characterization summarized here: Young's modulus, Poisson's ratio, bulk modulus, shear modulus and Lame constants are pairwise interconvertible parameterizations of isotropic linear elasticity.
+The isotropic linear elastic stress-strain relation is $\sigma_{ij} = \lambda\varepsilon_{kk}\delta_{ij} + 2\mu\varepsilon_{ij}$, where $\lambda$ and $\mu$ are Lame parameters and $\delta_{ij}$ is the Kronecker delta. The shear modulus equals $\mu$. Taking the trace gives $\sigma_{kk} = (3\lambda + 2\mu)\varepsilon_{kk}$, and for hydrostatic compression $\sigma_{kk} = -3p$, so $K = \lambda + 2\mu/3$. Uniaxial tension gives axial strain $\varepsilon_{11} = \sigma_{11}\lambda/(\mu(3\lambda+2\mu)) + \sigma_{11}/(2\mu) = \sigma_{11}/E$ with $E = \mu(3\lambda+2\mu)/(\lambda+\mu)$. Lateral contraction $\varepsilon_{22} = -\nu\varepsilon_{11}$ defines Poisson's ratio $\nu = \lambda/[2(\lambda+\mu)]$. Solving those two definitions simultaneously yields $\lambda = E\nu/[(1+\nu)(1-2\nu)]$ and $\mu = E/[2(1+\nu)]$. Positive definiteness of the elastic energy requires $\mu > 0$ and $3\lambda + 2\mu > 0$, which in $(E,\nu)$ variables is $E > 0$ and $-1 < \nu < 0.5$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Take the trace of Hooke's law to get $\sigma_{kk} = (3\lambda + 2\mu)\varepsilon_{kk}$. For isotropic pressure $\sigma_{kk} = -3p$, so $K = -p/\varepsilon_{kk} = \lambda + 2\mu/3$. To derive $E$ and $\nu$, solve the uniaxial boundary condition $\sigma_{22} = \sigma_{33} = 0$ for lateral strains in terms of $\varepsilon_{11}$. Inverting the constitutive matrix gives $\varepsilon_{11} = \sigma_{11}/E$ with the stated formula for $E$, and $\varepsilon_{22} = -\nu\sigma_{11}/E = -\nu\varepsilon_{11}$. Substituting $\mu$ and $\lambda$ into $E = \mu(3\lambda+2\mu)/(\lambda+\mu)$ and simplifying yields $E = 2\mu(1+\nu)$. Combining with $\lambda = E\nu/[(1+\nu)(1-2\nu)]$ lets any pair convert to any other. The bulk modulus formula follows from $E/[3(1-2\nu)]$, showing the divergence at $\nu = 0.5$ when $E$ is held fixed.
 
 ## Worked example
 
-A paired construction for Lame parameters, Young's modulus and Poisson's ratio offers 9 choices in the first slot and 9 choices in the second. How many ordered pairs are possible?
-
-The answer is **81**. Independent choices multiply, giving 9 times 9 = 81 ordered pairs.
+A solid has $E = 200\text{ GPa}$ and $\nu = 0.30$. Find $\lambda$, $\mu$ and $K$. Then convert $\lambda = 100\text{ GPa}$, $\mu = 80\text{ GPa}$ back to $E$.
+1. First Lame parameter: $\lambda = 200(0.30)/((1.30)(0.40)) = 115.38\text{ GPa}$.
+2. Shear modulus: $\mu = E/[2(1+\nu)] = 200/2.60 = 76.92\text{ GPa}$.
+3. Bulk modulus: $K = 200/[3(0.40)] = 166.67\text{ GPa}$.
+4. Young's modulus from Lame: $E = 80(3\cdot100 + 2\cdot80)/(100+80) = 204.44\text{ GPa}$.
+5. Check consistency: $\nu = 100/(2\cdot 180) = 0.278$ and $E = 2\mu(1+\nu) = 160(1.278) = 204.44\text{ GPa}$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Lame parameters, Young's modulus and Poisson's ratio drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+A student sets $\lambda = 0$ for an incompressible material because it resists volume change. That is backwards: $K = \lambda + 2\mu/3$ diverges as $\nu\to0.5$ while $\lambda$ and $K$ both become large for fixed $\mu$. Setting $\lambda = 0$ gives a very compressible material with $\nu = 0$ and $K = 2\mu/3$, which is not incompressible. Another trap is using $\nu = 0.5$ exactly in formulas with $1-2\nu$ in the denominator, producing division by zero instead of treating the incompressible limit separately.
 
-### Common mistake
+## Common mistake
 
-A common mistake in Lame parameters, Young's modulus and Poisson's ratio is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+The most common mistake is to treat Poisson's ratio as a percentage or to use $G = E(1+\nu)/2$ instead of $E/[2(1+\nu)]$. Also, defining $\mu$ as a different modulus when $\mu$ is the standard symbol for shear modulus and for magnetic permeability in other contexts; in elasticity $\mu = G$. Finally, reporting $\lambda$ and $\mu$ in mixed units, such as GPa for one and MPa for the other, invalidates every conversion formula unless reconciled first.
 
 ## Related concepts
 
-This lesson builds on Isotropic linear elasticity and Hooke's law. It provides the foundation for Navier-Cauchy equations of elastodynamics and Euler-Bernoulli beam bending.
+This lesson builds on Isotropic linear elasticity and Hooke's law. It provides the foundation for the Navier-Cauchy equations of elastodynamics, elastic wave speeds and plane strain effective moduli.

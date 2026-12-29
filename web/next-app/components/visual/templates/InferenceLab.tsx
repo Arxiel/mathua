@@ -86,7 +86,7 @@ export default function InferenceLab({ params, title, caption }: TemplateProps) 
   return (
     <FigureFrame
       title={title ?? 'A test is one distribution and two tails'}
-      hint="Move the observed statistic and the true effect. The shaded tails are alpha, the vertical line is the observation, and the interval below uses the same critical value."
+      hint="Move the observed statistic and the true effect. The shaded tails are alpha, the vertical line is the observation and the interval below uses the same critical value."
       caption={
         caption ??
         'Under the null the statistic follows the blue distribution. The rejection region is the two tails whose total area is alpha. The observed statistic fixes the p-value, the decision and the interval. The orange curve is the alternative, so its mass inside the rejection region is the power.'

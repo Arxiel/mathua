@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Open Jackson queueing networks: definitions and notation",
+    "label": "Open Jackson network traffic equations",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Open Jackson queueing networks",
-      "Identify the variables, constraints and hypotheses in Open Jackson queueing networks",
-      "Write a finite instance using the notation"
+      "Define external arrival rates, routing probabilities and total node arrival rates",
+      "Write the traffic balance equations lambda_i = r_i + sum lambda_j p_ji",
+      "State stability and product-form stationary distribution assumptions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Open Jackson queueing networks: core result",
+    "label": "Product-form derivation and node marginals",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Open Jackson queueing networks in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Solve the linear traffic equations when routing matrix spectral radius is below one",
+      "Explain why each node marginal is an isolated M/M/c distribution",
+      "Derive joint empty probability as a product of one minus node utilizations"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Open Jackson queueing networks: worked patterns",
+    "label": "Jackson traffic and utilization calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Open Jackson queueing networks",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute downstream arrival rate from external arrivals and a routing percentage",
+      "Calculate node utilization from solved traffic and service rate",
+      "Compute two-node empty-system probability from node utilizations"
     ]
   }
 ]

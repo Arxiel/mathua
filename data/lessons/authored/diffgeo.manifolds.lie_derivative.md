@@ -1,45 +1,37 @@
 # Lie derivative and flows
 
-The Lie derivative measures the infinitesimal change of a tensor field along the flow of a vector field and extends the directional derivative to tensor bundles. This lesson develops Lie derivative and flows by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
-
-## Lie derivative and flows: definitions and notation
-
-The Lie derivative measures the infinitesimal change of a tensor field along the flow of a vector field and extends the directional derivative to tensor bundles. The notation fixes the manifolds, bundles and equations under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over a manifold point or Lie algebra element and $n$ denotes a finite size when counting dimensions or charts.
-
-## Lie derivative and flows: core result
-
-The central claim for Lie derivative and flows is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Lie derivative measures the infinitesimal change of a tensor field along the flow of a vector field and extends the directional derivative to tensor bundles. The proof below records the structural reason this works.
-
-## Lie derivative and flows: worked patterns
-
-Practice for Lie derivative and flows varies the sizes of the ambient spaces, the coordinate counts and the finite models, then asks for the resulting count or dimension. Work the concrete example first, then change one parameter and check the same reasoning.
+The Lie derivative measures change along the flow of a vector field. It is the directional derivative on functions, the Lie bracket on vector fields and is governed by Cartan's formula on forms.
 
 ## Definition
 
-Lie derivative and flows: The Lie derivative measures the infinitesimal change of a tensor field along the flow of a vector field and extends the directional derivative to tensor bundles.
+Let $X$ be a smooth vector field on a manifold $M$. Its flow is the local one-parameter family of diffeomorphisms $\varphi_t$ satisfying $\dot\varphi_t(p)=X(\varphi_t(p))$ and $\varphi_0(p)=p$. The Lie derivative of a function is $\mathcal L_Xf=X(f)$. For vector fields $Y$,
+$$[X,Y](f)=X(Y(f))-Y(X(f)).$$
+For a $k$-form $\omega$,
+$$(\mathcal L_X\omega)(X_1,\dots,X_k)=X(\omega(X_1,\dots,X_k))-\sum_{i=1}^k\omega(X_1,\dots,[X,X_i],\dots,X_k).$$
+A vector field is complete if its flow exists for all $t\in\mathbb R$.
 
-## Theorem
+## Theorem and proof
 
-Under the definitions of Lie derivative and flows, every finite instance satisfies the characterization summarized here: The Lie derivative measures the infinitesimal change of a tensor field along the flow of a vector field and extends the directional derivative to tensor bundles.
+**Theorem.** Cartan's magic formula states
+$$\mathcal L_X\omega=i_X\,d\omega+d(i_X\omega)$$
+for every differential form $\omega$. The Lie derivative commutes with $d$ and satisfies $[\mathcal L_X,\mathcal L_Y]=\mathcal L_{[X,Y]}$. On a compact manifold every smooth vector field is complete; on a noncompact manifold compact support ensures completeness.
 
-## Proof
-
-Unpack the definition. The manifolds, bundles and maps described above are fixed by the hypotheses; applying the defining condition to an arbitrary point or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+**Proof sketch.** Local existence and uniqueness of flows follow from the Picard-Lindelöf theorem in a coordinate chart, with smooth dependence on the initial point. Naturality under diffeomorphisms identifies the flow derivative of a vector field with the commutator. In coordinates Cartan's formula follows from the Leibniz rule for contractions and partial derivatives; both sides are natural, so the identity is global. On compact $M$ finitely many local flow intervals cover a neighborhood of $\{0\}\times M$, allowing extension to arbitrary time.
 
 ## Worked example
 
-A finite metric growth rule in Lie derivative and flows has value 7 times the radius plus 10. What is the value when the radius is 13?
-
-The answer is **101**. Substitute the radius 13: 7 times 13 plus 10 = 101.
+On $\mathbb R^2$ let $X=x\partial_y-y\partial_x$ and $f(x,y)=x^2+y^2$. Then
+$$\mathcal L_Xf=X(f)=x(2y)-y(2x)=0,$$
+so $f$ is constant along rotations. For a bracket example take $X=\partial_x$ and $Y=x\partial_y$. Then $[X,Y]f=f_{yx}+f_y+x f_{xy}-f_{xy}-x f_{xy}=f_y$, so $[X,Y]=\partial_y$.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Lie derivative and flows drops one of the hypotheses in its definition or uses a space where the geometric condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+On $\mathbb R$ the vector field $X(x)=x^2\partial_x$ has flow $x(t)=x_0/(1-tx_0)$ starting from $x_0$. For $x_0>0$ the solution blows up at $t=1/x_0$, so $X$ is not complete. Compactness or compact support is a genuine hypothesis.
 
-### Common mistake
+## Common misconceptions
 
-A common mistake in Lie derivative and flows is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before counting or concluding.
+Do not differentiate vector components and call the result a Lie derivative; that ignores frame variation and is not coordinate-invariant. Also, flows of noncomplete fields are only local. In Cartan's formula the contraction $i_X$ lowers degree by one and the two terms have different degrees until the exterior derivative is applied.
 
 ## Related concepts
 
-This lesson builds on Tangent maps and differentials and Flows of vector fields. It provides the foundation for Frobenius theorem and distributions.
+Builds on tangent maps and flows. It is used in the Frobenius theorem, curvature and Cartan's structure equations on bundles.

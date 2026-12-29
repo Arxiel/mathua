@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Essential spectrum: definitions and notation",
+    "label": "Essential spectrum via Weyl sequences",
+    "section": "Essential spectrum via Weyl sequences",
     "subgoals": [
-      "State the definitions and notation for Essential spectrum",
-      "Identify the spaces, equations and hypotheses in Essential spectrum",
-      "Write a finite instance using the notation"
+      "Define a Weyl sequence with its weak convergence condition",
+      "State invariance of essential spectrum under compact perturbations",
+      "Compare the essential spectrum with the Fredholm complement"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Essential spectrum: core result",
+    "label": "Constructing Weyl sequences for nearly constant diagonal operators",
+    "section": "Constructing Weyl sequences for nearly constant diagonal operators",
     "subgoals": [
-      "Explain the central statement for Essential spectrum in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Construct a Weyl sequence for diag(a+c/n)",
+      "Solve c/n <= 1/m for the minimal index",
+      "Explain why a compact perturbation leaves essential spectrum unchanged"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Essential spectrum: worked patterns",
+    "label": "Essential spectra of shifts and infinite-multiplicity eigenvalues",
+    "section": "Essential spectra of shifts and infinite-multiplicity eigenvalues",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Essential spectrum",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the essential spectrum of r times the unilateral shift",
+      "Find the distance from a real point to a circle",
+      "Count infinite-multiplicity essential spectral points above a threshold"
     ]
   }
 ]

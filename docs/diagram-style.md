@@ -26,7 +26,7 @@ interchangeable.
 |---|---|---|---|---|---|---|
 | Algebrica cool | `diagrams/algebrica/`, vendor | `#333333` | `#BABABA` | `#636363` | `#E6E6E6` | tool export: `<?xml?>`, `version="1.1"`, `xmlns:xlink`, `<g fill="none" fill-rule="evenodd">`, arrowheads as filled paths, `<text>` with no `font-family`, no background |
 | Algebrica warm | `diagrams/algebrica/`, vendor | `#312f2f` | `#BEB8B7` | `#636060` | `#E9E3E2`, `#F4EFEE` | the same tool dialect, a warmer palette |
-| Mathua local | `diagrams/algebrica/` and `diagrams/arithmetic/` | `#333333` | `#BABABA` | `#636363` | `#E6E6E6` | hand-written: `<svg width="Npx">`, an opaque white `<rect>` background, and the arithmetic set uses bare `<text>` (theme ink) plus `#8a8f98` |
+| Mathua local | `diagrams/algebrica/` and `diagrams/arithmetic/` | `#333333` | `#BABABA` | `#636363` | `#E6E6E6` | hand-written: `<svg width="Npx">` with an opaque white `<rect>` background; the arithmetic set uses bare `<text>` (theme ink) plus `#8a8f98` |
 
 The palette is measured, not chosen: across the vendored SVGs, `#333333` and `#BABABA` are the
 most frequent colors by a wide margin, and the second family is the same syntax in warm grays.

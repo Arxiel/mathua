@@ -13,7 +13,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Linear momentum and impulse",
 		Domain:           "classical_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Variable force-time profiles and vector rebounds",
 		Kind:             KindFormalProof,
 		Prompt:           "Two particles receive equal and opposite impulses $j_1 + j_2 = 0$. Prove in Lean 4 that their total final momentum equals their total initial momentum.",
 		Origin: Provenance{
@@ -44,7 +44,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Kirchhoff's junction and loop rules",
 		Domain:           "electromagnetism",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Two-loop DC network current analysis",
 		Kind:             KindFormalProof,
 		Prompt:           "At a steady junction two currents $i_1$ and $i_2$ enter while $i_3$ and $i_4$ leave with $i_1 + i_2 = i_3 + i_4$. Prove the signed sum vanishes and express $i_4$ in terms of the other currents.",
 		Origin: Provenance{
@@ -75,7 +75,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Heat, internal energy and the first law",
 		Domain:           "thermodynamics_statmech",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Closed-cycle energy conservation",
 		Kind:             KindFormalProof,
 		Prompt:           "For a closed thermodynamic cycle the internal energy change is zero. If the first law is $\\Delta U = Q - W$, prove in Lean 4 that net heat $Q$ equals net work $W$.",
 		Origin: Provenance{
@@ -105,7 +105,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel: "Mechanical work and the work-energy theorem",
 		Domain:       "classical_mechanics",
 		KPOrdinal:    3,
-		KPLabel:      "Worked patterns",
+		KPLabel:      "Work-energy theorem for net speed change",
 		Kind:         KindFormalProof,
 		Prompt:       "Given the kinematic identity $v_f^2 - v_i^2 = 2 a d$ and Newton's law $F = m a$, prove in Lean 4 that $m(v_f^2 - v_i^2) = 2 F d$.",
 		Origin: Provenance{
@@ -136,7 +136,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "de Broglie matter waves and electron diffraction",
 		Domain:           "quantum_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Bragg crystal diffraction of matter waves",
 		Kind:             KindFormalProof,
 		Prompt:           "Given $\\lambda p = h$ and $p^2 = 2 m K$, prove in Lean 4 that $\\lambda^2 (2 m K) = h^2$.",
 		Origin: Provenance{
@@ -167,7 +167,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Clifford algebras and gamma-matrix representations",
 		Domain:           "mathematical_physics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Gamma-matrix traces, contractions and Lorentz generators",
 		Kind:             KindFormalProof,
 		Prompt:           "The preamble defines the three Pauli matrices over Gaussian integers. Prove in Lean 4 that distinct Pauli matrices anticommute and that each squares to the identity.",
 		Origin: Provenance{
@@ -199,7 +199,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Conservation of mechanical energy and turning points",
 		Domain:           "classical_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Energy balance with nonconservative work",
 		Kind:             KindFormalProof,
 		Prompt:           "Given the gravitational work-energy relation $v_f^2 - v_i^2 = 2 g (h_i - h_f)$, prove in Lean 4 that kinetic plus potential energy is the same at the initial and final heights.",
 		Origin: Provenance{
@@ -231,7 +231,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Faraday's law of electromagnetic induction",
 		Domain:           "electromagnetism",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Induced non-conservative electric field around a changing solenoid",
 		Kind:             KindFormalProof,
 		Prompt:           "For a loop of constant area $A$, the flux change is $\\Delta \\Phi = A \\Delta B$. Prove in Lean 4 that the average induced EMF satisfies $-\\Delta\\Phi/\\Delta t = -(\\Delta B/\\Delta t) A$.",
 		Origin: Provenance{
@@ -263,7 +263,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Carnot cycle and reversible efficiency",
 		Domain:           "thermodynamics_statmech",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Composite and cascaded Carnot engines",
 		Kind:             KindFormalProof,
 		Prompt:           "For a reversible engine the heat ratio equals the absolute temperature ratio $Q_C/Q_H = T_C/T_H$. Prove in Lean 4 that $(Q_H - Q_C)/Q_H = 1 - T_C/T_H$.",
 		Origin: Provenance{
@@ -295,7 +295,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Infinite square well and quantized energies",
 		Domain:           "quantum_mechanics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Expectation values and interval probabilities",
 		Kind:             KindFormalProof,
 		Prompt:           "Substitute the quantized momentum $p_n = n h/(2L)$ into $E_n = p_n^2/(2m)$. Prove in Lean 4 that the result is $n^2 h^2/(8 m L^2)$.",
 		Origin: Provenance{
@@ -327,7 +327,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel:     "Schwarzschild spacetime, event horizon and Birkhoff theorem",
 		Domain:           "mathematical_physics",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Birkhoff's theorem and gravitational redshift",
 		Kind:             KindFormalProof,
 		Prompt:           "The radial metric coefficient vanishes when $1 - 2GM/(c^2 r) = 0$. For nonzero $c$ and $r$, prove in Lean 4 that this condition gives $r = 2GM/c^2$.",
 		Origin: Provenance{
@@ -358,7 +358,7 @@ var formalPhysicsCatalogue = []Exercise{
 		ConceptLabel: "Poisson brackets and Poisson manifolds",
 		Domain:       "mathematical_physics",
 		KPOrdinal:    3,
-		KPLabel:      "Worked patterns",
+		KPLabel:      "Degenerate Poisson manifolds and Casimir functions",
 		Kind:         KindFormalProof,
 		Prompt:       "For vectors $u = (u_1,u_2)$ and $v = (v_1,v_2)$, prove in Lean 4 the antisymmetry $u_1 v_2 - u_2 v_1 = -(v_1 u_2 - v_2 u_1)$ of the planar Poisson bracket.",
 		Origin: Provenance{

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Coulomb's law and superposition of point charges: definitions and notation",
+    "label": "Force magnitude between two point charges",
+    "section": "Force magnitude between two point charges",
     "subgoals": [
-      "State the definitions and notation for Coulomb's law and superposition of point charges",
-      "Identify the variables, constraints and hypotheses in Coulomb's law and superposition of point charges",
-      "Write a finite instance using the notation"
+      "Compute pairwise Coulomb force magnitude from charges and separation in SI units",
+      "Predict force scaling when separation or charge magnitude changes",
+      "Determine attraction or repulsion from charge signs along the joining line"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Coulomb's law and superposition of point charges: core result",
+    "label": "Collinear superposition and net force",
+    "section": "Collinear superposition and net force",
     "subgoals": [
-      "Explain the central statement for Coulomb's law and superposition of point charges in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Assign signed one-dimensional force components along a chosen coordinate axis",
+      "Sum pairwise forces from multiple collinear charges on a test charge",
+      "Locate the electrostatic equilibrium position between two fixed charges"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Coulomb's law and superposition of point charges: worked patterns",
+    "label": "Two-dimensional vector superposition",
+    "section": "Two-dimensional vector superposition",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Coulomb's law and superposition of point charges",
-      "Identify a boundary case where a hypothesis fails"
+      "Resolve pairwise Coulomb forces into orthogonal Cartesian components",
+      "Combine perpendicular force components using the Pythagorean theorem",
+      "Verify force direction and SI newton dimensions on the resultant vector"
     ]
   }
 ]

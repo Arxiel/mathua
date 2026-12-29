@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Helmholtz free energy and constant-T equilibrium: definitions and notation",
+    "label": "Helmholtz free energy F = U - TS",
+    "section": "Helmholtz free energy F = U - TS",
     "subgoals": [
-      "State the definitions and notation for Helmholtz free energy and constant-T equilibrium",
-      "Identify the variables, constraints and hypotheses in Helmholtz free energy and constant-T equilibrium",
-      "Write a finite instance using the notation"
+      "Compute Helmholtz free energy F = U - TS and finite isothermal changes Delta F = Delta U - T Delta S",
+      "Identify F(T, V, N) as the Legendre transform of U(S, V, N) replacing S with T",
+      "Determine spontaneous direction at constant T and V from the sign of Delta F"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Helmholtz free energy and constant-T equilibrium: core result",
+    "label": "Maximum isothermal work from Delta F",
+    "section": "Maximum isothermal work from Delta F",
     "subgoals": [
-      "Explain the central statement for Helmholtz free energy and constant-T equilibrium in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply W_max = -Delta F for a system held at constant temperature T",
+      "Evaluate Delta F = -n R T ln(V_2 / V_1) for an isothermal ideal gas expansion",
+      "Distinguish Helmholtz free energy drop from internal energy change when T Delta S != 0"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Helmholtz free energy and constant-T equilibrium: worked patterns",
+    "label": "Pressure and entropy from partial derivatives of F",
+    "section": "Pressure and entropy from partial derivatives of F",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Helmholtz free energy and constant-T equilibrium",
-      "Identify a boundary case where a hypothesis fails"
+      "Extract S = -(dF/dT)_{V,N} and P = -(dF/dV)_{T,N} from dF = -S dT - P dV + mu dN",
+      "Recover internal energy via the Gibbs-Helmholtz relation U = F - T(dF/dT)_V",
+      "Verify dimensional consistency of F, S and P derivatives"
     ]
   }
 ]

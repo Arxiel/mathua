@@ -9,7 +9,7 @@ var electromagnetismCatalogue = []Exercise{
 		ConceptLabel: "Capacitance and capacitor networks",
 		Domain:       "electromagnetism",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Parallel-plate capacitance and stored charge",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for an ideal parallel-plate capacitor to obey $C = \\varepsilon_0 A / d$.",
 		Origin: Provenance{
@@ -39,7 +39,7 @@ var electromagnetismCatalogue = []Exercise{
 		ConceptLabel: "Ohm's law, resistivity and Joule heating",
 		Domain:       "electromagnetism",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Microscopic and macroscopic Ohm's law",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for the electrical power dissipated by a resistor to equal $P = I^2 R$.",
 		Origin: Provenance{
@@ -69,7 +69,7 @@ var electromagnetismCatalogue = []Exercise{
 		ConceptLabel: "Magnetic Lorentz force and cyclotron motion",
 		Domain:       "electromagnetism",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Cyclotron radius and angular frequency",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: a charged particle moving in a uniform magnetic field always experiences a nonzero magnetic force. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -97,7 +97,7 @@ var electromagnetismCatalogue = []Exercise{
 		ConceptLabel: "Faraday's law of electromagnetic induction",
 		Domain:       "electromagnetism",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Induced EMF from a time-varying magnetic field",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: for a conducting loop experiencing a changing magnetic flux, a larger flux rate always produces a larger induced current. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -126,7 +126,7 @@ var electromagnetismCatalogue = []Exercise{
 		ConceptLabel:     "Kirchhoff's junction and loop rules",
 		Domain:           "electromagnetism",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Two-loop DC network current analysis",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that derive the Kirchhoff junction rule from conservation of charge in the steady state.",
 		Origin: Provenance{
@@ -154,7 +154,7 @@ var electromagnetismCatalogue = []Exercise{
 		ConceptLabel:     "Faraday's law of electromagnetic induction",
 		Domain:           "electromagnetism",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Induced non-conservative electric field around a changing solenoid",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that compute the average induced EMF in a loop of constant area when the magnetic field changes uniformly.",
 		Origin: Provenance{

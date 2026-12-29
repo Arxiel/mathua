@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Transportation and assignment problems: definitions and notation",
+    "label": "Transportation tableau and assignment structure",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Transportation and assignment problems",
-      "Identify the variables, constraints and hypotheses in Transportation and assignment problems",
-      "Write a finite instance using the notation"
+      "Write supply and demand constraints and identify the one redundant row equation",
+      "Count basic cells in an m-by-n transportation tableau using the rank argument",
+      "Define the assignment relaxation and state when a perfect matching exists"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Transportation and assignment problems: core result",
+    "label": "Rank argument and integrality",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Transportation and assignment problems in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive m+n-1 basic cells from the rank of the bipartite constraint matrix",
+      "Explain why total unimodularity makes transportation and assignment LP relaxations integral",
+      "Connect degeneracy and dummy rows to balanced tableau feasibility"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Transportation and assignment problems: worked patterns",
+    "label": "Stepping-stone work and assignment counting",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Transportation and assignment problems",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply the stepping-stone or MODI optimality test on a small transportation tableau",
+      "Count injective assignments as a falling factorial",
+      "Verify optimality of a two-by-two assignment against the greedy solution"
     ]
   }
 ]

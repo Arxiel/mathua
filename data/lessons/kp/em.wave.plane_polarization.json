@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Plane electromagnetic waves and polarization: definitions and notation",
+    "label": "Transverse wave phase, wavenumber and propagation direction",
+    "section": "Transverse wave phase, wavenumber and propagation direction",
     "subgoals": [
-      "State the definitions and notation for Plane electromagnetic waves and polarization",
-      "Identify the variables, constraints and hypotheses in Plane electromagnetic waves and polarization",
-      "Write a finite instance using the notation"
+      "Identify propagation direction and phase speed from the phase k dot r - omega t",
+      "Determine magnetic field vector B = (1/c)(k-hat x E) for a transverse plane wave",
+      "Verify orthogonality of E, B and wavevector k from Maxwell's equations"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Plane electromagnetic waves and polarization: core result",
+    "label": "Malus's law for linearly polarized transmission",
+    "section": "Malus's law for linearly polarized transmission",
     "subgoals": [
-      "Explain the central statement for Plane electromagnetic waves and polarization in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute transmitted intensity I = I_0 cos^2(theta) through an ideal linear polarizer",
+      "Apply the factor of 1/2 for unpolarized light entering an initial polarizer",
+      "Track intensity through a multi-polarizer stack using sequential relative angles"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Plane electromagnetic waves and polarization: worked patterns",
+    "label": "Superposition of orthogonal linear modes into elliptical or circular polarization",
+    "section": "Superposition of orthogonal linear modes into elliptical or circular polarization",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Plane electromagnetic waves and polarization",
-      "Identify a boundary case where a hypothesis fails"
+      "Classify polarization as linear, circular or elliptical from amplitudes and phase lag delta",
+      "Compute total intensity of superposed orthogonal polarization components",
+      "Distinguish circular polarization intensity E_0^2 / Z_0 from single linear component intensity"
     ]
   }
 ]

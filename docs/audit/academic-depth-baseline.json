@@ -19,7 +19,7 @@
       "generator": "actuarialmath",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 513,
+      "median_words": 818,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -45,7 +45,7 @@
       "generator": "algebraicgeometry",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 511,
+      "median_words": 605,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -110,7 +110,7 @@
       "generator": "categorytheory",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 498,
+      "median_words": 674,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -123,7 +123,7 @@
       "generator": "classicalmechanics",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 514,
+      "median_words": 753,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -149,7 +149,7 @@
       "generator": "continuumfluids",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 511,
+      "median_words": 995,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -188,7 +188,7 @@
       "generator": "differentialgeometry",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 511,
+      "median_words": 491,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -214,7 +214,7 @@
       "generator": "electromagnetism",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 516,
+      "median_words": 813,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -227,7 +227,7 @@
       "generator": "financialmath",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 508,
+      "median_words": 677,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -253,7 +253,7 @@
       "generator": "functionalanalysis",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 487,
+      "median_words": 544,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -266,7 +266,7 @@
       "generator": "gametheory",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 506,
+      "median_words": 701,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -305,7 +305,7 @@
       "generator": "informationtheory",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 511,
+      "median_words": 557,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -331,7 +331,7 @@
       "generator": "logic",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 481,
+      "median_words": 1507,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -357,7 +357,7 @@
       "generator": "mathbiology",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 508,
+      "median_words": 661,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -370,7 +370,7 @@
       "generator": "mathematicalphysics",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 521,
+      "median_words": 1118,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -409,7 +409,7 @@
       "generator": "operationsresearch",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 508,
+      "median_words": 936,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -474,7 +474,7 @@
       "generator": "quantummechanics",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 516,
+      "median_words": 560,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -500,7 +500,7 @@
       "generator": "signalcontrol",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 509,
+      "median_words": 591,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -526,7 +526,7 @@
       "generator": "thermostatmech",
       "kps": 150,
       "kps_aligned": 50,
-      "median_words": 521,
+      "median_words": 722,
       "proof_gap": 0,
       "verdicts": {
         "strong": 50
@@ -576,17 +576,20 @@
       "not_applicable": 3373
     },
     "definition": {
-      "adequate": 4035
+      "adequate": 3930,
+      "missing": 105
     },
     "derivations": {
       "adequate": 3013,
       "not_applicable": 1022
     },
     "intuition": {
-      "adequate": 4035
+      "adequate": 4021,
+      "missing": 14
     },
     "misconceptions": {
-      "adequate": 4035
+      "adequate": 3985,
+      "thin": 50
     },
     "notation": {
       "adequate": 4035

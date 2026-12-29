@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Unbounded operators: definitions and notation",
+    "label": "Closed operators and graph norms",
+    "section": "Closed operators and graph norms",
     "subgoals": [
-      "State the definitions and notation for Unbounded operators",
-      "Identify the spaces, equations and hypotheses in Unbounded operators",
-      "Write a finite instance using the notation"
+      "Define closed operators by closedness of the graph",
+      "Compute graph norms from Pythagorean norm components",
+      "Show that bounded everywhere-defined operators are closed"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Unbounded operators: core result",
+    "label": "Multiplication operators and unboundedness",
+    "section": "Multiplication operators and unboundedness",
     "subgoals": [
-      "Explain the central statement for Unbounded operators in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Describe domains of multiplication operators on L2",
+      "Compute the norm of multiplication by a linear function",
+      "Identify when a multiplication operator is self-adjoint"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Unbounded operators: worked patterns",
+    "label": "Adjoints, deficiency indices and extensions",
+    "section": "Adjoints, deficiency indices and extensions",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Unbounded operators",
-      "Identify a boundary case where a hypothesis fails"
+      "Define the adjoint of a densely defined operator",
+      "Relate symmetry to T subset T*",
+      "Compute deficiency sums for direct sums of differential operators"
     ]
   }
 ]

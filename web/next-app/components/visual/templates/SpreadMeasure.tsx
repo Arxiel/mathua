@@ -102,7 +102,7 @@ export default function SpreadMeasure({ params, title, caption }: TemplateProps)
       hint="Drag a point, or pick one and type its value. The bars are the squared gaps."
       caption={
         caption ??
-        'The mean is the balance point, so the signed gaps add to zero. Variance averages their squares, which is why one distant point moves it more than several near ones, and the standard deviation puts the answer back in the units of the data.'
+        'The mean is the balance point, so the signed gaps add to zero. Variance averages their squares, which is why one distant point moves it more than several near ones. The standard deviation puts the answer back in the units of the data.'
       }
       onReset={reset}
       readout={[
@@ -120,7 +120,7 @@ export default function SpreadMeasure({ params, title, caption }: TemplateProps)
         className="mx-auto block h-auto w-full max-w-[420px] font-mono"
         style={{ touchAction: 'none' }}
         role="img"
-        aria-label="Points on a number line, their gaps from the mean, and the squared gaps as bars"
+        aria-label="Points on a number line, their gaps from the mean and the squared gaps as bars"
       >
         <line x1={PAD} y1={AXIS_Y} x2={W - PAD} y2={AXIS_Y} stroke="var(--text-muted)" strokeWidth="0.9" />
         <XAxisTicks ticks={[0, 2, 4, 6, 8, 10]} scale={X} at={AXIS_Y} />

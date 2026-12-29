@@ -51,8 +51,8 @@ Systemic findings:
 
 - Lessons are three-section prose summaries, typically 15 to 30 lines, often with no displayed equation. The same closing paragraph recurs verbatim and sometimes speaks of signs and arithmetic in lessons that have neither.
 - Practice is frequently recall or arithmetic on an update rule the lesson never writes; 22 lessons prepare for practice not at all and 65 only partly.
-- The proof band is the largest gap: of 29 sampled proof-band lessons, proofs are missing in 24, thin in 4 and adequate in 1, and several are graded numerically so a proof is never asked for.
-- Knowledge-point subgoals are generic ("State the governing relation"), occasionally point at the wrong heading, and ask for content absent from the lesson.
+- The proof band is the largest gap: of 29 sampled proof-band lessons, proofs are missing in 24, thin in 4 and adequate in 1; several are graded numerically so a proof is never asked for.
+- Knowledge-point subgoals are generic ("State the governing relation"), occasionally point at the wrong heading and ask for content absent from the lesson.
 - Missing hypotheses recur: constraint qualification, strict feasibility, algebraic closure, independence and finite variance, collider handling, symmetry before Cholesky.
 - Prerequisites are structurally healthy (86 adequate, 24 thin, no dangling ids), but lessons rarely activate them.
 
@@ -120,7 +120,7 @@ Verdict missing; practice no; missing dimensions: definition, notation, worked_e
 ### 4. `topo.basics.open_closed` — topology
 Verdict thin; practice partly; missing dimensions: proofs.
 - Prove that arbitrary unions and finite intersections of open sets are open, and derive the closed statements by De Morgan.
-- Add [0,1) as a set that is neither open nor closed, and the union of [1/n, 1] as a non-closed union of closed sets.
+- Add [0,1) as a set that is neither open nor closed, plus the union of [1/n, 1] as a non-closed union of closed sets.
 - Fix the escaped subset symbol and add a proof that closed sets are sequentially closed.
 
 ### 5. `calc.seq.cauchy` — real_analysis
@@ -140,7 +140,7 @@ Correct: # Posterior predictive distributions: The statement that the concept 's
 ### 7. `discrete.algorithms.dynamic_programming` — discrete_math
 Verdict thin; practice no; missing dimensions: notation, worked_examples, derivations.
 Correct: ## Optimal substructure: 'This is the condition that lets a recurrence compute the answer' is incomplete. Dynamic programming also needs overlapping subproblems and a well-founded order on states; overlap is mentioned only in the opening sentence.; ## Counting and reconstruction: 'A separate choice table records which transition produced each value' assumes a single optimal transition. With ties a single recorded choice still reconstructs one optimum, but the lesson does not address ties.
-- Take one problem end to end, for example coin change: state, recurrence, filled table, reconstructed solution, and count of ways.
+- Take one problem end to end, for example coin change: state, recurrence, filled table, reconstructed solution and count of ways.
 - Prove the recurrence with the cut argument or the principle of optimality for that problem.
 - Give a greedy counterexample to show why the recurrence is needed.
 
@@ -154,7 +154,7 @@ Correct: ## Evaluating a barrier: 'The term is finite inside the region and tend
 ### 9. `abstract.field.algebraic_closure` — abstract_algebra
 Verdict thin; practice no; missing dimensions: definition, intuition, notation, worked_examples, derivations, proofs, counterexamples.
 Correct: ## Roots of Every Polynomial: 'An algebraic closure contains a root of every nonconstant polynomial over the base field' describes relative algebraic closedness only. A field such as the algebraic closure of F adjoin a transcendental contains roots of every polynomial over F yet is not algebraically closed, so the sentence is not a definition of algebraic closure.; ## Roots of Every Polynomial: 'contains no proper algebraically closed subfield over the base' uses undefined 'subfield over the base'. The intended condition is that no proper intermediate field is algebraically closed.
-- Define algebraic closure as an algebraically closed algebraic extension, introduce F-bar, and derive the minimality property from algebraicity.
+- Define algebraic closure as an algebraically closed algebraic extension, introduce F-bar and derive the minimality property from algebraicity.
 - Prove existence in explicit steps: build a splitting field, take the union of a chain, then show the maximal algebraic extension is algebraically closed.
 - Work the example of the closure of F_2 as the directed union of the F_{2^n}, with the divisibility rule for subfields and the degree of each extension.
 
@@ -188,7 +188,7 @@ Correct: The theorem statement is garbled and dimensionally imprecise: Brouwer's
 
 ### 14. `ode.adv.systems` — differential_equations
 Verdict thin; practice partly; missing dimensions: none.
-Correct: Section '## Homogeneous Systems': the 'real solution' for complex eigenvalues is given as e^{at}(cos bt + i sin bt), which is complex, not real, and drops the eigenvector. The real form needs the real and imaginary parts of v e^{(a+bi)t}.; Section '## Nonhomogeneous Systems': the formula silently assumes the initial condition x(0) = x₀ and a fundamental matrix normalised at 0; neither assumption is stated.
+Correct: Section '## Homogeneous Systems': the 'real solution' for complex eigenvalues is given as e^{at}(cos bt + i sin bt), which is complex, not real; it also drops the eigenvector. The real form needs the real and imaginary parts of v e^{(a+bi)t}.; Section '## Nonhomogeneous Systems': the formula silently assumes the initial condition x(0) = x₀ and a fundamental matrix normalised at 0; neither assumption is stated.
 - Derive the real solution for λ = a ± bi from the complex eigenvector and show one example.
 - State and apply the repeated-eigenvalue solution x = e^{λt}(v + tw) with (A − λI)w = v.
 - Correct the third KP section field and add a worked nonhomogeneous example with an explicit x₀.
@@ -237,28 +237,28 @@ Correct: Section 'Elements that satisfy a polynomial': transcendence of e and π
 
 ### 21. `optim.admm` — optimization
 Verdict thin; practice no; missing dimensions: notation, worked_examples, derivations, misconceptions.
-Correct: ## The penalty: The claim about a large penalty is unsupported and one-sided. A large rho enforces the constraint in the limit but makes the x-update ill-conditioned, so it can slow both blocks, not only the first.; # ADMM: The lesson implies convergence without stating any assumption. ADMM converges under convexity and closure of f and g plus a rank condition on A, and it can fail without them.
+Correct: ## The penalty: The claim about a large penalty is unsupported and one-sided. A large rho enforces the constraint in the limit but makes the x-update ill-conditioned, so it can slow both blocks, not only the first.; # ADMM: The lesson implies convergence without stating any assumption. ADMM converges under convexity and closure of f and g plus a rank condition on A; it can fail without them.
 - Write the split problem, its augmented Lagrangian and the three updates in scaled form.
 - Define the primal and dual residuals and the standard stopping test.
 - Work two iterations of a small lasso or consensus problem with numbers.
 
 ### 22. `ml.causal.dag` — machine_learning
 Verdict thin; practice partly; missing dimensions: intuition, worked_examples, derivations, misconceptions.
-Correct: ## d-separation: The collider rule is inverted. Conditioning on a collider opens a path; not conditioning leaves it blocked. As written, the lesson teaches the opposite of the rule the concept depends on.; ## The structure: The edge bound needs a simple graph. With a self-loop or parallel edges the bound fails, and the lesson does not state the restriction.
+Correct: ## d-separation: The collider rule is inverted. Conditioning on a collider opens a path; not conditioning leaves it blocked. As written, the lesson teaches the opposite of the rule the concept depends on.; ## The structure: The edge bound needs a simple graph. With a self-loop or parallel edges the bound fails; the lesson does not state the restriction.
 - Replace the collider sentence with the three blocking rules, each with a three-node diagram.
 - Define a backdoor path correctly and state the backdoor criterion with an adjustment set.
-- Add one worked graph with a confounder, a mediator and a collider, and state which sets are valid.
+- Add one worked graph with a confounder, a mediator and a collider; state which sets are valid.
 
 ### 23. `abstract.field.hilbert90` — abstract_algebra
 Verdict thin; practice partly; missing dimensions: definition, intuition, worked_examples, derivations, proofs, counterexamples, misconceptions.
-Correct: ## Norm kernel: The size claim for the norm kernel is wrong for every case: finite fields give 1 + q + ... + q^(n-1) elements, not n, and infinite fields give infinitely many.; ## Vanishing: The vanishing statement needs the extension to be Galois with that cyclic Galois group. Vanishing of H^1 for an arbitrary cyclic action on a field is not Hilbert 90.
+Correct: ## Norm kernel: The size claim for the norm kernel is wrong for every case: finite fields give 1 + q + ... + q^(n-1) elements, not n; infinite fields give infinitely many.; ## Vanishing: The vanishing statement needs the extension to be Galois with that cyclic Galois group. Vanishing of H^1 for an arbitrary cyclic action on a field is not Hilbert 90.
 - Define L/K, G, sigma and N explicitly, then state the theorem with all hypotheses in symbols.
 - Add the two-line proof that N(x/sigma(x)) = 1 by telescoping, then the cocycle argument for the converse.
 - Replace the kernel-size sentence with the correct count, or state the true n-indexed object (the cokernel is not it either).
 
 ### 24. `optim.active_constraint` — optimization
 Verdict thin; practice yes; missing dimensions: notation, derivations.
-Correct: ## Testing a candidate: 'check which constraints are active, then solve the equality-constrained stationarity system for those' presumes LICQ or another constraint qualification. Without it the active-set equations can be inconsistent at a true optimum.; ## Testing a candidate: 'A positive multiplier on an inactive constraint disqualifies the candidate' depends on the convention that constraints are written as g_i <= 0 with multipliers nonnegative. The lesson never fixes the convention, and under the opposite convention the sign reverses.
+Correct: ## Testing a candidate: 'check which constraints are active, then solve the equality-constrained stationarity system for those' presumes LICQ or another constraint qualification. Without it the active-set equations can be inconsistent at a true optimum.; ## Testing a candidate: 'A positive multiplier on an inactive constraint disqualifies the candidate' depends on the convention that constraints are written as g_i <= 0 with multipliers nonnegative. The lesson never fixes the convention; under the opposite convention the sign reverses.
 - Write the KKT system with a fixed sign convention and state LICQ.
 - Solve a linear program by hand and identify its active set at the optimum.
 - Prove complementary slackness for the convex case.
@@ -293,7 +293,7 @@ Correct: ## The step: The update is incomplete. Adadelta computes delta x_t = -(
 
 ### 29. `abstract.field.finite` — abstract_algebra
 Verdict thin; practice yes; missing dimensions: derivations, proofs.
-Correct: ## Worked: F_4 exists, order-6 fields do not: 'additive group would be Z_6' assumes the additive group is cyclic. A group of order 6 need not be, and the correct argument is that the additive group is a vector space over its prime field, so its order is p^n.; ## Worked: F_4 exists, order-6 fields do not: 'whose non-units kill the field axioms' is a slogan rather than an argument. The precise failure is that in Z_6 the product 2 times 3 is zero with both factors nonzero.
+Correct: ## Worked: F_4 exists, order-6 fields do not: 'additive group would be Z_6' assumes the additive group is cyclic. A group of order 6 need not be; the correct argument is that the additive group is a vector space over its prime field, so its order is p^n.; ## Worked: F_4 exists, order-6 fields do not: 'whose non-units kill the field axioms' is a slogan rather than an argument. The precise failure is that in Z_6 the product 2 times 3 is zero with both factors nonzero.
 - Construct F_4 explicitly and verify that x^2+x+1 has no root in F_2, then check the field axioms in the quotient.
 - Prove the order filter through the characteristic and the additive group as a vector space over F_p.
 - Prove or cite the cyclicity of F_q^× and identify a generator for F_4 and F_8.

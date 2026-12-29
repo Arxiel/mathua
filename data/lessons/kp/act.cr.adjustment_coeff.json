@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Net profit condition and Lundberg adjustment coefficient: definitions and notation",
+    "label": "Adjustment coefficient for exponential claims",
+    "section": "Adjustment coefficient for exponential claims",
     "subgoals": [
-      "State the definitions and notation for Net profit condition and Lundberg adjustment coefficient",
-      "Identify the variables, constraints and hypotheses in Net profit condition and Lundberg adjustment coefficient",
-      "Write a finite instance using the notation"
+      "State the Lundberg equation $\\lambda M_X(R)=\\lambda+cR$ and its root condition",
+      "Derive $R=\\theta/((1+\\theta)\\mu)$ for exponential claims",
+      "Check units and sign of the adjustment coefficient"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Net profit condition and Lundberg adjustment coefficient: core result",
+    "label": "Moment generating function at the adjustment coefficient",
+    "section": "Moment generating function at the adjustment coefficient",
     "subgoals": [
-      "Explain the central statement for Net profit condition and Lundberg adjustment coefficient in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate the exponential moment generating function $1/(1-\\mu R)$",
+      "Compute $M_X(R)$ for a given admissible $\\mu$ and $R$",
+      "Explain why $\\mu R<1$ is required"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Net profit condition and Lundberg adjustment coefficient: worked patterns",
+    "label": "Safety loading for a target adjustment coefficient",
+    "section": "Safety loading for a target adjustment coefficient",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Net profit condition and Lundberg adjustment coefficient",
-      "Identify a boundary case where a hypothesis fails"
+      "Invert $R=\\theta/((1+\\theta)\\mu)$ to get $\\theta=\\mu R/(1-\\mu R)$",
+      "Compute required loading for a target $R$",
+      "Check the boundary $\\mu R\\to1$ where loading explodes"
     ]
   }
 ]

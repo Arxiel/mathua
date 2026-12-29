@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Affine algebraic sets: definitions and notation",
+    "label": "Affine algebraic sets and basic identities",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Affine algebraic sets",
-      "Identify the spaces, equations and hypotheses in Affine algebraic sets",
-      "Write a finite instance using the notation"
+      "Define V(S) as the common zero set of a family of polynomials",
+      "Verify the identities for unions and intersections of vanishing sets",
+      "Identify the maximal ideal of a point in affine space"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Affine algebraic sets: core result",
+    "label": "Zariski closed sets and finite generation",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Affine algebraic sets in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Check the three axioms of the Zariski topology from ideal operations",
+      "Use finite generation to cut out a set by finitely many polynomials",
+      "Relate closed points to evaluation kernels"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Affine algebraic sets: worked patterns",
+    "label": "Finite-field example and union failure",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Affine algebraic sets",
-      "Identify a boundary case where a hypothesis fails"
+      "Count points of V(xy-1) over F_5 by inverting units",
+      "Test whether an infinite union of points is Zariski closed",
+      "Contrast vanishing sets of (x^2) and (x) to see the radical issue"
     ]
   }
 ]

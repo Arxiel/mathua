@@ -12,7 +12,7 @@ var operationsResearch = []Exercise{
 		ConceptLabel: "Minimum-cost network flow and total unimodularity",
 		Domain:       "operations_research",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Flow definitions and total unimodularity",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for an arc-flow assignment to be feasible in a capacitated network with supplies and demands.",
 		Origin: Provenance{
@@ -42,7 +42,7 @@ var operationsResearch = []Exercise{
 		ConceptLabel: "Transportation and assignment problems",
 		Domain:       "operations_research",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Rank argument and integrality",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a transportation problem to admit a feasible shipping plan.",
 		Origin: Provenance{
@@ -72,7 +72,7 @@ var operationsResearch = []Exercise{
 		ConceptLabel: "Minimum-cost network flow and total unimodularity",
 		Domain:       "operations_research",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Integrality proof and optimality conditions",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: increasing an arc capacity can never lower the minimum-cost feasible flow. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -101,7 +101,7 @@ var operationsResearch = []Exercise{
 		ConceptLabel: "Critical path method and activity slack",
 		Domain:       "operations_research",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Forward-backward pass derivation",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every activity in a project schedule has positive slack. Choose one example that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -131,7 +131,7 @@ var operationsResearch = []Exercise{
 		ConceptLabel:     "Minimum-cost network flow and total unimodularity",
 		Domain:           "operations_research",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Cycle canceling and parallel-arc example",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that rearrange node flow conservation into balance between inflow and outflow.",
 		Origin: Provenance{
@@ -159,7 +159,7 @@ var operationsResearch = []Exercise{
 		ConceptLabel:     "Spanning-tree bases and network simplex",
 		Domain:           "operations_research",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Basis bookkeeping and pivot example",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that show a basic feasible flow in the network simplex method is supported on a spanning tree.",
 		Origin: Provenance{

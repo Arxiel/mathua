@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Existence of the thermodynamic limit for free energy: definitions and notation",
+    "label": "Surface-to-volume control and van Hove convergence",
+    "section": "Surface-to-volume control and van Hove convergence",
     "subgoals": [
-      "State the definitions and notation for Existence of the thermodynamic limit for free energy",
-      "Identify the variables, constraints and hypotheses in Existence of the thermodynamic limit for free energy",
-      "Write a finite instance using the notation"
+      "Compute the edge boundary size 2d L^(d-1) and surface-to-volume ratio 2d/L for d-dimensional cubes",
+      "Bound the pressure shift |psi^+ - psi^free| between boundary conditions using |partial Lambda| / |Lambda|",
+      "Identify why non-amenable graphs such as Cayley trees violate the van Hove condition"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Existence of the thermodynamic limit for free energy: core result",
+    "label": "Subadditivity along cubes and Fekete's lemma",
+    "section": "Subadditivity along cubes and Fekete's lemma",
     "subgoals": [
-      "Explain the central statement for Existence of the thermodynamic limit for free energy in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Estimate the interface bond energy error when tiling a large cube B_N by smaller sub-cubes B_L",
+      "Apply approximate superadditivity to prove convergence of (1/|B_L|) ln Z_{B_L}",
+      "Determine decay exponents alpha > d needed for summable long-range pair interactions to stay extensive"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Existence of the thermodynamic limit for free energy: worked patterns",
+    "label": "Convexity, boundary independence and thermodynamic stability",
+    "section": "Convexity, boundary independence and thermodynamic stability",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Existence of the thermodynamic limit for free energy",
-      "Identify a boundary case where a hypothesis fails"
+      "Use Holder's inequality to prove convexity of finite-volume and infinite-volume pressure psi(beta, h)",
+      "Reconcile boundary independence of free energy with boundary dependence of pure Gibbs states below T_c",
+      "Compute exact thermodynamic bounds on energy per site and pressure per site for the d-dimensional Ising model"
     ]
   }
 ]

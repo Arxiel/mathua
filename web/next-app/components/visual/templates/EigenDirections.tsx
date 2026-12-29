@@ -140,7 +140,7 @@ export default function EigenDirections({ params, title, caption }: TemplateProp
         className="mx-auto block h-auto w-full max-w-[420px] font-mono"
         style={{ touchAction: 'none' }}
         role="img"
-        aria-label="A unit vector, its image under a matrix, and the angle between them"
+        aria-label="A unit vector, its image under a matrix and the angle between them"
       >
         <defs>
           {[

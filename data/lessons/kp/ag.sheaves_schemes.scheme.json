@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Schemes and affine schemes: definitions and notation",
+    "label": "Scheme definition by affine open covers",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Schemes and affine schemes",
-      "Identify the spaces, equations and hypotheses in Schemes and affine schemes",
-      "Write a finite instance using the notation"
+      "Define an affine scheme and a general scheme",
+      "Describe morphisms as morphisms of locally ringed spaces",
+      "State the covering condition by affine open subschemes"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Schemes and affine schemes: core result",
+    "label": "Affine equivalence and gluing projective line",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Schemes and affine schemes in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Use global sections to invert Spec on affine schemes",
+      "Glue affine charts into the projective line via reciprocal coordinates",
+      "Identify closed points of affine space over an algebraically closed field"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Schemes and affine schemes: worked patterns",
+    "label": "Rational point count and non-affineness of P1",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Schemes and affine schemes",
-      "Identify a boundary case where a hypothesis fails"
+      "Count F_q points of A^2 and P^1",
+      "Use inclusion-exclusion over the two charts",
+      "Show P^1 is not affine from its global sections"
     ]
   }
 ]

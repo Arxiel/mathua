@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Conservation of mechanical energy and turning points: definitions and notation",
+    "label": "Conservation of mechanical energy in gravity and springs",
+    "section": "Conservation of mechanical energy in gravity and springs",
     "subgoals": [
-      "State the definitions and notation for Conservation of mechanical energy and turning points",
-      "Identify the variables, constraints and hypotheses in Conservation of mechanical energy and turning points",
-      "Write a finite instance using the notation"
+      "Compute final speed on a smooth track or pendulum using K_1 + U_1 = K_2 + U_2",
+      "Find maximum spring compression or launch height from coupled gravitational and elastic energy",
+      "Verify mass cancellation when only gravity and kinetic energy participate"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Conservation of mechanical energy and turning points: core result",
+    "label": "Potential energy diagrams and classical turning points",
+    "section": "Potential energy diagrams and classical turning points",
     "subgoals": [
-      "Explain the central statement for Conservation of mechanical energy and turning points in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Solve U(x_t) = E to locate classical turning points for a given total energy E",
+      "Compute speed v(x) = sqrt(2(E - U(x))/m) at an interior point of a potential well",
+      "Identify classically allowed and forbidden intervals from the inequality U(x) <= E"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Conservation of mechanical energy and turning points: worked patterns",
+    "label": "Energy balance with nonconservative work",
+    "section": "Energy balance with nonconservative work",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Conservation of mechanical energy and turning points",
-      "Identify a boundary case where a hypothesis fails"
+      "Apply K_2 + U_2 = K_1 + U_1 + W_nc when kinetic friction dissipates energy",
+      "Compute energy lost to thermal dissipation from initial and final mechanical energies",
+      "Solve for stopping distance on a rough slope combining gravity and friction"
     ]
   }
 ]

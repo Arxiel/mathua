@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Projective representations and central extensions: definitions and notation",
+    "label": "Multiplier 2-cocycles and projective equivalence",
+    "section": "Multiplier 2-cocycles and projective equivalence",
     "subgoals": [
-      "State the definitions and notation for Projective representations and central extensions",
-      "Identify the variables, constraints and hypotheses in Projective representations and central extensions",
-      "Write a finite instance using the notation"
+      "Evaluate the projective multiplier omega(g_1, g_2) from matrix or Weyl operator composition",
+      "Test nontriviality of a 2-cocycle on an abelian group via the commutator ratio omega(g,h)/omega(h,g)",
+      "Verify the 2-cocycle associativity identity and coboundary phase rescalings"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Projective representations and central extensions: core result",
+    "label": "Central extensions and lifting to ordinary representations",
+    "section": "Central extensions and lifting to ordinary representations",
     "subgoals": [
-      "Explain the central statement for Projective representations and central extensions in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute group products and orders in a central extension G_omega = A x_omega G",
+      "Verify that U_hat(z, g) = z U(g) converts a projective representation into an ordinary unitary representation",
+      "Identify central elements and commutator subgroups in finite Pauli and Heisenberg extensions"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Projective representations and central extensions: worked patterns",
+    "label": "Bargmann's theorem and Lie algebra central charges",
+    "section": "Bargmann's theorem and Lie algebra central charges",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Projective representations and central extensions",
-      "Identify a boundary case where a hypothesis fails"
+      "Separate topological obstructions pi_1(G) from algebraic obstructions H^2(g, R) in Bargmann's theorem",
+      "Compute Weyl-Heisenberg and Galilei boost-translation projective phases",
+      "Determine why semisimple universal covers like SU(2) and SL(2,C) have no nontrivial projective multipliers"
     ]
   }
 ]

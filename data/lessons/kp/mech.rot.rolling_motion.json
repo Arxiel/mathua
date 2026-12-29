@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Rigid-body rotation and rolling without slipping: definitions and notation",
+    "label": "Fixed-axis rotational dynamics and angular acceleration",
+    "section": "Fixed-axis rotational dynamics and angular acceleration",
     "subgoals": [
-      "State the definitions and notation for Rigid-body rotation and rolling without slipping",
-      "Identify the variables, constraints and hypotheses in Rigid-body rotation and rolling without slipping",
-      "Write a finite instance using the notation"
+      "Compute angular acceleration alpha = tau_net / I for a rigid flywheel or hinged rod",
+      "Solve coupled pulley-and-hanging-mass dynamics including pulley rotational inertia I/R^2",
+      "Compute angular velocity after a constant torque acts for a given angle or duration"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Rigid-body rotation and rolling without slipping: core result",
+    "label": "Energy partition in pure rolling motion",
+    "section": "Energy partition in pure rolling motion",
     "subgoals": [
-      "Explain the central statement for Rigid-body rotation and rolling without slipping in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute total kinetic energy K = 1/2 M(1 + beta)v_cm^2 for rolling spheres, cylinders and hoops",
+      "Calculate final speed v_cm = sqrt(2gh/(1 + beta)) after rolling down vertical height h",
+      "Determine the fraction of total kinetic energy stored in rotation beta/(1 + beta)"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Rigid-body rotation and rolling without slipping: worked patterns",
+    "label": "Rolling down an incline and static friction threshold",
+    "section": "Rolling down an incline and static friction threshold",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Rigid-body rotation and rolling without slipping",
-      "Identify a boundary case where a hypothesis fails"
+      "Calculate rolling acceleration a_cm = g sin theta / (1 + beta) for standard geometric bodies",
+      "Compute the static friction force f_s = (beta/(1 + beta)) M g sin theta maintaining pure rolling",
+      "Find the minimum static friction coefficient mu_s required to prevent slipping on an incline"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Unit impulse, unit step and sifting property: definitions and notation",
+    "label": "Sifting and sampled integrals",
+    "section": "Sifting and sampled integrals",
     "subgoals": [
-      "State the definitions and notation for Unit impulse, unit step and sifting property",
-      "Identify the variables, constraints and hypotheses in Unit impulse, unit step and sifting property",
-      "Write a finite instance using the notation"
+      "Evaluate a polynomial integral against a shifted Dirac impulse",
+      "Apply the scaling rule delta(at-b) = delta(t-b/a)/|a| with a nonzero a",
+      "Recognize when a test function is not defined at the impulse location"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Unit impulse, unit step and sifting property: core result",
+    "label": "Steps, impulses and integration",
+    "section": "Steps, impulses and integration",
     "subgoals": [
-      "Explain the central statement for Unit impulse, unit step and sifting property in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Integrate a sum of a step and an impulse up to a specified endpoint",
+      "Convert between step and impulse through distributional differentiation",
+      "Accumulate a discrete block plus impulse at a late sample index"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Unit impulse, unit step and sifting property: worked patterns",
+    "label": "Causality and initial-value conventions",
+    "section": "Causality and initial-value conventions",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Unit impulse, unit step and sifting property",
-      "Identify a boundary case where a hypothesis fails"
+      "State why support of u(t) and delta(t) lies on nonnegative time",
+      "Distinguish pointwise value at t=0 from distributional integrals",
+      "Test causality from the support of an impulse response"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Nonpreemptive priority queues and c-mu rule: definitions and notation",
+    "label": "Priority class parameters and c-mu rule",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Nonpreemptive priority queues and c-mu rule",
-      "Identify the variables, constraints and hypotheses in Nonpreemptive priority queues and c-mu rule",
-      "Write a finite instance using the notation"
+      "Define class arrival rates, service rates, waiting costs and stability condition",
+      "Write the c-mu priority index and state decreasing-index ordering",
+      "Write the residual service time W0 and highest-priority waiting formula"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Nonpreemptive priority queues and c-mu rule: core result",
+    "label": "Priority ordering and waiting derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Nonpreemptive priority queues and c-mu rule in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the c-mu interchange condition for adjacent classes",
+      "Explain why only higher-priority utilization delays a class",
+      "Distinguish nonpreemptive waiting from preemptive priority behavior"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Nonpreemptive priority queues and c-mu rule: worked patterns",
+    "label": "Priority queue numerical calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Nonpreemptive priority queues and c-mu rule",
-      "Identify a boundary case where a hypothesis fails"
+      "Compare two classes by c-mu index difference",
+      "Compute residual waiting time W0 from two exponential classes in minutes",
+      "Calculate highest-priority mean wait from W0 and class-one utilization"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Parseval and Plancherel energy conservation: definitions and notation",
+    "label": "DFT energy identity",
+    "section": "DFT energy identity",
     "subgoals": [
-      "State the definitions and notation for Parseval and Plancherel energy conservation",
-      "Identify the variables, constraints and hypotheses in Parseval and Plancherel energy conservation",
-      "Write a finite instance using the notation"
+      "Apply 1/N normalization to sum squared DFT magnitudes",
+      "Compute time energy from a specified set of active bins",
+      "Compare energy before and after changing bin magnitude"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Parseval and Plancherel energy conservation: core result",
+    "label": "Plancherel for continuous-time signals",
+    "section": "Plancherel for continuous-time signals",
     "subgoals": [
-      "Explain the central statement for Parseval and Plancherel energy conservation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Integrate the squared two-sided exponential to find energy",
+      "Connect time-domain energy to frequency-domain energy",
+      "State the convergence condition for both energy integrals"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Parseval and Plancherel energy conservation: worked patterns",
+    "label": "Power of orthogonal sinusoids",
+    "section": "Power of orthogonal sinusoids",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Parseval and Plancherel energy conservation",
-      "Identify a boundary case where a hypothesis fails"
+      "Use orthogonality of cosine and sine to average cross terms to zero",
+      "Compute periodic average power from quadrature amplitudes",
+      "Relate mean square power to squared amplitude over two"
     ]
   }
 ]

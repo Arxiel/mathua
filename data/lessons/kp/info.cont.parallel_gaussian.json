@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Parallel Gaussian channels and water-filling: definitions and notation",
+    "label": "Parallel Gaussian channels and total power constraint",
+    "section": "Parallel Gaussian channels and total power constraint",
     "subgoals": [
-      "State the definitions and notation for Parallel Gaussian channels and water-filling",
-      "Identify the variables, constraints and hypotheses in Parallel Gaussian channels and water-filling",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Parallel Gaussian channels and total power constraint",
+      "Work through the derivation or bound in Parallel Gaussian channels and total power constraint",
+      "Apply Parallel Gaussian channels and total power constraint to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Parallel Gaussian channels and water-filling: core result",
+    "label": "Water-filling allocation",
+    "section": "Water-filling allocation",
     "subgoals": [
-      "Explain the central statement for Parallel Gaussian channels and water-filling in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Water-filling allocation",
+      "Work through the derivation or bound in Water-filling allocation",
+      "Apply Water-filling allocation to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Parallel Gaussian channels and water-filling: worked patterns",
+    "label": "Capacity of parallel channels",
+    "section": "Capacity of parallel channels",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Parallel Gaussian channels and water-filling",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Capacity of parallel channels",
+      "Work through the derivation or bound in Capacity of parallel channels",
+      "Apply Capacity of parallel channels to a concrete finite instance"
     ]
   }
 ]

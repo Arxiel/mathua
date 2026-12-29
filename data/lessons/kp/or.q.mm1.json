@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "M/M/1 birth-death queue and stability: definitions and notation",
+    "label": "M/M/1 parameters and steady-state formulas",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for M/M/1 birth-death queue and stability",
-      "Identify the variables, constraints and hypotheses in M/M/1 birth-death queue and stability",
-      "Write a finite instance using the notation"
+      "Define arrival rate, service rate, traffic intensity and the stability condition",
+      "Write the geometric steady-state distribution and mean system and queue lengths",
+      "Write sojourn and waiting times and state the memoryless assumptions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "M/M/1 birth-death queue and stability: core result",
+    "label": "Birth-death balance derivation",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for M/M/1 birth-death queue and stability in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Set up birth and death transition rates for M/M/1",
+      "Solve detailed balance to obtain P_n=(1-rho)rho^n and normalize when rho<1",
+      "Derive L by summing the geometric series and obtain Lq by removing the server term"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "M/M/1 birth-death queue and stability: worked patterns",
+    "label": "M/M/1 performance calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for M/M/1 birth-death queue and stability",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute utilization, mean system length and mean queue length for a stable instance",
+      "Derive waiting times from Little's law with consistent time units",
+      "Verify that L minus Lq equals the probability the server is busy"
     ]
   }
 ]

@@ -1,44 +1,44 @@
 # Transferable-utility coalitional games
 
-A transferable-utility game assigns a worth to every nonempty coalition of players, specifying how much total value each group can generate. This lesson develops Transferable-utility coalitional games by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+A transferable-utility (TU) coalitional game assigns a real value to every coalition of players under the assumption that utility can be freely divided and transferred within a coalition. Unlike noncooperative games, the focus is on what groups can achieve together and how the surplus might be shared. The characteristic function and its values on coalitions determine core stability, the Shapley value and other cooperative solution concepts.
 
-## Transferable-utility coalitional games: definitions and notation
+## Characteristic function values
 
-A transferable-utility game assigns a worth to every nonempty coalition of players, specifying how much total value each group can generate. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+A TU game is specified by its characteristic function $v\colon2^N\to\mathbb{R}$ with $v(\varnothing)=0$, where $v(S)$ is the total payoff coalition $S$ can guarantee its members. For a game with
+$$v(S)=a|S|+b\binom{|S|}{2},$$
+a coalition of $k$ players has $k$ members and $k(k-1)/2$ unordered pairs, so its value is $ak+bk(k-1)/2$. For example with $a=20$, $b=6$ and $k=4$, the value is $20(4)+6(6)=80+36=116$. The function encodes both individual contributions and synergies inside coalitions.
 
-## Transferable-utility coalitional games: core result
+## Cost games and coalition cost savings
 
-The central claim for Transferable-utility coalitional games is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A transferable-utility game assigns a worth to every nonempty coalition of players, specifying how much total value each group can generate. The derivation below records the structural reason this works.
+In a TU cost game a coalition $S$ incurs cost $c(S)=F+m|S|$, where $F$ is a fixed cost and $m$ is a constant marginal cost per member. If $k$ players act separately each pays $F+m$, for total $k(F+m)$, while a single coalition pays $F+mk$. The saving from cooperation is
+$$k(F+m)-(F+mk)=(k-1)F.$$
+For example with $F=100$, $m=15$ and $k=5$, separate costs total $5(115)=575$ while the coalition costs $100+75=175$, a saving of $400=(5-1)100$.
 
-## Transferable-utility coalitional games: worked patterns
+## Coalitions and the power set
 
-Practice for Transferable-utility coalitional games varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+An $n$-player game has $2^n$ subsets in its power set, including the empty set, and $2^n-1$ nonempty coalitions. If $k$ players are distinguished and must all be included, the remaining $n-k$ players each independently enter or leave, giving
+$$2^{n-k}$$
+coalitions containing all distinguished players. For example with $n=7$ players and $k=3$ distinguished players, there are $2^{7-3}=16$ coalitions containing all three. Coalition formation is therefore combinatorial before any stability condition is imposed.
 
 ## Definition
 
-Transferable-utility coalitional games: A transferable-utility game assigns a worth to every nonempty coalition of players, specifying how much total value each group can generate.
-
-## Theorem
-
-Under the definitions of Transferable-utility coalitional games, every finite instance satisfies the characterization summarized here: A transferable-utility game assigns a worth to every nonempty coalition of players, specifying how much total value each group can generate.
+Let $N=\{1,\dots,n\}$ be a finite set of players. A transferable-utility coalitional game is a function $v\colon2^N\to\mathbb{R}$ with $v(\varnothing)=0$, where $v(S)$ is the total payoff available to coalition $S$ when its members cooperate. Imputations, the core, the Shapley value and the nucleolus are solution concepts defined from $v$. Transferable utility means that within $S$ the total $v(S)$ can be divided among members in arbitrary proportions.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+The power set of $N$ contains $\sum_{j=0}^n\binom{n}{j}=2^n$ subsets by the binomial theorem. Removing the empty set leaves $2^n-1$ nonempty coalitions. If $K\subseteq N$ has size $k$ and every coalition counted must contain $K$, choose any subset of the remaining $n-k$ players; there are $2^{n-k}$ such subsets, and adding $K$ gives a distinct coalition containing all of $K$. For additive-plus-pairwise values, a coalition of size $k$ has $k$ singletons and $\binom{k}{2}=k(k-1)/2$ pairs, so summing the coefficients yields the stated evaluation formula.
 
 ## Worked example
 
-A finite model for Transferable-utility coalitional games has 12 independent binary choices. How many total configurations are possible?
-
-The answer is **4096**. Each of the 12 choices is selected or not, so there are 2 to the 12 = 4096 configurations.
+A three-player TU game has $a=10$ and $b=4$, so $v(S)=10|S|+4\binom{|S|}{2}$. Then $v(\{1\})=10$, $v(\{1,2\})=20+4=24$, and $v(\{1,2,3\})=30+4(3)=42$. The game has $2^3=8$ subsets and 7 nonempty coalitions. If players 1 and 2 are distinguished, the coalitions containing both are $\{1,2\}$ and $\{1,2,3\}$, which is $2^{3-2}=2$ coalitions.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Transferable-utility coalitional games drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+Not every function on subsets is a transferable-utility game with the intended interpretation. A function with $v(\varnothing)>0$ does not assign zero to the empty coalition and is excluded by the definition. Also adding a player can reduce a coalition's value in a non-monotonic game, for example if $v(\{1,2\})=10$ but $v(\{1,2,3\})=4$; such negative synergy is allowed in general TU games but must be accounted for when checking core or Shapley properties.
 
 ### Common mistake
 
-A common mistake in Transferable-utility coalitional games is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often count unordered pairs incorrectly as $\binom{k}{2}=k^2$ or forget to exclude the empty coalition when counting coalitions. Use $k(k-1)/2$ for unordered pairs and remember that coalition counts usually start from $2^n$ including empty or $2^n-1$ excluding it.
 
 ## Related concepts
 

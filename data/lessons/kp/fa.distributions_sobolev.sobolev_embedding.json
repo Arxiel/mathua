@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Sobolev embedding theorem: definitions and notation",
+    "label": "Lebesgue-Sobolev embedding and the conjugate exponent",
+    "section": "Lebesgue-Sobolev embedding and the conjugate exponent",
     "subgoals": [
-      "State the definitions and notation for Sobolev embedding theorem",
-      "Identify the spaces, equations and hypotheses in Sobolev embedding theorem",
-      "Write a finite instance using the notation"
+      "State the Sobolev embedding W^{k,p} into L^{p*} with its exponent condition",
+      "Compute the Sobolev conjugate p* for explicit n, k and p",
+      "Outline the Gagliardo-Nirenberg-Sobolev estimate"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Sobolev embedding theorem: core result",
+    "label": "Morrey embedding for supercritical p",
+    "section": "Morrey embedding for supercritical p",
     "subgoals": [
-      "Explain the central statement for Sobolev embedding theorem in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the Morrey embedding for p>n and its Holder exponent",
+      "Compute the Holder exponent 1-n/p",
+      "Explain why continuity can fail for p<=n"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Sobolev embedding theorem: worked patterns",
+    "label": "Critical exponent and borderline integrability",
+    "section": "Critical exponent and borderline integrability",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Sobolev embedding theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Identify the critical threshold p=n/k",
+      "Describe scaling invariance of the Sobolev inequality",
+      "Give a singular function in H1 that is unbounded"
     ]
   }
 ]

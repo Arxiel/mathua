@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "RC charging and discharging transients: definitions and notation",
+    "label": "RC time constant and initial charging current",
+    "section": "RC time constant and initial charging current",
     "subgoals": [
-      "State the definitions and notation for RC charging and discharging transients",
-      "Identify the variables, constraints and hypotheses in RC charging and discharging transients",
-      "Write a finite instance using the notation"
+      "Calculate the RC time constant tau = R C in seconds from kilohms and microfarads",
+      "Determine initial current I_0 = E / R immediately after closing a switch",
+      "Predict steady-state capacitor voltage and current as t approaches infinity"
     ]
   },
   {
-    "label": "Core result",
-    "section": "RC charging and discharging transients: core result",
+    "label": "Exponential capacitor voltage during charging and discharging",
+    "section": "Exponential capacitor voltage during charging and discharging",
     "subgoals": [
-      "Explain the central statement for RC charging and discharging transients in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate V_C(t) = E(1 - exp(-t/tau)) during RC charging",
+      "Evaluate V_C(t) = V_0 exp(-t/tau) during RC discharging",
+      "Solve for elapsed time required to reach a target fraction of final voltage"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "RC charging and discharging transients: worked patterns",
+    "label": "Half-time and energy balance in RC transients",
+    "section": "Half-time and energy balance in RC transients",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for RC charging and discharging transients",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute half-time t_{1/2} = tau ln 2 for voltage or current decay",
+      "Calculate total energy supplied by the source, stored in C and dissipated in R",
+      "Explain why resistive heat loss equals (1/2) C E^2 independent of resistance R"
     ]
   }
 ]

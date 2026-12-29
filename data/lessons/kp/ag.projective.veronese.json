@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Veronese embeddings: definitions and notation",
+    "label": "Veronese monomial map and ambient dimension",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Veronese embeddings",
-      "Identify the spaces, equations and hypotheses in Veronese embeddings",
-      "Write a finite instance using the notation"
+      "Define the degree d Veronese map using all monomials of degree d",
+      "Compute the target projective dimension from the monomial count",
+      "Verify scaling well-definedness of the map"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Veronese embeddings: core result",
+    "label": "Closed embedding and linearization of degree d equations",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Veronese embeddings in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Recover projective coordinates from Veronese coordinates on charts",
+      "Show degree d hypersurfaces become hyperplane sections",
+      "Explain why the image has dimension n and degree d raised to n"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Veronese embeddings: worked patterns",
+    "label": "Degree two conic and missing-monomial counterexample",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Veronese embeddings",
-      "Identify a boundary case where a hypothesis fails"
+      "Verify the conic relation xz equals y squared for the degree two Veronese map",
+      "Count three points of the conic over F_2",
+      "Show how omitting the monomial st makes a degree two map noninjective"
     ]
   }
 ]

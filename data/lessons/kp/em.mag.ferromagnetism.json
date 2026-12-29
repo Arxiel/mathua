@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Paramagnetism, diamagnetism and ferromagnetism: definitions and notation",
+    "label": "Curie's law for paramagnetic susceptibility and magnetization",
+    "section": "Curie's law for paramagnetic susceptibility and magnetization",
     "subgoals": [
-      "State the definitions and notation for Paramagnetism, diamagnetism and ferromagnetism",
-      "Identify the variables, constraints and hypotheses in Paramagnetism, diamagnetism and ferromagnetism",
-      "Write a finite instance using the notation"
+      "Compute paramagnetic susceptibility chi_m = C_C / T using absolute temperature in kelvin",
+      "Evaluate paramagnetic magnetization M = (C_C / T) H in the weak-field regime",
+      "Identify why Curie's law breaks down near magnetic saturation or below a Curie temperature"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Paramagnetism, diamagnetism and ferromagnetism: core result",
+    "label": "Magnetic flux enhancement in a high-permeability ferromagnetic core",
+    "section": "Magnetic flux enhancement in a high-permeability ferromagnetic core",
     "subgoals": [
-      "Explain the central statement for Paramagnetism, diamagnetism and ferromagnetism in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute core magnetic field B = mu_0 mu_r N I / l inside a ferromagnetic toroid",
+      "Calculate magnetic flux Phi_B = B A amplified by relative permeability",
+      "Distinguish soft low-hysteresis core materials from hard permanent magnets"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Paramagnetism, diamagnetism and ferromagnetism: worked patterns",
+    "label": "Magnetic circuit reluctance and air-gap flux",
+    "section": "Magnetic circuit reluctance and air-gap flux",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Paramagnetism, diamagnetism and ferromagnetism",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute core and air-gap magnetic reluctances R = l / (mu A)",
+      "Solve magnetic flux Phi_B = N I / (R_core + R_gap) for a gapped magnetic circuit",
+      "Explain why a small air gap dominates total reluctance when g > l_core / mu_r"
     ]
   }
 ]

@@ -9,7 +9,7 @@ var algebraicGeometryCatalogue = []Exercise{
 		ConceptLabel: "Vanishing ideals and ideal-variety correspondence",
 		Domain:       "algebraic_geometry",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Coordinate ring construction and reducedness",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for a set of real-valued functions to be the vanishing ideal of some affine algebraic set.",
 		Origin: Provenance{
@@ -39,7 +39,7 @@ var algebraicGeometryCatalogue = []Exercise{
 		ConceptLabel: "Vanishing ideals and ideal-variety correspondence",
 		Domain:       "algebraic_geometry",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Contraction between vanishing sets and radical ideals",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for the vanishing ideal of a set of points over the real numbers to be radical: whenever $f^n$ vanishes on the set, $f$ vanishes on it.",
 		Origin: Provenance{
@@ -69,7 +69,7 @@ var algebraicGeometryCatalogue = []Exercise{
 		ConceptLabel: "Affine hypersurfaces",
 		Domain:       "algebraic_geometry",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Codimension one dimension theorem",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every nonconstant real quadratic polynomial in two variables has a real zero. Choose one polynomial that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -97,7 +97,7 @@ var algebraicGeometryCatalogue = []Exercise{
 		ConceptLabel: "Zariski topology on affine space",
 		Domain:       "algebraic_geometry",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Cofinite topology and irreducible affine line",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every nonconstant real polynomial in two variables of degree at most two has a finite real zero set. Choose one polynomial that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -126,7 +126,7 @@ var algebraicGeometryCatalogue = []Exercise{
 		ConceptLabel:     "Vanishing ideals and ideal-variety correspondence",
 		Domain:           "algebraic_geometry",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Point set computation and radical counterexample",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove the sum of two functions vanishing on an affine set also vanishes on it.",
 		Origin: Provenance{
@@ -156,7 +156,7 @@ var algebraicGeometryCatalogue = []Exercise{
 		ConceptLabel:     "Affine hypersurfaces",
 		Domain:           "algebraic_geometry",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Cusp singularity and reducible line pair",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove the real zero set of $x^2 - y^2$ is the union of the lines $x = y$ and $x = -y$.",
 		Origin: Provenance{

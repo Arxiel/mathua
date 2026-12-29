@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Conditional mutual information and chain rule: definitions and notation",
+    "label": "Conditional mutual information definition",
+    "section": "Conditional mutual information definition",
     "subgoals": [
-      "State the definitions and notation for Conditional mutual information and chain rule",
-      "Identify the variables, constraints and hypotheses in Conditional mutual information and chain rule",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Conditional mutual information definition",
+      "Work through the derivation or bound in Conditional mutual information definition",
+      "Apply Conditional mutual information definition to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Conditional mutual information and chain rule: core result",
+    "label": "Symmetry and entropy expansion",
+    "section": "Symmetry and entropy expansion",
     "subgoals": [
-      "Explain the central statement for Conditional mutual information and chain rule in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Symmetry and entropy expansion",
+      "Work through the derivation or bound in Symmetry and entropy expansion",
+      "Apply Symmetry and entropy expansion to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Conditional mutual information and chain rule: worked patterns",
+    "label": "Chain rules and Markov consequences",
+    "section": "Chain rules and Markov consequences",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Conditional mutual information and chain rule",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Chain rules and Markov consequences",
+      "Work through the derivation or bound in Chain rules and Markov consequences",
+      "Apply Chain rules and Markov consequences to a concrete finite instance"
     ]
   }
 ]

@@ -1,46 +1,41 @@
 # Categorical products
 
-A product of two objects is an object with projections satisfying the universal property for pairs of morphisms into the two factors. This lesson develops Categorical products by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+A product of a family of objects is the universal object equipped with projections to each factor such that every cone factors uniquely through it. In sets it is the Cartesian product, in thin categories it is the meet and in categories of algebraic structures it is often the underlying product with componentwise operations. This lesson defines products, counts them in sets and thin categories and proves their universal property.
 
-## Categorical products: definitions and notation
+## Definition and notation
 
-A product of two objects is an object with projections satisfying the universal property for pairs of morphisms into the two factors. The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+Let $\{A_i\}_{i\in I}$ be a family of objects in a category $\mathcal{C}$. A **product** is an object $P$ together with morphisms $\pi_i:P\to A_i$ such that for every object $X$ and every family of morphisms $g_i:X\to A_i$ there is a unique morphism $g:X\to P$ with $\pi_i\circ g=g_i$ for all $i$. The maps $\pi_i$ are the **projections**.
 
-## Categorical products: core result
+## Universal property and finite products
 
-The central claim for Categorical products is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. A product of two objects is an object with projections satisfying the universal property for pairs of morphisms into the two factors. The proof below records the structural reason this works.
+In the category of sets the product of $n$ sets each of cardinality $k$ is the Cartesian product of $n$-tuples, having $k^n$ elements. The projections recover each coordinate. The universal property states that a family of maps from a set $X$ into the factors is the same thing as a single map from $X$ into the product.
 
-## Categorical products: worked patterns
+## Morphisms into a product
 
-Practice for Categorical products varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+By the universal property, a morphism from a set $X$ of cardinality $a$ into a product of $n$ sets each of cardinality $k$ corresponds to an $n$-tuple of morphisms $X\to A_i$. There are $k^a$ maps from $X$ to each factor, so the number of maps into the product is $(k^a)^n=k^{an}$. Equivalently the product has $k^n$ elements and a map from $X$ chooses one element for each of the $a$ points, also giving $(k^n)^a=k^{an}$.
 
-## Definition
+## Products in thin categories
 
-Categorical products: A product of two objects is an object with projections satisfying the universal property for pairs of morphisms into the two factors.
+In a thin category at most one morphism exists between any two objects, so a product of two objects is simply their greatest lower bound or meet. In a chain with $n$ objects the meet is the minimum and the number of ordered pairs $(x,y)$ with minimum equal to the $c$-th object is $(n-c+1)^2-(n-c)^2=2(n-c)+1$. In a product of chains of $a$ and $b$ elements the meets are coordinatewise, so the count for the bottom element is $(2a-1)(2b-1)$.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Categorical products, every finite instance satisfies the characterization summarized here: A product of two objects is an object with projections satisfying the universal property for pairs of morphisms into the two factors.
+**Theorem.** Products are unique up to unique isomorphism and a morphism into a product is determined by its projections.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Suppose $(P,\pi_i)$ and $(P',\pi'_i)$ are both products. Applying the universal property of $P$ to the cone $(P',\pi'_i)$ gives a unique $u:P'\to P$ with $\pi_i\circ u=\pi'_i$. Applying the property of $P'$ to $(P,\pi_i)$ gives a unique $v:P\to P'$ with $\pi'_i\circ v=\pi_i$. Then $\pi_i\circ(u\circ v)=\pi'_i\circ v=\pi_i$ and uniqueness of the factorization of $(P,\pi_i)$ through $P$ gives $u\circ v=1_P$. Symmetrically $v\circ u=1_{P'}$, so $u$ is an isomorphism. If $f,g:X\to P$ satisfy $\pi_i\circ f=\pi_i\circ g$ for all $i$, then $f$ and $g$ are two factorizations of the same cone, so $f=g$.
 
 ## Worked example
 
-In the category of sets, a product for Categorical products is formed from 4 sets each of size 3. What is the cardinality of the product?
+In $\mathbf{Set}$, a product of 3 sets each of size 4 has $4^3=64$ elements. The number of functions from a 2-element set into this product is $(4^3)^2=4^6=4096$. In a thin category from the product of a 3-element chain and a 4-element chain, the number of ordered pairs of objects whose categorical product is the bottom element is $(2\cdot3-1)(2\cdot4-1)=5\cdot7=35$.
 
-The answer is **81**. A tuple in the product chooses one of the 3 elements of each of the 4 sets independently, giving 3 to the 4 = 81 tuples.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Categorical products drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The product in the category of groups is the direct product with componentwise multiplication, not the free product. The free product has the universal property of a coproduct, not a product. Confusing the two is a common source of error because both underlying constructions look like tuples or words in the underlying sets.
 
 ### Common mistake
 
-A common mistake in Categorical products is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to count a product of $n$ sets of size $k$ as $nk$ elements, which is the cardinality of the coproduct. A product is a choice of one element from each factor for a single element, giving $k^n$; a coproduct is a choice of one summand and one element in it, giving $nk$. Always match the formula to the projections universal property.
 
 ## Related concepts
 
-This lesson builds on Universal properties and Initial and terminal objects. It provides the foundation for Categorical coproducts, Equalizers, Pullbacks and Cones and categorical limits.
-
+This lesson builds on universal properties and initial and terminal objects. It leads to coproducts, pullbacks, limits of diagrams and preservation of limits by functors.

@@ -1,45 +1,51 @@
 # Damped harmonic oscillators
 
-Linear damping classifies free harmonic motion into underdamped oscillations, critical damping and overdamped decay via the characteristic roots. This lesson develops Damped harmonic oscillators by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
-
-## Damped harmonic oscillators: definitions and notation
-
-Linear damping classifies free harmonic motion into underdamped oscillations, critical damping and overdamped decay via the characteristic roots. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
-
-## Damped harmonic oscillators: core result
-
-The central claim for Damped harmonic oscillators is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Linear damping classifies free harmonic motion into underdamped oscillations, critical damping and overdamped decay via the characteristic roots. The derivation below records the structural reason this works.
-
-## Damped harmonic oscillators: worked patterns
-
-Practice for Damped harmonic oscillators varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Real car shock absorbers, musical strings and galvanometer needles never oscillate forever: viscous fluid drag or internal friction steadily removes mechanical energy, causing the amplitude to decay toward equilibrium. Depending on the competition between the damping rate and the natural spring frequency, the system exhibits three qualitatively distinct behaviors—oscillating underdamped decay, razor-sharp critical damping (fastest non-oscillatory return) or sluggish overdamped creep.
 
 ## Definition
 
-Damped harmonic oscillators: Linear damping classifies free harmonic motion into underdamped oscillations, critical damping and overdamped decay via the characteristic roots.
+A mass $m > 0$ ($\text{kg}$) attached to spring stiffness $k > 0$ ($\text{N/m}$) and linear viscous damper $b \ge 0$ ($\text{kg/s}$) obeys
+$$m\ddot{x} + b\dot{x} + kx = 0 \iff \ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = 0,$$
+where natural frequency is $\omega_0 = \sqrt{k/m}$ ($\text{rad/s}$), damping rate is $\gamma = b/(2m)$ ($\text{s}^{-1}$, dimension $[T]^{-1}$) and dimensionless damping ratio is $\zeta = \gamma/\omega_0 = b/(2\sqrt{km})$.
 
-## Theorem
+## Three damping regimes and critical damping
 
-Under the definitions of Damped harmonic oscillators, every finite instance satisfies the characterization summarized here: Linear damping classifies free harmonic motion into underdamped oscillations, critical damping and overdamped decay via the characteristic roots.
+The characteristic polynomial $r^2 + 2\gamma r + \omega_0^2 = 0$ has roots $r = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$, separating three regimes:
+- Underdamped ($\gamma < \omega_0$, $\zeta < 1$): oscillates with shifted frequency $\omega_d = \sqrt{\omega_0^2 - \gamma^2}$ inside an exponential envelope $A_0 e^{-\gamma t}$.
+- Critically damped ($\gamma = \omega_0$, $b_c = 2\sqrt{km}$): returns to equilibrium in minimum time without overshooting ($x(t) = (C_1 + C_2 t)e^{-\omega_0 t}$).
+- Overdamped ($\gamma > \omega_0$, $\zeta > 1$): decays monotonically as two real exponentials, slower than critical damping because the root $-\gamma + \sqrt{\gamma^2 - \omega_0^2}$ approaches zero slowly.
+
+## Underdamped frequency shift and energy decay
+
+In the underdamped regime, the quasi-period $T_d = 2\pi/\omega_d$ is slightly longer than $T_0 = 2\pi/\omega_0$. Because energy is proportional to amplitude squared ($E \propto A^2$), mechanical energy decays twice as fast as amplitude:
+$$A(t) = A_0 e^{-\gamma t}, \qquad E(t) \approx E_0 e^{-2\gamma t} = E_0 e^{-t/\tau_E}, \qquad \tau_E = \frac{1}{2\gamma} = \frac{m}{b}.$$
+
+## Quality factor and logarithmic decrement
+
+The dimensionless quality factor $Q = \omega_0/(2\gamma) = \sqrt{km}/b$ measures how lightly damped an oscillator is (number of radians over which energy falls by $1/e$). Over one oscillation period $T_d$, the logarithmic decrement is $\delta = \ln(A(t)/A(t + T_d)) = \gamma T_d \approx \pi/Q$ for $Q \gg 1$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Substitute $x(t) = e^{rt}$ into $\ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = 0$ to obtain $r^2 + 2\gamma r + \omega_0^2 = 0$, so $r = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$. When $\gamma < \omega_0$, write $\omega_d = \sqrt{\omega_0^2 - \gamma^2}$, giving $x(t) = A_0 e^{-\gamma t}\cos(\omega_d t + \phi)$. Differentiating total energy $E = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}kx^2$ yields
+$$\frac{dE}{dt} = \dot{x}(m\ddot{x} + kx) = \dot{x}(-b\dot{x}) = -b\dot{x}^2 \le 0,$$
+proving mechanical energy decreases monotonically whenever the mass moves.
 
 ## Worked example
 
-A polynomial space associated with Damped harmonic oscillators allows degree at most 13. What is its dimension?
+A suspension strut has mass $m = 2\text{ kg}$, spring stiffness $k = 50\text{ N/m}$ and damper $b = 12\text{ kg/s}$. Find $\omega_0$, $\gamma$, the critical damping coefficient $b_c$, the damped frequency $\omega_d$ and the quality factor $Q$.
 
-The answer is **14**. Coefficients run from degree 0 through degree 13, giving 13 plus 1 = 14 basis monomials.
+Compute $\omega_0 = \sqrt{50/2} = 5\text{ rad/s}$ and $\gamma = b/(2m) = 12/4 = 3\text{ s}^{-1}$. Critical damping requires $b_c = 2\sqrt{km} = 2\sqrt{100} = 20\text{ kg/s}$. Since $b = 12 < 20$ ($\gamma < \omega_0$), the strut is underdamped with
+$$\omega_d = \sqrt{\omega_0^2 - \gamma^2} = \sqrt{5^2 - 3^2} = \sqrt{16} = 4\text{ rad/s}.$$
+The quality factor is $Q = \omega_0/(2\gamma) = 5 / 6 \approx 0.83$. Dimensional check: $\gamma = (\text{kg/s})/\text{kg} = \text{s}^{-1}$, matching $\omega_0$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Damped harmonic oscillators drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+As $b \to 0$, $\gamma \to 0$, $\omega_d \to \omega_0$ and $Q \to \infty$, recovering undamped SHM. As $\gamma \to \omega_0^-$, $\omega_d \to 0$ and the quasi-period diverges as oscillations cease. Linear viscous damping fails for dry sliding friction (Coulomb damping, where amplitude decays linearly rather than exponentially and motion halts permanently in finite time) or high-speed turbulent drag ($-c|v|v$).
 
 ### Common mistake
 
-A common mistake in Damped harmonic oscillators is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students frequently report $E(t) = E_0 e^{-\gamma t}$ instead of $E_0 e^{-2\gamma t}$, forgetting that energy scales with the SQUARE of amplitude. Similarly, many forget the factor of 2 in $\gamma = b/(2m)$ and $b_c = 2\sqrt{km}$.
 
 ## Related concepts
 
-This lesson builds on Simple harmonic oscillator dynamics and Linear and quadratic fluid drag. It provides the foundation for Driven oscillators and resonance.
+This lesson builds on Simple harmonic oscillator dynamics and Linear and quadratic fluid drag. It prepares Driven oscillators and resonance and RLC transient response and damping.

@@ -9,7 +9,7 @@ var logicCatalogue = []Exercise{
 		ConceptLabel: "Soundness of proof systems",
 		Domain:       "logic",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Syntactic derivations, axioms and inference rules",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed to prove that a derivation system is sound: every formula it derives is true in every model.",
 		Origin: Provenance{
@@ -39,7 +39,7 @@ var logicCatalogue = []Exercise{
 		ConceptLabel: "Godel completeness theorem",
 		Domain:       "logic",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Henkin witnesses and canonical term structures",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: every sound derivation system is complete. Choose one system that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -68,7 +68,7 @@ var logicCatalogue = []Exercise{
 		ConceptLabel:     "Natural deduction",
 		Domain:           "logic",
 		KPOrdinal:        1,
-		KPLabel:          "Definitions and notation",
+		KPLabel:          "Assumptions, open contexts and discharge",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that derive $R$ from $P \\to Q$, $Q \\to R$ and $P$.",
 		Origin: Provenance{
@@ -95,7 +95,7 @@ var logicCatalogue = []Exercise{
 		ConceptLabel: "Validity and semantic consequence",
 		Domain:       "logic",
 		KPOrdinal:    2,
-		KPLabel:      "Core result",
+		KPLabel:      "Semantic consequence and the semantic deduction theorem",
 		Kind:         KindAssumption,
 		Prompt:       "Select every condition needed for the semantic rule of universal instantiation: if a universal formula is true under an assignment, its instance at a term is true.",
 		Origin: Provenance{
@@ -125,7 +125,7 @@ var logicCatalogue = []Exercise{
 		ConceptLabel: "Compactness theorem",
 		Domain:       "logic",
 		KPOrdinal:    1,
-		KPLabel:      "Definitions and notation",
+		KPLabel:      "Finite satisfiability and the compactness principle",
 		Kind:         KindCounterexample,
 		Prompt:       "A claim: a finite set of propositional formulas is satisfiable whenever every two distinct members are jointly satisfiable. Choose one set that satisfies the hypothesis and breaks the conclusion.",
 		Origin: Provenance{
@@ -154,7 +154,7 @@ var logicCatalogue = []Exercise{
 		ConceptLabel:     "Natural deduction",
 		Domain:           "logic",
 		KPOrdinal:        3,
-		KPLabel:          "Worked patterns",
+		KPLabel:          "Worked example and quantifier rules",
 		Kind:             KindProofOrder,
 		Prompt:           "Order the steps that prove $(P \\to Q) \\leftrightarrow (\\neg Q \\to \\neg P)$.",
 		Origin: Provenance{

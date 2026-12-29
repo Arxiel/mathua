@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Rectangular waveguides and cutoff frequencies: definitions and notation",
+    "label": "Dominant TE10 mode cutoff frequency and cutoff wavelength",
+    "section": "Dominant TE10 mode cutoff frequency and cutoff wavelength",
     "subgoals": [
-      "State the definitions and notation for Rectangular waveguides and cutoff frequencies",
-      "Identify the variables, constraints and hypotheses in Rectangular waveguides and cutoff frequencies",
-      "Write a finite instance using the notation"
+      "Compute dominant TE10 cutoff wavelength 2a and cutoff frequency c / (2 n a)",
+      "Identify the single-mode operating frequency window between TE10 and the next higher mode",
+      "Explain why a hollow single-conductor waveguide cannot support a TEM mode"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Rectangular waveguides and cutoff frequencies: core result",
+    "label": "Higher-order TE_mn cutoff frequencies in a rectangular waveguide",
+    "section": "Higher-order TE_mn cutoff frequencies in a rectangular waveguide",
     "subgoals": [
-      "Explain the central statement for Rectangular waveguides and cutoff frequencies in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate rectangular cutoff frequency f_mn = (v/2) sqrt((m/a)^2 + (n/b)^2)",
+      "Distinguish valid TE mode indices from TM mode indices requiring both m >= 1 and n >= 1",
+      "Compute evanescent decay constant below cutoff frequency"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Rectangular waveguides and cutoff frequencies: worked patterns",
+    "label": "Guided wavelength, phase velocity and group velocity",
+    "section": "Guided wavelength, phase velocity and group velocity",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Rectangular waveguides and cutoff frequencies",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute guided wavelength lambda_g = lambda_0 / sqrt(1 - (f_c/f)^2)",
+      "Evaluate phase velocity v_p and group velocity v_g and verify v_p v_g = c^2",
+      "Explain why superluminal phase velocity v_p > c remains fully consistent with causality"
     ]
   }
 ]

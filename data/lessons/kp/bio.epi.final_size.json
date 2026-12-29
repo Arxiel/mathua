@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Epidemic peak and final-size relation: definitions and notation",
+    "label": "Final-size equation for SIR",
+    "section": "Final-size equation for SIR",
     "subgoals": [
-      "State the definitions and notation for Epidemic peak and final-size relation",
-      "Identify the variables, constraints and hypotheses in Epidemic peak and final-size relation",
-      "Write a finite instance using the notation"
+      "Integrate dI/dS to obtain the final-size relation s_inf=s0 exp(-R0 z)",
+      "Write the final-size equation z=s0(1-exp(-R0 z))",
+      "Explain why z>0 only when R0 s0>1"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Epidemic peak and final-size relation: core result",
+    "label": "Peak prevalence integral",
+    "section": "Peak prevalence integral",
     "subgoals": [
-      "Explain the central statement for Epidemic peak and final-size relation in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Integrate dI/dS to express i(s) in terms of s0, s and R0",
+      "Set di/ds=0 to find s_peak=1/R0",
+      "Evaluate i_peak=s0-1/R0-(1/R0)ln(R0 s0)"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Epidemic peak and final-size relation: worked patterns",
+    "label": "Initial susceptible fraction and attack rate",
+    "section": "Initial susceptible fraction and attack rate",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Epidemic peak and final-size relation",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve or approximate the positive root of z=s0(1-exp(-R0 z))",
+      "Check the outbreak condition R0 s0>1",
+      "Distinguish whole-population attack rate from within-susceptible attack rate"
     ]
   }
 ]

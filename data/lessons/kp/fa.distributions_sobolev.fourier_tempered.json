@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Fourier transform of tempered distributions: definitions and notation",
+    "label": "Definition and basic properties on Schwartz space",
+    "section": "Definition and basic properties on Schwartz space",
     "subgoals": [
-      "State the definitions and notation for Fourier transform of tempered distributions",
-      "Identify the spaces, equations and hypotheses in Fourier transform of tempered distributions",
-      "Write a finite instance using the notation"
+      "Define the Fourier transform on Schwartz space and by duality on tempered distributions",
+      "Compute the Fourier transform of a delta derivative",
+      "Convert differentiation into multiplication by frequency"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Fourier transform of tempered distributions: core result",
+    "label": "Derivatives, convolution and delta shifts",
+    "section": "Derivatives, convolution and delta shifts",
     "subgoals": [
-      "Explain the central statement for Fourier transform of tempered distributions in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove the derivative multiplier formula using integration by parts",
+      "Compute the convolution of two delta distributions",
+      "Explain why general convolution of tempered distributions may not exist"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Fourier transform of tempered distributions: worked patterns",
+    "label": "Multiplication by x and frequency differentiation",
+    "section": "Multiplication by x and frequency differentiation",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Fourier transform of tempered distributions",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the Fourier transform of x times a distribution",
+      "Compute the modulus of the Fourier transform of x times delta double prime",
+      "Verify the distribution identity x delta double prime = -2 delta prime"
     ]
   }
 ]

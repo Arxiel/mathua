@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Closed-loop feedback, sensitivity and disturbance rejection: definitions and notation",
+    "label": "Closed-loop gain from forward and feedback paths",
+    "section": "Closed-loop gain from forward and feedback paths",
     "subgoals": [
-      "State the definitions and notation for Closed-loop feedback, sensitivity and disturbance rejection",
-      "Identify the variables, constraints and hypotheses in Closed-loop feedback, sensitivity and disturbance rejection",
-      "Write a finite instance using the notation"
+      "Evaluate T = G/(1+GH) for given forward and feedback gains",
+      "Explain the large-loop-gain limit T approaching 1/H",
+      "Check the sign convention in the negative-feedback denominator"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Closed-loop feedback, sensitivity and disturbance rejection: core result",
+    "label": "Sensitivity and disturbance rejection",
+    "section": "Sensitivity and disturbance rejection",
     "subgoals": [
-      "Explain the central statement for Closed-loop feedback, sensitivity and disturbance rejection in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute S = 1/(1+GH) from loop gain",
+      "Apply the disturbance transfer P D/(1+PC)",
+      "Relate large loop gain to reduced disturbance pass-through"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Closed-loop feedback, sensitivity and disturbance rejection: worked patterns",
+    "label": "Waterbed tradeoff and robustness",
+    "section": "Waterbed tradeoff and robustness",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Closed-loop feedback, sensitivity and disturbance rejection",
-      "Identify a boundary case where a hypothesis fails"
+      "State the identity S + HT = 1",
+      "Explain why sensitivity cannot be arbitrarily small at all frequencies",
+      "Connect loop crossover to robustness constraints"
     ]
   }
 ]

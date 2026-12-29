@@ -1,45 +1,37 @@
 # Jointly typical sequences and packing lemma
 
-Jointly typical input-output pairs behave like independent pairs with probability exponentially small in mutual information, bounding random-codebook confusion. This lesson develops Jointly typical sequences and packing lemma by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Joint typicality describes pairs of sequences whose empirical behavior matches a joint distribution. The packing lemma counts how many codewords can have disjoint typical decoding sets and proves the achievability step of channel coding.
 
-## Jointly typical sequences and packing lemma: definitions and notation
+## Jointly typical pairs
 
-Jointly typical input-output pairs behave like independent pairs with probability exponentially small in mutual information, bounding random-codebook confusion. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Let $(X,Y)$ have joint law $p(x,y)$ on finite alphabets and let $\epsilon>0$. The jointly typical set $A_\epsilon^{(n)}$ consists of pairs $(x^n,y^n)$ such that the joint self-information is within $n\epsilon$ of $nH(X,Y)$, and usually also each marginal sequence is typical for its marginal law. For iid pairs drawn from $p(x,y)$ the joint AEP gives
+$$\Pr\bigl((X^n,Y^n)\in A_\epsilon^{(n)}\bigr)\to 1\quad\text{as }n\to\infty.$$
+Every jointly typical pair has probability between $2^{-n(H(X,Y)+\epsilon)}$ and $2^{-n(H(X,Y)-\epsilon)}$.
 
-## Jointly typical sequences and packing lemma: core result
+## Size of the jointly typical set
 
-The central claim for Jointly typical sequences and packing lemma is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Jointly typical input-output pairs behave like independent pairs with probability exponentially small in mutual information, bounding random-codebook confusion. The derivation below records the structural reason this works.
+Summing the probability lower bound over the jointly typical set and using total probability at most one yields
+$$|A_\epsilon^{(n)}|\le 2^{n(H(X,Y)+\epsilon)}.$$
+For a fixed typical $x^n$ the number of $y^n$ jointly typical with it is at most $2^{n(H(Y\mid X)+\epsilon)}$, because all such pairs share the same $x^n$ and the conditional probabilities are bounded by the joint typical window. This conditional count is the volume used in decoding: looking only within the conditional typical cloud for a received $y^n$ leaves only about $2^{n(H(Y\mid X)+\epsilon)}$ candidates among all typical inputs.
 
-## Jointly typical sequences and packing lemma: worked patterns
+## The packing lemma and its consequences
 
-Practice for Jointly typical sequences and packing lemma varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
-
-## Definition
-
-Jointly typical sequences and packing lemma: Jointly typical input-output pairs behave like independent pairs with probability exponentially small in mutual information, bounding random-codebook confusion.
-
-## Theorem
-
-Under the definitions of Jointly typical sequences and packing lemma, every finite instance satisfies the characterization summarized here: Jointly typical input-output pairs behave like independent pairs with probability exponentially small in mutual information, bounding random-codebook confusion.
-
-## Derivation
-
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+Generate $M=2^{nR}$ codewords $X^n(m)$ independently from $p_X$. For a fixed message and output from the channel, the probability that an independent codeword is jointly typical with the output is bounded by $2^{-n(I(X;Y)-\epsilon)}$ for large $n$. A union bound over the other $M-1$ codewords gives
+$$P_e\le (M-1)2^{-n(I(X;Y)-\epsilon)}+o(1),$$
+which tends to zero whenever $R<I(X;Y)$. Maximizing over input distributions upgrades $I(X;Y)$ to capacity $C$ and proves achievability of every rate below capacity.
 
 ## Worked example
 
-A finite encoding for Jointly typical sequences and packing lemma uses words of length 5 over an alphabet of 5 symbols. How many words are possible?
-
-The answer is **3125**. Each of the 5 positions has 5 choices, giving 5 to the 5 = 3125 words.
+Take block length $n=4$, joint entropy $H(X,Y)=3/2$ bits and tolerance $\epsilon=1/2$. A jointly typical pair has probability between $2^{-4(2)}=2^{-8}=1/256$ and $2^{-4(1)}=2^{-4}=1/16$, so the jointly typical set has size at most $2^{4(2)}=2^8=256$. If mutual information is $I=1$ bit and we set tolerance $\epsilon=1/4$, the packing exponent is $n(I-\epsilon)=4\cdot 3/4=3$ bits, so packing supports about $2^3=8$ messages with error tending to zero in the ideal asymptotic accounting.
 
 ## Counterexample
 
-A counterexample to an overbroad version of Jointly typical sequences and packing lemma drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The jointly typical set is not the Cartesian product of the marginal typical sets. Let $X$ and $Y$ both be $n$ fair bits with $Y=X$. Each marginal typical set has about $2^n$ strings, so their Cartesian product has $2^{2n}$ pairs. But the jointly typical set for $p(x,y)$ with $Y=X$ contains only the $2^n$ diagonal pairs, smaller by a factor $2^n$. Ignoring correlation and multiplying marginal volumes overcounts candidate decodings exponentially.
 
 ### Common mistake
 
-A common mistake in Jointly typical sequences and packing lemma is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+A common mistake is to bound the number of codewords by $2^{nH(Y)}$ or $2^{nH(X,Y)}$ instead of the mutual-information exponent $2^{nI(X;Y)}$. Another error is to omit the tolerance $\epsilon$ or to treat joint typicality as a deterministic constraint on every sequence rather than a high-probability event for the random pair.
 
 ## Related concepts
 
-This lesson builds on Typical sets and volume bounds and Discrete memoryless channels and transition matrices. It provides the foundation for Shannon's noisy-channel coding achievability.
+This lesson builds on typical sets and leads to coding achievability, the packing lemma and error exponents.

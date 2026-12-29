@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Darboux's theorem and local canonical coordinates: definitions and notation",
+    "label": "Absence of local symplectic invariants",
+    "section": "Absence of local symplectic invariants",
     "subgoals": [
-      "State the definitions and notation for Darboux's theorem and local canonical coordinates",
-      "Identify the variables, constraints and hypotheses in Darboux's theorem and local canonical coordinates",
-      "Write a finite instance using the notation"
+      "Contrast local symplectic equivalence with Riemannian curvature obstructions",
+      "Verify whether a non-canonical two-form admits local Darboux coordinates by testing closedness and nondegeneracy",
+      "Identify global symplectic invariants that survive local Darboux flattening"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Darboux's theorem and local canonical coordinates: core result",
+    "label": "Moser's homotopy trick and time-dependent flows",
+    "section": "Moser's homotopy trick and time-dependent flows",
     "subgoals": [
-      "Explain the central statement for Darboux's theorem and local canonical coordinates in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Form the linear homotopy between two co-incident symplectic forms on a neighborhood",
+      "Apply Cartan's magic formula to derive the Moser equation for the isotopy vector field",
+      "Check the nondegeneracy radius required for the homotopy flow to remain defined"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Darboux's theorem and local canonical coordinates: worked patterns",
+    "label": "Constructing local canonical charts",
+    "section": "Constructing local canonical charts",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Darboux's theorem and local canonical coordinates",
-      "Identify a boundary case where a hypothesis fails"
+      "Solve for an explicit Darboux coordinate transformation from a scaled two-form",
+      "Compute the Jacobian determinant matching a non-canonical symplectic density",
+      "Evaluate canonical coordinates and transformed tangent vectors at a target phase-space point"
     ]
   }
 ]

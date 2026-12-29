@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Mechanical power and energy transfer rate: definitions and notation",
+    "label": "Average power and energy over time",
+    "section": "Average power and energy over time",
     "subgoals": [
-      "State the definitions and notation for Mechanical power and energy transfer rate",
-      "Identify the variables, constraints and hypotheses in Mechanical power and energy transfer rate",
-      "Write a finite instance using the notation"
+      "Compute average power P_avg = W / Delta t from mechanical work and elapsed duration",
+      "Calculate final speed of a body accelerated from rest by constant power over time t",
+      "Convert between energy in joules, power in watts and duration in seconds"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Mechanical power and energy transfer rate: core result",
+    "label": "Instantaneous power as force times velocity",
+    "section": "Instantaneous power as force times velocity",
     "subgoals": [
-      "Explain the central statement for Mechanical power and energy transfer rate in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Evaluate instantaneous power P = F dot v for steady lifting, towing or hill climbing",
+      "Calculate cubic power scaling P = c v^3 for steady cruising against quadratic drag",
+      "Determine required traction force F = P / v at a specified operating speed"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Mechanical power and energy transfer rate: worked patterns",
+    "label": "Mechanical efficiency and parasitic losses",
+    "section": "Mechanical efficiency and parasitic losses",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Mechanical power and energy transfer rate",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute input power P_in = P_out / eta or output power from efficiency ratio eta",
+      "Calculate dissipated loss power P_loss = P_in - P_out across a mechanical drive",
+      "Verify that physical efficiency always satisfies 0 <= eta <= 1"
     ]
   }
 ]

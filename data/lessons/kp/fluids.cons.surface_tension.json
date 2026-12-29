@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Surface tension and Young-Laplace jump: definitions and notation",
+    "label": "Young-Laplace pressure jump across a spherical interface",
+    "section": "Young-Laplace pressure jump across a spherical interface",
     "subgoals": [
-      "State the definitions and notation for Surface tension and Young-Laplace jump",
-      "Identify the variables, constraints and hypotheses in Surface tension and Young-Laplace jump",
-      "Write a finite instance using the notation"
+      "Compute the pressure jump across a spherical droplet using 2 gamma/R",
+      "Identify the concave side as the higher-pressure side",
+      "Relate surface tension units N/m and energy per area"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Surface tension and Young-Laplace jump: core result",
+    "label": "Capillary rise in a circular tube",
+    "section": "Capillary rise in a circular tube",
     "subgoals": [
-      "Explain the central statement for Surface tension and Young-Laplace jump in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Balance surface tension force against column weight to find capillary rise",
+      "Compute capillary rise from surface tension, contact angle, density and radius",
+      "Distinguish wetting rise from nonwetting depression"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Surface tension and Young-Laplace jump: worked patterns",
+    "label": "Excess pressure of a soap bubble",
+    "section": "Excess pressure of a soap bubble",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Surface tension and Young-Laplace jump",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive the factor of four for a two-surface soap bubble",
+      "Compute excess pressure for a soap bubble from radius and surface tension",
+      "Compare a bubble with a single-interface droplet"
     ]
   }
 ]

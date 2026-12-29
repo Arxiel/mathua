@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "SIR with births, deaths and damped endemic cycles: definitions and notation",
+    "label": "SIR with births and deaths",
+    "section": "SIR with births and deaths",
     "subgoals": [
-      "State the definitions and notation for SIR with births, deaths and damped endemic cycles",
-      "Identify the variables, constraints and hypotheses in SIR with births, deaths and damped endemic cycles",
-      "Write a finite instance using the notation"
+      "Write the SIR equations with births and deaths and verify constant N",
+      "Derive R0=beta/(gamma+mu) when recovery and mortality both remove infectious individuals",
+      "Identify the disease-free equilibrium S=N, I=0, R=0"
     ]
   },
   {
-    "label": "Core result",
-    "section": "SIR with births, deaths and damped endemic cycles: core result",
+    "label": "Endemic equilibrium with demography",
+    "section": "Endemic equilibrium with demography",
     "subgoals": [
-      "Explain the central statement for SIR with births, deaths and damped endemic cycles in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Solve dI/dt=0 and dS/dt=0 for the endemic equilibrium",
+      "Derive I*=(mu/beta)(R0-1)",
+      "Verify that the endemic equilibrium requires R0>1"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "SIR with births, deaths and damped endemic cycles: worked patterns",
+    "label": "Damped oscillations and damping rate",
+    "section": "Damped oscillations and damping rate",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for SIR with births, deaths and damped endemic cycles",
-      "Identify a boundary case where a hypothesis fails"
+      "Linearize the endemic system and show the trace is -mu R0",
+      "Derive the damping rate mu R0/2 from the eigenvalue real part",
+      "Explain how demographic turnover produces damped endemic cycles"
     ]
   }
 ]

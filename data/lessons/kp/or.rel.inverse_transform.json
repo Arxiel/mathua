@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Inverse-transform and acceptance-rejection sampling: definitions and notation",
+    "label": "Inverse-transform and rejection sampling definitions",
+    "section": "Definition and notation",
     "subgoals": [
-      "State the definitions and notation for Inverse-transform and acceptance-rejection sampling",
-      "Identify the variables, constraints and hypotheses in Inverse-transform and acceptance-rejection sampling",
-      "Write a finite instance using the notation"
+      "Define uniform variate, inverse CDF transform and exponential inverse formula",
+      "Write discrete uniform ceil(nU) and general discrete inverse CDF rule",
+      "Define acceptance-rejection envelope condition and expected proposals r/p"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Inverse-transform and acceptance-rejection sampling: core result",
+    "label": "Probability integral transform and rejection proof",
+    "section": "Assumptions and derivation",
     "subgoals": [
-      "Explain the central statement for Inverse-transform and acceptance-rejection sampling in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Prove X=F^{-1}(U) has distribution F via probability integral transform",
+      "Derive exponential inverse transform from its CDF and uniform symmetry",
+      "Prove acceptance-rejection target density via acceptance integral and efficiency 1/M"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Inverse-transform and acceptance-rejection sampling: worked patterns",
+    "label": "Sampling numerical calculations",
+    "section": "Algorithm and worked example",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Inverse-transform and acceptance-rejection sampling",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute an exponential inverse-transform sample from U and rate lambda",
+      "Map a uniform U to a discrete uniform integer using ceiling",
+      "Calculate expected proposals for r acceptances at probability p"
     ]
   }
 ]

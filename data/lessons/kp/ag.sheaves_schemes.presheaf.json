@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Presheaves on topological spaces: definitions and notation",
+    "label": "Contravariant functor definition and restriction maps",
+    "section": "Definitions and hypotheses",
     "subgoals": [
-      "State the definitions and notation for Presheaves on topological spaces",
-      "Identify the spaces, equations and hypotheses in Presheaves on topological spaces",
-      "Write a finite instance using the notation"
+      "Define F(U) and restriction maps res over inclusions",
+      "Check the presheaf functoriality identities",
+      "Describe the category of presheaves as a functor category"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Presheaves on topological spaces: core result",
+    "label": "Sheaf equalizer condition and locality gluing",
+    "section": "Theorem and proof",
     "subgoals": [
-      "Explain the central statement for Presheaves on topological spaces in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the sheaf axioms as injectivity and gluing over an open cover",
+      "Write the equalizer diagram for compatible sections",
+      "Explain why pairwise overlap compatibility is enough"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Presheaves on topological spaces: worked patterns",
+    "label": "Discrete presheaf sheaf and constant presheaf failure",
+    "section": "Worked example and failure modes",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Presheaves on topological spaces",
-      "Identify a boundary case where a hypothesis fails"
+      "Verify the sheaf condition on a two-point discrete space",
+      "Show constant presheaves fail gluing for disjoint nonempty opens",
+      "Distinguish a presheaf from its sheafification"
     ]
   }
 ]

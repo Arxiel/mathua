@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Ab0 class and Panjer recursion for aggregate claims: definitions and notation",
+    "label": "Panjer recursion with Poisson frequency and two-point severity",
+    "section": "Panjer recursion with Poisson frequency and two-point severity",
     "subgoals": [
-      "State the definitions and notation for Ab0 class and Panjer recursion for aggregate claims",
-      "Identify the variables, constraints and hypotheses in Ab0 class and Panjer recursion for aggregate claims",
-      "Write a finite instance using the notation"
+      "Identify $(a,b)$ parameters for Poisson, negative binomial and binomial frequencies",
+      "Set $P(S=0)=p_0$ and compute $P(S=1)$ from the recursion",
+      "Evaluate $P(S=2)$ for a two-point severity with a $(a,b,0)$ frequency"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Ab0 class and Panjer recursion for aggregate claims: core result",
+    "label": "Panjer recursion with negative binomial frequency",
+    "section": "Panjer recursion with negative binomial frequency",
     "subgoals": [
-      "Explain the central statement for Ab0 class and Panjer recursion for aggregate claims in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Apply the $y^{j/k}$ weighting in the Panjer sum for $k=2$",
+      "Distinguish $f_1$ and $f_2$ contributions to $P(S=2)$",
+      "Check probabilities sum to at most one for small $k$"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Ab0 class and Panjer recursion for aggregate claims: worked patterns",
+    "label": "Panjer recursion with binomial frequency",
+    "section": "Panjer recursion with binomial frequency",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Ab0 class and Panjer recursion for aggregate claims",
-      "Identify a boundary case where a hypothesis fails"
+      "Detect frequency distributions outside the $(a,b,0)$ class",
+      "Modify the recursion when severity has mass at zero",
+      "Compute $P(S=2)$ under three frequency families and compare"
     ]
   }
 ]

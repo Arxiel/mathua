@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Second-price Vickrey and ascending English auctions: definitions and notation",
+    "label": "Winner determination and second-price payment",
+    "section": "Winner determination and second-price payment",
     "subgoals": [
-      "State the definitions and notation for Second-price Vickrey and ascending English auctions",
-      "Identify the variables, constraints and hypotheses in Second-price Vickrey and ascending English auctions",
-      "Write a finite instance using the notation"
+      "Determine the winner and payment in a second-price auction",
+      "Compute the winner's surplus from top two bids",
+      "Explain why the highest bid does not set the price"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Second-price Vickrey and ascending English auctions: core result",
+    "label": "Truthful bidding and bidder surplus",
+    "section": "Truthful bidding and bidder surplus",
     "subgoals": [
-      "Explain the central statement for Second-price Vickrey and ascending English auctions in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute truthful bidder surplus against a rival bid",
+      "Explain why truthful bidding is weakly dominant",
+      "Analyze winning and losing cases separately"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Second-price Vickrey and ascending English auctions: worked patterns",
+    "label": "Ascending English auction mechanics",
+    "section": "Ascending English auction mechanics",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Second-price Vickrey and ascending English auctions",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute the next bid in an ascending auction",
+      "Determine when a bidder drops out given value and increment",
+      "Explain strategic equivalence between English and Vickrey auctions"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Lyapunov matrix equations for linear control stability: definitions and notation",
+    "label": "Continuous scalar and diagonal Lyapunov solutions",
+    "section": "Continuous scalar and diagonal Lyapunov solutions",
     "subgoals": [
-      "State the definitions and notation for Lyapunov matrix equations for linear control stability",
-      "Identify the variables, constraints and hypotheses in Lyapunov matrix equations for linear control stability",
-      "Write a finite instance using the notation"
+      "Solve P = q/(2a) for scalar A = -a",
+      "Compute trace of P for diagonal A and diagonal Q",
+      "Relate positive solution to Hurwitz stability"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Lyapunov matrix equations for linear control stability: core result",
+    "label": "Discrete Lyapunov equation",
+    "section": "Discrete Lyapunov equation",
     "subgoals": [
-      "Explain the central statement for Lyapunov matrix equations for linear control stability in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Solve P = q/(1-a^2) for discrete scalar A = a",
+      "Check positivity requires absolute a less than one",
+      "Explain discrete Lyapunov decrease along shifted states"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Lyapunov matrix equations for linear control stability: worked patterns",
+    "label": "Stability certificates from positive definite solutions",
+    "section": "Stability certificates from positive definite solutions",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Lyapunov matrix equations for linear control stability",
-      "Identify a boundary case where a hypothesis fails"
+      "Derive V dot = minus x^T Q x from A^T P + P A = -Q",
+      "State converse Lyapunov integral for Hurwitz A",
+      "Identify negative P as evidence of instability rather than a certificate"
     ]
   }
 ]

@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Constructible universe L: definitions and notation",
+    "label": "Def and the levels of the constructible hierarchy",
+    "section": "Def and the levels of the constructible hierarchy",
     "subgoals": [
-      "State the definitions and domain for Constructible universe L",
-      "Identify every hypothesis and quantifier in Constructible universe L",
-      "Write a finite instance using the notation"
+      "Define Def(A) as the subsets of A first-order definable over (A, in) with parameters from A",
+      "Compute the first finite levels L_0 through L_3 and count definable subsets at a finite stage",
+      "Explain why every ordinal belongs to L and why each L_alpha is transitive"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Constructible universe L: core result",
+    "label": "Definable well-ordering and the condensation lemma",
+    "section": "Definable well-ordering and the condensation lemma",
     "subgoals": [
-      "Explain the central statement for Constructible universe L in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Order formulas by code and parameter tuples to define the canonical well-ordering of L",
+      "State the condensation lemma and identify the ordinal height of the collapse of an elementary substructure",
+      "Use condensation to bound the size of L_kappa-plus and derive GCH inside L"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Constructible universe L: worked patterns",
+    "label": "Absoluteness and relative consistency arguments",
+    "section": "Absoluteness and relative consistency arguments",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Constructible universe L",
-      "Identify a boundary case where a hypothesis fails"
+      "Show that the definition of L_alpha is absolute between transitive models with the same ordinals",
+      "Explain why L is the smallest inner model of ZF and why every model of ZF contains a model of ZFC plus V=L",
+      "Contrast obtaining V=L by an inner model with obtaining nonconstructible reals by forcing"
     ]
   }
 ]

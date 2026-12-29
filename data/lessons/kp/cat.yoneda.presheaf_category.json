@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Presheaf categories: definitions and notation",
+    "label": "Objects of a presheaf category",
+    "section": "Objects of a presheaf category",
     "subgoals": [
-      "State the definitions and notation for Presheaf categories",
-      "Identify the objects, morphisms and hypotheses in Presheaf categories",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses in objects of a presheaf category",
+      "Compute the finite count or construction in objects of a presheaf category",
+      "Test a boundary case or counterexample for objects of a presheaf category"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Presheaf categories: core result",
+    "label": "Morphisms of presheaves",
+    "section": "Morphisms of presheaves",
     "subgoals": [
-      "Explain the central statement for Presheaf categories in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses in morphisms of presheaves",
+      "Compute the finite count or construction in morphisms of presheaves",
+      "Test a boundary case or counterexample for morphisms of presheaves"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Presheaf categories: worked patterns",
+    "label": "Isomorphisms of presheaves",
+    "section": "Isomorphisms of presheaves",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Presheaf categories",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses in isomorphisms of presheaves",
+      "Compute the finite count or construction in isomorphisms of presheaves",
+      "Test a boundary case or counterexample for isomorphisms of presheaves"
     ]
   }
 ]

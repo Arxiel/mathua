@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Clifford algebras and gamma-matrix representations: definitions and notation",
+    "label": "Universal Clifford algebra Cl(p, q) and dimension 2^n",
+    "section": "Universal Clifford algebra Cl(p, q) and dimension 2^n",
     "subgoals": [
-      "State the definitions and notation for Clifford algebras and gamma-matrix representations",
-      "Identify the variables, constraints and hypotheses in Clifford algebras and gamma-matrix representations",
-      "Write a finite instance using the notation"
+      "Compute the total dimension 2^d and grade-k binomial counts C(d, k) of a Clifford algebra",
+      "Verify the defining anticommutation relation {gamma^mu, gamma^nu} = 2 eta^{mu nu} I",
+      "Compute the chirality element gamma_5 and verify its anticommutation with gamma^mu in even dimensions"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Clifford algebras and gamma-matrix representations: core result",
+    "label": "Complex Clifford algebras and spinor dimension 2^(floor(d/2))",
+    "section": "Complex Clifford algebras and spinor dimension 2^(floor(d/2))",
     "subgoals": [
-      "Explain the central statement for Clifford algebras and gamma-matrix representations in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Determine the irreducible Dirac spinor dimension 2^(floor(d/2)) in even and odd spacetime dimensions",
+      "Explain why odd dimensions admit two inequivalent irreducible representations of Cl(d)",
+      "Construct the Lorentz spinor generators S^{mu nu} = (i/4)[gamma^mu, gamma^nu] inside the Clifford algebra"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Clifford algebras and gamma-matrix representations: worked patterns",
+    "label": "Gamma-matrix traces, contractions and Lorentz generators",
+    "section": "Gamma-matrix traces, contractions and Lorentz generators",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Clifford algebras and gamma-matrix representations",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate traces of two and four Feynman-slashed four-vectors Tr(a_slash b_slash) and Tr(a_slash b_slash c_slash d_slash)",
+      "Apply gamma-matrix contraction identities gamma_mu gamma^mu = d I and gamma_mu gamma^alpha gamma^mu = (2 - d) gamma^alpha",
+      "Identify why traces of odd gamma products vanish in even dimensions but can be nonzero in odd dimensions"
     ]
   }
 ]

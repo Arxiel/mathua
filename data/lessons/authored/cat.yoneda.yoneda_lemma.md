@@ -1,46 +1,41 @@
-# Yoneda lemma
+# The Yoneda lemma
 
-The Yoneda lemma gives a natural bijection between natural transformations Hom(c, -) to F and elements of F(c). This lesson develops Yoneda lemma by fixing the definitions, proving the central structural statement and checking the result on a finite worked example before testing a counterexample.
+The Yoneda lemma is the foundational computation of category theory: natural transformations out of a representable functor are determined by a single element of the target functor at the representing object. It turns questions about natural transformations into questions about sets and elements. This lesson states both covariant and contravariant forms, proves the bijection and applies it to representable functors and hom-sets.
 
-## Yoneda lemma: definitions and notation
+## Definition and notation
 
-The Yoneda lemma gives a natural bijection between natural transformations Hom(c, -) to F and elements of F(c). The notation fixes the objects, morphisms and laws under discussion so that each claim can be checked against a concrete finite instance. Here $x$ ranges over the relevant collection and $n$ denotes a finite size when counting objects or morphisms.
+**Yoneda lemma.** Let $\mathcal{C}$ be a locally small category, let $F:\mathcal{C}\to\mathbf{Set}$ be a functor and let $A$ be an object of $\mathcal{C}$. There is a natural bijection $$\operatorname{Nat}(\operatorname{Hom}(A,-),F)\cong F(A)$$ sending a natural transformation $\alpha$ to $\alpha_A(1_A)$ and an element $u\in F(A)$ to the natural transformation with components $\alpha_X(f)=F(f)(u)$.
 
-## Yoneda lemma: core result
+## The Yoneda bijection
 
-The central claim for Yoneda lemma is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. The Yoneda lemma gives a natural bijection between natural transformations Hom(c, -) to F and elements of F(c). The proof below records the structural reason this works.
+The two maps are inverse. If $u\in F(A)$ produces $\alpha$, then $\alpha_A(1_A)=F(1_A)(u)=u$. If $\alpha$ is a natural transformation and $u=\alpha_A(1_A)$, then for $f:A\to X$ naturality of $\alpha$ on $f$ gives $\alpha_X(f)=\alpha_X(f\circ1_A)=F(f)\circ\alpha_A(1_A)=F(f)(u)$. Thus the data of a natural transformation is exactly one element of $F(A)$. In particular, for $F(X)=X^k$ on sets and an $n$-element set $A$, the number of natural transformations is $n^k$.
 
-## Yoneda lemma: worked patterns
+## Contravariant Yoneda for presheaves
 
-Practice for Yoneda lemma varies the size of the finite category, the number of morphisms in each hom-set and the chosen constructions, then asks for the resulting count. Work the concrete example first, then change one parameter and check the same reasoning.
+For a presheaf $F:\mathcal{C}^{\mathrm{op}}\to\mathbf{Set}$ there is an analogous bijection $\operatorname{Nat}(\operatorname{Hom}(-,A),F)\cong F(A)$. For example, let $F(X)$ be the set of $m$-tuples of subsets of $X$; this is contravariant because a function $X\to Y$ pulls subsets back. For an $n$-element set $A$, $\mathcal{P}(A)$ has $2^n$ subsets, so $F(A)$ has $(2^n)^m=2^{nm}$ elements and there are $2^{nm}$ natural transformations from $\operatorname{Hom}(-,A)$ to $F$.
 
-## Definition
+## Natural transformations between representables
 
-Yoneda lemma: The Yoneda lemma gives a natural bijection between natural transformations Hom(c, -) to F and elements of F(c).
+Taking $F=\operatorname{Hom}(B,-)$ gives $\operatorname{Nat}(\operatorname{Hom}(A,-),\operatorname{Hom}(B,-))\cong\operatorname{Hom}(B,A)$. Natural transformations therefore correspond to functions from $B$ to $A$. With $|A|=a$ and $|B|=b$ in finite sets, there are $a^b$ such transformations. This is Yoneda's explanation of the full faithfulness of the Yoneda embedding.
 
-## Theorem
+## Theorem and proof sketch
 
-Under the definitions of Yoneda lemma, every finite instance satisfies the characterization summarized here: The Yoneda lemma gives a natural bijection between natural transformations Hom(c, -) to F and elements of F(c).
+**Theorem (proof of the Yoneda lemma).** For every functor $F:\mathcal{C}\to\mathbf{Set}$ and object $A$, evaluation at the identity gives a bijection $\operatorname{Nat}(\operatorname{Hom}(A,-),F)\cong F(A)$, natural in $A$ and $F$.
 
-## Proof
-
-Unpack the definition. The objects, morphisms and composition laws described above are fixed by the hypotheses; applying the defining condition to an arbitrary morphism or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+- Proof. Define $\Phi(\alpha)=\alpha_A(1_A)$ and $\Psi(u)=\alpha^{(u)}$ where $\alpha^{(u)}_X(f)=F(f)(u)$. For $u\in F(A)$, $\Phi(\Psi(u))=F(1_A)(u)=u$. For a natural transformation $\alpha$ and any $f:A\to X$, naturality says $\alpha_X(f)=\alpha_X(f\circ1_A)=F(f)(\alpha_A(1_A))=F(f)(\Phi(\alpha))$, so $\alpha=\Psi(\Phi(\alpha))$. Hence $\Phi$ and $\Psi$ are inverse bijections. Naturality in $A$ and $F$ follows directly from the formula $\alpha_X(f)=F(f)(u)$ and is checked by composing with morphisms and natural transformations.
 
 ## Worked example
 
-By the Yoneda lemma for Yoneda lemma, a functor takes value of size 7 at a representing object. How many natural transformations go from the corresponding representable functor to that functor?
+In $\mathbf{Set}$ let $F(X)=X^2$ and let $A$ have 5 elements. Then $F(A)$ has $5^2=25$ elements, so there are 25 natural transformations from $\operatorname{Hom}(A,-)$ to $F$. For the presheaf of 2-tuples of subsets, with $A$ a 3-element set, $F(A)$ has $(2^3)^2=64$ elements, so there are 64 natural transformations from $\operatorname{Hom}(-,A)$ to $F$. Natural transformations from $\operatorname{Hom}(A,-)$ to $\operatorname{Hom}(B,-)$ number $4^3=64$ when $|A|=4$ and $|B|=3$.
 
-The answer is **7**. The Yoneda lemma identifies those natural transformations with elements of the value set. Since that set has 7 = 7 elements, there are 7 natural transformations.
+## Counterexample and common mistake
 
-## Counterexample
-
-A counterexample to an overbroad version of Yoneda lemma drops one of the hypotheses in its definition or uses a category where the universal condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+The Yoneda bijection requires a covariant functor for the covariant hom and a contravariant functor for the contravariant hom. Trying to apply the covariant formula to $\operatorname{Hom}(-,A)$ gives the wrong variance and an incorrect count. Also the lemma computes natural transformations into any functor $F$, not only natural isomorphisms; those require an additional universal element condition.
 
 ### Common mistake
 
-A common mistake in Yoneda lemma is to confuse the formal condition with an informal paraphrase. Write the objects, morphisms and universal properties explicitly before counting or concluding.
+A common mistake is to confuse the two sides and think the number of natural transformations is the cardinality of $F$ at the domain of a component. The correct set is $F(A)$ where $A$ is the fixed argument representing the hom functor. For $\operatorname{Hom}(A,-)$ the count is $|F(A)|$, not $|F(X)|$ for another object $X$.
 
 ## Related concepts
 
-This lesson builds on Representable functors and Natural transformations. It provides the foundation for Yoneda embedding.
-
+This lesson builds on representable functors and natural transformations. It leads to the Yoneda embedding, universal elements, adjunctions and the fully faithful embedding of any category into presheaves.

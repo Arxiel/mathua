@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Rellich-Kondrachov theorem: definitions and notation",
+    "label": "Compact embedding for subcritical exponents",
+    "section": "Compact embedding for subcritical exponents",
     "subgoals": [
-      "State the definitions and notation for Rellich-Kondrachov theorem",
-      "Identify the spaces, equations and hypotheses in Rellich-Kondrachov theorem",
-      "Write a finite instance using the notation"
+      "State the compact embedding W^{1,p} into L^q for q < p*",
+      "List the bounded Lipschitz and subcritical hypotheses",
+      "Outline the Arzela-Ascoli and mollification proof"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Rellich-Kondrachov theorem: core result",
+    "label": "Critical exponent and loss of compactness",
+    "section": "Critical exponent and loss of compactness",
     "subgoals": [
-      "Explain the central statement for Rellich-Kondrachov theorem in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Compute the critical exponent p* and the largest admissible integer q",
+      "Explain why compactness fails at the critical exponent",
+      "Construct a concentrating bump sequence with disjoint supports"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Rellich-Kondrachov theorem: worked patterns",
+    "label": "Admissible exponent counts and nonembedding above critical",
+    "section": "Admissible exponent counts and nonembedding above critical",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Rellich-Kondrachov theorem",
-      "Identify a boundary case where a hypothesis fails"
+      "Count admissible integer exponents up to Q",
+      "Show nonembedding for q > p* using singularities or scaling",
+      "Explain why unbounded domains break compactness"
     ]
   }
 ]

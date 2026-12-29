@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Mutual inductance and coupled transformers: definitions and notation",
+    "label": "Mutual inductance and induced secondary EMF",
+    "section": "Mutual inductance and induced secondary EMF",
     "subgoals": [
-      "State the definitions and notation for Mutual inductance and coupled transformers",
-      "Identify the variables, constraints and hypotheses in Mutual inductance and coupled transformers",
-      "Write a finite instance using the notation"
+      "Compute mutual inductance M = k sqrt(L_1 L_2) from self-inductances and coupling coefficient",
+      "Evaluate induced secondary EMF E_2 = -M dI_1/dt for a ramping primary current",
+      "Apply Neumann reciprocity M_12 = M_21 and energy-positivity bound k <= 1"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Mutual inductance and coupled transformers: core result",
+    "label": "Ideal transformer voltage and current ratios",
+    "section": "Ideal transformer voltage and current ratios",
     "subgoals": [
-      "Explain the central statement for Mutual inductance and coupled transformers in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Calculate secondary voltage V_2 = (N_2/N_1) V_1 for step-up and step-down transformers",
+      "Compute primary and secondary currents using ideal power conservation V_1 I_1 = V_2 I_2",
+      "Explain why transformers require time-varying AC and cannot transform steady DC"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Mutual inductance and coupled transformers: worked patterns",
+    "label": "Impedance reflection across an ideal transformer",
+    "section": "Impedance reflection across an ideal transformer",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Mutual inductance and coupled transformers",
-      "Identify a boundary case where a hypothesis fails"
+      "Compute reflected primary input impedance Z_in = (N_1/N_2)^2 Z_L",
+      "Select a turns ratio to match a load impedance to a source impedance",
+      "Verify reflected impedance directly from primary voltage-to-current ratio"
     ]
   }
 ]

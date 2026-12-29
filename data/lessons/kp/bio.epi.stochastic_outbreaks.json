@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Branching-process outbreaks and extinction probability: definitions and notation",
+    "label": "Galton-Watson branching process",
+    "section": "Galton-Watson branching process",
     "subgoals": [
-      "State the definitions and notation for Branching-process outbreaks and extinction probability",
-      "Identify the variables, constraints and hypotheses in Branching-process outbreaks and extinction probability",
-      "Write a finite instance using the notation"
+      "Define offspring distribution, generation count and mean R0 in a Galton-Watson process",
+      "Show E[Z_n]=R0^n",
+      "Explain why R0>1 still allows extinction by chance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Branching-process outbreaks and extinction probability: core result",
+    "label": "Extinction probability and offspring distribution",
+    "section": "Extinction probability and offspring distribution",
     "subgoals": [
-      "Explain the central statement for Branching-process outbreaks and extinction probability in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "Derive the extinction fixed-point equation q=G(q)",
+      "Solve q=1/R0 for geometric offspring with mean R0>1",
+      "Distinguish the trivial root q=1 from the biological extinction probability"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Branching-process outbreaks and extinction probability: worked patterns",
+    "label": "Geometric offspring calculations",
+    "section": "Geometric offspring calculations",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Branching-process outbreaks and extinction probability",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate p_k for a geometric offspring distribution from R0 and k",
+      "Compute p0=1/(1+R0) and sum the geometric series",
+      "Convert between decimal R0 and a percentage representation"
     ]
   }
 ]

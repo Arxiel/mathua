@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Sanov's theorem and large-deviation exponents: definitions and notation",
+    "label": "Sanov's theorem and empirical distributions",
+    "section": "Sanov's theorem and empirical distributions",
     "subgoals": [
-      "State the definitions and notation for Sanov's theorem and large-deviation exponents",
-      "Identify the variables, constraints and hypotheses in Sanov's theorem and large-deviation exponents",
-      "Write a finite instance using the notation"
+      "State the definition and hypotheses for Sanov's theorem and empirical distributions",
+      "Work through the derivation or bound in Sanov's theorem and empirical distributions",
+      "Apply Sanov's theorem and empirical distributions to a concrete finite instance"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Sanov's theorem and large-deviation exponents: core result",
+    "label": "Large-deviation exponent and type counting",
+    "section": "Large-deviation exponent and type counting",
     "subgoals": [
-      "Explain the central statement for Sanov's theorem and large-deviation exponents in one sentence",
-      "Check each step of the derivation or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the definition and hypotheses for Large-deviation exponent and type counting",
+      "Work through the derivation or bound in Large-deviation exponent and type counting",
+      "Apply Large-deviation exponent and type counting to a concrete finite instance"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Sanov's theorem and large-deviation exponents: worked patterns",
+    "label": "Sanov in bits and nats",
+    "section": "Sanov in bits and nats",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Sanov's theorem and large-deviation exponents",
-      "Identify a boundary case where a hypothesis fails"
+      "State the definition and hypotheses for Sanov in bits and nats",
+      "Work through the derivation or bound in Sanov in bits and nats",
+      "Apply Sanov in bits and nats to a concrete finite instance"
     ]
   }
 ]

@@ -1,44 +1,56 @@
 # Electrostatic boundary conditions across dielectrics
 
-Across a material interface, tangential electric field is continuous while normal electric displacement jumps by the free surface charge density. This lesson develops Electrostatic boundary conditions across dielectrics by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Whenever an electrostatic field crosses the interface between two different insulating materials, the abrupt change in permittivity produces bound surface charges that cause electric field lines to kink and change magnitude. Applying the integral forms of $\nabla \cdot \mathbf{D} = \rho_f$ and $\nabla \times \mathbf{E} = \mathbf{0}$ to infinitesimal pillboxes and loops straddling the interface yields exact jump conditions linking the normal and tangential components on both sides. These electrostatic boundary conditions govern composite capacitors, high-voltage cable insulation and the normal-incidence reflection physics of optical waves.
 
-## Electrostatic boundary conditions across dielectrics: definitions and notation
+## Normal displacement jump across a charged interface
 
-Across a material interface, tangential electric field is continuous while normal electric displacement jumps by the free surface charge density. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Across a boundary separating medium 1 (permittivity $\varepsilon_1 = \kappa_1\varepsilon_0$) and medium 2 (permittivity $\varepsilon_2 = \kappa_2\varepsilon_0$) with unit normal $\hat{\mathbf{n}}$ pointing from medium 1 into medium 2, the normal component of $\mathbf{D}$ jumps by any free surface charge density $\sigma_f$ placed on the interface:
+$$D_{2\perp} - D_{1\perp} = \sigma_f \implies \varepsilon_2 E_{2\perp} - \varepsilon_1 E_{1\perp} = \sigma_f.$$
+At a charge-free dielectric interface ($\sigma_f = 0$), $D_\perp$ is continuous: $\kappa_1 E_{1\perp} = \kappa_2 E_{2\perp}$, so the normal electric field is weaker in the higher-$\kappa$ medium.
 
-## Electrostatic boundary conditions across dielectrics: core result
+## Tangential field continuity across a dielectric boundary
 
-The central claim for Electrostatic boundary conditions across dielectrics is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Across a material interface, tangential electric field is continuous while normal electric displacement jumps by the free surface charge density. The derivation below records the structural reason this works.
+Because static electric fields are conservative ($\oint \mathbf{E}\cdot d\mathbf{l} = 0$), the component of $\mathbf{E}$ parallel to any interface is always continuous, even when free surface charge is present:
+$$\mathbf{E}_{2\parallel} = \mathbf{E}_{1\parallel}.$$
+For linear dielectrics, this forces the tangential displacement field to jump in proportion to permittivity:
+$$\frac{D_{2\parallel}}{\kappa_2} = \frac{D_{1\parallel}}{\kappa_1} \implies D_{2\parallel} = \frac{\kappa_2}{\kappa_1} D_{1\parallel}.$$
 
-## Electrostatic boundary conditions across dielectrics: worked patterns
+## Refraction of electrostatic field lines at an interface
 
-Practice for Electrostatic boundary conditions across dielectrics varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+Let $\theta_1$ and $\theta_2$ be the angles that $\mathbf{E}_1$ and $\mathbf{E}_2$ make with the interface normal $\hat{\mathbf{n}}$ across a free-charge-free boundary ($\sigma_f = 0$). Writing $\tan\theta_i = E_{i\parallel}/E_{i\perp}$ and combining $E_{2\parallel} = E_{1\parallel}$ with $\kappa_2 E_{2\perp} = \kappa_1 E_{1\perp}$ yields the electrostatic law of field-line refraction:
+$$\frac{\tan\theta_2}{\tan\theta_1} = \frac{\kappa_2}{\kappa_1}.$$
+Entering a higher-permittivity dielectric ($\kappa_2 > \kappa_1$), electric field lines bend *away* from the normal toward the interface plane.
 
 ## Definition
 
-Electrostatic boundary conditions across dielectrics: Across a material interface, tangential electric field is continuous while normal electric displacement jumps by the free surface charge density.
-
-## Theorem
-
-Under the definitions of Electrostatic boundary conditions across dielectrics, every finite instance satisfies the characterization summarized here: Across a material interface, tangential electric field is continuous while normal electric displacement jumps by the free surface charge density.
+At an interface $S$ separating region 1 and region 2 with unit normal $\hat{\mathbf{n}}$ directed from region 1 toward region 2, any vector field $\mathbf{F}$ decomposes into normal scalar component $F_\perp = \mathbf{F}\cdot\hat{\mathbf{n}}$ and tangential vector $\mathbf{F}_\parallel = \mathbf{F} - F_\perp \hat{\mathbf{n}}$. The electrostatic boundary conditions are $D_{2\perp} - D_{1\perp} = \sigma_f$ (units $\text{C/m}^2$) and $\mathbf{E}_{2\parallel} - \mathbf{E}_{1\parallel} = \mathbf{0}$ (units $\text{V/m}$), while potential itself is continuous ($V_2 = V_1$) whenever no dipole layer exists on $S$.
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+1. **Normal condition:** Construct a tiny Gaussian pillbox of face area $\Delta A$ and thickness $h \to 0$ straddling $S$, with top face in medium 2 and bottom face in medium 1. As $h \to 0$, side-wall flux vanishes and enclosed free charge is $\sigma_f \Delta A$. Gauss's law $\oint \mathbf{D}\cdot d\mathbf{A} = Q_{f,\text{enc}}$ yields $(D_{2\perp} - D_{1\perp})\Delta A = \sigma_f \Delta A$, hence $D_{2\perp} - D_{1\perp} = \sigma_f$.
+2. **Tangential condition:** Construct a narrow rectangular loop of length $L$ parallel to $S$ and height $h \to 0$ straddling $S$. As $h \to 0$, the short segments perpendicular to $S$ contribute vanishingly. Applying $\oint \mathbf{E}\cdot d\mathbf{l} = 0$ gives $(E_{2\parallel} - E_{1\parallel})L = 0$, hence $\mathbf{E}_{2\parallel} = \mathbf{E}_{1\parallel}$.
 
 ## Worked example
 
-A paired construction for Electrostatic boundary conditions across dielectrics offers 9 choices in the first slot and 9 choices in the second. How many ordered pairs are possible?
+An electric field in medium 1 ($\kappa_1 = 2.0$) approaches a charge-free flat interface with medium 2 ($\kappa_2 = 6.0$) with components $E_{1\perp} = 18\text{ kV/m}$ and $E_{1\parallel} = 8\text{ kV/m}$. Find $E_{2\perp}$, $E_{2\parallel}$ and the magnitude $E_2$ in medium 2.
 
-The answer is **81**. Independent choices multiply, giving 9 times 9 = 81 ordered pairs.
+1. Normal component ($\sigma_f = 0 \implies \kappa_2 E_{2\perp} = \kappa_1 E_{1\perp}$):
+$$E_{2\perp} = \frac{\kappa_1}{\kappa_2} E_{1\perp} = \frac{2.0}{6.0}(18\text{ kV/m}) = 6.0\text{ kV/m}.$$
+2. Tangential component (always continuous):
+$$E_{2\parallel} = E_{1\parallel} = 8.0\text{ kV/m}.$$
+3. Resultant magnitude in medium 2:
+$$E_2 = \sqrt{E_{2\perp}^2 + E_{2\parallel}^2} = \sqrt{6.0^2 + 8.0^2} = \sqrt{36 + 64} = 10.0\text{ kV/m}.$$
+Unit check: $\kappa_1/\kappa_2$ is dimensionless, so $E_2$ retains units of $\text{kV/m}$. Notice $\tan\theta_1 = 8/18 = 4/9$ while $\tan\theta_2 = 8/6 = 4/3 = 3\tan\theta_1 = (\kappa_2/\kappa_1)\tan\theta_1$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Electrostatic boundary conditions across dielectrics drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+- **Conductor limit ($\kappa_2 \to \infty$):** $E_{2\perp} \to 0$ and tangential field vanishes inside an ideal conductor, forcing exterior field lines to meet the boundary at $\theta_1 = 0^\circ$ (purely normal).
+- **Equal-media limit ($\kappa_2 = \kappa_1, \sigma_f = 0$):** Both $E_\perp$ and $E_\parallel$ are continuous and $\theta_2 = \theta_1$, so field lines pass undeflected.
+- **Time-varying regime:** Tangential $\mathbf{E}_\parallel$ remains continuous even in full electrodynamics because the area of a vanishing-height loop encloses zero changing magnetic flux.
 
 ### Common mistake
 
-A common mistake in Electrostatic boundary conditions across dielectrics is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Confusing which field is continuous normally versus tangentially (setting $E_{2\perp} = E_{1\perp}$ instead of $D_{2\perp} = D_{1\perp}$), or mistakenly applying Snell's sine law ($\sin\theta_2/\sin\theta_1$) instead of the tangent refraction law ($\tan\theta_2/\tan\theta_1 = \kappa_2/\kappa_1$) to static field lines.
 
 ## Related concepts
 

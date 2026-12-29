@@ -1,29 +1,29 @@
 [
   {
-    "label": "Definitions and notation",
-    "section": "Frechet spaces: definitions and notation",
+    "label": "Countable seminorm families and translation-invariant metrics",
+    "section": "Countable seminorm families and translation-invariant metrics",
     "subgoals": [
-      "State the definitions and notation for Frechet spaces",
-      "Identify the spaces, equations and hypotheses in Frechet spaces",
-      "Write a finite instance using the notation"
+      "Build the weighted metric from a countable separating seminorm family",
+      "Verify that the metric topology equals the seminorm topology",
+      "Check the separation condition for a seminorm family"
     ]
   },
   {
-    "label": "Core result",
-    "section": "Frechet spaces: core result",
+    "label": "Completeness and the Frechet metric",
+    "section": "Completeness and the Frechet metric",
     "subgoals": [
-      "Explain the central statement for Frechet spaces in one sentence",
-      "Check each step of the proof or construction",
-      "Test the statement on the smallest nontrivial instance"
+      "State the Cauchy condition in terms of every seminorm",
+      "Prove that the weighted metric does not change Cauchy sequences",
+      "Compute the scaled truncated Frechet metric for constant seminorm values"
     ]
   },
   {
-    "label": "Worked patterns",
-    "section": "Frechet spaces: worked patterns",
+    "label": "Derivative seminorms on smooth functions",
+    "section": "Derivative seminorms on smooth functions",
     "subgoals": [
-      "Apply the pattern to a parameterized finite example",
-      "Compare two parameter settings for Frechet spaces",
-      "Identify a boundary case where a hypothesis fails"
+      "Evaluate derivative seminorms of monomials",
+      "Compute coordinate partial-sum seminorms on sequence spaces",
+      "Distinguish completeness from mere metrizability"
     ]
   }
 ]

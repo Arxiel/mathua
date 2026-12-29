@@ -77,7 +77,7 @@ export default function NormalCurve({ params, title, caption }: TemplateProps) {
       title={title ?? 'The normal curve'}
       caption={
         caption ??
-        'The shaded tail is P(X ≤ x). Moving μ slides the curve, σ widens it, and x moves the cut. The band probability stays the same after a change of μ or σ.'
+        'The shaded tail is P(X ≤ x). Moving μ slides the curve, σ widens it and x moves the cut. The band probability stays the same after a change of μ or σ.'
       }
       onReset={reset}
       hint="Drag the plot to move x, or use the sliders."

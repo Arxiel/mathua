@@ -1,45 +1,46 @@
 # Coherence and Young's double-slit interference
 
-Coherent light passing through two narrow slits produces alternating bright and dark fringes controlled by integer and half-integer path-length differences. This lesson develops Coherence and Young's double-slit interference by fixing the definitions, focusing on the governing equations and checking the result on a worked example before testing a counterexample.
+Thomas Young's 1801 double-slit experiment confirmed the wave nature of light by projecting alternating bright and dark fringes from two narrow slits lit by one coherent source. The exact same interference pattern builds up dot by dot when single electrons, neutrons or molecules traverse a double slit, demonstrating that quantum probability amplitudes interfere like waves. Steady fringes require both temporal coherence (narrow spectral width) and spatial coherence (fixed phase relation across both slits).
 
-## Coherence and Young's double-slit interference: definitions and notation
+## Double-slit fringe positions and spacing
 
-Coherent light passing through two narrow slits produces alternating bright and dark fringes controlled by integer and half-integer path-length differences. The notation fixes the variables, objects and conditions under discussion so that each claim can be checked against a concrete finite instance. Here $x$ denotes a typical state or variable and $n$ denotes a finite count or parameter.
+Two narrow slits separated by $d$ illuminate a screen at distance $L \gg d$ with wavelength $\lambda$. Extra path length $\Delta r = d\sin\theta$ produces bright fringes at $d\sin\theta = m\lambda$ ($m \in \mathbb{Z}$) and dark fringes at $d\sin\theta = (m + \frac{1}{2})\lambda$. For small angles ($\sin\theta \approx y/L$), bright fringes have uniform spacing $\Delta y = \lambda L/d$.
 
-## Coherence and Young's double-slit interference: core result
+## Double-slit intensity distribution
 
-The central claim for Coherence and Young's double-slit interference is checked by unpacking the definitions in the previous section and applying the stated hypotheses one at a time. Coherent light passing through two narrow slits produces alternating bright and dark fringes controlled by integer and half-integer path-length differences. The derivation below records the structural reason this works.
+With equal single-slit intensities $I_0$ and negligible slit width, phase difference $\phi = (2\pi d\sin\theta)/\lambda$ gives complex field $E_0(1 + e^{i\phi})$ and intensity $I(\theta) = 4 I_0\cos^2(\phi/2) = 4 I_0\cos^2[(\pi d\sin\theta)/\lambda]$.
 
-## Coherence and Young's double-slit interference: worked patterns
+## Temporal coherence length and fringe visibility
 
-Practice for Coherence and Young's double-slit interference varies the size of the state space, the number of steps and the numerical parameters, then asks for the resulting quantity. Work the concrete example first, then change one parameter and check the same reasoning.
+A source of bandwidth $\Delta\lambda$ has coherence length $L_c \approx \lambda^2/\Delta\lambda$; clear fringes require $\Delta r \ll L_c$. For unequal beam intensities $I_1$ and $I_2$, fringe contrast is measured by visibility $V = (I_{\max} - I_{\min})/(I_{\max} + I_{\min}) = 2\sqrt{I_1 I_2}/(I_1 + I_2)$.
 
 ## Definition
 
-Coherence and Young's double-slit interference: Coherent light passing through two narrow slits produces alternating bright and dark fringes controlled by integer and half-integer path-length differences.
-
-## Theorem
-
-Under the definitions of Coherence and Young's double-slit interference, every finite instance satisfies the characterization summarized here: Coherent light passing through two narrow slits produces alternating bright and dark fringes controlled by integer and half-integer path-length differences.
+For slit separation $d > 0$ ($\mathrm{m}$), screen distance $L \gg d$ ($\mathrm{m}$) and wavelength $\lambda > 0$ ($\mathrm{m}$, dimension $L$), phase offset is $\phi = 2\pi d\sin\theta/\lambda$ ($\mathrm{rad}$). Bright orders $m \in \mathbb{Z}$, paraxial spacing $\Delta y$ ($\mathrm{m}$), intensity $I(\theta)$ ($\mathrm{W/m^2}$) and visibility $V \in [0, 1]$ obey
+$$d\sin\theta_m = m\lambda, \qquad \Delta y = \frac{\lambda L}{d}, \qquad I(\theta) = 4 I_0\cos^2\!\left(\frac{\phi}{2}\right), \qquad V = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}}.$$
 
 ## Derivation
 
-Unpack the definition. The objects, variables and relations described above are fixed by the hypotheses; applying the defining condition to an arbitrary state or finite instance yields the stated conclusion. Each step uses only the conditions named in the statement, so no additional assumption is needed.
+In the far field ($L \gg d$), rays from the two slits are nearly parallel with path difference $\Delta r = d\sin\theta$ and phase difference $\phi = (2\pi/\lambda)d\sin\theta$. Summing complex electric-field phasors gives
+$$E_P = E_0(1 + e^{i\phi}) = E_0 e^{i\phi/2}\left(e^{-i\phi/2} + e^{i\phi/2}\right) = 2 E_0 e^{i\phi/2}\cos\!\left(\frac{\phi}{2}\right).$$
+Since $I \propto |E_P|^2$ and $I_0 \propto |E_0|^2$, we obtain $I(\theta) = 4 I_0\cos^2(\phi/2)$. Averaging $\cos^2(\phi/2) = \frac{1}{2}$ across fringes yields $\langle I\rangle = 2 I_0$, conserving total energy.
 
 ## Worked example
 
-A finite index band for Coherence and Young's double-slit interference runs from minus 13 through 13. How many indices does it contain?
+Light of $\lambda = 600\,\mathrm{nm}$ passes through two slits ($d = 0.30\,\mathrm{mm}$) onto a screen $L = 2.0\,\mathrm{m}$ away. Find $\Delta y$, $y_3$ and $I/I_{\max}$ at $y = 1.0\,\mathrm{mm}$.
 
-The answer is **27**. There are 13 negative indices, one zero index and 13 positive indices, giving 2 times 13 plus 1 = 27 indices.
+1. Fringe spacing: $\Delta y = (6.0 \times 10^{-7}\,\mathrm{m})(2.0\,\mathrm{m})/(3.0 \times 10^{-4}\,\mathrm{m}) = 4.0\,\mathrm{mm}$. Unit check: $\mathrm{m^2/m} = \mathrm{m}$.
+2. Third bright order: $y_3 = 3\Delta y = 12.0\,\mathrm{mm}$.
+3. At $y = 1.0\,\mathrm{mm} = \Delta y/4$, $\phi/2 = \pi/4$, so $I/I_{\max} = \cos^2(\pi/4) = 0.50$.
 
-## Counterexample
+## Limiting cases and validity
 
-A counterexample to an overbroad version of Coherence and Young's double-slit interference drops one of the hypotheses in its definition or uses a state where the condition fails. Checking such an instance shows why the hypothesis is stated in the definition and prevents applying the result outside its scope.
+As $\lambda/d \to 0$, $\Delta y \to 0$ and fringes blur into uniform geometric light. If $d < \lambda$, only $m = 0$ satisfies $|\sin\theta| \le 1$. At wide angles ($y \sim L$), the small-angle approximation fails and $y_m = L\tan[\arcsin(m\lambda/d)]$ must replace $m\lambda L/d$.
 
 ### Common mistake
 
-A common mistake in Coherence and Young's double-slit interference is to confuse the formal condition with an informal paraphrase. Write the equations, domains and hypotheses explicitly before computing or concluding.
+Students often set $I_{\max} = 2 I_0$ instead of $4 I_0$. Constructive addition doubles field amplitude to $2 E_0$, quadrupling peak intensity to $4 I_0$ while dark fringes fall to zero.
 
 ## Related concepts
 
-This lesson builds on Wave superposition and beat frequencies and Plane electromagnetic waves and polarization. It provides the foundation for Thin-film interference and phase shifts, Single-slit and grating Fraunhofer diffraction and de Broglie matter waves and electron diffraction.
+This lesson builds on Wave superposition and beat frequencies and Plane electromagnetic waves and polarization. It leads directly to Thin-film interference and phase shifts, Single-slit and grating Fraunhofer diffraction and de Broglie matter waves and electron diffraction.
