@@ -219,11 +219,13 @@ func (s *Server) mcpToolDefinitions() []map[string]any {
 }
 
 func (s *Server) executeMCPTool(ctx context.Context, studentID, name string, rawArgs json.RawMessage, now time.Time) (map[string]any, *mcpError) {
+	entitlement := s.entitlementForStudent(studentID)
 	decision := mount.Check(mount.Context{
 		Authenticated: studentID != "",
 		StudentID:     studentID,
-		Entitlement:   s.entitlementForStudent(studentID),
-		MCPGranted:    true,
+		Entitlement:   entitlement,
+		Paused:        s.aiTurnsPaused(),
+		MCPGranted:    entitlement.Allows(entitlements.CapabilityIntegrations),
 	}, mount.Requirement{
 		Capability:  entitlements.CapabilityIntegrations,
 		RequiresMCP: true,
@@ -231,6 +233,9 @@ func (s *Server) executeMCPTool(ctx context.Context, studentID, name string, raw
 	if !decision.Allowed {
 		if decision.Reason == mount.ReasonCapabilityDenied || decision.Reason == mount.ReasonMCPNotGranted {
 			return mcpToolError("Mathua Plus is required to call Mathua MCP tools. Upgrade in Settings, then retry."), nil
+		}
+		if decision.Reason == mount.ReasonPaused {
+			return mcpToolError("integrations are paused"), nil
 		}
 		return nil, &mcpError{Code: -32602, Message: "invalid tool call"}
 	}
