@@ -1045,6 +1045,56 @@ CREATE INDEX IF NOT EXISTS idx_background_jobs_student
 CREATE UNIQUE INDEX IF NOT EXISTS idx_background_jobs_idempotency
     ON background_jobs(student_id, kind, idempotency_key) WHERE idempotency_key <> '';
 
+CREATE TABLE IF NOT EXISTS ai_turns (
+    id               TEXT PRIMARY KEY,
+    student_id       TEXT NOT NULL,
+    workspace_id     TEXT NOT NULL DEFAULT '',
+    capability       TEXT NOT NULL,
+    request_digest   TEXT NOT NULL,
+    request_json     BYTEA NOT NULL,
+    status           TEXT NOT NULL,
+    attempts         INTEGER NOT NULL DEFAULT 0,
+    fencing_token    BIGINT NOT NULL DEFAULT 0,
+    worker           TEXT NOT NULL DEFAULT '',
+    lease_until      BIGINT NOT NULL DEFAULT 0,
+    cancel_requested INTEGER NOT NULL DEFAULT 0,
+    last_error       TEXT NOT NULL DEFAULT '',
+    usage_json       TEXT NOT NULL DEFAULT '',
+    created_at       BIGINT NOT NULL,
+    updated_at       BIGINT NOT NULL,
+    finished_at      BIGINT NOT NULL DEFAULT 0,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_turns_owner ON ai_turns(student_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_ai_turns_ready ON ai_turns(status, created_at);
+
+CREATE TABLE IF NOT EXISTS ai_turn_submissions (
+    student_id      TEXT NOT NULL,
+    capability      TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL,
+    request_digest  TEXT NOT NULL,
+    turn_id         TEXT NOT NULL,
+    created_at      BIGINT NOT NULL,
+    PRIMARY KEY (student_id, capability, idempotency_key),
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (turn_id) REFERENCES ai_turns(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_turn_submissions_turn ON ai_turn_submissions(turn_id);
+
+CREATE TABLE IF NOT EXISTS ai_turn_events (
+    turn_id    TEXT NOT NULL,
+    seq        BIGINT NOT NULL,
+    kind       TEXT NOT NULL,
+    payload    BYTEA NOT NULL,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (turn_id, seq),
+    FOREIGN KEY (turn_id) REFERENCES ai_turns(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_turn_events_turn ON ai_turn_events(turn_id, seq);
+
 -- Approved writes. See the SQLite schema for the rule: a proposal is inert
 -- until the learner approves it, and only a registered executor can then act.
 CREATE TABLE IF NOT EXISTS integration_approvals (
@@ -1681,7 +1731,7 @@ func (s *PostgresStore) ReadDBStats() (sql.DBStats, bool) {
 const (
 	pgSchemaBaselineVersion = 0
 	pgMigrationLockKey      = "mathua:postgres:migrations"
-	pgDataMigrationCount    = 17
+	pgDataMigrationCount    = 18
 )
 
 func (s *PostgresStore) Migrate() error {
@@ -2344,6 +2394,53 @@ func pgAuthMigrateData(db *sql.DB) error {
 			)`,
 			`CREATE INDEX IF NOT EXISTS idx_wrapped_public_videos_year_status ON wrapped_public_videos(year, status)`,
 			`CREATE INDEX IF NOT EXISTS idx_wrapped_public_videos_student ON wrapped_public_videos(student_id)`,
+		},
+		// v18 Durable AI turns, submissions and sequenced public event log.
+		18: {
+			`CREATE TABLE IF NOT EXISTS ai_turns (
+				id               TEXT PRIMARY KEY,
+				student_id       TEXT NOT NULL,
+				workspace_id     TEXT NOT NULL DEFAULT '',
+				capability       TEXT NOT NULL,
+				request_digest   TEXT NOT NULL,
+				request_json     BYTEA NOT NULL,
+				status           TEXT NOT NULL,
+				attempts         INTEGER NOT NULL DEFAULT 0,
+				fencing_token    BIGINT NOT NULL DEFAULT 0,
+				worker           TEXT NOT NULL DEFAULT '',
+				lease_until      BIGINT NOT NULL DEFAULT 0,
+				cancel_requested INTEGER NOT NULL DEFAULT 0,
+				last_error       TEXT NOT NULL DEFAULT '',
+				usage_json       TEXT NOT NULL DEFAULT '',
+				created_at       BIGINT NOT NULL,
+				updated_at       BIGINT NOT NULL,
+				finished_at      BIGINT NOT NULL DEFAULT 0,
+				FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+			)`,
+			`CREATE INDEX IF NOT EXISTS idx_ai_turns_owner ON ai_turns(student_id, created_at DESC)`,
+			`CREATE INDEX IF NOT EXISTS idx_ai_turns_ready ON ai_turns(status, created_at)`,
+			`CREATE TABLE IF NOT EXISTS ai_turn_submissions (
+				student_id      TEXT NOT NULL,
+				capability      TEXT NOT NULL,
+				idempotency_key TEXT NOT NULL,
+				request_digest  TEXT NOT NULL,
+				turn_id         TEXT NOT NULL,
+				created_at      BIGINT NOT NULL,
+				PRIMARY KEY (student_id, capability, idempotency_key),
+				FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+				FOREIGN KEY (turn_id) REFERENCES ai_turns(id) ON DELETE CASCADE
+			)`,
+			`CREATE INDEX IF NOT EXISTS idx_ai_turn_submissions_turn ON ai_turn_submissions(turn_id)`,
+			`CREATE TABLE IF NOT EXISTS ai_turn_events (
+				turn_id    TEXT NOT NULL,
+				seq        BIGINT NOT NULL,
+				kind       TEXT NOT NULL,
+				payload    BYTEA NOT NULL,
+				created_at BIGINT NOT NULL,
+				PRIMARY KEY (turn_id, seq),
+				FOREIGN KEY (turn_id) REFERENCES ai_turns(id) ON DELETE CASCADE
+			)`,
+			`CREATE INDEX IF NOT EXISTS idx_ai_turn_events_turn ON ai_turn_events(turn_id, seq)`,
 		},
 	}
 	if len(dataMigrations) != pgDataMigrationCount {

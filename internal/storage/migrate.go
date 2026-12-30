@@ -1284,6 +1284,58 @@ CREATE INDEX IF NOT EXISTS idx_background_jobs_student
 CREATE UNIQUE INDEX IF NOT EXISTS idx_background_jobs_idempotency
     ON background_jobs(student_id, kind, idempotency_key) WHERE idempotency_key <> '';
 
+-- Durable AI turns. Admission is idempotent per student and capability; public
+-- events are sequenced per turn; worker writes are fenced by the lease token.
+CREATE TABLE IF NOT EXISTS ai_turns (
+    id               TEXT PRIMARY KEY,
+    student_id       TEXT NOT NULL,
+    workspace_id     TEXT NOT NULL DEFAULT '',
+    capability       TEXT NOT NULL,
+    request_digest   TEXT NOT NULL,
+    request_json     BLOB NOT NULL,
+    status           TEXT NOT NULL,
+    attempts         INTEGER NOT NULL DEFAULT 0,
+    fencing_token    INTEGER NOT NULL DEFAULT 0,
+    worker           TEXT NOT NULL DEFAULT '',
+    lease_until      INTEGER NOT NULL DEFAULT 0,
+    cancel_requested INTEGER NOT NULL DEFAULT 0,
+    last_error       TEXT NOT NULL DEFAULT '',
+    usage_json       TEXT NOT NULL DEFAULT '',
+    created_at       INTEGER NOT NULL,
+    updated_at       INTEGER NOT NULL,
+    finished_at      INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_turns_owner ON ai_turns(student_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_ai_turns_ready ON ai_turns(status, created_at);
+
+CREATE TABLE IF NOT EXISTS ai_turn_submissions (
+    student_id      TEXT NOT NULL,
+    capability      TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL,
+    request_digest  TEXT NOT NULL,
+    turn_id         TEXT NOT NULL,
+    created_at      INTEGER NOT NULL,
+    PRIMARY KEY (student_id, capability, idempotency_key),
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (turn_id) REFERENCES ai_turns(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_turn_submissions_turn ON ai_turn_submissions(turn_id);
+
+CREATE TABLE IF NOT EXISTS ai_turn_events (
+    turn_id    TEXT NOT NULL,
+    seq        INTEGER NOT NULL,
+    kind       TEXT NOT NULL,
+    payload    BLOB NOT NULL,
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (turn_id, seq),
+    FOREIGN KEY (turn_id) REFERENCES ai_turns(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_turn_events_turn ON ai_turn_events(turn_id, seq);
+
 -- Approved writes. A model may propose a change here but never perform one: a
 -- row is inert until the learner approves it, and approval then runs one
 -- deterministic executor the server registered. The payload is that executor's
