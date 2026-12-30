@@ -16,6 +16,36 @@ import (
 
 type capabilityTurnKey struct{}
 
+type capabilitySkipQuotaKey struct{}
+
+func capabilitySkipQuota(ctx context.Context) bool {
+	skip, _ := ctx.Value(capabilitySkipQuotaKey{}).(bool)
+	return skip
+}
+
+// capabilityError keeps the public message stable while preserving the typed
+// cause through the capability pipeline's error wrapping.
+type capabilityError struct {
+	message string
+	cause   error
+}
+
+func (e *capabilityError) Error() string { return e.message }
+
+func (e *capabilityError) Unwrap() error { return e.cause }
+
+func newCapabilityError(message string, cause error) error {
+	return &capabilityError{message: message, cause: cause}
+}
+
+var (
+	errCapabilityPaused         = errors.New("integrations are paused")
+	errCapabilityDisabled       = errors.New("the document assistant is not enabled")
+	errCapabilityUnavailable    = errors.New("the document assistant is unavailable")
+	errCapabilityInvalidRequest = errors.New("invalid question request")
+	errCapabilityAnswerFailed   = errors.New("the document assistant could not answer")
+)
+
 func capabilityTurnFromContext(ctx context.Context) *turns.Turn {
 	turn, _ := ctx.Value(capabilityTurnKey{}).(*turns.Turn)
 	return turn
@@ -105,17 +135,22 @@ func (s *Server) capabilityRegistry() (*aicapabilities.Registry, error) {
 			s.capabilitiesErr = err
 			return
 		}
-		s.capabilities, s.capabilitiesErr = aicapabilities.NewRegistry(pipeline)
+		socraticCapability, err := s.newSocraticCapability()
+		if err != nil {
+			s.capabilitiesErr = err
+			return
+		}
+		s.capabilities, s.capabilitiesErr = aicapabilities.NewRegistry(pipeline, socraticCapability)
 	})
 	return s.capabilities, s.capabilitiesErr
 }
 
 func (s *Server) runDocumentAssistantCapability(ctx context.Context, turn *turns.Turn, emit turns.EmitFunc) error {
 	if s.aiTurnsPaused() {
-		return errors.New("integrations are paused")
+		return newCapabilityError("integrations are paused", errCapabilityPaused)
 	}
 	if !s.agentEnabled() {
-		return errors.New("the document assistant is not enabled")
+		return newCapabilityError("the document assistant is not enabled", errCapabilityDisabled)
 	}
 	registry, err := s.capabilityRegistry()
 	if err != nil {
@@ -131,8 +166,15 @@ func (s *Server) runDocumentAssistantCapability(ctx context.Context, turn *turns
 	}
 	result, err := registry.Run(runCtx, "document_assistant", turn.RequestJSON, runEmit)
 	if err != nil {
+		var capErr *capabilityError
+		if errors.As(err, &capErr) {
+			return capErr
+		}
 		if errors.Is(err, aicapabilities.ErrInvalidRequest) {
-			return errors.New("invalid question request")
+			return newCapabilityError("invalid question request", errCapabilityInvalidRequest)
+		}
+		if errors.Is(err, context.Canceled) {
+			return context.Canceled
 		}
 		return err
 	}
@@ -154,7 +196,7 @@ func (s *Server) documentAssistantStage(ctx context.Context, input json.RawMessa
 	}
 	chain, isBYOK := s.aiChainForStudentTask(ctx, turn.StudentID, "document_assistant")
 	if chain == nil || !chain.Enabled() {
-		return nil, errors.New("the document assistant is not enabled")
+		return nil, newCapabilityError("the document assistant is not enabled", errCapabilityDisabled)
 	}
 	var model agent.Completer = chain
 	if !isBYOK && s.quota != nil {
@@ -163,40 +205,42 @@ func (s *Server) documentAssistantStage(ctx context.Context, input json.RawMessa
 	runner, err := s.agentRunner(model)
 	if err != nil {
 		log.Printf("agent: build runner for turn %s: %v", turn.ID, err)
-		return nil, errors.New("the document assistant is unavailable")
+		return nil, newCapabilityError("the document assistant is unavailable", errCapabilityUnavailable)
 	}
-	if qerr := s.reserveTurnRequest(ctx, turn.StudentID, isBYOK); qerr != nil {
-		if errors.Is(qerr, errAITokenQuotaUnavailable) {
-			log.Printf("ai turns: quota unavailable: %v", qerr)
-			s.recordAgentTurnAudit(ctx, turn, "failed", "quota_unavailable", nil)
-			return nil, errors.New("usage quota unavailable")
+	if !capabilitySkipQuota(ctx) {
+		if qerr := s.reserveTurnRequest(ctx, turn.StudentID, isBYOK); qerr != nil {
+			if errors.Is(qerr, errAITokenQuotaUnavailable) {
+				log.Printf("ai turns: quota unavailable: %v", qerr)
+				s.recordAgentTurnAudit(ctx, turn, "failed", "quota_unavailable", nil)
+				return nil, newCapabilityError("usage quota unavailable", errAITokenQuotaUnavailable)
+			}
+			s.recordAgentTurnAudit(ctx, turn, "failed", "quota", nil)
+			return nil, newCapabilityError("usage limit reached for this plan; try again later", errAITokenQuotaExceeded)
 		}
-		s.recordAgentTurnAudit(ctx, turn, "failed", "quota", nil)
-		return nil, errors.New("usage limit reached for this plan; try again later")
 	}
 	answer, trace, err := runner.AskTrace(ctx, turn.StudentID, req.Question)
 	s.recordAgentModelHistory(ctx, turn, trace)
 	if err != nil {
 		if errors.Is(err, errAITokenQuotaExceeded) {
 			s.recordAgentTurnAudit(ctx, turn, "failed", "quota", nil)
-			return nil, errors.New("usage limit reached for this plan; try again later")
+			return nil, newCapabilityError("usage limit reached for this plan; try again later", errAITokenQuotaExceeded)
 		}
 		if errors.Is(err, errAITokenQuotaUnavailable) {
 			log.Printf("usage quota: agent turn %s: %v", turn.ID, err)
 			s.recordAgentTurnAudit(ctx, turn, "failed", "quota_unavailable", nil)
-			return nil, errors.New("usage quota unavailable")
+			return nil, newCapabilityError("usage quota unavailable", errAITokenQuotaUnavailable)
 		}
 		s.recordAgentTurnAudit(ctx, turn, "failed", agentAuditReason(err), nil)
 		switch {
 		case errors.Is(err, agent.ErrInvalidQuestion):
-			return nil, errors.New("ask a question under 2000 characters")
+			return nil, newCapabilityError("ask a question under 2000 characters", agent.ErrInvalidQuestion)
 		case errors.Is(err, agent.ErrUnauthorised):
-			return nil, errors.New("authentication required")
+			return nil, newCapabilityError("authentication required", agent.ErrUnauthorised)
 		case errors.Is(err, context.Canceled):
 			return nil, err
 		default:
 			log.Printf("agent: turn %s: %v", turn.ID, err)
-			return nil, errors.New("the document assistant could not answer")
+			return nil, newCapabilityError("the document assistant could not answer", errCapabilityAnswerFailed)
 		}
 	}
 	citations := make([]agentCitationResponse, 0, len(answer.Citations))
@@ -219,15 +263,15 @@ func (s *Server) documentAssistantStage(ctx context.Context, input json.RawMessa
 		Provider:  answer.Provider,
 	})
 	if err != nil {
-		return nil, errors.New("the document assistant could not answer")
+		return nil, newCapabilityError("the document assistant could not answer", errCapabilityAnswerFailed)
 	}
 	usage, err := json.Marshal(usageEnvelopeFromTrace(trace))
 	if err != nil {
-		return nil, errors.New("the document assistant could not answer")
+		return nil, newCapabilityError("the document assistant could not answer", errCapabilityAnswerFailed)
 	}
 	out, err := json.Marshal(documentAssistantOutput{Response: payload, Usage: usage})
 	if err != nil {
-		return nil, errors.New("the document assistant could not answer")
+		return nil, newCapabilityError("the document assistant could not answer", errCapabilityAnswerFailed)
 	}
 	s.recordAgentTurnAudit(ctx, turn, "ok", "", map[string]string{
 		"tool_calls": strconv.Itoa(answer.ToolCalls),

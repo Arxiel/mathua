@@ -7,10 +7,10 @@ import (
 	"io"
 	"log"
 	"net/http"
-	"strconv"
 
 	"github.com/chuma-beep/mathua/internal/agent"
 	"github.com/chuma-beep/mathua/internal/audit"
+	"github.com/chuma-beep/mathua/internal/turns"
 )
 
 // maxAgentBody bounds the question body. The runner has its own character
@@ -118,66 +118,60 @@ func (s *Server) handleAgentAsk(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "invalid request", http.StatusBadRequest)
 		return
 	}
-
-	var model agent.Completer = chain
-	if !isBYOK && s.quota != nil {
-		model = &sharedAIQuotaCompleter{s: s, inner: chain, studentID: studentID}
-	}
-	runner, err := s.agentRunner(model)
+	input, err := json.Marshal(req)
 	if err != nil {
-		log.Printf("agent: build runner: %v", err)
-		writeError(w, "the document assistant is unavailable", http.StatusServiceUnavailable)
+		writeError(w, "invalid request", http.StatusBadRequest)
 		return
 	}
 	if !isBYOK && !s.reserveAIUsage(w, r) {
 		return
 	}
-	answer, err := runner.Ask(r.Context(), studentID, req.Question)
-	if err != nil {
-		if errors.Is(err, errAITokenQuotaExceeded) {
+	turn := &turns.Turn{
+		StudentID:   studentID,
+		Capability:  "document_assistant",
+		RequestJSON: input,
+	}
+	runCtx := context.WithValue(r.Context(), capabilitySkipQuotaKey{}, true)
+	var resultPayload json.RawMessage
+	emit := func(_ context.Context, kind string, payload []byte) (*turns.Event, error) {
+		if kind == turns.EventResult {
+			resultPayload = append(json.RawMessage(nil), payload...)
+		}
+		return &turns.Event{Kind: kind, Payload: payload}, nil
+	}
+	if err := s.runDocumentAssistantCapability(runCtx, turn, emit); err != nil {
+		switch {
+		case errors.Is(err, errAITokenQuotaExceeded):
 			w.Header().Set("Retry-After", "60")
 			writeError(w, "usage limit reached for this plan; try again later", http.StatusTooManyRequests)
-			return
-		}
-		if errors.Is(err, errAITokenQuotaUnavailable) {
+		case errors.Is(err, errAITokenQuotaUnavailable):
 			log.Printf("usage quota: agent: %v", err)
 			writeError(w, "usage quota unavailable", http.StatusServiceUnavailable)
-			return
-		}
-		s.recordAgentAudit(r, studentID, "failed", agentAuditReason(err), nil)
-		switch {
 		case errors.Is(err, agent.ErrInvalidQuestion):
 			writeError(w, "ask a question under 2000 characters", http.StatusBadRequest)
 		case errors.Is(err, agent.ErrUnauthorised):
 			writeError(w, "authentication required", http.StatusUnauthorized)
+		case errors.Is(err, errCapabilityPaused):
+			writeError(w, "integrations are paused", http.StatusServiceUnavailable)
+		case errors.Is(err, errCapabilityDisabled):
+			writeError(w, "the document assistant is not enabled", http.StatusServiceUnavailable)
+		case errors.Is(err, errCapabilityUnavailable):
+			log.Printf("agent: unavailable: %v", err)
+			writeError(w, "the document assistant is unavailable", http.StatusServiceUnavailable)
+		case errors.Is(err, errCapabilityInvalidRequest):
+			writeError(w, "invalid request", http.StatusBadRequest)
 		default:
 			log.Printf("agent: ask: %v", err)
 			writeError(w, "the document assistant could not answer", http.StatusBadGateway)
 		}
 		return
 	}
-	response := agentAnswerResponse{
-		Answer:    answer.Text,
-		Truncated: answer.Truncated,
-		ToolCalls: answer.ToolCalls,
-		Provider:  answer.Provider,
-		Citations: make([]agentCitationResponse, 0, len(answer.Citations)),
+	var response agentAnswerResponse
+	if err := json.Unmarshal(resultPayload, &response); err != nil {
+		log.Printf("agent: decode answer: %v", err)
+		writeError(w, "the document assistant could not answer", http.StatusBadGateway)
+		return
 	}
-	for _, citation := range answer.Citations {
-		response.Citations = append(response.Citations, agentCitationResponse{
-			DocumentID:        citation.DocumentID,
-			DocumentName:      citation.DocumentName,
-			ExtractionVersion: citation.ExtractionVersion,
-			Page:              citation.Page,
-			Ordinal:           citation.Ordinal,
-			Heading:           citation.Heading,
-			SHA256:            citation.SHA256,
-		})
-	}
-	s.recordAgentAudit(r, studentID, "ok", "", map[string]string{
-		"tool_calls": strconv.Itoa(answer.ToolCalls),
-		"citations":  strconv.Itoa(len(answer.Citations)),
-	})
 	writeJSON(w, response)
 }
 
