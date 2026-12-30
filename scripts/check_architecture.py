@@ -113,6 +113,33 @@ RULES: dict[str, tuple[str, ...]] = {
         "internal/turns",
         "internal/jobs",
     ),
+    "internal/memory": (
+        "internal/server",
+        "internal/storage",
+        "internal/engine",
+        "internal/agent",
+        "internal/ai",
+        "internal/turns",
+        "internal/jobs",
+    ),
+    "internal/pages": (
+        "internal/server",
+        "internal/storage",
+        "internal/engine",
+        "internal/agent",
+        "internal/ai",
+        "internal/turns",
+        "internal/jobs",
+    ),
+    "internal/exports": (
+        "internal/server",
+        "internal/storage",
+        "internal/engine",
+        "internal/agent",
+        "internal/ai",
+        "internal/turns",
+        "internal/jobs",
+    ),
 }
 
 

@@ -9,6 +9,7 @@ import (
 	"strconv"
 
 	"github.com/chuma-beep/mathua/internal/audit"
+	"github.com/chuma-beep/mathua/internal/exports"
 	"github.com/chuma-beep/mathua/internal/extract"
 	"github.com/chuma-beep/mathua/internal/extractions"
 	"github.com/chuma-beep/mathua/internal/jobs"
@@ -139,13 +140,11 @@ func jobDocumentID(payload []byte) string {
 // started with an empty registry cannot be built, which is why main only starts
 // one when this map is non-empty.
 func (s *Server) JobHandlers() map[string]jobs.Handler {
-	if s.extractions == nil {
-		return map[string]jobs.Handler{}
-	}
-	service := s.extractions
-	recorder := s.audit
-	return map[string]jobs.Handler{
-		extractions.JobKind: func(ctx context.Context, job jobs.Job) error {
+	handlers := map[string]jobs.Handler{}
+	if s.extractions != nil {
+		service := s.extractions
+		recorder := s.audit
+		handlers[extractions.JobKind] = func(ctx context.Context, job jobs.Job) error {
 			result, err := service.Extract(ctx, job.StudentID, jobDocumentID(job.Payload), extract.Limits{})
 			if recorder != nil && job.StudentID != "" {
 				event := auditEventForJob(job, result, err)
@@ -154,8 +153,12 @@ func (s *Server) JobHandlers() map[string]jobs.Handler {
 				}
 			}
 			return err
-		},
+		}
 	}
+	if s.exportStore() != nil {
+		handlers[exports.JobKind] = s.handleExportJob
+	}
+	return handlers
 }
 
 func auditEventForJob(job jobs.Job, result *extractions.Result, err error) audit.Event {

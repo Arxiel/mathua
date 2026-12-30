@@ -66,6 +66,13 @@ func (c *Chain) Enabled() bool {
 	return c != nil && c.registry.Enabled()
 }
 
+// Permits reports whether any configured provider is eligible to receive the
+// given data class. Callers use it for consent and policy gates before adding
+// optional context to a request.
+func (c *Chain) Permits(class DataClass) bool {
+	return c != nil && c.registry != nil && len(c.registry.Select(class)) > 0
+}
+
 // Result is a successful completion and who produced it.
 type Result struct {
 	Response Response

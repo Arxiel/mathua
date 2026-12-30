@@ -1215,6 +1215,94 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_playbooks_idem
 CREATE UNIQUE INDEX IF NOT EXISTS idx_playbooks_slug
     ON playbooks(student_id, workspace_id, slug);
 
+-- Async data exports. Raw payloads stay owner-scoped and expire; the queue row
+-- only names the export, never its contents.
+CREATE TABLE IF NOT EXISTS data_exports (
+    id              TEXT PRIMARY KEY,
+    student_id      TEXT NOT NULL,
+    kind            TEXT NOT NULL,
+    format          TEXT NOT NULL,
+    status          TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL DEFAULT '',
+    job_id          TEXT NOT NULL DEFAULT '',
+    filename        TEXT NOT NULL DEFAULT '',
+    content_type    TEXT NOT NULL DEFAULT '',
+    payload         BLOB NOT NULL,
+    byte_size       INTEGER NOT NULL DEFAULT 0,
+    sha256          TEXT NOT NULL DEFAULT '',
+    last_error      TEXT NOT NULL DEFAULT '',
+    expires_at      INTEGER NOT NULL DEFAULT 0,
+    created_at      INTEGER NOT NULL,
+    updated_at      INTEGER NOT NULL,
+    completed_at    INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_data_exports_owner ON data_exports(student_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_data_exports_idem
+    ON data_exports(student_id, idempotency_key) WHERE idempotency_key <> '';
+
+-- Optional persistent AI memory. It is off by default and never feeds mastery.
+CREATE TABLE IF NOT EXISTS learner_memory_preferences (
+    student_id TEXT PRIMARY KEY,
+    enabled    INTEGER NOT NULL DEFAULT 0,
+    updated_at INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS learner_memories (
+    id          TEXT PRIMARY KEY,
+    student_id  TEXT NOT NULL,
+    kind        TEXT NOT NULL,
+    key         TEXT NOT NULL DEFAULT '',
+    content     TEXT NOT NULL DEFAULT '',
+    sensitivity TEXT NOT NULL DEFAULT 'normal',
+    source      TEXT NOT NULL DEFAULT 'learner',
+    version     INTEGER NOT NULL DEFAULT 1,
+    forgotten   INTEGER NOT NULL DEFAULT 0,
+    created_at  INTEGER NOT NULL,
+    updated_at  INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_learner_memories_owner
+    ON learner_memories(student_id, updated_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_learner_memories_key
+    ON learner_memories(student_id, kind, key) WHERE key <> '';
+CREATE TABLE IF NOT EXISTS learner_memory_revisions (
+    id         TEXT PRIMARY KEY,
+    student_id TEXT NOT NULL,
+    memory_id  TEXT NOT NULL,
+    version    INTEGER NOT NULL,
+    change     TEXT NOT NULL,
+    content    TEXT NOT NULL DEFAULT '',
+    reason     TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (memory_id) REFERENCES learner_memories(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_learner_memory_revisions_memory
+    ON learner_memory_revisions(memory_id, version DESC);
+CREATE INDEX IF NOT EXISTS idx_learner_memory_revisions_owner
+    ON learner_memory_revisions(student_id, created_at DESC);
+
+-- Interactive HTML learning pages. Stored HTML is untrusted and rendered only
+-- inside a sandboxed srcdoc iframe with a restrictive Content-Security-Policy.
+CREATE TABLE IF NOT EXISTS learning_pages (
+    id              TEXT PRIMARY KEY,
+    student_id      TEXT NOT NULL,
+    workspace_id    TEXT NOT NULL DEFAULT '',
+    title           TEXT NOT NULL,
+    description     TEXT NOT NULL DEFAULT '',
+    html            TEXT NOT NULL,
+    version         INTEGER NOT NULL DEFAULT 1,
+    sha256          TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL DEFAULT '',
+    created_at      INTEGER NOT NULL,
+    updated_at      INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_learning_pages_owner ON learning_pages(student_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_learning_pages_idem
+    ON learning_pages(student_id, idempotency_key) WHERE idempotency_key <> '';
+
 -- Approved writes. See the SQLite schema for the rule: a proposal is inert
 -- until the learner approves it, and only a registered executor can then act.
 CREATE TABLE IF NOT EXISTS integration_approvals (
@@ -1851,7 +1939,7 @@ func (s *PostgresStore) ReadDBStats() (sql.DBStats, bool) {
 const (
 	pgSchemaBaselineVersion = 0
 	pgMigrationLockKey      = "mathua:postgres:migrations"
-	pgDataMigrationCount    = 21
+	pgDataMigrationCount    = 22
 )
 
 func (s *PostgresStore) Migrate() error {
@@ -2676,6 +2764,89 @@ CREATE TABLE IF NOT EXISTS import_previews (
     ON playbooks(student_id, idempotency_key) WHERE idempotency_key <> ''`,
 			`CREATE UNIQUE INDEX IF NOT EXISTS idx_playbooks_slug
     ON playbooks(student_id, workspace_id, slug)`,
+		},
+		22: {
+			`the queue row
+CREATE TABLE IF NOT EXISTS data_exports (
+    id              TEXT PRIMARY KEY,
+    student_id      TEXT NOT NULL,
+    kind            TEXT NOT NULL,
+    format          TEXT NOT NULL,
+    status          TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL DEFAULT '',
+    job_id          TEXT NOT NULL DEFAULT '',
+    filename        TEXT NOT NULL DEFAULT '',
+    content_type    TEXT NOT NULL DEFAULT '',
+    payload         BLOB NOT NULL,
+    byte_size       INTEGER NOT NULL DEFAULT 0,
+    sha256          TEXT NOT NULL DEFAULT '',
+    last_error      TEXT NOT NULL DEFAULT '',
+    expires_at      INTEGER NOT NULL DEFAULT 0,
+    created_at      INTEGER NOT NULL,
+    updated_at      INTEGER NOT NULL,
+    completed_at    INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+)`,
+			`CREATE INDEX IF NOT EXISTS idx_data_exports_owner ON data_exports(student_id, created_at DESC)`,
+			`CREATE UNIQUE INDEX IF NOT EXISTS idx_data_exports_idem
+    ON data_exports(student_id, idempotency_key) WHERE idempotency_key <> ''`,
+			`CREATE TABLE IF NOT EXISTS learner_memory_preferences (
+    student_id TEXT PRIMARY KEY,
+    enabled    INTEGER NOT NULL DEFAULT 0,
+    updated_at INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+)`,
+			`CREATE TABLE IF NOT EXISTS learner_memories (
+    id          TEXT PRIMARY KEY,
+    student_id  TEXT NOT NULL,
+    kind        TEXT NOT NULL,
+    key         TEXT NOT NULL DEFAULT '',
+    content     TEXT NOT NULL DEFAULT '',
+    sensitivity TEXT NOT NULL DEFAULT 'normal',
+    source      TEXT NOT NULL DEFAULT 'learner',
+    version     INTEGER NOT NULL DEFAULT 1,
+    forgotten   INTEGER NOT NULL DEFAULT 0,
+    created_at  INTEGER NOT NULL,
+    updated_at  INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+)`,
+			`CREATE INDEX IF NOT EXISTS idx_learner_memories_owner
+    ON learner_memories(student_id, updated_at DESC)`,
+			`CREATE UNIQUE INDEX IF NOT EXISTS idx_learner_memories_key
+    ON learner_memories(student_id, kind, key) WHERE key <> ''`,
+			`CREATE TABLE IF NOT EXISTS learner_memory_revisions (
+    id         TEXT PRIMARY KEY,
+    student_id TEXT NOT NULL,
+    memory_id  TEXT NOT NULL,
+    version    INTEGER NOT NULL,
+    change     TEXT NOT NULL,
+    content    TEXT NOT NULL DEFAULT '',
+    reason     TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (memory_id) REFERENCES learner_memories(id) ON DELETE CASCADE
+)`,
+			`CREATE INDEX IF NOT EXISTS idx_learner_memory_revisions_memory
+    ON learner_memory_revisions(memory_id, version DESC)`,
+			`CREATE INDEX IF NOT EXISTS idx_learner_memory_revisions_owner
+    ON learner_memory_revisions(student_id, created_at DESC)`,
+			`CREATE TABLE IF NOT EXISTS learning_pages (
+    id              TEXT PRIMARY KEY,
+    student_id      TEXT NOT NULL,
+    workspace_id    TEXT NOT NULL DEFAULT '',
+    title           TEXT NOT NULL,
+    description     TEXT NOT NULL DEFAULT '',
+    html            TEXT NOT NULL,
+    version         INTEGER NOT NULL DEFAULT 1,
+    sha256          TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL DEFAULT '',
+    created_at      INTEGER NOT NULL,
+    updated_at      INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+)`,
+			`CREATE INDEX IF NOT EXISTS idx_learning_pages_owner ON learning_pages(student_id, created_at DESC)`,
+			`CREATE UNIQUE INDEX IF NOT EXISTS idx_learning_pages_idem
+    ON learning_pages(student_id, idempotency_key) WHERE idempotency_key <> ''`,
 		},
 	}
 	if len(dataMigrations) != pgDataMigrationCount {
