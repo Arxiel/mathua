@@ -44,6 +44,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/server"
 	"github.com/chuma-beep/mathua/internal/solutions"
 	"github.com/chuma-beep/mathua/internal/storage"
+	"github.com/chuma-beep/mathua/internal/turns"
 	xppolicy "github.com/chuma-beep/mathua/internal/xp"
 )
 
@@ -865,6 +866,12 @@ func main() {
 			fmt.Println("background jobs unavailable: storage has no queue adapter")
 		}
 	}
+	var turnsStore turns.Store
+	if adapter, ok := repo.(interface{ Turns() turns.Store }); ok {
+		turnsStore = adapter.Turns()
+		opts = append(opts, server.WithTurns(turnsStore))
+	}
+
 	srv := server.New(eng, repo, authSvc, opts...)
 	historyCtx, historyCancel := context.WithCancel(context.Background())
 	var historyWG sync.WaitGroup
@@ -997,6 +1004,37 @@ func main() {
 			fmt.Printf("job worker started: %s\n", fmt.Sprintf("%s-%d", hostname, os.Getpid()))
 		}
 	}
+	var turnsWorkerCancel context.CancelFunc
+	var turnsWorkerWG sync.WaitGroup
+	if runWorker && turnsStore != nil && !jobsDisabled {
+		if handlers := srv.TurnHandlers(); len(handlers) > 0 {
+			hostname, _ := os.Hostname()
+			if hostname == "" {
+				hostname = "mathua"
+			}
+			workerID := fmt.Sprintf("%s-%d", hostname, os.Getpid())
+			worker, err := turns.NewWorker(turnsStore, turns.WorkerOptions{
+				WorkerID:    workerID,
+				Handlers:    handlers,
+				Lease:       2 * time.Minute,
+				TurnTimeout: 90 * time.Second,
+			})
+			if err != nil {
+				log.Fatalf("turn worker: %v", err)
+			}
+			var workerCtx context.Context
+			workerCtx, turnsWorkerCancel = context.WithCancel(context.Background())
+			turnsWorkerWG.Add(1)
+			go func() {
+				defer turnsWorkerWG.Done()
+				if err := worker.Run(workerCtx); err != nil && workerCtx.Err() == nil {
+					log.Printf("turns: worker stopped: %v", err)
+				}
+			}()
+			fmt.Printf("turn worker started: %s\n", workerID)
+		}
+	}
+
 	var httpSrv *http.Server
 	if runWeb {
 		httpSrv = &http.Server{
@@ -1291,6 +1329,10 @@ func main() {
 	if jobWorkerCancel != nil {
 		jobWorkerCancel()
 		jobWorkerWG.Wait()
+	}
+	if turnsWorkerCancel != nil {
+		turnsWorkerCancel()
+		turnsWorkerWG.Wait()
 	}
 	historyCancel()
 	historyWG.Wait()

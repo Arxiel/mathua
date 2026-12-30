@@ -53,6 +53,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/scoring"
 	"github.com/chuma-beep/mathua/internal/storage"
 	"github.com/chuma-beep/mathua/internal/timedquiz"
+	"github.com/chuma-beep/mathua/internal/turns"
 	"github.com/chuma-beep/mathua/internal/xp"
 )
 
@@ -341,6 +342,8 @@ type Server struct {
 	// table, so the inline extraction path never depends on this.
 	jobQueue    jobs.Store
 	jobsEnabled bool
+	// turnsStore is optional durable AI turn storage. Nil disables /api/ai/turns.
+	turnsStore turns.Store
 	// wrappedArtifacts is optional and stores rendered Wrapped film artifacts.
 	// When it is nil the admin wrapped artifact preview endpoint answers 503.
 	wrappedArtifacts blobs.Store
@@ -431,6 +434,14 @@ func WithJobQueue(queue jobs.Store, enabled bool) Option {
 	return func(s *Server) {
 		s.jobQueue = queue
 		s.jobsEnabled = enabled && queue != nil
+	}
+}
+
+// WithTurns attaches the durable AI turn store. Nil leaves the turn routes
+// answering 503.
+func WithTurns(store turns.Store) Option {
+	return func(s *Server) {
+		s.turnsStore = store
 	}
 }
 
@@ -1108,6 +1119,8 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/ai/connections/", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIConnectionItem)))))))
 	mux.HandleFunc("/api/ai/routing", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIRouting))))))
 	mux.HandleFunc("/api/ai/usage", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.requireCapability(entitlements.CapabilityIntegrations, s.handleAIUsage))))))
+	mux.HandleFunc("/api/ai/turns", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.writeLimiter.writeMiddleware(s.slowConcurrency.middleware(s.ipHeader, s.handleAITurns)))))))
+	mux.HandleFunc("/api/ai/turns/", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.writeLimiter.writeMiddleware(s.slowConcurrency.middleware(s.ipHeader, s.handleAITurnItem)))))))
 	mux.HandleFunc("/api/tokens", s.logRequest(cors(s.authMiddleware(s.writeLimiter.writeMiddleware(s.handlePersonalTokens)))))
 	mux.HandleFunc("/api/tokens/", s.logRequest(cors(s.authMiddleware(s.writeLimiter.writeMiddleware(s.handlePersonalTokenByID)))))
 	mux.HandleFunc("/api/mcp", s.logRequest(mcpPublicCORS(s.handleMCP)))

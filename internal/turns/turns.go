@@ -93,7 +93,7 @@ type Turn struct {
 	UsageJSON       string    `json:"-"`
 	CreatedAt       time.Time `json:"created_at"`
 	UpdatedAt       time.Time `json:"updated_at"`
-	FinishedAt      time.Time `json:"-"`
+	FinishedAt      time.Time `json:"finished_at"`
 }
 
 // Event is one allowlisted public event in a turn's persisted stream.
