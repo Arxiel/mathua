@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+
+	"github.com/chuma-beep/mathua/internal/ai/tools"
 )
 
 const (
@@ -44,6 +46,14 @@ func (t *listDocumentsTool) Description() string {
 }
 
 func (t *listDocumentsTool) Args() string { return "No arguments." }
+
+func (t *listDocumentsTool) Definition() tools.Definition {
+	return tools.Definition{
+		Name:        "documents.list",
+		Description: t.Description(),
+		ReadOnly:    true,
+	}
+}
 
 func (t *listDocumentsTool) Run(ctx context.Context, call Call) (Result, error) {
 	if len(call.Args) > 0 {
@@ -86,6 +96,18 @@ func (t *readPagesTool) Description() string {
 
 func (t *readPagesTool) Args() string {
 	return `document_id (required, the id from documents.list), start (optional, 1-based page ordinal, default 1).`
+}
+
+func (t *readPagesTool) Definition() tools.Definition {
+	return tools.Definition{
+		Name:        "documents.pages",
+		Description: t.Description(),
+		Parameters: []tools.Parameter{
+			{Name: "document_id", Type: "string", Description: "The document id from documents.list.", Required: true, MinLength: tools.Int(1), MaxLength: tools.Int(200)},
+			{Name: "start", Type: "integer", Description: "1-based page ordinal, default 1.", Minimum: tools.Float(1)},
+		},
+		ReadOnly: true,
+	}
 }
 
 func (t *readPagesTool) Run(ctx context.Context, call Call) (Result, error) {

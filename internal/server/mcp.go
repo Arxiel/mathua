@@ -339,7 +339,7 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 		writeMCPJSON(w, mcpResponse{
 			JSONRPC: "2.0",
 			ID:      req.ID,
-			Result:  map[string]any{"tools": mcpToolDefinitions()},
+			Result:  map[string]any{"tools": s.mcpToolDefinitions()},
 		})
 	case "resources/list":
 		writeMCPJSON(w, mcpResponse{
@@ -377,7 +377,7 @@ func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 			})
 			return
 		}
-		result, rpcErr := s.executeMCPTool(tok.StudentID, params.Name, params.Arguments, now)
+		result, rpcErr := s.executeMCPTool(r.Context(), tok.StudentID, params.Name, params.Arguments, now)
 		if rpcErr != nil {
 			writeMCPJSON(w, mcpResponse{JSONRPC: "2.0", ID: req.ID, Error: rpcErr})
 			return
@@ -446,166 +446,6 @@ func writeMCPJSONWithStatus(w http.ResponseWriter, status int, resp mcpResponse)
 	_ = json.NewEncoder(w).Encode(resp)
 }
 
-func mcpToolDefinitions() []map[string]any {
-	readOnly := map[string]any{
-		"readOnlyHint":    true,
-		"destructiveHint": false,
-		"idempotentHint":  true,
-		"openWorldHint":   false,
-	}
-	return []map[string]any{
-		{
-			"name":        "list_course_maps",
-			"description": "List the learner's Mathua Course Mapper courses with title, code, exam date, readiness counts and status.",
-			"inputSchema": map[string]any{
-				"type":       "object",
-				"properties": map[string]any{},
-			},
-			"annotations": readOnly,
-		},
-		{
-			"name":        "get_course_map_gaps",
-			"description": "Inspect one Course Mapper course to retrieve unmastered topics, missing prerequisite concepts in DAG order, due reviews and unplaced syllabus items.",
-			"inputSchema": map[string]any{
-				"type": "object",
-				"properties": map[string]any{
-					"map_id": map[string]any{
-						"type":        "string",
-						"description": "Course map id returned by list_course_maps.",
-					},
-				},
-				"required": []string{"map_id"},
-			},
-			"annotations": readOnly,
-		},
-		{
-			"name":        "get_due_reviews",
-			"description": "List concepts currently due for spaced repetition review for the learner.",
-			"inputSchema": map[string]any{
-				"type": "object",
-				"properties": map[string]any{
-					"limit": map[string]any{
-						"type":        "integer",
-						"minimum":     1,
-						"maximum":     50,
-						"description": "Maximum number of due concepts to return (1 to 50, default 20).",
-					},
-				},
-			},
-			"annotations": readOnly,
-		},
-		{
-			"name":        "get_learning_progress",
-			"description": "Summarize the learner's mastery counts overall and by mathematical domain.",
-			"inputSchema": map[string]any{
-				"type": "object",
-				"properties": map[string]any{
-					"domain": map[string]any{
-						"type":        "string",
-						"description": "Optional domain filter (for example calculus or linear_algebra).",
-					},
-				},
-			},
-			"annotations": readOnly,
-		},
-		{
-			"name":        "explain_concept_prerequisites",
-			"description": "Look up a concept in Mathua's curriculum graph by concept_id or search query and return its prerequisites and unlocked concepts with the learner's mastery state.",
-			"inputSchema": map[string]any{
-				"type": "object",
-				"properties": map[string]any{
-					"concept_id": map[string]any{
-						"type":        "string",
-						"description": "Exact canonical concept id if known.",
-					},
-					"query": map[string]any{
-						"type":        "string",
-						"description": "Keyword or concept title to search when concept_id is unknown.",
-					},
-				},
-			},
-			"annotations": readOnly,
-		},
-		{
-			"name":        "get_study_plan",
-			"description": "Read the learner's active destination study plan (target, pace, deadline delta) or a specific Course Mapper study plan when map_id is supplied.",
-			"inputSchema": map[string]any{
-				"type": "object",
-				"properties": map[string]any{
-					"map_id": map[string]any{
-						"type":        "string",
-						"description": "Optional Course Mapper map id to inspect that course's study plan instead of the general destination plan.",
-					},
-				},
-			},
-			"annotations": readOnly,
-		},
-		{
-			"name":        "get_concept_study_guide",
-			"description": "Retrieve practice hints (knowledge-point subgoals), worked examples and prerequisite readiness for a concept by concept_id or search query.",
-			"inputSchema": map[string]any{
-				"type": "object",
-				"properties": map[string]any{
-					"concept_id": map[string]any{
-						"type":        "string",
-						"description": "Exact canonical concept id if known.",
-					},
-					"query": map[string]any{
-						"type":        "string",
-						"description": "Keyword or concept title to search when concept_id is unknown.",
-					},
-				},
-			},
-			"annotations": readOnly,
-		},
-		{
-			"name":        "get_learning_profile",
-			"description": "Read the authenticated learner's public Mathua study profile: display name, username, plan tier, daily XP goal, XP totals, active destination and mastery overview.",
-			"inputSchema": map[string]any{
-				"type":       "object",
-				"properties": map[string]any{},
-			},
-			"annotations": readOnly,
-		},
-		{
-			"name":        "get_weak_concepts",
-			"description": "List attempted concepts where the learner currently shows weakness or struggle, sorted by weakness score.",
-			"inputSchema": map[string]any{
-				"type": "object",
-				"properties": map[string]any{
-					"domain": map[string]any{
-						"type":        "string",
-						"description": "Optional domain filter (for example calculus or linear_algebra).",
-					},
-					"limit": map[string]any{
-						"type":        "integer",
-						"minimum":     1,
-						"maximum":     50,
-						"description": "Maximum number of weak concepts to return (1 to 50, default 20).",
-					},
-				},
-			},
-			"annotations": readOnly,
-		},
-		{
-			"name":        "get_learning_history",
-			"description": "Read the learner's sanitized recent Mathua learning events (answers recorded, mastery reached, diagnostics, mastery checks and XP adjustments).",
-			"inputSchema": map[string]any{
-				"type": "object",
-				"properties": map[string]any{
-					"limit": map[string]any{
-						"type":        "integer",
-						"minimum":     1,
-						"maximum":     50,
-						"description": "Maximum number of recent events to return (1 to 50, default 20).",
-					},
-				},
-			},
-			"annotations": readOnly,
-		},
-	}
-}
-
 func mcpToolSuccess(summary string, structured any) map[string]any {
 	return map[string]any{
 		"content":           []map[string]any{{"type": "text", "text": summary}},
@@ -618,92 +458,6 @@ func mcpToolError(message string) map[string]any {
 	return map[string]any{
 		"content": []map[string]any{{"type": "text", "text": message}},
 		"isError": true,
-	}
-}
-
-func (s *Server) executeMCPTool(studentID, name string, rawArgs json.RawMessage, now time.Time) (map[string]any, *mcpError) {
-	switch name {
-	case "list_course_maps":
-		var args struct{}
-		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
-			return nil, rpcErr
-		}
-		return s.mcpListCourseMaps(studentID, now), nil
-	case "get_course_map_gaps":
-		var args struct {
-			MapID string `json:"map_id"`
-		}
-		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
-			return nil, rpcErr
-		}
-		return s.mcpGetCourseMapGaps(studentID, strings.TrimSpace(args.MapID), now), nil
-	case "get_due_reviews":
-		var args struct {
-			Limit int `json:"limit"`
-		}
-		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
-			return nil, rpcErr
-		}
-		return s.mcpGetDueReviews(studentID, args.Limit, now), nil
-	case "get_learning_progress":
-		var args struct {
-			Domain string `json:"domain"`
-		}
-		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
-			return nil, rpcErr
-		}
-		return s.mcpGetLearningProgress(studentID, strings.TrimSpace(args.Domain), now), nil
-	case "explain_concept_prerequisites":
-		var args struct {
-			ConceptID string `json:"concept_id"`
-			Query     string `json:"query"`
-		}
-		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
-			return nil, rpcErr
-		}
-		return s.mcpExplainConceptPrerequisites(studentID, strings.TrimSpace(args.ConceptID), strings.TrimSpace(args.Query), now), nil
-	case "get_study_plan":
-		var args struct {
-			MapID string `json:"map_id"`
-		}
-		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
-			return nil, rpcErr
-		}
-		return s.mcpGetStudyPlan(studentID, strings.TrimSpace(args.MapID), now), nil
-	case "get_concept_study_guide":
-		var args struct {
-			ConceptID string `json:"concept_id"`
-			Query     string `json:"query"`
-		}
-		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
-			return nil, rpcErr
-		}
-		return s.mcpGetConceptStudyGuide(studentID, strings.TrimSpace(args.ConceptID), strings.TrimSpace(args.Query), now), nil
-	case "get_learning_profile":
-		var args struct{}
-		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
-			return nil, rpcErr
-		}
-		return s.mcpGetLearningProfile(studentID, now), nil
-	case "get_weak_concepts":
-		var args struct {
-			Domain string `json:"domain"`
-			Limit  int    `json:"limit"`
-		}
-		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
-			return nil, rpcErr
-		}
-		return s.mcpGetWeakConcepts(studentID, strings.TrimSpace(args.Domain), args.Limit, now), nil
-	case "get_learning_history":
-		var args struct {
-			Limit int `json:"limit"`
-		}
-		if rpcErr := decodeMCPArgs(rawArgs, &args); rpcErr != nil {
-			return nil, rpcErr
-		}
-		return s.mcpGetLearningHistory(studentID, args.Limit), nil
-	default:
-		return nil, &mcpError{Code: -32602, Message: fmt.Sprintf("unknown tool %q", name)}
 	}
 }
 

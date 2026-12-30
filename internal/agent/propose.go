@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/chuma-beep/mathua/internal/ai/tools"
 	"github.com/chuma-beep/mathua/internal/approvals"
 )
 
@@ -41,6 +42,18 @@ func (t *proposalTool) Description() string {
 
 func (t *proposalTool) Args() string {
 	return `map_id (required, a course map id), topic_id (required for confirm, reject and rename), action (required, confirm, reject, rename, confirm_many or reject_many), name (required for rename, the new topic title), topic_ids (required for confirm_many and reject_many, up to eight topic ids inside that map, comma separated).`
+}
+
+func (t *proposalTool) Definition() tools.Definition {
+	return tools.Definition{
+		Name:        "course.propose_topic_change",
+		Description: t.Description(),
+		ReadOnly:    false,
+		RawSchema: map[string]any{
+			"type":                 "object",
+			"additionalProperties": true,
+		},
+	}
 }
 
 func (t *proposalTool) Run(ctx context.Context, call Call) (Result, error) {

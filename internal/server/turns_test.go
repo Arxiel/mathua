@@ -197,18 +197,18 @@ func TestAITurnsCreateRunAndReplay(t *testing.T) {
 		t.Fatalf("events fetch = %d, body %s", rec.Code, rec.Body.String())
 	}
 	events := decodeEventsEnvelope(t, rec)
-	if len(events) != 3 || events[0].Kind != turns.EventStarted || events[1].Kind != turns.EventResult || events[2].Kind != turns.EventTurnFinished {
+	if len(events) != 4 || events[0].Kind != turns.EventStarted || events[1].Kind != turns.EventThinking || events[2].Kind != turns.EventResult || events[3].Kind != turns.EventTurnFinished {
 		t.Fatalf("events = %+v", events)
 	}
-	if !strings.Contains(string(events[1].Payload), "I could not find that in your documents") {
-		t.Fatalf("result payload = %s", events[1].Payload)
+	if !strings.Contains(string(events[2].Payload), "I could not find that in your documents") {
+		t.Fatalf("result payload = %s", events[2].Payload)
 	}
 
 	rec = aiTurnsRequest(t, mux, http.MethodGet, "/api/ai/turns/"+created.ID+"/events?after=1", token, "")
 	if rec.Code != http.StatusOK {
 		t.Fatalf("cursor events fetch = %d, body %s", rec.Code, rec.Body.String())
 	}
-	if got := decodeEventsEnvelope(t, rec); len(got) != 2 || got[0].Seq != 2 {
+	if got := decodeEventsEnvelope(t, rec); len(got) != 3 || got[0].Seq != 2 {
 		t.Fatalf("events after cursor = %+v", got)
 	}
 

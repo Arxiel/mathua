@@ -109,7 +109,7 @@ func (w *Worker) RunOnce(ctx context.Context) (bool, error) {
 	if !ok {
 		finishCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
-		_, err := w.store.FinishTurn(finishCtx, turn.ID, w.opts.WorkerID, turn.FencingToken, StatusFailed, "no handler for capability", "", w.now())
+		_, err := w.store.FinishTurn(finishCtx, turn.ID, w.opts.WorkerID, turn.FencingToken, StatusFailed, "no handler for capability", turn.UsageJSON, w.now())
 		if err != nil && !errors.Is(err, ErrLeaseLost) {
 			return true, err
 		}
@@ -182,7 +182,7 @@ func (w *Worker) RunOnce(ctx context.Context) (bool, error) {
 
 	finishCtx, cancelFinish := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancelFinish()
-	_, err = w.store.FinishTurn(finishCtx, turn.ID, w.opts.WorkerID, turn.FencingToken, status, errMsg, "", w.now())
+	_, err = w.store.FinishTurn(finishCtx, turn.ID, w.opts.WorkerID, turn.FencingToken, status, errMsg, turn.UsageJSON, w.now())
 	if err != nil && !errors.Is(err, ErrLeaseLost) {
 		return true, err
 	}

@@ -15,6 +15,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"github.com/chuma-beep/mathua/internal/ai/tools"
 )
 
 var (
@@ -81,16 +83,44 @@ type ToolInfo struct {
 }
 
 // Registry is the allowlist. It is built once at startup and is immutable
-// afterwards, so a request cannot add a tool.
+// afterwards, so a request cannot add a tool. Its definitions and argument
+// validation come from internal/ai/tools so every surface shares one schema.
 type Registry struct {
-	tools map[string]Tool
+	tools   map[string]Tool
+	generic *tools.Registry
+}
+
+// definitionProvider is implemented by tools that declare a structured schema.
+type definitionProvider interface {
+	Definition() tools.Definition
+}
+
+func toolDefinition(tool Tool) tools.Definition {
+	if provider, ok := tool.(definitionProvider); ok {
+		definition := provider.Definition()
+		definition.Name = strings.TrimSpace(tool.Name())
+		if definition.Description == "" {
+			definition.Description = tool.Description()
+		}
+		return definition
+	}
+	return tools.Definition{
+		Name:        strings.TrimSpace(tool.Name()),
+		Description: tool.Description(),
+		RawSchema: map[string]any{
+			"type":                 "object",
+			"additionalProperties": true,
+		},
+		ReadOnly: true,
+	}
 }
 
 // NewRegistry validates a fixed set of tools. A duplicate name is a programming
 // error, not something to resolve at runtime.
-func NewRegistry(tools ...Tool) (*Registry, error) {
-	r := &Registry{tools: make(map[string]Tool, len(tools))}
-	for _, tool := range tools {
+func NewRegistry(toolsList ...Tool) (*Registry, error) {
+	r := &Registry{tools: make(map[string]Tool, len(toolsList))}
+	genericTools := make([]tools.Tool, 0, len(toolsList))
+	for _, tool := range toolsList {
 		if tool == nil {
 			return nil, errors.New("agent: nil tool")
 		}
@@ -102,7 +132,23 @@ func NewRegistry(tools ...Tool) (*Registry, error) {
 			return nil, fmt.Errorf("agent: duplicate tool %q", name)
 		}
 		r.tools[name] = tool
+		adaptee := tool
+		genericTools = append(genericTools, tools.Tool{
+			Definition: toolDefinition(tool),
+			Run: func(ctx context.Context, call tools.Call) (tools.Result, error) {
+				result, err := adaptee.Run(ctx, Call{StudentID: call.StudentID, Args: call.Args})
+				if err != nil {
+					return tools.Result{}, err
+				}
+				return tools.Result{Content: result.Content, Structured: result.Citations, Truncated: result.Truncated}, nil
+			},
+		})
 	}
+	generic, err := tools.NewRegistry(genericTools...)
+	if err != nil {
+		return nil, fmt.Errorf("agent: %w", err)
+	}
+	r.generic = generic
 	return r, nil
 }
 
@@ -125,19 +171,25 @@ func (r *Registry) Run(ctx context.Context, name string, call Call) (Result, err
 	if strings.TrimSpace(call.StudentID) == "" {
 		return Result{}, ErrUnauthorised
 	}
-	if r == nil {
+	if r == nil || r.generic == nil {
 		return Result{}, ErrUnknownTool
 	}
-	tool, ok := r.tools[strings.TrimSpace(name)]
-	if !ok {
-		return Result{}, fmt.Errorf("%w: %s", ErrUnknownTool, name)
-	}
-	if len(call.Args) > 8 {
-		return Result{}, fmt.Errorf("%w: too many arguments", ErrInvalidArgs)
-	}
-	result, err := tool.Run(ctx, call)
+	genericResult, err := r.generic.Run(ctx, name, tools.Call{StudentID: call.StudentID, Args: call.Args})
 	if err != nil {
-		return Result{}, err
+		switch {
+		case errors.Is(err, tools.ErrUnknownTool):
+			return Result{}, fmt.Errorf("%w: %s", ErrUnknownTool, name)
+		case errors.Is(err, tools.ErrUnauthorised):
+			return Result{}, ErrUnauthorised
+		case errors.Is(err, tools.ErrInvalidArgs):
+			return Result{}, fmt.Errorf("%w: %v", ErrInvalidArgs, err)
+		default:
+			return Result{}, err
+		}
+	}
+	result := Result{Content: genericResult.Content, Truncated: genericResult.Truncated}
+	if citations, ok := genericResult.Structured.([]Citation); ok {
+		result.Citations = citations
 	}
 	if result.Content == "" && len(result.Citations) == 0 {
 		result.Content = "No matching text was found."

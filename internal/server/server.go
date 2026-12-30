@@ -23,6 +23,8 @@ import (
 
 	"github.com/chuma-beep/mathua/internal/admin"
 	"github.com/chuma-beep/mathua/internal/ai"
+	aicapabilities "github.com/chuma-beep/mathua/internal/ai/capabilities"
+	aitools "github.com/chuma-beep/mathua/internal/ai/tools"
 	"github.com/chuma-beep/mathua/internal/approvals"
 	"github.com/chuma-beep/mathua/internal/audit"
 	"github.com/chuma-beep/mathua/internal/auth"
@@ -345,6 +347,14 @@ type Server struct {
 	jobsEnabled bool
 	// turnsStore is optional durable AI turn storage. Nil disables /api/ai/turns.
 	turnsStore turns.Store
+	// mcpTools is the immutable MCP tool registry built on first use.
+	mcpToolsOnce sync.Once
+	mcpTools     *aitools.Registry
+	mcpToolsErr  error
+	// capabilities is the immutable AI capability registry built on first use.
+	capabilitiesOnce sync.Once
+	capabilities     *aicapabilities.Registry
+	capabilitiesErr  error
 	// modelHistory is optional private model execution history. Nil disables
 	// private history recording.
 	modelHistory modelhistory.Store
