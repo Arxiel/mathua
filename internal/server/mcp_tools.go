@@ -250,6 +250,20 @@ func (s *Server) executeMCPTool(ctx context.Context, studentID, name string, raw
 	if err != nil || registry == nil {
 		return nil, &mcpError{Code: -32603, Message: "tool registry unavailable"}
 	}
+	if name == "get_course_map_gaps" && mcpStringArg(args, "map_id") == "" {
+		return s.mcpGetCourseMapGaps(studentID, "", now), nil
+	}
+	switch name {
+	case "get_due_reviews", "get_weak_concepts", "get_learning_history":
+		if value, ok := args["limit"].(float64); ok {
+			switch {
+			case value <= 0:
+				args["limit"] = float64(20)
+			case value > 50:
+				args["limit"] = float64(50)
+			}
+		}
+	}
 	runCtx := context.WithValue(ctx, mcpNowKey{}, now)
 	result, err := registry.Run(runCtx, name, aitools.Call{StudentID: studentID, Args: args})
 	if err != nil {
