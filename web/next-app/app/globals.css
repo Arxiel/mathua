@@ -945,28 +945,44 @@ footer .link-underline:hover {
   line-height: 1.4;
 }
 
-/* Lesson diagrams (recolor policy: works in light AND dark mode).
-   Vendored/legacy assets are never retouched: the surface card supplies a
-   controlled backdrop so transparent-background strokes and light PNG boxes
-   read correctly in both themes. New local SVGs should paint with
-   currentColor where possible so they adapt automatically. */
+/* Lesson diagrams (adaptive light AND dark rendering).
+   - .lesson-diagram--themed: native Mathua SVGs using CSS tokens / currentColor.
+   - .lesson-diagram--adaptive: legacy light-paper SVGs and monochrome/line-art PNGs
+     (Algebrica, OpenStax, PreTeXt) that carry pure black ink on white or transparent
+     grounds; dark mode applies a calibrated invert + hue-rotate(180deg) on a matched
+     #141518 surface so curves turn crisp bone-white while blue/red/green accents keep
+     their hue and white boxes vanish seamlessly into dark surfaces.
+   - .lesson-diagram--photo: full-color photographs kept un-inverted. */
 .lesson-diagram {
   background: var(--surface);
   border: 0.5px solid var(--border);
-  padding: 12px;
+  padding: 14px;
   max-width: 100%;
 }
-/* The height bound lives on the SVG, so a tall figure scales down to fit. Putting it on the
-   box above and hiding the overflow clipped the figure instead: the arithmetic diagrams are
-   360x200 and most mapped SVGs are taller than the 180px default, so the bottom of nearly
-   every diagram was cut off at any width that did not force a scale. */
-.lesson-diagram svg {
+.lesson-diagram--adaptive {
+  background: #ffffff;
+}
+.dark .lesson-diagram--adaptive {
+  background: #141518;
+}
+.lesson-diagram--photo {
+  background: #ffffff;
+}
+.dark .lesson-diagram--photo {
+  background: #141518;
+}
+.lesson-diagram svg,
+.lesson-diagram .lesson-diagram-img {
   display: block;
   max-width: 100%;
   max-height: var(--lesson-diagram-max-height, 180px);
   width: auto;
   height: auto;
   margin: 0 auto;
+}
+.dark .lesson-diagram--adaptive svg,
+.dark .lesson-diagram--adaptive .lesson-diagram-img {
+  filter: invert(0.915) hue-rotate(180deg);
 }
 .lesson-diagram text {
   font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
@@ -1483,4 +1499,61 @@ select:focus {
   .mathua-league-aura-diamond {
     filter: drop-shadow(0 0 8px var(--league-diamond-glow-a)) drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.34));
   }
+}
+
+/* Precision hairline range slider for landing and lab parameter bars */
+.mathua-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mathua-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.mathua-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 13px;
+  margin-top: -6px;
+  border: 1px solid var(--accent-blue);
+  background: var(--bg);
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.mathua-range:hover::-webkit-slider-thumb,
+.mathua-range:focus-visible::-webkit-slider-thumb {
+  background: var(--accent-blue);
+  transform: scaleY(1.12);
+}
+
+.mathua-range::-moz-range-track {
+  height: 1px;
+  background: var(--border-strong);
+  border: none;
+}
+
+.mathua-range::-moz-range-thumb {
+  width: 9px;
+  height: 13px;
+  border-radius: 0;
+  border: 1px solid var(--accent-blue);
+  background: var(--bg);
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.mathua-range:hover::-moz-range-thumb,
+.mathua-range:focus-visible::-moz-range-thumb {
+  background: var(--accent-blue);
+  transform: scaleY(1.12);
+}
+
+.mathua-range:focus-visible {
+  outline: 1px solid var(--accent-blue);
+  outline-offset: 2px;
 }
