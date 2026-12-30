@@ -3,6 +3,8 @@ import { getAuthHeaders, authedFetch, setToken, getGuestToken, newRequestID, REQ
 import { z } from 'zod'
 
 export { API_BASE }
+export * from './aiTurns'
+export * from './learnerFeatures'
 
 export const PrereqInfoSchema = z.object({
   id: z.string(),
