@@ -53,6 +53,11 @@ jobs:
       # internal/auth, two TestEngine_SettleCurrent in internal/diagnostic).
       # This names the duplicate instead of leaving a compiler error.
       - run: python3 scripts/check_duplicate_tests.py
+      # Package boundaries the compiler cannot see: durable turns, private model
+      # history and model policy must stay independent of HTTP and storage.
+      - run: python3 scripts/check_architecture.py
+      # Browser types for Go-owned JSON contracts drift silently without a gate.
+      - run: python3 scripts/check_api_contracts.py
       # gofmt is the one Go rule the compiler does not enforce, so unformatted
       # code lands and someone reformats it later in an unrelated commit. Two
       # files from one pull request arrived that way on 23 October 2026.

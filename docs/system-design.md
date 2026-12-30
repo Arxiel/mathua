@@ -70,7 +70,7 @@ The architecture is streamlined with a single UI delivery method through the RES
 
 ### Schema Overview
 
-The schema has 95 tables. The five that carry the learning loop are `students`, `concept_progress`,
+The schema has 101 tables. The five that carry the learning loop are `students`, `concept_progress`,
 `sessions`, `attempts` and `questions`. The rest support the product around them, including
 `active_sessions`, `student_topic_speed`, `quiz_completions`, `avatar_images`,
 `password_resets`, `identities`, `email_verifications`, `link_tokens`, `question_reports`,
@@ -182,7 +182,7 @@ Migrations are embedded directly in the application binary  --  no external migr
 The `Repository` interface abstracts the storage layer (`store.go:1125`):
 
 - **SQLiteStore**  --  Fully implemented (`sqlite.go:1`, `WAL` `migrate.go:23`), used for local dev and `DATABASE_URL=sqlite:mathua.db` / `:memory:` tests
-- **PostgresStore**  --  Fully implemented via `pgx/v5/stdlib` (`postgres.go:21` `pgSchema`, `$1` placeholders, `STRING_AGG` for activity, `RANDOM()` for questions), used when `DATABASE_URL=postgres://` `main.go:80`
+- **PostgresStore**  --  Fully implemented via `pgx/v5/stdlib` (`postgres.go:21` `pgSchema`, `$1` placeholders, `STRING_AGG` for activity, `RANDOM()` for questions), used when `DATABASE_URL=postgres://` `main.go:92`
 
 The codebase checks `DATABASE_URL` at startup and opens `pgx` for `postgres://` else `SQLite` (`mathua.db`).
 
@@ -388,7 +388,7 @@ The web server exposes a REST API through Go's standard `net/http` package. No e
 
 | Middleware | Purpose |
 |-----------|---------|
-| `cors` | Sets `Access-Control-Allow-Origin` from `CORS_ALLOWED_ORIGINS` allowlist (`server.go:144`), handles OPTIONS (204), `Vary: Origin` |
+| `cors` | Sets `Access-Control-Allow-Origin` from `CORS_ALLOWED_ORIGINS` allowlist (`server.go:148`), handles OPTIONS (204), `Vary: Origin` |
 | `mcpPublicCORS` | Wildcard CORS without credentials for public `.well-known/oauth-*`, `/api/mcp` and OAuth register/token/revoke routes, exposing `WWW-Authenticate`, `MCP-Protocol-Version` and `Mcp-Session-Id` |
 | `logRequest` | Logs method and path |
 | `authMiddleware` | Reads `Authorization: Bearer <token>`, validates `HS256` JWT (`auth.go:98`), injects `studentID` into context |
@@ -619,7 +619,7 @@ Trade-off: generation latency. Complex polynomial questions require a SymPy subp
 
 ### Why No ORM?
 
-The schema has 95 tables with straightforward relationships. Raw SQL with `database/sql` gives:
+The schema has 101 tables with straightforward relationships. Raw SQL with `database/sql` gives:
 - Full control over query optimization (especially the FSRS-6 review upsert and leaderboard queries)
 - No query generation overhead
 - Transparent SQL for debugging
@@ -692,7 +692,7 @@ The commercial tables are `entitlements`, `billing_subscriptions`, `billing_even
 `billing_transactions`, `contributors` and `contributor_audit`. Course Mapper adds seven
 owner-scoped tables, and MCP plus the global AI ecosystem add `personal_access_tokens`,
 `ai_connections`, `ai_routing_prefs` and `ai_usage_events`. All are included in the
-95-table count.
+101-table count.
 
 ## 13. Production Operations and Backup
 

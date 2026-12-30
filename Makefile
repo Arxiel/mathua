@@ -23,6 +23,8 @@ fmt-check:
 # ordinals. The fuzz target below stays unseeded on purpose.
 test: fmt-check
 	python3 scripts/check_duplicate_tests.py
+	python3 scripts/check_architecture.py
+	python3 scripts/check_api_contracts.py
 	python3 -m unittest scripts/test_bench_lean4.py
 	go vet ./...
 	GODEBUG=randseednop=0 go test ./...
@@ -66,6 +68,8 @@ e2e-diagnosis:
 
 validate: fmt-check lint-go
 	python3 scripts/check_duplicate_tests.py
+	python3 scripts/check_architecture.py
+	python3 scripts/check_api_contracts.py
 	go run scripts/validate_graph.go
 	go run ./cmd/validate-mastery-units
 	python3 scripts/audit_lessons.py
