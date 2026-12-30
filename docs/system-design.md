@@ -200,6 +200,15 @@ Foreign keys cascade from the student and from the document, so deleting an
 upload removes every derived record. See
 [`docs/course-mapper.md`](course-mapper.md).
 
+The DeepTutor-inspired adoption adds owner-scoped tables for durable AI turns and
+private model history (`ai_turns`, `ai_turn_submissions`, `ai_turn_events`,
+`ai_model_turns`, `ai_tool_calls`, `ai_history_snapshots`), preview imports
+(`import_previews`, `import_commits`), playbooks (`playbooks`), persistent AI
+memory (`learner_memory_preferences`, `learner_memories`,
+`learner_memory_revisions`), formatted exports (`data_exports`) and sandboxed
+learning pages (`learning_pages`). All use owner foreign keys with cascade
+deletion and transaction-scoped concurrency compatible with PgBouncer.
+
 ---
 
 ## 4. Core Engine
@@ -691,8 +700,10 @@ and no automatic dunning or proration exists.
 The commercial tables are `entitlements`, `billing_subscriptions`, `billing_events`,
 `billing_transactions`, `contributors` and `contributor_audit`. Course Mapper adds seven
 owner-scoped tables, and MCP plus the global AI ecosystem add `personal_access_tokens`,
-`ai_connections`, `ai_routing_prefs` and `ai_usage_events`. All are included in the
-109-table count.
+`ai_connections`, `ai_routing_prefs` and `ai_usage_events`. Durable AI turns, private
+model history, preview imports, playbooks, persistent memory, formatted exports and
+learning pages add their own owner-scoped tables. All are included in the 109-table
+count.
 
 ## 13. Production Operations and Backup
 

@@ -188,7 +188,7 @@ func NewRegistry(items ...Tool) (*Registry, error) {
 		seen := make(map[string]bool, len(definition.Parameters))
 		for _, parameter := range definition.Parameters {
 			if err := validateParameterDefinition(parameter); err != nil {
-				return nil, fmt.Errorf("%w: %s: %v", ErrInvalidTool, definition.Name, err)
+				return nil, fmt.Errorf("%w: %s: %w", ErrInvalidTool, definition.Name, err)
 			}
 			if seen[parameter.Name] {
 				return nil, fmt.Errorf("%w: %s: duplicate parameter %q", ErrInvalidTool, definition.Name, parameter.Name)
@@ -226,7 +226,7 @@ func validateParameterDefinition(parameter Parameter) error {
 	if len(parameter.Enum) > 0 {
 		for _, allowed := range parameter.Enum {
 			if err := validateValue(parameter, allowed); err != nil {
-				return fmt.Errorf("parameter %q enum: %v", parameter.Name, err)
+				return fmt.Errorf("parameter %q enum: %w", parameter.Name, err)
 			}
 		}
 	}

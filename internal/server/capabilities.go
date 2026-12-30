@@ -226,7 +226,7 @@ func (s *Server) documentAssistantStage(ctx context.Context, input json.RawMessa
 			return nil, newCapabilityError("usage limit reached for this plan; try again later", errAITokenQuotaExceeded)
 		}
 		if errors.Is(err, errAITokenQuotaUnavailable) {
-			log.Printf("usage quota: agent turn %s: %v", turn.ID, err)
+			log.Printf("usage quota: agent turn %s unavailable", turn.ID)
 			s.recordAgentTurnAudit(ctx, turn, "failed", "quota_unavailable", nil)
 			return nil, newCapabilityError("usage quota unavailable", errAITokenQuotaUnavailable)
 		}
@@ -239,7 +239,7 @@ func (s *Server) documentAssistantStage(ctx context.Context, input json.RawMessa
 		case errors.Is(err, context.Canceled):
 			return nil, err
 		default:
-			log.Printf("agent: turn %s: %v", turn.ID, err)
+			log.Printf("agent: turn %s failed", turn.ID)
 			return nil, newCapabilityError("the document assistant could not answer", errCapabilityAnswerFailed)
 		}
 	}

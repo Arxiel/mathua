@@ -182,7 +182,7 @@ func validateRequest(manifest Manifest, request json.RawMessage) error {
 	}
 	if manifest.ValidateRequest != nil {
 		if err := manifest.ValidateRequest(request); err != nil {
-			return fmt.Errorf("%w: %v", ErrInvalidRequest, err)
+			return fmt.Errorf("%w: %w", ErrInvalidRequest, err)
 		}
 	}
 	return nil

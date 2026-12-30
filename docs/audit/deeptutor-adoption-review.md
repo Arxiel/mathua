@@ -14,6 +14,21 @@ Mathua also evaluates five optional product directions from the same study: Agen
 
 The hard non-goal is unchanged: Mathua will not add a DeepTutor-style daily wrong-question queue, overdue counter, reminder or notification, permanent wrong-question debt or SM-2 cold-start scheduler for failed items. Mathua keeps FSRS-6 concept review, its two-miss remedial queue and its passive `/history` mistake log.
 
+## Implementation status
+
+All implemented workstreams below landed on `main` after this baseline review:
+
+- **Workstream 5 gates:** architecture boundary checker with a shrink-only baseline, generated turn and model history contracts and `docs/change-to-evidence.md`.
+- **Workstream 1 turns:** durable AI turns, public event sequencing and replay, worker leases and fencing, cancellation, replies and quota reservation. Legacy `/api/agent/ask` and `/api/socratic/turn` are compatibility wrappers over the shared capabilities.
+- **Workstream 2 private history:** private model turns, tool calls and snapshots with an allowlisted public projection and owner cascade deletion.
+- **Workstream 3 tools and capabilities:** immutable JSON-schema tool registry, fail-closed mount policy, capability pipelines and migration of the agent and MCP tools.
+- **Workstream 4 imports:** persisted Course Mapper previews with checksums, issue lists, expiry, atomic commits and idempotent receipts, covering local OCR outcomes.
+- **Workstream 6 playbooks:** safe `SKILL.md` and archive import with traversal, symlink, executable and zip-bomb rejection, always-on flag stripping, provenance and deletion.
+- **Workstream 8 exports:** free raw privacy export at `/api/me/export` and formatted JSON reports and CSV transcripts under the `export` capability. Formatted export payloads expire after 24 hours and expiry clears the stored payload.
+- **Workstream 9 memory:** opt-in persistent AI memory separate from mastery, with secret and answer-key rejection, revisions, forget and purge controls, account cascade and a `DataIdentified` provider policy gate for context.
+- **Workstream 10 pages:** owner-scoped HTML validation, sandboxed `allow-scripts` without same-origin, strict inner and outer CSP and delete and account cascade.
+- **Workstream 7:** intentionally not built. No daily wrong-question queue, overdue counter, reminder, notification or SM-2 scheduler exists. An optional on-demand Revisit still requires a separate review.
+
 ## Reference project and license boundary
 
 The reference is `chuma-beep/DeepTutor`, an unmodified fork of `HKUDS/DeepTutor` under Apache-2.0. The studied snapshot is release 1.8.0 at `514d192b`. DeepTutor is an agent-native learning workspace built around `TurnApplicationService`, `TurnEngine`, `ChatOrchestrator`, capability manifests and a local-first Python and SQLite runtime.
@@ -29,7 +44,7 @@ The existing Mathua code already public in MIT cannot be moved behind a private 
 - The AI provider registry has 31 providers, including `aimlapi` as a fixed-base-URL aggregator with special discovery attribution. Workstream 3 must preserve provider manifest invariants and discovery filtering. Open issue `#1572` is a MartLLM provider request and is not part of this work until accepted separately.
 - `internal/jobs` already supplies durable queued, running, succeeded and dead jobs with leases, retries, idempotency keys and a payload cap. `background_jobs` is the existing storage table. Workstream 1 extends that execution model to user-visible AI turns rather than replacing it.
 - `internal/server/agent.go` exposes `POST /api/agent/ask` as a synchronous single-shot request with an 8 KiB body, `{question}` only, a read-only tool registry and an optional proposal-only approval tool. It has no turn identity, cursor or replay. `internal/server/socratic.go` exposes `/api/socratic/turn` with sessions but no shared durable turn layer.
-- `internal/entitlements/policy.go` enforces `reasoning_lab`, `readiness_retention`, `course_mapper` and `integrations`. `advanced_analytics`, `unlimited_practice` and `export` are declared seams without an active route. A quick route scan found `CapabilityExport` and `ExportsDaily` but no `/api/...export` handler in `internal/server`; the existing README transcript export claim must be verified before Workstream 8 designs around it.
+- At the baseline commit `internal/entitlements/policy.go` enforced `reasoning_lab`, `readiness_retention`, `course_mapper` and `integrations`. `advanced_analytics`, `unlimited_practice` and `export` were declared seams without an active route; the `export` seam now gates formatted exports implemented in Workstream 8 while raw privacy export stays free.
 - Existing learning behavior is concept-based. `/history` is a mistake log. `/review` serves mastered concepts due or decayed under FSRS-6. Two consecutive misses queue the concept and key prerequisites in the persistent remedial queue; a quiz miss queues immediate Study remediation. FSRS currently emits `Again` and `Good`, not `Hard` or `Easy`.
 - The landing page and footer were rechecked on `c0e26dd75`. The footer is original generated WebGL/canvas inverse-surface art in `components/Footer.tsx`, not the deleted photo prints. Landing, upgrade and README claims for 466 Reasoning exercises, 43 domains, 31 providers, 4,035 concepts, 64 MB uploads and 24-page OCR match the code. The six unrelated untracked user files must remain untouched.
 
@@ -148,30 +163,30 @@ Classification: candidate under Plus if model generation has recurring cost. The
 
 Charge only for additive value with variable cost. Never charge for correctness, privacy, security, raw data access or the existing free learning loop. Preserve the MIT boundary for existing code. A candidate must be server-enforced, fail-closed and reversible without deleting learner evidence. It must respect the NC content boundary and have owner approval for price, route and packaging.
 
-Preliminary recommendations:
+Final classification applied on 2026-12-30:
 
 - Workstreams 1 through 5: free core and repository infrastructure. Never Plus.
 - Workstream 7 daily wrong-question review: not built.
-- Workstream 8 formatted exports: candidate Plus under the existing `export` seam. Raw privacy export stays free. Verify the old README transcript export claim first.
-- Workstream 9 persistent AI memory: candidate Plus if it has recurring model or storage cost. Consent, view and delete stay free.
-- Workstream 6 playbooks: local format and import stay free as a candidate. A hosted curated catalog could be Plus if curation has real cost.
-- Workstream 10 interactive pages: candidate Plus if model generation has real cost. The sandbox and viewing path stay free.
+- Workstream 8 formatted exports: Plus under the existing `export` capability and `ExportsDaily` limit. Raw privacy export at `/api/me/export` stays free.
+- Workstream 9 persistent AI memory: free today. Consent, visibility, export and deletion stay free. A hosted or metered memory feature can be reviewed for Plus later if it carries recurring cost.
+- Workstream 6 playbooks: local format and import are free. A hosted curated library could be Plus later if curation has real cost.
+- Workstream 10 interactive pages: authoring, viewing and the sandbox are free. Model-assisted generation can be reviewed for Plus later if it carries recurring model cost.
 
-No new `requireCapability` gate is added until the owner confirms its classification.
+The only new plan gate added is the existing `export` seam on `/api/exports`. No free learning route was gated.
 
 ## Implementation sequence and gates
 
 1. Phase 0 documentation reconciliation: complete in `33f9cc28e`. It corrected OCR, Reasoning Lab counts, footer status, README banner and generated docs.
-2. Phase 1a engineering gates: architecture baseline, contract generation check and change-to-evidence matrix.
-3. Phase 1b durable turns: `internal/turns`, migrations, APIs and compatibility wrappers.
-4. Phase 1c private model history: private ledger, public allowlist projection and redaction tests.
-5. Phase 1d tools and capabilities gateway: registry, mount policy and MCP and agent migration.
-6. Phase 1e preview imports: shared preview contract and Course Mapper and OCR coverage.
-7. Phase 2a playbooks: safe format and import gate.
-8. Phase 2b optional Revisit decision only if a separate review passes; otherwise remains excluded.
-9. Phase 2c exports: privacy export first, formatted Plus candidate only after approval.
-10. Phase 2d memory: consent and deletion first, Plus classification only after approval.
-11. Phase 2e interactive HTML pages: sandbox security tests first, Plus classification only after approval.
+2. Phase 1a engineering gates: complete.
+3. Phase 1b durable turns: complete.
+4. Phase 1c private model history: complete.
+5. Phase 1d tools and capabilities gateway: complete.
+6. Phase 1e preview imports: complete.
+7. Phase 2a playbooks: complete.
+8. Phase 2b optional Revisit decision: remains excluded without a separate review.
+9. Phase 2c exports: complete.
+10. Phase 2d memory: complete.
+11. Phase 2e interactive HTML pages: complete.
 12. Phase 3 packaging and launch checks: owner pricing decision, privacy and commercial docs, full CI and browser checks.
 
 Each implementation step is complete only when its tests, SQLite and Postgres parity, owner and entitlement checks, deletion checks, documentation updates and existing CI gates pass. No step may reduce the existing free learning experience or introduce the rejected wrong-question reminder.

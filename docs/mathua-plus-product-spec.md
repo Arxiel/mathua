@@ -78,7 +78,8 @@ and an unmatched topic remains visible for the learner to resolve.
 | `readiness_retention` | no | yes | yes |
 | `course_mapper` | no | yes | yes |
 | `integrations` | no | yes | yes |
-| `advanced_analytics`, `unlimited_practice`, `export` | no | declared | declared |
+| `export` | no | yes | yes |
+| `advanced_analytics`, `unlimited_practice` | no | declared | declared |
 
 A contributor grant is computed at entitlement-read time from the contributor
 registry. It is not a subscription row, so a billing webhook cannot overwrite
@@ -109,12 +110,42 @@ A refusal is a server-side 403 and the pages name the plan rather than echoing
 the wire message. `TestCourseLibraryNeedsTheCourseMapperCapability` pins that a
 Free account cannot reach any of those routes and a paid one can.
 
-`advanced_analytics`, `unlimited_practice` and `export` remain declared premium
-seams from the pre-product entitlement vocabulary. They are not sold, have no
-upgrade copy and no route currently enforces them. They are kept because
-removing a capability constant can silently weaken an existing check; the
-product does not claim them as available. A later product decision may implement
-or delete them.
+`export` now gates asynchronous formatted exports at `/api/exports` and
+`/api/exports/`, with the `ExportsDaily` limit on the Plus plan. A Free learner
+still has the raw privacy export at `/api/me/export`, which returns the
+learner's own profile, progress and attempt history as JSON without credentials,
+tokens or private model history. `advanced_analytics` and `unlimited_practice`
+remain declared premium seams from the pre-product entitlement vocabulary. They
+are not sold, have no upgrade copy and no route currently enforces them. They
+are kept because removing a capability constant can silently weaken an existing
+check; the product does not claim them as available. A later product decision
+may implement or delete them.
+
+## Optional adopted features
+
+The DeepTutor adoption review added optional features without changing the core
+learning loop:
+
+- **Study exports:** formatted JSON study reports and CSV transcripts use the
+  `export` capability and expire 24 hours after they are ready. Raw privacy
+  export is free.
+- **Persistent AI memory:** opt-in learner preferences, goals, background and
+  notes, stored separately from mastery evidence. Memory is off by default,
+  rejects credentials and answer keys, keeps revisions and can be forgotten or
+  purged. It is free while model calls consume the normal AI quota.
+- **Interactive HTML learning pages:** validated single-document pages served
+  in a sandboxed iframe without same-origin, network, form, cookie or parent
+  access. Authoring and viewing are free; model generation would consume normal
+  AI quota.
+- **Agent-Skills playbooks:** safe import of read-only reference text from
+  `SKILL.md` or an archive. Always-on flags are stripped, archives are checked
+  for traversal, symlinks, executables and size limits, with provenance
+  recorded. Playbooks never execute or grant permissions. Local import is free;
+  a future hosted curated library could be a Plus candidate.
+
+Daily wrong-question review is deliberately not implemented. `/history` remains
+a passive searchable mistake log, and `/review` remains concept review on
+FSRS-6 with the existing two-miss remediation queue.
 
 ## Account states
 
@@ -212,7 +243,7 @@ curriculum. See `docs/mathua-plus-provenance.md`.
 
 ## Acceptance criteria
 
-- All three Plus capabilities are denied to Free and allowed to contributors.
+- All server-gated Plus capabilities are denied to Free and allowed to contributors, including formatted exports under `export`.
 - No free learning route is wrapped in a premium capability.
 - A client cannot grant itself a plan or contributor status.
 - A duplicate or stale webhook cannot change state twice.

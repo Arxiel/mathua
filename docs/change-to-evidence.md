@@ -12,6 +12,8 @@ engineering aid, not a replacement for the existing gates in `Makefile` and
 | SQLite and Postgres storage | `go test ./internal/storage -count=1`; with `TEST_POSTGRES_DSN` set, run the Postgres parity tests too |
 | Durable turns, jobs or workers | `go test ./internal/turns ./internal/jobs ./internal/storage ./internal/server -count=1` plus duplicate submission, cancel and lease-loss cases |
 | AI tools, mount policy or capabilities | `go test ./internal/ai/... ./internal/agent ./internal/server -run 'TestMCP\|TestAgent\|TestAITurns' -count=1` |
+| Course Mapper previews and imports | `go test ./internal/imports ./internal/storage ./internal/server -run 'TestImport\|TestCourse' -count=1`; include OCR enabled, disabled and needs_ocr cases |
+| Playbooks, memory, pages or exports | `go test ./internal/playbooks ./internal/memory ./internal/pages ./internal/exports ./internal/storage ./internal/server -count=1`; include owner isolation, sandbox or CSP checks and account cascade |
 | Lesson or knowledge-point content | `python3 scripts/audit_lessons.py`, `python3 scripts/lint_math_layout.py` and the relevant generator tests |
 | Documentation or prose | `python3 scripts/check_docs.py`, `python3 scripts/check_oxford_comma.py` and `git diff --check` |
 | Frontend TypeScript | `cd web/next-app && npx tsc --noEmit` and targeted `npx vitest run <file>` |

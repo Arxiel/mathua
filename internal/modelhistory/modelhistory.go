@@ -192,7 +192,7 @@ func ValidateRecord(record Record) error {
 			return fmt.Errorf("%w: tool call %d has invalid name", ErrInvalid, i)
 		}
 		if _, err := NormalizeStatus(call.Status); err != nil {
-			return fmt.Errorf("%w: tool call %d: %v", ErrInvalid, i, err)
+			return fmt.Errorf("%w: tool call %d: %w", ErrInvalid, i, err)
 		}
 		for _, raw := range []json.RawMessage{call.Arguments, call.Result} {
 			if len(raw) == 0 {

@@ -436,7 +436,7 @@ func Import(filename string, data []byte, now time.Time) (Parsed, error) {
 func importZip(source string, data []byte, checksum string, now time.Time) (Parsed, error) {
 	zr, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
-		return Parsed{}, fmt.Errorf("%w: %v", ErrInvalidArchive, err)
+		return Parsed{}, fmt.Errorf("%w: %w", ErrInvalidArchive, err)
 	}
 	if len(zr.File) == 0 {
 		return Parsed{}, fmt.Errorf("%w: archive is empty", ErrInvalidArchive)

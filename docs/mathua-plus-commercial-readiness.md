@@ -20,9 +20,25 @@ refund runbook, and content licensing and provenance clearance remain open.
 
 ## What is implemented
 
-- Three Plus capabilities with one declaration in `internal/entitlements`.
+- Five server-enforced Plus capabilities with one declaration in
+  `internal/entitlements`: `reasoning_lab`, `readiness_retention`,
+  `course_mapper`, `integrations` and `export`.
 - Server-side gating: Free accounts get three Reasoning Lab samplers, and the
-  Course Mapper subtree and Readiness dashboard are denied.
+  Course Mapper subtree, Readiness dashboard, BYOK and MCP dispatch, and
+  formatted study exports are denied. Raw privacy export stays free.
+- Durable AI turns with replayable public events, private model history,
+  capability pipelines, preview-based idempotent Course Mapper imports, and
+  shrink-only architecture and generated API contract gates.
+- Optional features completed after the DeepTutor review: safe Agent-Skills
+  playbooks, opt-in persistent AI memory, sandboxed interactive HTML learning
+  pages and asynchronous study exports. Formatted exports use the existing
+  `export` capability and `ExportsDaily` limit. Playbooks, memory and pages have
+  no plan gate today; a hosted curated playbook library or metered model
+  generation can be classified later if it carries recurring cost.
+- The DeepTutor daily wrong-question queue, overdue counters, reminders and
+  SM-2 cold-start scheduler are deliberately not implemented. `/history` stays
+  a passive mistake log, `/review` stays FSRS-6 concept review and the
+  two-miss remedial queue is unchanged.
 - Contributor registry keyed by immutable GitHub numeric id, linked from the
   verified GitHub OAuth callback.
 - Contributor grant computed at read time, so billing cannot overwrite it.

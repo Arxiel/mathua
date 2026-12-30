@@ -182,7 +182,7 @@ func (r *Registry) Run(ctx context.Context, name string, call Call) (Result, err
 		case errors.Is(err, tools.ErrUnauthorised):
 			return Result{}, ErrUnauthorised
 		case errors.Is(err, tools.ErrInvalidArgs):
-			return Result{}, fmt.Errorf("%w: %v", ErrInvalidArgs, err)
+			return Result{}, fmt.Errorf("%w: %w", ErrInvalidArgs, err)
 		default:
 			return Result{}, err
 		}

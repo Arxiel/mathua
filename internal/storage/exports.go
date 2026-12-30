@@ -228,9 +228,10 @@ func (a exportAccess) ExpireExports(ctx context.Context, now time.Time) (int, er
 		now = time.Now()
 	}
 	res, err := a.db.ExecContext(ctx, a.rebind(`
-		UPDATE data_exports SET status = ?, updated_at = ?
+		UPDATE data_exports
+		SET status = ?, filename = '', content_type = '', payload = ?, byte_size = 0, sha256 = '', updated_at = ?
 		WHERE status = ? AND expires_at > 0 AND expires_at < ?
-	`), exports.StatusExpired, now.UTC().UnixNano(), exports.StatusReady, now.UTC().UnixNano())
+	`), exports.StatusExpired, []byte{}, now.UTC().UnixNano(), exports.StatusReady, now.UTC().UnixNano())
 	if err != nil {
 		return 0, fmt.Errorf("export: expire: %w", err)
 	}

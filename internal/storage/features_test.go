@@ -182,7 +182,7 @@ func runExportsStorageLifecycle(t *testing.T, store featureTestStore) {
 		t.Fatalf("expire = %d err=%v", expired, err)
 	}
 	got, err := es.GetExport(ctx, owner.ID, created.ID, true)
-	if err != nil || got.Status != exports.StatusExpired || string(got.Payload) != `{"ok":true}` {
+	if err != nil || got.Status != exports.StatusExpired || len(got.Payload) != 0 || got.ByteSize != 0 || got.SHA256 != "" {
 		t.Fatalf("expired export = %+v err=%v", got, err)
 	}
 	if list, err := es.ListExports(ctx, owner.ID); err != nil || len(list) != 1 || len(list[0].Payload) != 0 {

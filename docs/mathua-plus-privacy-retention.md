@@ -62,6 +62,35 @@ counsel and tax advice.
 - Every AI request is classified as pseudonymous. A provider failure, a quota
   limit or a missing key falls back to the deterministic lexical mapper, and the
   map records which path produced it.
+- Persistent AI memory is off until the learner enables it. Stored entries reject
+  credentials and answer keys, keep a revision for each change and clear the
+  content while hiding the entry on forget. `?purge=1` hard-deletes the row.
+  Account deletion cascades preferences, entries and revisions. Memory is never
+  read or written by mastery, grading or review. Context is returned only when
+  memory is enabled and the learner's provider chain permits `DataIdentified`.
+- Durable AI turns keep public events separate from private model history.
+  Private requests, responses, provider replay fields, tool arguments and tool
+  results stay in `ai_model_turns`, `ai_tool_calls` and `ai_history_snapshots`.
+  Public turn events and the `/history` endpoint use an allowlist projection
+  that omits hidden reasoning, sensitive arguments and private provider fields.
+- Formatted study exports are created under the `export` capability and stored
+  in `data_exports` for 24 hours. Downloads are owner-scoped, no-store,
+  attachment-only and rejected with 410 after expiry. Expiry clears the payload,
+  filename, content type, byte size and digest. Deleting an export or account
+  removes the row. Exports exclude credentials, access tokens and private model
+  history. The raw privacy export at `GET /api/me/export` stays free.
+- Interactive learning pages are owner-scoped HTML validated before storage.
+  Validation rejects external URLs, network APIs, forms, cookies, storage access
+  and parent or top-window access. Pages render inside an iframe with
+  `sandbox="allow-scripts"`, never `allow-same-origin`, an inner CSP that denies
+  connections and frames, and an outer CSP that allows only the same-origin
+  frame. Page deletion and account deletion remove the stored HTML.
+- Playbooks are read-only text imported from `SKILL.md` or a bounded archive.
+  Import rejects path traversal, symlinks, executables, unsupported entries and
+  zip bombs, strips always-on activation flags into provenance and records the
+  source filename, checksum and stripped entries. Playbooks never execute code,
+  never grant permissions and never become system policy. Deletion and account
+  deletion remove them.
 
 ## Retention proposal
 
@@ -82,6 +111,10 @@ automatic job in this build.
 | Contributor record and audit | life of the programme plus 7 years | evidence of a grant and revocation |
 | Product events | 24 months | product reporting, not learner history |
 | Application logs | 30 days | incident response, no document content |
+| Private model history | while the parent turn or account exists | private replay and audit evidence, never public |
+| Persistent AI memory | until forgotten, purged, deleted with the account or disabled | learner-controlled context, revisions retained until account deletion |
+| Formatted exports | payload cleared at 24-hour expiry, row deleted on request or account deletion | short-lived download artifact |
+| Interactive pages and playbooks | until deleted or account deletion | learner-authored workspace artifacts |
 
 No automatic deletion job is enabled. A future job must be idempotent, must not
 delete an active plan, and must write an audit outcome. A failed run must not
