@@ -1162,9 +1162,9 @@ CREATE TABLE IF NOT EXISTS import_previews (
     payload_json    TEXT NOT NULL DEFAULT '{}',
     issues_json     TEXT NOT NULL DEFAULT '[]',
     source          BYTEA NOT NULL,
-    expires_at      INTEGER NOT NULL,
-    created_at      INTEGER NOT NULL,
-    updated_at      INTEGER NOT NULL,
+    expires_at      BIGINT NOT NULL,
+    created_at      BIGINT NOT NULL,
+    updated_at      BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_import_previews_owner ON import_previews(student_id, created_at DESC);
@@ -1178,7 +1178,7 @@ CREATE TABLE IF NOT EXISTS import_commits (
     kind            TEXT NOT NULL,
     idempotency_key TEXT NOT NULL,
     result_json     TEXT NOT NULL DEFAULT '',
-    created_at      INTEGER NOT NULL,
+    created_at      BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
     FOREIGN KEY (preview_id) REFERENCES import_previews(id) ON DELETE CASCADE
 );
@@ -1205,8 +1205,8 @@ CREATE TABLE IF NOT EXISTS playbooks (
     checksum         TEXT NOT NULL,
     idempotency_key  TEXT NOT NULL DEFAULT '',
     provenance_json  TEXT NOT NULL DEFAULT '{}',
-    created_at       INTEGER NOT NULL,
-    updated_at       INTEGER NOT NULL,
+    created_at       BIGINT NOT NULL,
+    updated_at       BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_playbooks_owner ON playbooks(student_id, created_at DESC);
@@ -1231,10 +1231,10 @@ CREATE TABLE IF NOT EXISTS data_exports (
     byte_size       INTEGER NOT NULL DEFAULT 0,
     sha256          TEXT NOT NULL DEFAULT '',
     last_error      TEXT NOT NULL DEFAULT '',
-    expires_at      INTEGER NOT NULL DEFAULT 0,
-    created_at      INTEGER NOT NULL,
-    updated_at      INTEGER NOT NULL,
-    completed_at    INTEGER NOT NULL DEFAULT 0,
+    expires_at      BIGINT NOT NULL DEFAULT 0,
+    created_at      BIGINT NOT NULL,
+    updated_at      BIGINT NOT NULL,
+    completed_at    BIGINT NOT NULL DEFAULT 0,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_data_exports_owner ON data_exports(student_id, created_at DESC);
@@ -1245,7 +1245,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_data_exports_idem
 CREATE TABLE IF NOT EXISTS learner_memory_preferences (
     student_id TEXT PRIMARY KEY,
     enabled    INTEGER NOT NULL DEFAULT 0,
-    updated_at INTEGER NOT NULL,
+    updated_at BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS learner_memories (
@@ -1258,8 +1258,8 @@ CREATE TABLE IF NOT EXISTS learner_memories (
     source      TEXT NOT NULL DEFAULT 'learner',
     version     INTEGER NOT NULL DEFAULT 1,
     forgotten   INTEGER NOT NULL DEFAULT 0,
-    created_at  INTEGER NOT NULL,
-    updated_at  INTEGER NOT NULL,
+    created_at  BIGINT NOT NULL,
+    updated_at  BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_learner_memories_owner
@@ -1274,7 +1274,7 @@ CREATE TABLE IF NOT EXISTS learner_memory_revisions (
     change     TEXT NOT NULL,
     content    TEXT NOT NULL DEFAULT '',
     reason     TEXT NOT NULL DEFAULT '',
-    created_at INTEGER NOT NULL,
+    created_at BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
     FOREIGN KEY (memory_id) REFERENCES learner_memories(id) ON DELETE CASCADE
 );
@@ -1295,8 +1295,8 @@ CREATE TABLE IF NOT EXISTS learning_pages (
     version         INTEGER NOT NULL DEFAULT 1,
     sha256          TEXT NOT NULL,
     idempotency_key TEXT NOT NULL DEFAULT '',
-    created_at      INTEGER NOT NULL,
-    updated_at      INTEGER NOT NULL,
+    created_at      BIGINT NOT NULL,
+    updated_at      BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_learning_pages_owner ON learning_pages(student_id, created_at DESC);
@@ -2710,9 +2710,9 @@ func pgAuthMigrateData(db *sql.DB) error {
     payload_json    TEXT NOT NULL DEFAULT '{}',
     issues_json     TEXT NOT NULL DEFAULT '[]',
     source          BYTEA NOT NULL,
-    expires_at      INTEGER NOT NULL,
-    created_at      INTEGER NOT NULL,
-    updated_at      INTEGER NOT NULL,
+    expires_at      BIGINT NOT NULL,
+    created_at      BIGINT NOT NULL,
+    updated_at      BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 )`,
 			`CREATE INDEX IF NOT EXISTS idx_import_previews_owner ON import_previews(student_id, created_at DESC)`,
@@ -2725,7 +2725,7 @@ func pgAuthMigrateData(db *sql.DB) error {
     kind            TEXT NOT NULL,
     idempotency_key TEXT NOT NULL,
     result_json     TEXT NOT NULL DEFAULT '',
-    created_at      INTEGER NOT NULL,
+    created_at      BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
     FOREIGN KEY (preview_id) REFERENCES import_previews(id) ON DELETE CASCADE
 )`,
@@ -2751,8 +2751,8 @@ func pgAuthMigrateData(db *sql.DB) error {
     checksum         TEXT NOT NULL,
     idempotency_key  TEXT NOT NULL DEFAULT '',
     provenance_json  TEXT NOT NULL DEFAULT '{}',
-    created_at       INTEGER NOT NULL,
-    updated_at       INTEGER NOT NULL,
+    created_at       BIGINT NOT NULL,
+    updated_at       BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 )`,
 			`CREATE INDEX IF NOT EXISTS idx_playbooks_owner ON playbooks(student_id, created_at DESC)`,
@@ -2776,10 +2776,10 @@ func pgAuthMigrateData(db *sql.DB) error {
     byte_size       INTEGER NOT NULL DEFAULT 0,
     sha256          TEXT NOT NULL DEFAULT '',
     last_error      TEXT NOT NULL DEFAULT '',
-    expires_at      INTEGER NOT NULL DEFAULT 0,
-    created_at      INTEGER NOT NULL,
-    updated_at      INTEGER NOT NULL,
-    completed_at    INTEGER NOT NULL DEFAULT 0,
+    expires_at      BIGINT NOT NULL DEFAULT 0,
+    created_at      BIGINT NOT NULL,
+    updated_at      BIGINT NOT NULL,
+    completed_at    BIGINT NOT NULL DEFAULT 0,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 )`,
 			`CREATE INDEX IF NOT EXISTS idx_data_exports_owner ON data_exports(student_id, created_at DESC)`,
@@ -2788,7 +2788,7 @@ func pgAuthMigrateData(db *sql.DB) error {
 			`CREATE TABLE IF NOT EXISTS learner_memory_preferences (
     student_id TEXT PRIMARY KEY,
     enabled    INTEGER NOT NULL DEFAULT 0,
-    updated_at INTEGER NOT NULL,
+    updated_at BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 )`,
 			`CREATE TABLE IF NOT EXISTS learner_memories (
@@ -2801,8 +2801,8 @@ func pgAuthMigrateData(db *sql.DB) error {
     source      TEXT NOT NULL DEFAULT 'learner',
     version     INTEGER NOT NULL DEFAULT 1,
     forgotten   INTEGER NOT NULL DEFAULT 0,
-    created_at  INTEGER NOT NULL,
-    updated_at  INTEGER NOT NULL,
+    created_at  BIGINT NOT NULL,
+    updated_at  BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 )`,
 			`CREATE INDEX IF NOT EXISTS idx_learner_memories_owner
@@ -2817,7 +2817,7 @@ func pgAuthMigrateData(db *sql.DB) error {
     change     TEXT NOT NULL,
     content    TEXT NOT NULL DEFAULT '',
     reason     TEXT NOT NULL DEFAULT '',
-    created_at INTEGER NOT NULL,
+    created_at BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
     FOREIGN KEY (memory_id) REFERENCES learner_memories(id) ON DELETE CASCADE
 )`,
@@ -2835,8 +2835,8 @@ func pgAuthMigrateData(db *sql.DB) error {
     version         INTEGER NOT NULL DEFAULT 1,
     sha256          TEXT NOT NULL,
     idempotency_key TEXT NOT NULL DEFAULT '',
-    created_at      INTEGER NOT NULL,
-    updated_at      INTEGER NOT NULL,
+    created_at      BIGINT NOT NULL,
+    updated_at      BIGINT NOT NULL,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 )`,
 			`CREATE INDEX IF NOT EXISTS idx_learning_pages_owner ON learning_pages(student_id, created_at DESC)`,
