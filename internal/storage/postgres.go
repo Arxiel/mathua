@@ -2699,11 +2699,7 @@ func pgAuthMigrateData(db *sql.DB) error {
 		},
 
 		20: {
-			`-- Validated import previews and idempotent commit receipts. Preview rows keep
--- the precomputed payload and bounded source bytes until expiry`,
-			`commit rows
--- keep the stable receipt so a retry returns the same visible result.
-CREATE TABLE IF NOT EXISTS import_previews (
+			`CREATE TABLE IF NOT EXISTS import_previews (
     id              TEXT PRIMARY KEY,
     student_id      TEXT NOT NULL,
     kind            TEXT NOT NULL,
@@ -2766,8 +2762,7 @@ CREATE TABLE IF NOT EXISTS import_previews (
     ON playbooks(student_id, workspace_id, slug)`,
 		},
 		22: {
-			`the queue row
-CREATE TABLE IF NOT EXISTS data_exports (
+			`CREATE TABLE IF NOT EXISTS data_exports (
     id              TEXT PRIMARY KEY,
     student_id      TEXT NOT NULL,
     kind            TEXT NOT NULL,
