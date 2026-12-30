@@ -1,6 +1,6 @@
 # Mathua Plus commercial readiness
 
-Status: implementation review and launch assessment updated 2026-12-20. This is
+Status: implementation review and launch assessment updated 2026-12-30. This is
 not legal advice and does not claim legal or regulatory compliance.
 
 ## Verdict
@@ -142,13 +142,12 @@ manual webhook adapter remains for tests and operator-simulated state.
 5. Owner confirmation on whether paid features may use any NC content. The
    current boundary is that they do not.
 
-On 2026-12-19 the unlicensed footer artwork and its test contract were removed
-and the footer used a theme-token panel. On 2026-12-22 the owner restored the
-footer artwork and its test contract, so the unlicensed images remain a live
-commercial-readiness caveat until properly licensed replacements are supplied.
-The public upgrade page states that scanned documents are detected and reported
-and OCR is not yet supported, so it matches the implemented and packaged
-behavior.
+On 2026-12-19 the unlicensed footer artwork and its test contract were removed,
+then restored on 2026-12-22. PR #1569 (`8d680dcd1`, 2026-12-30) deleted the old
+artwork again and replaced it with an original generated WebGL/canvas footer,
+so the unlicensed images are no longer shipped. The public upgrade page now
+describes the implemented local Course Mapper OCR, matching the packaged
+behavior. The former footer-artwork caveat is closed.
 
 ## Security findings
 

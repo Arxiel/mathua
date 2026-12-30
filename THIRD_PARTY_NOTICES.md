@@ -134,22 +134,20 @@ Profile avatars are served by [DiceBear](https://www.dicebear.com). Individual a
 styles carry their own licences; see their
 [license overview](https://www.dicebear.com/licenses/).
 
-### Footer artwork, restored on 2026-12-22
+### Footer artwork, removed
 
-Nine prints are shipped in `web/next-app/public/footer/`: three desktop landscapes and
-six phone portraits. Their provenance and licence were never established. The harbour
-print and the six portraits came from image search with no recorded source, author or
-licence. The two coastal engravings added on 2026-10-18 had a recorded Pinterest source
-but no author and no licence. Nothing in the repository establishes a right to
-redistribute any of them, and `public/` is served to every visitor.
+Nine prints were removed from the repository on 2026-11-28: three desktop
+landscapes and six phone portraits whose provenance and licence were never
+established. They were briefly restored on 2026-12-22, then removed again on
+2026-12-30 in PR #1569 (`8d680dcd1`). The old files are no longer shipped in
+`web/next-app/public/footer/` or elsewhere in the repository. The owner
+preserves them outside the repository, not redistributed by the application.
 
-The owner restored the files and the rotating footer artwork on 2026-12-22. The footer
-renders them through `components/Footer.tsx`, and `test/footerArt.test.tsx` guards
-their dimensions, tones and desktop/mobile pairing. The footer also keeps its three
-licensed DiceBear shape avatars.
-
-If the owner later supplies artwork with a recorded author, source and licence, it can
-replace this set without changing the footer contract.
+The footer now renders original generated WebGL/canvas inverse-surface studies
+from `components/Footer.tsx`, guarded by the updated `test/footerArt.test.tsx`.
+It keeps its three licensed DiceBear shape avatars. If the owner later supplies
+artwork with a recorded author, source and licence, it can replace this set
+without changing the footer contract.
 
 ### OpenStax, CC BY-NC-SA 4.0
 

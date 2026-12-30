@@ -1,6 +1,6 @@
 # Mathua Plus privacy and retention
 
-Status: implemented controls plus a retention proposal updated 2026-12-20. Not
+Status: implemented controls plus a retention proposal updated 2026-12-30. Not
 a legal opinion and not a claim of GDPR, NDPR or other compliance. The owner
 approved the public policy package on 2026-12-20, including retaining billing
 events and transactions after account deletion for tax, accounting, dispute
@@ -46,8 +46,10 @@ counsel and tax advice.
   and earnings, status and timestamps, with no card data and no raw provider
   payload.
 - Uploaded text is not written to application logs or product events.
-- No OCR service receives an uploaded document. Course Mapper AI assistance is
-  off unless the operator enables AI.
+- OCR runs locally on the server with `pdftoppm` and `tesseract` using
+  temporary files removed after extraction. No external OCR service receives an
+  uploaded document. Course Mapper AI assistance is off unless the operator
+  enables AI.
 - When it is on, the first mapping pass sends a compact structural digest of at
   most 18 KiB: the first pages, the table of contents and the unit headings. It
   never sends the file, the original bytes, the learner id or the full

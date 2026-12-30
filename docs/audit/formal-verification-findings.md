@@ -86,6 +86,10 @@ option ID (`o1`–`o5`) for stored-attempt replay:
 
 ## 3. Phase 2 formal audit findings (150/150 Reasoning Lab + generators + proof-band lessons)
 
+Historical audit note (2026-12-30): these counts record the Phase 2 catalogue at
+audit time (150 exercises across 8 domains). The current Reasoning Lab catalogue
+has 466 exercises across 43 domains; see `docs/reasoning-lab.md`.
+
 Extending Lean 4 formalization across the remaining six Reasoning Lab catalogues
 (`DiscreteMath`, `DSA`, `LinearAlgebra`, `Probability`, `Calc1` and `Calc2`) uncovered 11
 additional verdict, role and prompt defects, all fixed in local commit `440a23f9` with

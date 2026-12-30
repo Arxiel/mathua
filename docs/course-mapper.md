@@ -139,7 +139,8 @@ detected format. The limits are configurable with
 `MATHUA_COURSE_MAPPER_MAX_PAGES` (default 200). PDFs longer than the page limit
 extract the leading pages instead of failing, and scanned PDFs without an
 embedded text layer automatically fall back to front-matter OCR on the first 24
-pages when `pdftoppm` and `tesseract` are available. Documents larger than
+pages when `pdftoppm` and `tesseract` are available and
+`MATHUA_COURSE_MAPPER_OCR` is not disabled. Documents larger than
 10 MiB keep their extracted JSON and metadata without persisting raw original
 bytes in the SQL table.
 
@@ -227,14 +228,16 @@ Every map records an explicit origin rendered in the header:
 | `mentions` | `Found in text` |
 | `empty` | `Nothing found` |
 
-A readable document with zero extractable text (such as an image-only PDF scan)
-returns a draft map with `origin = empty`, `empty_reason = no_text` and
-`needs_ocr = true` rather than a hard failure. A readable document with no
-detected topics or corpus mentions returns `origin = empty` and
-`empty_reason = no_concepts`. Both render a non-modal inline empty state offering
-**Add topics** (backed by `POST /api/course-mapper/maps/{id}/topics` and the
-review drawer) or **Discard**. Server-side OCR is intentionally not bundled in
-production images.
+A PDF with no readable embedded text layer is first passed to local OCR, which
+uses `pdftoppm` and `tesseract` on up to the first 24 pages with temporary files
+removed after extraction. When OCR is unavailable, disabled or yields no readable
+text, the document returns a draft map with `origin = empty`,
+`empty_reason = no_text` and `needs_ocr = true` rather than a hard failure. A
+readable document with no detected topics or corpus mentions returns
+`origin = empty` and `empty_reason = no_concepts`. Both conditions render a
+non-modal inline empty state offering **Add topics** (backed by
+`POST /api/course-mapper/maps/{id}/topics` and the review drawer) or **Discard**.
+The production image installs `poppler-utils` and `tesseract-ocr` for local OCR.
 
 The extractor builds one internal model, a list of blocks. A block is a heading,
 a paragraph, a list item or a table row. Each block keeps its page or section,
@@ -289,14 +292,17 @@ The extractor repairs the artefacts that change meaning:
 - Administrative headings, office hours, contacts, ISBNs, dates, percentages,
   page numbers, bibliographies and reading lists are rejected as topics.
 
-A textless PDF is detected and reported as `origin = empty`,
-`empty_reason = no_text` and `needs_ocr = true`, opening an empty draft map
-where the learner can add topics manually or discard the upload. OCR is not run
-automatically on the server, because the evaluation showed no material benefit
-for a text PDF and a second service would add cost, latency and a privacy
-surface. A readable document with no detected course topics or corpus concepts
-returns `origin = empty` and `empty_reason = no_concepts` instead of a hard
-error.
+A PDF with no readable embedded text layer is processed by local OCR with
+`pdftoppm` and `tesseract` on up to the first 24 pages by default (150 DPI, a
+45-second timeout and four workers; temporary files are removed after
+extraction). When OCR recovers readable text, the OCR pages feed the same
+extraction pipeline and the diagnostics record `ocr_applied = true` and
+`ocr_pages`. When OCR is disabled with `MATHUA_COURSE_MAPPER_OCR=0`, the tools
+are missing or OCR yields no readable text, the PDF is reported as
+`origin = empty`, `empty_reason = no_text` and `needs_ocr = true`, opening an
+empty draft map where the learner can add topics manually or discard the upload.
+A readable document with no detected course topics or corpus concepts returns
+`origin = empty` and `empty_reason = no_concepts` instead of a hard error.
 
 Every extracted scalar carries one of three provenance states: `explicit`,
 `inferred` or `missing`. A missing field stays missing. The extractor does not
@@ -482,7 +488,7 @@ The current run on this corpus reports:
 | High-confidence precision | 1.000, false-positive rate 0.000 |
 | Unmatched classification | 1.000 (4 of 4) |
 | Admin false-positive rate | 0.000 (0 of 26) |
-| Scanned PDF | Reported as OCR required, not silently empty |
+| Scanned PDF without OCR tools | Reported as OCR required, not silently empty |
 
 These are results on an authored corpus, not a claim about every real syllabus.
 A document outside the corpus can still miss a topic or leave a topic unmatched.
@@ -654,8 +660,10 @@ another learner returns 404 rather than confirming that it exists.
 
 The uploaded material is private to the learner, used only for that learner's
 analysis and never published, added to canonical lessons or placed in a shared
-marketplace. It is not sent to an OCR service. When the optional AI matching
-assistant is enabled, pressing **Ask AI for a better match** sends only the
+marketplace. OCR runs locally with `pdftoppm` and `tesseract` using temporary
+files removed after extraction; no external OCR service receives the file. When
+the optional AI matching assistant is enabled, pressing **Ask AI for a better
+match** sends only the
 selected line, its section heading, the course title and the shortlist of
 candidate concept labels. It does not send the uploaded file, the learner id or
 the full extraction. If AI is disabled, no external call is made. The feature
@@ -716,9 +724,10 @@ the canonical curriculum and choose the concept. The evaluation corpus is
 authored, not a random sample of real institutions, so its 1.000 metrics are a
 regression floor and not a promise for every upload.
 
-The extractor reads text, so a scanned PDF with no text layer is reported as
-requiring OCR rather than sent to OCR. A PDF whose text order is encoded in the
-content stream rather than in coordinates can still lose reading order. A DOCX
+A scanned PDF with no readable text layer is processed by local OCR when the
+tools are available and OCR is enabled; otherwise it is reported as requiring
+OCR. A PDF whose text order is encoded in the content stream rather than in
+coordinates can still lose reading order. A DOCX
 that uses text boxes, footnotes or an embedded object as its only source of
 topics is not read. A table that is drawn as separate images is not read. A
 document with unusual heading styles can produce a flatter hierarchy than the

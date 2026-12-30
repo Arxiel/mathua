@@ -1,6 +1,6 @@
-https://github.com/user-attachments/assets/6e7a8add-89f4-4d1b-b4a9-25607140f616
-
 <div align="center">
+
+<img src="https://github.com/user-attachments/assets/6e7a8add-89f4-4d1b-b4a9-25607140f616" alt="The Mathua landing page, showing the adaptive mathematics hero" width="100%">
 
 **Math Understanding Agent**
 
@@ -258,7 +258,7 @@ It re-grades every incorrect attempt with the canonical grader (`Engine.GradeAns
 
 Mathua's sequencing philosophy is directly inspired by [Math Academy](https://mathacademy.com), a commercial product that demonstrated what mastery-gated, dependency-aware math learning can achieve. Mathua uses none of their content or code, it is an independent open implementation of similar ideas, built openly.
 
-Lesson content and diagrams are adapted from [OpenStax](https://openstax.org) textbooks (Prealgebra, Precalculus 2e and Calculus Volume 1), used under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). They are also adapted from [Algebrica](https://algebrica.org) by Antonio Lupetti, used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Algebrica provides a free, ad-free university-level mathematics knowledge base. Both licenses carry the NonCommercial term, so Mathua's MIT license does not extend to the adapted lesson content.
+Lesson content is adapted from [OpenStax](https://openstax.org) textbooks (Prealgebra, Precalculus 2e and Calculus Volume 1), used under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); the 21 OpenStax prealgebra raster diagrams were replaced by original Mathua SVG diagrams on 2026-12-30. Lesson content and vendored diagrams are also adapted from [Algebrica](https://algebrica.org) by Antonio Lupetti, used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Algebrica provides a free, ad-free university-level mathematics knowledge base. Both licenses carry the NonCommercial term, so Mathua's MIT license does not extend to the adapted lesson content.
 
 [MIT OpenCourseWare](https://ocw.mit.edu) (curriculum structure) and [Art of Problem Solving](https://artofproblemsolving.com) (problem quality) were consulted as references; no content is taken from either.
 

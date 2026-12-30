@@ -1,6 +1,6 @@
 # Mathua Plus product specification
 
-Status: implementation specification updated 2026-12-19. This document
+Status: implementation specification updated 2026-12-30. This document
 separates what the code does today from what is proposed. It is not a pricing
 page, a legal opinion or an offer.
 
@@ -23,9 +23,8 @@ is enforced on the server, not inferred from a client flag.
 
 ### Reasoning Lab
 
-Implemented. One hundred and fifty original exercises across eight corpus
-domains, in three forms: assumption identification, counterexample selection and
-proof order. Each exercise names a corpus concept and one of its three knowledge
+Implemented. 466 original exercises across 43 corpus domains, in three forms:
+assumption identification, counterexample selection and proof order. Each exercise names a corpus concept and one of its three knowledge
 points. Attempts are idempotent by `attempt_key`, stored per learner and readable
 only by that learner. An attempt awards no XP, changes no mastery and does not
 move the review schedule.
@@ -196,11 +195,15 @@ curriculum. See `docs/mathua-plus-provenance.md`.
   flow is implemented.
 - Readiness is a dashboard over Course Mapper data; it is not a standalone
   prediction product.
-- Course Mapper extraction is deterministic and lexical. OCR is detected and
-  reported rather than performed as a supported feature; production images do
-  not bundle server-side OCR. The public upgrade page states that scanned
-  documents are detected and reported and OCR is not yet supported. This
-  specification does not claim OCR support.
+- Course Mapper extraction is deterministic and lexical. Scanned PDFs without
+  a readable text layer are processed by local OCR with `pdftoppm` and
+  `tesseract` on up to the first 24 pages by default (150 DPI, a 45-second
+  timeout and four workers; temporary files are removed after extraction).
+  Setting `MATHUA_COURSE_MAPPER_OCR=0` disables OCR. OCR runs locally and no
+  external OCR service receives the document. When OCR is disabled, unavailable
+  or yields no readable text, the map falls back to `origin = empty`,
+  `empty_reason = no_text` and `needs_ocr = true`. The public upgrade page,
+  README and landing pages describe the implemented local OCR.
 - Content licensing and provenance clearance remains pending external counsel.
 - Admin contributor operations have an API and audit trail but no polished
   admin screen in this change set.
