@@ -1426,6 +1426,36 @@ CREATE TABLE IF NOT EXISTS import_commits (
 CREATE INDEX IF NOT EXISTS idx_import_commits_owner ON import_commits(student_id, created_at DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_import_commits_key ON import_commits(student_id, kind, idempotency_key);
 
+-- Imported playbooks are read-only reference text, never executable code and
+-- never system policy. The unique key makes repeated imports idempotent.
+CREATE TABLE IF NOT EXISTS playbooks (
+    id               TEXT PRIMARY KEY,
+    student_id       TEXT NOT NULL,
+    workspace_id     TEXT NOT NULL DEFAULT '',
+    slug             TEXT NOT NULL,
+    name             TEXT NOT NULL,
+    description      TEXT NOT NULL,
+    version          TEXT NOT NULL DEFAULT '',
+    license          TEXT NOT NULL DEFAULT '',
+    owner            TEXT NOT NULL DEFAULT '',
+    category         TEXT NOT NULL DEFAULT '',
+    instructions     TEXT NOT NULL,
+    references_json  TEXT NOT NULL DEFAULT '[]',
+    frontmatter_json TEXT NOT NULL DEFAULT '{}',
+    source_filename  TEXT NOT NULL DEFAULT '',
+    checksum         TEXT NOT NULL,
+    idempotency_key  TEXT NOT NULL DEFAULT '',
+    provenance_json  TEXT NOT NULL DEFAULT '{}',
+    created_at       INTEGER NOT NULL,
+    updated_at       INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_playbooks_owner ON playbooks(student_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_playbooks_idem
+    ON playbooks(student_id, idempotency_key) WHERE idempotency_key <> '';
+CREATE UNIQUE INDEX IF NOT EXISTS idx_playbooks_slug
+    ON playbooks(student_id, workspace_id, slug);
+
 -- Approved writes. A model may propose a change here but never perform one: a
 -- row is inert until the learner approves it, and approval then runs one
 -- deterministic executor the server registered. The payload is that executor's

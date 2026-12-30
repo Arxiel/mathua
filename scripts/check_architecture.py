@@ -95,6 +95,24 @@ RULES: dict[str, tuple[str, ...]] = {
         "internal/server",
         "internal/storage",
     ),
+    "internal/imports": (
+        "internal/server",
+        "internal/storage",
+        "internal/engine",
+        "internal/agent",
+        "internal/ai",
+        "internal/turns",
+        "internal/jobs",
+    ),
+    "internal/playbooks": (
+        "internal/server",
+        "internal/storage",
+        "internal/engine",
+        "internal/agent",
+        "internal/ai",
+        "internal/turns",
+        "internal/jobs",
+    ),
 }
 
 

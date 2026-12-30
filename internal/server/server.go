@@ -1329,6 +1329,8 @@ func (s *Server) Register(mux *http.ServeMux) {
 	// so the browser asks this origin rather than GitHub.
 	mux.HandleFunc("/api/github-stars", s.logRequest(cors(getOnly(s.handleGitHubStars))))
 	mux.HandleFunc("/api/activity", s.logRequest(cors(s.authMiddleware(s.handleActivity))))
+	mux.HandleFunc("/api/playbooks", s.logRequest(cors(s.authMiddleware(s.writeLimiter.writeMiddleware(s.slowConcurrency.middleware(s.ipHeader, s.handlePlaybooks))))))
+	mux.HandleFunc("/api/playbooks/", s.logRequest(cors(s.authMiddleware(s.writeLimiter.writeMiddleware(s.slowConcurrency.middleware(s.ipHeader, s.handlePlaybookItem))))))
 	mux.HandleFunc("/api/efficacy", s.logRequest(cors(s.authMiddleware(s.handleEfficacy))))
 	mux.HandleFunc("/api/efficacy/all", s.logRequest(cors(s.shareLimiter.middleware(s.handleEfficacyAll))))
 	mux.HandleFunc("/api/efficacy/trend", s.logRequest(cors(s.shareLimiter.middleware(s.handleEfficacyTrend))))
