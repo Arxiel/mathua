@@ -657,7 +657,7 @@ The Go binary serves the Next.js static export directly. This means:
 ## 12. Mathua Plus, Entitlements and Billing
 
 The free learning loop is not gated: lessons, diagnostic, practice, mastery, review,
-quizzes and history remain available to every eligible account. Mathua Plus adds three
+quizzes and history remain available to every eligible account. Mathua Plus adds five
 server-enforced capabilities:
 
 | Capability | Surface | Enforcement |
@@ -666,13 +666,14 @@ server-enforced capabilities:
 | `course_mapper` | `/course-mapper`, `/api/course-mapper/*` | `authMiddleware(requireCapability(...))` |
 | `readiness_retention` | Course Mapper dashboard | additional check inside the dashboard handler |
 | `integrations` | `/api/ai/connections`, `/api/ai/routing`, `/api/ai/usage` | `authMiddleware(requireCapability(...))` |
+| `export` | `/api/exports`, `/api/exports/` | `authMiddleware(requireCapability(...))` |
 
 The capability vocabulary and the resolver live in `internal/entitlements`. The resolver
 is fail-closed: a premium plan needs a future `ValidUntil` for active, trialing or
 canceled-but-paid-through state, or a future `GraceUntil` for past due. A missing row,
-unknown plan or unreadable store resolves to Free. `advanced_analytics`,
-`unlimited_practice` and `export` are declared but have no route; they are reserved seams,
-not advertised capabilities.
+unknown plan or unreadable store resolves to Free. `advanced_analytics` and
+`unlimited_practice` are declared but have no route; they are reserved seams, not
+advertised capabilities. Raw privacy export at `/api/me/export` stays free.
 
 An approved contributor receives every premium capability at entitlement-read time. The
 grant is not a subscription row and a billing webhook cannot overwrite it. Revocation
