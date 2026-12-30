@@ -341,3 +341,121 @@ func TestTurnsWorkerSQLiteFailure(t *testing.T) {
 		t.Fatalf("failed turn = %+v, %v", got, err)
 	}
 }
+
+func TestTurnsWorkerCancelDuringRunSQLite(t *testing.T) {
+	store := newSQLiteStore(t)
+	student, err := store.CreateStudent("Cancel Learner")
+	if err != nil {
+		t.Fatalf("CreateStudent: %v", err)
+	}
+	ctx := context.Background()
+	ts := store.Turns()
+	now := time.Now().UTC().Add(time.Minute)
+	turn, _, err := ts.CreateTurn(ctx, turns.CreateRequest{
+		StudentID:   student.ID,
+		Capability:  "document_assistant",
+		RequestJSON: []byte(`{"question":"long task"}`),
+	}, now)
+	if err != nil {
+		t.Fatalf("CreateTurn: %v", err)
+	}
+	started := make(chan struct{})
+	observedCancel := make(chan struct{})
+	worker, err := turns.NewWorker(ts, turns.WorkerOptions{
+		WorkerID: "worker-cancel",
+		Handlers: turns.HandlerMap{
+			"document_assistant": func(ctx context.Context, t *turns.Turn, emit turns.EmitFunc) error {
+				close(started)
+				<-ctx.Done()
+				close(observedCancel)
+				return ctx.Err()
+			},
+		},
+	})
+	if err != nil {
+		t.Fatalf("NewWorker: %v", err)
+	}
+	done := make(chan error, 1)
+	go func() {
+		_, err := worker.RunOnce(ctx)
+		done <- err
+	}()
+	<-started
+	if _, err := ts.RequestCancel(ctx, student.ID, turn.ID, now.Add(time.Second)); err != nil {
+		t.Fatalf("RequestCancel: %v", err)
+	}
+	select {
+	case <-observedCancel:
+	case <-time.After(3 * time.Second):
+		t.Fatal("handler context was not cancelled")
+	}
+	if err := <-done; err != nil {
+		t.Fatalf("RunOnce: %v", err)
+	}
+	got, err := ts.GetTurn(ctx, student.ID, turn.ID)
+	if err != nil || got.Status != turns.StatusCancelled || got.FinishedAt.IsZero() {
+		t.Fatalf("cancelled turn = %+v, %v", got, err)
+	}
+}
+
+func TestTurnsWorkerLeaseLossSQLite(t *testing.T) {
+	store := newSQLiteStore(t)
+	student, err := store.CreateStudent("Lease Learner")
+	if err != nil {
+		t.Fatalf("CreateStudent: %v", err)
+	}
+	ctx := context.Background()
+	ts := store.Turns()
+	now := time.Now().UTC().Add(time.Minute)
+	turn, _, err := ts.CreateTurn(ctx, turns.CreateRequest{
+		StudentID:   student.ID,
+		Capability:  "document_assistant",
+		RequestJSON: []byte(`{"question":"slow task"}`),
+	}, now)
+	if err != nil {
+		t.Fatalf("CreateTurn: %v", err)
+	}
+	started := make(chan struct{})
+	worker, err := turns.NewWorker(ts, turns.WorkerOptions{
+		WorkerID: "worker-lost",
+		Handlers: turns.HandlerMap{
+			"document_assistant": func(ctx context.Context, t *turns.Turn, emit turns.EmitFunc) error {
+				close(started)
+				<-ctx.Done()
+				return ctx.Err()
+			},
+		},
+	})
+	if err != nil {
+		t.Fatalf("NewWorker: %v", err)
+	}
+	done := make(chan error, 1)
+	go func() {
+		_, err := worker.RunOnce(ctx)
+		done <- err
+	}()
+	<-started
+	reaped, err := ts.Reap(ctx, time.Now().UTC().Add(3*time.Minute))
+	if err != nil || reaped != 1 {
+		t.Fatalf("Reap = %d, %v; want 1, nil", reaped, err)
+	}
+	select {
+	case err := <-done:
+		if err != nil {
+			t.Fatalf("RunOnce after lease loss: %v", err)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("worker did not stop after lease loss")
+	}
+	got, err := ts.GetTurn(ctx, student.ID, turn.ID)
+	if err != nil || got.Status != turns.StatusLost {
+		t.Fatalf("lost turn = %+v, %v", got, err)
+	}
+	events, err := ts.ListEvents(ctx, student.ID, turn.ID, 0, 0)
+	if err != nil {
+		t.Fatalf("ListEvents: %v", err)
+	}
+	if len(events) != 2 || events[0].Kind != turns.EventStarted || events[1].Kind != turns.EventTurnFinished {
+		t.Fatalf("events after lease loss = %+v", events)
+	}
+}

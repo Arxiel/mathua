@@ -15,6 +15,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/agent"
 	"github.com/chuma-beep/mathua/internal/audit"
 	"github.com/chuma-beep/mathua/internal/entitlements"
+	"github.com/chuma-beep/mathua/internal/metering"
 	"github.com/chuma-beep/mathua/internal/turns"
 )
 
@@ -328,6 +329,41 @@ func (s *Server) recordAgentTurnAudit(ctx context.Context, turn *turns.Turn, out
 	}
 }
 
+func (s *Server) reserveTurnRequest(ctx context.Context, studentID string, isBYOK bool) error {
+	if isBYOK {
+		return nil
+	}
+	if s.quota != nil {
+		ok, err := s.reserveQuotaForStudent(ctx, studentID, metering.MetricAIRequests)
+		if err != nil {
+			log.Printf("ai turns: reserve request quota: %v", err)
+			return errAITokenQuotaUnavailable
+		}
+		if !ok {
+			if s.meter != nil {
+				subject, _ := s.meteringSubjectForStudent(studentID)
+				s.meter.Record(subject, metering.MetricQuotaDenials, 1)
+			}
+			return errAITokenQuotaExceeded
+		}
+		return nil
+	}
+	if s.aiQuota != nil {
+		ok, err := s.aiQuota.Reserve(ctx, "u:"+studentID)
+		if err != nil {
+			log.Printf("ai turns: reserve legacy quota: %v", err)
+			return errAITokenQuotaUnavailable
+		}
+		if !ok {
+			if s.aiChain != nil {
+				s.aiChain.Stats().Denied()
+			}
+			return errAITokenQuotaExceeded
+		}
+	}
+	return nil
+}
+
 func (s *Server) runDocumentAssistantTurn(ctx context.Context, turn *turns.Turn, emit turns.EmitFunc) error {
 	if s.aiTurnsPaused() {
 		return errors.New("integrations are paused")
@@ -356,6 +392,15 @@ func (s *Server) runDocumentAssistantTurn(ctx context.Context, turn *turns.Turn,
 	if err != nil {
 		log.Printf("agent: build runner for turn %s: %v", turn.ID, err)
 		return errors.New("the document assistant is unavailable")
+	}
+	if qerr := s.reserveTurnRequest(ctx, turn.StudentID, isBYOK); qerr != nil {
+		if errors.Is(qerr, errAITokenQuotaUnavailable) {
+			log.Printf("ai turns: quota unavailable: %v", qerr)
+			s.recordAgentTurnAudit(ctx, turn, "failed", "quota_unavailable", nil)
+			return errors.New("usage quota unavailable")
+		}
+		s.recordAgentTurnAudit(ctx, turn, "failed", "quota", nil)
+		return errors.New("usage limit reached for this plan; try again later")
 	}
 	answer, err := runner.Ask(ctx, turn.StudentID, req.Question)
 	if err != nil {

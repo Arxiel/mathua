@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -18,6 +20,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/engine"
 	"github.com/chuma-beep/mathua/internal/extractions"
 	"github.com/chuma-beep/mathua/internal/generator"
+	"github.com/chuma-beep/mathua/internal/integrations"
 	"github.com/chuma-beep/mathua/internal/storage"
 	"github.com/chuma-beep/mathua/internal/turns"
 )
@@ -314,5 +317,91 @@ func TestAITurnsGatesAndUnavailable(t *testing.T) {
 	rec = aiTurnsRequest(t, mux, http.MethodPost, "/api/ai/turns", premiumToken, `{"capability":"unknown","idempotency_key":"x","request":{}}`)
 	if rec.Code != http.StatusBadRequest {
 		t.Fatalf("unknown capability as Plus status = %d, body %s", rec.Code, rec.Body.String())
+	}
+}
+
+func TestAITurnsRefusesWhilePaused(t *testing.T) {
+	stub := &ai.Stub{IDValue: "groq", Pol: prodPolicy(), Reply: "Should not run."}
+	s, mux, store := turnsTestServer(t, stub)
+	pauseFile := filepath.Join(t.TempDir(), "pause")
+	if err := os.WriteFile(pauseFile, []byte("paused\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s.killSwitch = integrations.NewKillSwitch(pauseFile)
+	token, studentID := agentGuest(t, mux, store)
+	body := `{"capability":"document_assistant","idempotency_key":"paused-1","request":{"question":"hi"}}`
+	rec := aiTurnsRequest(t, mux, http.MethodPost, "/api/ai/turns", token, body)
+	if rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("paused create status = %d, body %s", rec.Code, rec.Body.String())
+	}
+	if strings.Contains(rec.Body.String(), "Should not run.") {
+		t.Fatal("the paused create route reached the model")
+	}
+	ctx := context.Background()
+	now := time.Now().UTC().Add(time.Minute)
+	turn, _, err := store.Turns().CreateTurn(ctx, turns.CreateRequest{
+		StudentID:   studentID,
+		Capability:  "document_assistant",
+		RequestJSON: []byte(`{"question":"running"}`),
+	}, now)
+	if err != nil {
+		t.Fatalf("CreateTurn: %v", err)
+	}
+	worker, err := turns.NewWorker(store.Turns(), turns.WorkerOptions{WorkerID: "paused-worker", Handlers: s.TurnHandlers()})
+	if err != nil {
+		t.Fatalf("NewWorker: %v", err)
+	}
+	if _, err := worker.RunOnce(ctx); err != nil {
+		t.Fatalf("RunOnce: %v", err)
+	}
+	got, err := store.Turns().GetTurn(ctx, studentID, turn.ID)
+	if err != nil || got.Status != turns.StatusFailed || !strings.Contains(got.Error, "paused") {
+		t.Fatalf("paused turn = %+v, %v", got, err)
+	}
+	events, err := store.Turns().ListEvents(ctx, studentID, turn.ID, 0, 0)
+	if err != nil {
+		t.Fatalf("ListEvents: %v", err)
+	}
+	for _, event := range events {
+		if event.Kind == turns.EventResult || strings.Contains(string(event.Payload), "Should not run.") {
+			t.Fatalf("paused worker emitted model result: %+v", event)
+		}
+	}
+}
+
+func TestAITurnsQuotaDenial(t *testing.T) {
+	stub := &ai.Stub{IDValue: "groq", Pol: prodPolicy(), Reply: "Should not run."}
+	s, mux, store := turnsTestServer(t, stub)
+	s.aiQuota = ai.NewQuota(ai.NewMemUsageStore(), 1, 0)
+	token, studentID := agentGuest(t, mux, store)
+	body := `{"capability":"document_assistant","idempotency_key":"quota-1","request":{"question":"hi"}}`
+	rec := aiTurnsRequest(t, mux, http.MethodPost, "/api/ai/turns", token, body)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("create status = %d, body %s", rec.Code, rec.Body.String())
+	}
+	created, _ := decodeTurnEnvelope(t, rec)
+	ctx := context.Background()
+	if ok, err := s.aiQuota.Reserve(ctx, "u:"+studentID); err != nil || !ok {
+		t.Fatalf("pre-reserve = %v, %v; want true, nil", ok, err)
+	}
+	worker, err := turns.NewWorker(store.Turns(), turns.WorkerOptions{WorkerID: "quota-worker", Handlers: s.TurnHandlers()})
+	if err != nil {
+		t.Fatalf("NewWorker: %v", err)
+	}
+	if _, err := worker.RunOnce(ctx); err != nil {
+		t.Fatalf("RunOnce: %v", err)
+	}
+	got, err := store.Turns().GetTurn(ctx, studentID, created.ID)
+	if err != nil || got.Status != turns.StatusFailed || !strings.Contains(got.Error, "usage limit reached") {
+		t.Fatalf("quota-denied turn = %+v, %v", got, err)
+	}
+	events, err := store.Turns().ListEvents(ctx, studentID, created.ID, 0, 0)
+	if err != nil {
+		t.Fatalf("ListEvents: %v", err)
+	}
+	for _, event := range events {
+		if event.Kind == turns.EventResult || strings.Contains(string(event.Payload), "Should not run.") {
+			t.Fatalf("quota-denied worker emitted model result: %+v", event)
+		}
 	}
 }
