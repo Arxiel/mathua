@@ -42,6 +42,30 @@ type Answer struct {
 	Observations int
 }
 
+// ToolCallTrace is one private tool call and its result during a run.
+type ToolCallTrace struct {
+	Tool      string
+	Arguments map[string]any
+	Result    Result
+	Err       error
+}
+
+// ModelCallTrace is one private model turn and the tool calls it requested.
+type ModelCallTrace struct {
+	Stage     string
+	Provider  string
+	Request   ai.Request
+	Response  ai.Result
+	Error     string
+	ToolCalls []ToolCallTrace
+}
+
+// Trace is the private execution trace for one agent run. It is never returned
+// by a public API; callers may store it only in private model history.
+type Trace struct {
+	ModelCalls []ModelCallTrace
+}
+
 // Runner asks one question: it lets the model choose read-only tool calls, runs
 // them against the learner's own documents, then asks the model to answer using
 // only what came back.
@@ -71,24 +95,33 @@ func (r *Runner) ToolCatalogue() []ToolInfo { return r.registry.Describe() }
 // Ask runs the loop. ErrInvalidQuestion is returned before any model call, so a
 // malformed request costs nothing.
 func (r *Runner) Ask(ctx context.Context, studentID, question string) (Answer, error) {
+	answer, _, err := r.AskTrace(ctx, studentID, question)
+	return answer, err
+}
+
+// AskTrace runs the loop and returns the private execution trace alongside the
+// answer. The trace may contain prompts, document extracts and tool arguments,
+// so callers must keep it out of public responses and exports.
+func (r *Runner) AskTrace(ctx context.Context, studentID, question string) (Answer, Trace, error) {
 	question = strings.TrimSpace(question)
 	if studentID == "" {
-		return Answer{}, ErrUnauthorised
+		return Answer{}, Trace{}, ErrUnauthorised
 	}
 	if question == "" || len(question) > MaxQuestionChars {
-		return Answer{}, ErrInvalidQuestion
+		return Answer{}, Trace{}, ErrInvalidQuestion
 	}
 
 	answer := Answer{}
+	trace := Trace{}
 	seen := make(map[string]bool)
 	citations := make([]Citation, 0, 4)
 	var observations strings.Builder
 	gathered := false
 
 	for call := 0; call < r.maxTools; call++ {
-		choice, err := r.choose(ctx, question, observations.String())
+		choice, err := r.choose(ctx, question, observations.String(), &trace)
 		if err != nil {
-			return Answer{}, err
+			return Answer{}, trace, err
 		}
 		if choice.Tool == "" {
 			break
@@ -103,6 +136,15 @@ func (r *Runner) Ask(ctx context.Context, studentID, question string) (Answer, e
 
 		result, err := r.registry.Run(ctx, choice.Tool, Call{StudentID: studentID, Args: choice.Args})
 		answer.ToolCalls++
+		if len(trace.ModelCalls) > 0 {
+			last := &trace.ModelCalls[len(trace.ModelCalls)-1]
+			last.ToolCalls = append(last.ToolCalls, ToolCallTrace{
+				Tool:      choice.Tool,
+				Arguments: cloneArgs(choice.Args),
+				Result:    result,
+				Err:       err,
+			})
+		}
 		if err != nil {
 			// The tool refused (bad arguments, unknown id). Tell the model what
 			// happened so it can correct itself, and keep the run alive.
@@ -128,22 +170,33 @@ func (r *Runner) Ask(ctx context.Context, studentID, question string) (Answer, e
 		// No evidence was gathered, so the honest answer is that nothing was
 		// found rather than whatever the model remembers about the topic.
 		answer.Text = "I could not find that in your documents. Try naming the file, or read it first so its text is available."
-		return answer, nil
+		return answer, trace, nil
 	}
 
-	res, err := r.model.Complete(ctx, ai.DataPseudonymous, ai.Request{
+	req := ai.Request{
 		Messages:  []ai.Message{{Role: ai.RoleSystem, Content: answerSystemPrompt}, {Role: ai.RoleUser, Content: answerUserPrompt(question, observations.String())}},
 		MaxTokens: r.maxTokens,
-	})
+	}
+	res, err := r.model.Complete(ctx, ai.DataPseudonymous, req)
+	callTrace := ModelCallTrace{
+		Stage:    "answer",
+		Provider: res.Provider,
+		Request:  req,
+		Response: res,
+	}
 	if err != nil {
-		return Answer{}, fmt.Errorf("agent: answer: %w", err)
+		callTrace.Error = err.Error()
+	}
+	trace.ModelCalls = append(trace.ModelCalls, callTrace)
+	if err != nil {
+		return Answer{}, trace, fmt.Errorf("agent: answer: %w", err)
 	}
 	answer.Text = strings.TrimSpace(res.Response.Text)
 	answer.Provider = res.Provider
 	if answer.Text == "" {
-		return Answer{}, errors.New("agent: model returned no text")
+		return Answer{}, trace, errors.New("agent: model returned no text")
 	}
-	return answer, nil
+	return answer, trace, nil
 }
 
 type choice struct {
@@ -154,16 +207,29 @@ type choice struct {
 // choose asks the model for one tool call or an explicit null. A reply that is
 // not a known tool, or that carries arguments for a tool that takes none, is
 // resolved by the registry rather than trusted here.
-func (r *Runner) choose(ctx context.Context, question, observations string) (choice, error) {
+func (r *Runner) choose(ctx context.Context, question, observations string, trace *Trace) (choice, error) {
 	user := question
 	if observations != "" {
 		user = fmt.Sprintf("%s\n\nEvidence so far:\n%s", question, observations)
 	}
-	res, err := r.model.Complete(ctx, ai.DataPseudonymous, ai.Request{
+	req := ai.Request{
 		Messages:  []ai.Message{{Role: ai.RoleSystem, Content: chooseSystemPrompt(r.registry.Describe())}, {Role: ai.RoleUser, Content: user}},
 		MaxTokens: 300,
 		JSON:      true,
-	})
+	}
+	res, err := r.model.Complete(ctx, ai.DataPseudonymous, req)
+	if trace != nil {
+		callTrace := ModelCallTrace{
+			Stage:    "choose",
+			Provider: res.Provider,
+			Request:  req,
+			Response: res,
+		}
+		if err != nil {
+			callTrace.Error = err.Error()
+		}
+		trace.ModelCalls = append(trace.ModelCalls, callTrace)
+	}
 	if err != nil {
 		return choice{}, fmt.Errorf("agent: choose tool: %w", err)
 	}
@@ -253,4 +319,15 @@ func runFailure(err error) string {
 	default:
 		return "failed"
 	}
+}
+
+func cloneArgs(args map[string]any) map[string]any {
+	if len(args) == 0 {
+		return nil
+	}
+	out := make(map[string]any, len(args))
+	for key, value := range args {
+		out[key] = value
+	}
+	return out
 }

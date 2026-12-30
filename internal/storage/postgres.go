@@ -1095,6 +1095,59 @@ CREATE TABLE IF NOT EXISTS ai_turn_events (
 
 CREATE INDEX IF NOT EXISTS idx_ai_turn_events_turn ON ai_turn_events(turn_id, seq);
 
+-- Private model history. Prompts, responses, replay metadata, tool arguments and
+-- tool results live here and never become public turn events or exports. Only
+-- the allowlisted public projection is exposed.
+CREATE TABLE IF NOT EXISTS ai_model_turns (
+    id            TEXT PRIMARY KEY,
+    student_id    TEXT NOT NULL,
+    turn_id       TEXT NOT NULL DEFAULT '',
+    capability    TEXT NOT NULL,
+    sequence      INTEGER NOT NULL DEFAULT 0,
+    provider      TEXT NOT NULL DEFAULT '',
+    model         TEXT NOT NULL DEFAULT '',
+    request_json  BYTEA NOT NULL,
+    response_json BYTEA NOT NULL,
+    replay_json   BYTEA NOT NULL,
+    public_json   TEXT NOT NULL,
+    created_at    BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_model_turns_owner ON ai_model_turns(student_id, turn_id, sequence);
+
+CREATE TABLE IF NOT EXISTS ai_tool_calls (
+    id             TEXT PRIMARY KEY,
+    model_turn_id  TEXT NOT NULL,
+    student_id     TEXT NOT NULL,
+    turn_id        TEXT NOT NULL DEFAULT '',
+    ordinal        INTEGER NOT NULL DEFAULT 0,
+    tool_name      TEXT NOT NULL,
+    arguments_json BYTEA NOT NULL,
+    result_json    BYTEA NOT NULL,
+    status         TEXT NOT NULL,
+    hidden         INTEGER NOT NULL DEFAULT 0,
+    created_at     BIGINT NOT NULL,
+    FOREIGN KEY (model_turn_id) REFERENCES ai_model_turns(id) ON DELETE CASCADE,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_tool_calls_model ON ai_tool_calls(model_turn_id, ordinal);
+CREATE INDEX IF NOT EXISTS idx_ai_tool_calls_owner ON ai_tool_calls(student_id, turn_id);
+
+CREATE TABLE IF NOT EXISTS ai_history_snapshots (
+    id           TEXT PRIMARY KEY,
+    student_id   TEXT NOT NULL,
+    turn_id      TEXT NOT NULL DEFAULT '',
+    name         TEXT NOT NULL,
+    revision     INTEGER NOT NULL DEFAULT 0,
+    content_json BYTEA NOT NULL,
+    created_at   BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_history_snapshots_owner ON ai_history_snapshots(student_id, turn_id, created_at);
+
 -- Approved writes. See the SQLite schema for the rule: a proposal is inert
 -- until the learner approves it, and only a registered executor can then act.
 CREATE TABLE IF NOT EXISTS integration_approvals (
@@ -1731,7 +1784,7 @@ func (s *PostgresStore) ReadDBStats() (sql.DBStats, bool) {
 const (
 	pgSchemaBaselineVersion = 0
 	pgMigrationLockKey      = "mathua:postgres:migrations"
-	pgDataMigrationCount    = 18
+	pgDataMigrationCount    = 19
 )
 
 func (s *PostgresStore) Migrate() error {
@@ -2441,6 +2494,53 @@ func pgAuthMigrateData(db *sql.DB) error {
 				FOREIGN KEY (turn_id) REFERENCES ai_turns(id) ON DELETE CASCADE
 			)`,
 			`CREATE INDEX IF NOT EXISTS idx_ai_turn_events_turn ON ai_turn_events(turn_id, seq)`,
+		},
+		// v19 Private model history and allowlisted public projections.
+		19: {
+			`CREATE TABLE IF NOT EXISTS ai_model_turns (
+    id            TEXT PRIMARY KEY,
+    student_id    TEXT NOT NULL,
+    turn_id       TEXT NOT NULL DEFAULT '',
+    capability    TEXT NOT NULL,
+    sequence      INTEGER NOT NULL DEFAULT 0,
+    provider      TEXT NOT NULL DEFAULT '',
+    model         TEXT NOT NULL DEFAULT '',
+    request_json  BYTEA NOT NULL,
+    response_json BYTEA NOT NULL,
+    replay_json   BYTEA NOT NULL,
+    public_json   TEXT NOT NULL,
+    created_at    BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+)`,
+			`CREATE INDEX IF NOT EXISTS idx_ai_model_turns_owner ON ai_model_turns(student_id, turn_id, sequence)`,
+			`CREATE TABLE IF NOT EXISTS ai_tool_calls (
+    id             TEXT PRIMARY KEY,
+    model_turn_id  TEXT NOT NULL,
+    student_id     TEXT NOT NULL,
+    turn_id        TEXT NOT NULL DEFAULT '',
+    ordinal        INTEGER NOT NULL DEFAULT 0,
+    tool_name      TEXT NOT NULL,
+    arguments_json BYTEA NOT NULL,
+    result_json    BYTEA NOT NULL,
+    status         TEXT NOT NULL,
+    hidden         INTEGER NOT NULL DEFAULT 0,
+    created_at     BIGINT NOT NULL,
+    FOREIGN KEY (model_turn_id) REFERENCES ai_model_turns(id) ON DELETE CASCADE,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+)`,
+			`CREATE INDEX IF NOT EXISTS idx_ai_tool_calls_model ON ai_tool_calls(model_turn_id, ordinal)`,
+			`CREATE INDEX IF NOT EXISTS idx_ai_tool_calls_owner ON ai_tool_calls(student_id, turn_id)`,
+			`CREATE TABLE IF NOT EXISTS ai_history_snapshots (
+    id           TEXT PRIMARY KEY,
+    student_id   TEXT NOT NULL,
+    turn_id      TEXT NOT NULL DEFAULT '',
+    name         TEXT NOT NULL,
+    revision     INTEGER NOT NULL DEFAULT 0,
+    content_json BYTEA NOT NULL,
+    created_at   BIGINT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+)`,
+			`CREATE INDEX IF NOT EXISTS idx_ai_history_snapshots_owner ON ai_history_snapshots(student_id, turn_id, created_at)`,
 		},
 	}
 	if len(dataMigrations) != pgDataMigrationCount {

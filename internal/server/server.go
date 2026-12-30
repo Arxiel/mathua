@@ -47,6 +47,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/lessons"
 	"github.com/chuma-beep/mathua/internal/mastery"
 	"github.com/chuma-beep/mathua/internal/metering"
+	"github.com/chuma-beep/mathua/internal/modelhistory"
 	"github.com/chuma-beep/mathua/internal/proof"
 	"github.com/chuma-beep/mathua/internal/quality"
 	"github.com/chuma-beep/mathua/internal/quiz"
@@ -344,6 +345,9 @@ type Server struct {
 	jobsEnabled bool
 	// turnsStore is optional durable AI turn storage. Nil disables /api/ai/turns.
 	turnsStore turns.Store
+	// modelHistory is optional private model execution history. Nil disables
+	// private history recording.
+	modelHistory modelhistory.Store
 	// wrappedArtifacts is optional and stores rendered Wrapped film artifacts.
 	// When it is nil the admin wrapped artifact preview endpoint answers 503.
 	wrappedArtifacts blobs.Store
@@ -442,6 +446,14 @@ func WithJobQueue(queue jobs.Store, enabled bool) Option {
 func WithTurns(store turns.Store) Option {
 	return func(s *Server) {
 		s.turnsStore = store
+	}
+}
+
+// WithModelHistory attaches private model execution history storage. Nil
+// disables private history recording without changing turn behavior.
+func WithModelHistory(store modelhistory.Store) Option {
+	return func(s *Server) {
+		s.modelHistory = store
 	}
 }
 

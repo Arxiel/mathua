@@ -16,6 +16,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/audit"
 	"github.com/chuma-beep/mathua/internal/entitlements"
 	"github.com/chuma-beep/mathua/internal/metering"
+	"github.com/chuma-beep/mathua/internal/modelhistory"
 	"github.com/chuma-beep/mathua/internal/turns"
 )
 
@@ -260,6 +261,34 @@ func (s *Server) handleAITurnItem(w http.ResponseWriter, r *http.Request) {
 			events = []*turns.Event{}
 		}
 		writeJSON(w, map[string]any{"events": events})
+	case "history":
+		if r.Method != http.MethodGet {
+			writeError(w, "method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+		if s.modelHistory == nil {
+			writeError(w, "model history is not enabled", http.StatusServiceUnavailable)
+			return
+		}
+		if _, err := s.turnsStore.GetTurn(r.Context(), studentID, turnID); err != nil {
+			writeTurnError(w, err)
+			return
+		}
+		stored, err := s.modelHistory.ListTurns(r.Context(), studentID, turnID, 0)
+		if err != nil {
+			writeTurnError(w, err)
+			return
+		}
+		public := make([]modelhistory.PublicTurn, 0, len(stored))
+		for _, modelTurn := range stored {
+			calls, err := s.modelHistory.ListToolCalls(r.Context(), studentID, modelTurn.ID)
+			if err != nil {
+				writeTurnError(w, err)
+				return
+			}
+			public = append(public, modelhistory.PublicProjection(modelTurn, calls))
+		}
+		writeJSON(w, map[string]any{"turns": public})
 	case "cancel":
 		if r.Method != http.MethodPost {
 			writeError(w, "method not allowed", http.StatusMethodNotAllowed)
@@ -402,7 +431,8 @@ func (s *Server) runDocumentAssistantTurn(ctx context.Context, turn *turns.Turn,
 		s.recordAgentTurnAudit(ctx, turn, "failed", "quota", nil)
 		return errors.New("usage limit reached for this plan; try again later")
 	}
-	answer, err := runner.Ask(ctx, turn.StudentID, req.Question)
+	answer, trace, err := runner.AskTrace(ctx, turn.StudentID, req.Question)
+	s.recordAgentModelHistory(ctx, turn, trace)
 	if err != nil {
 		switch {
 		case errors.Is(err, errAITokenQuotaExceeded):
@@ -456,4 +486,75 @@ func (s *Server) runDocumentAssistantTurn(ctx context.Context, turn *turns.Turn,
 		"citations":  strconv.Itoa(len(answer.Citations)),
 	})
 	return nil
+}
+
+// recordAgentModelHistory stores the private execution trace for one document
+// assistant turn. It is best-effort: a history outage must not change the
+// learner's public answer or turn status.
+func (s *Server) recordAgentModelHistory(ctx context.Context, turn *turns.Turn, trace agent.Trace) {
+	if s.modelHistory == nil || turn == nil || len(trace.ModelCalls) == 0 {
+		return
+	}
+	if ctx == nil || ctx.Err() != nil {
+		ctx = context.Background()
+	}
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	for i, call := range trace.ModelCalls {
+		requestJSON, err := json.Marshal(call.Request)
+		if err != nil {
+			log.Printf("model history: encode request: %v", err)
+			continue
+		}
+		var responseJSON []byte
+		if call.Error != "" {
+			responseJSON, _ = json.Marshal(map[string]string{"error": call.Error})
+		} else {
+			responseJSON, err = json.Marshal(call.Response)
+			if err != nil {
+				log.Printf("model history: encode response: %v", err)
+				continue
+			}
+		}
+		modelName := call.Response.Response.Model
+		if modelName == "" {
+			modelName = call.Request.Model
+		}
+		record := modelhistory.Record{
+			StudentID:    turn.StudentID,
+			TurnID:       turn.ID,
+			Capability:   turn.Capability,
+			Sequence:     i,
+			Provider:     call.Provider,
+			Model:        modelName,
+			RequestJSON:  requestJSON,
+			ResponseJSON: responseJSON,
+		}
+		for _, tool := range call.ToolCalls {
+			arguments, err := json.Marshal(tool.Arguments)
+			if err != nil {
+				log.Printf("model history: encode tool arguments: %v", err)
+				continue
+			}
+			status := modelhistory.StatusOK
+			resultJSON, err := json.Marshal(tool.Result)
+			if tool.Err != nil {
+				status = modelhistory.StatusRefused
+				resultJSON = []byte(`{"error":"tool refused"}`)
+			} else if err != nil {
+				log.Printf("model history: encode tool result: %v", err)
+				resultJSON = []byte(`{"error":"tool result unavailable"}`)
+				status = modelhistory.StatusInterrupted
+			}
+			record.ToolCalls = append(record.ToolCalls, modelhistory.ToolCallInput{
+				Tool:      tool.Tool,
+				Arguments: arguments,
+				Result:    resultJSON,
+				Status:    status,
+			})
+		}
+		if _, err := s.modelHistory.Record(ctx, record, time.Now().UTC()); err != nil {
+			log.Printf("model history: record turn %s call %d: %v", turn.ID, i, err)
+		}
+	}
 }

@@ -21,6 +21,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/extractions"
 	"github.com/chuma-beep/mathua/internal/generator"
 	"github.com/chuma-beep/mathua/internal/integrations"
+	"github.com/chuma-beep/mathua/internal/modelhistory"
 	"github.com/chuma-beep/mathua/internal/storage"
 	"github.com/chuma-beep/mathua/internal/turns"
 )
@@ -403,5 +404,107 @@ func TestAITurnsQuotaDenial(t *testing.T) {
 		if event.Kind == turns.EventResult || strings.Contains(string(event.Payload), "Should not run.") {
 			t.Fatalf("quota-denied worker emitted model result: %+v", event)
 		}
+	}
+}
+
+type scriptedTurnProvider struct {
+	replies []string
+	calls   int
+}
+
+func (p *scriptedTurnProvider) ID() string                    { return "groq" }
+func (p *scriptedTurnProvider) Policy() ai.Policy             { return prodPolicy() }
+func (p *scriptedTurnProvider) Capabilities() ai.Capabilities { return ai.Capabilities{JSON: true} }
+func (p *scriptedTurnProvider) Chat(_ context.Context, req ai.Request) (ai.Response, error) {
+	reply := ""
+	if p.calls < len(p.replies) {
+		reply = p.replies[p.calls]
+	}
+	p.calls++
+	return ai.Response{Text: reply, Model: req.Model}, nil
+}
+
+func TestAITurnsRecordPrivateModelHistory(t *testing.T) {
+	provider := &scriptedTurnProvider{replies: []string{
+		`{"tool":"documents.list","args":{}}`,
+		`{"tool":""}`,
+		"Here is the answer from your document.",
+	}}
+	s, mux, store := turnsTestServer(t, provider)
+	s.modelHistory = store.ModelHistory()
+	token, studentID := agentGuest(t, mux, store)
+	body := `{"capability":"document_assistant","idempotency_key":"history-1","request":{"question":"What is on page one?"}}`
+	rec := aiTurnsRequest(t, mux, http.MethodPost, "/api/ai/turns", token, body)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("create status = %d, body %s", rec.Code, rec.Body.String())
+	}
+	created, _ := decodeTurnEnvelope(t, rec)
+	worker, err := turns.NewWorker(store.Turns(), turns.WorkerOptions{WorkerID: "history-worker", Handlers: s.TurnHandlers()})
+	if err != nil {
+		t.Fatalf("NewWorker: %v", err)
+	}
+	ctx := context.Background()
+	if _, err := worker.RunOnce(ctx); err != nil {
+		t.Fatalf("RunOnce: %v", err)
+	}
+	got, err := store.Turns().GetTurn(ctx, studentID, created.ID)
+	if err != nil || got.Status != turns.StatusCompleted {
+		t.Fatalf("turn = %+v, %v", got, err)
+	}
+	turnsList, err := store.ModelHistory().ListTurns(ctx, studentID, created.ID, 0)
+	if err != nil || len(turnsList) != 3 {
+		t.Fatalf("model turns = %d, %v; want 3", len(turnsList), err)
+	}
+	for i, modelTurn := range turnsList {
+		public := string(modelTurn.PublicJSON)
+		for _, secret := range []string{"What is on page one?", "Here is the answer", "system", "messages"} {
+			if strings.Contains(public, secret) {
+				t.Fatalf("public projection %d leaked %q: %s", i, secret, public)
+			}
+		}
+		if modelTurn.RequestJSON == nil || modelTurn.ResponseJSON == nil || modelTurn.Provider != "groq" {
+			t.Fatalf("private turn %d missing fields: %+v", i, modelTurn)
+		}
+	}
+	calls, err := store.ModelHistory().ListToolCalls(ctx, studentID, turnsList[0].ID)
+	if err != nil || len(calls) != 1 {
+		t.Fatalf("tool calls = %+v, %v", calls, err)
+	}
+	if calls[0].ToolName != "documents.list" || calls[0].Status != modelhistory.StatusOK {
+		t.Fatalf("tool call = %+v", calls[0])
+	}
+	if len(calls[0].Arguments) == 0 || len(calls[0].Result) == 0 {
+		t.Fatalf("private tool payloads missing: %+v", calls[0])
+	}
+	events, err := store.Turns().ListEvents(ctx, studentID, created.ID, 0, 0)
+	if err != nil {
+		t.Fatalf("ListEvents: %v", err)
+	}
+	for _, event := range events {
+		payload := string(event.Payload)
+		for _, secret := range []string{"What is on page one?", "system"} {
+			if strings.Contains(payload, secret) {
+				t.Fatalf("public event leaked %q: %s", secret, payload)
+			}
+		}
+	}
+	rec = aiTurnsRequest(t, mux, http.MethodGet, "/api/ai/turns/"+created.ID+"/history", token, "")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("history status = %d, body %s", rec.Code, rec.Body.String())
+	}
+	rawHistory := rec.Body.String()
+	for _, secret := range []string{"What is on page one?", "Here is the answer", "system", "messages"} {
+		if strings.Contains(rawHistory, secret) {
+			t.Fatalf("public history leaked %q: %s", secret, rawHistory)
+		}
+	}
+	var history struct {
+		Turns []modelhistory.PublicTurn `json:"turns"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &history); err != nil {
+		t.Fatalf("decode history: %v", err)
+	}
+	if len(history.Turns) != 3 || len(history.Turns[0].ToolCalls) != 1 || history.Turns[0].ToolCalls[0].Tool != "documents.list" {
+		t.Fatalf("public history = %+v", history.Turns)
 	}
 }

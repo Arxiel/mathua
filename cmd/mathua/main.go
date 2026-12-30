@@ -38,6 +38,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/lessons"
 	"github.com/chuma-beep/mathua/internal/mailer"
 	"github.com/chuma-beep/mathua/internal/metering"
+	"github.com/chuma-beep/mathua/internal/modelhistory"
 	"github.com/chuma-beep/mathua/internal/notifications"
 	"github.com/chuma-beep/mathua/internal/planning"
 	"github.com/chuma-beep/mathua/internal/repair"
@@ -870,6 +871,9 @@ func main() {
 	if adapter, ok := repo.(interface{ Turns() turns.Store }); ok {
 		turnsStore = adapter.Turns()
 		opts = append(opts, server.WithTurns(turnsStore))
+	}
+	if adapter, ok := repo.(interface{ ModelHistory() modelhistory.Store }); ok {
+		opts = append(opts, server.WithModelHistory(adapter.ModelHistory()))
 	}
 
 	srv := server.New(eng, repo, authSvc, opts...)
