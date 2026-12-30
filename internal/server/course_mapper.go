@@ -129,6 +129,10 @@ func (s *Server) handleCourseMapper(w http.ResponseWriter, r *http.Request) {
 		s.handleCourseMapperDocuments(w, r, studentID)
 	case len(parts) == 2 && parts[0] == "documents" && parts[1] == "from-url":
 		s.handleCourseMapperFromURL(w, r, studentID)
+	case len(parts) == 2 && parts[0] == "import" && parts[1] == "preview":
+		s.handleCourseMapperImportPreview(w, r, studentID)
+	case len(parts) == 2 && parts[0] == "import" && parts[1] == "commit":
+		s.handleCourseMapperImportCommit(w, r, studentID)
 	case len(parts) == 1 && parts[0] == "import-course":
 		s.handleCourseMapperImportCourse(w, r, studentID)
 	case len(parts) == 2 && parts[0] == "documents":

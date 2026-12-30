@@ -1130,7 +1130,7 @@ func (s *Server) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/billing/webhook", s.logRequest(cors(s.handleBillingWebhook)))
 	mux.HandleFunc("/api/course-mapper", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))))
 	mux.HandleFunc("/api/course-mapper/import", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapperImport)))))))
-	slowCourseMapperSuffixes := []string{"/documents", "/documents/from-url", "/retry", "/audit-ai", "/resolve-unplaced", "/reanalyze", "/suggest"}
+	slowCourseMapperSuffixes := []string{"/documents", "/documents/from-url", "/retry", "/audit-ai", "/resolve-unplaced", "/reanalyze", "/suggest", "/import/preview"}
 	mux.HandleFunc("/api/course-mapper/", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middlewareForPaths(s.ipHeader, slowCourseMapperSuffixes, s.requireCapability(entitlements.CapabilityCourseMapper, s.handleCourseMapper)))))))
 	mux.HandleFunc("/api/socratic/turn", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.slowConcurrency.middleware(s.ipHeader, s.handleSocraticTurn))))))
 	mux.HandleFunc("/api/socratic/sessions", s.logRequest(cors(s.authMiddleware(s.aiLimiter.middleware(s.handleSocraticSessions)))))

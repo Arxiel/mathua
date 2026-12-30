@@ -1148,6 +1148,43 @@ CREATE TABLE IF NOT EXISTS ai_history_snapshots (
 
 CREATE INDEX IF NOT EXISTS idx_ai_history_snapshots_owner ON ai_history_snapshots(student_id, turn_id, created_at);
 
+-- Validated import previews and idempotent commit receipts. Preview rows keep
+-- the precomputed payload and bounded source bytes until expiry; commit rows
+-- keep the stable receipt so a retry returns the same visible result.
+CREATE TABLE IF NOT EXISTS import_previews (
+    id              TEXT PRIMARY KEY,
+    student_id      TEXT NOT NULL,
+    kind            TEXT NOT NULL,
+    scope           TEXT NOT NULL DEFAULT '',
+    idempotency_key TEXT NOT NULL DEFAULT '',
+    checksum        TEXT NOT NULL,
+    status          TEXT NOT NULL,
+    payload_json    TEXT NOT NULL DEFAULT '{}',
+    issues_json     TEXT NOT NULL DEFAULT '[]',
+    source          BYTEA NOT NULL,
+    expires_at      INTEGER NOT NULL,
+    created_at      INTEGER NOT NULL,
+    updated_at      INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_import_previews_owner ON import_previews(student_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_import_previews_idem
+    ON import_previews(student_id, kind, idempotency_key) WHERE idempotency_key <> '';
+
+CREATE TABLE IF NOT EXISTS import_commits (
+    id              TEXT PRIMARY KEY,
+    student_id      TEXT NOT NULL,
+    preview_id      TEXT NOT NULL,
+    kind            TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL,
+    result_json     TEXT NOT NULL DEFAULT '',
+    created_at      INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (preview_id) REFERENCES import_previews(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_import_commits_owner ON import_commits(student_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_import_commits_key ON import_commits(student_id, kind, idempotency_key);
+
 -- Approved writes. See the SQLite schema for the rule: a proposal is inert
 -- until the learner approves it, and only a registered executor can then act.
 CREATE TABLE IF NOT EXISTS integration_approvals (
@@ -1784,7 +1821,7 @@ func (s *PostgresStore) ReadDBStats() (sql.DBStats, bool) {
 const (
 	pgSchemaBaselineVersion = 0
 	pgMigrationLockKey      = "mathua:postgres:migrations"
-	pgDataMigrationCount    = 19
+	pgDataMigrationCount    = 20
 )
 
 func (s *PostgresStore) Migrate() error {
@@ -2541,6 +2578,45 @@ func pgAuthMigrateData(db *sql.DB) error {
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 )`,
 			`CREATE INDEX IF NOT EXISTS idx_ai_history_snapshots_owner ON ai_history_snapshots(student_id, turn_id, created_at)`,
+		},
+
+		20: {
+			`-- Validated import previews and idempotent commit receipts. Preview rows keep
+-- the precomputed payload and bounded source bytes until expiry`,
+			`commit rows
+-- keep the stable receipt so a retry returns the same visible result.
+CREATE TABLE IF NOT EXISTS import_previews (
+    id              TEXT PRIMARY KEY,
+    student_id      TEXT NOT NULL,
+    kind            TEXT NOT NULL,
+    scope           TEXT NOT NULL DEFAULT '',
+    idempotency_key TEXT NOT NULL DEFAULT '',
+    checksum        TEXT NOT NULL,
+    status          TEXT NOT NULL,
+    payload_json    TEXT NOT NULL DEFAULT '{}',
+    issues_json     TEXT NOT NULL DEFAULT '[]',
+    source          BYTEA NOT NULL,
+    expires_at      INTEGER NOT NULL,
+    created_at      INTEGER NOT NULL,
+    updated_at      INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+)`,
+			`CREATE INDEX IF NOT EXISTS idx_import_previews_owner ON import_previews(student_id, created_at DESC)`,
+			`CREATE UNIQUE INDEX IF NOT EXISTS idx_import_previews_idem
+    ON import_previews(student_id, kind, idempotency_key) WHERE idempotency_key <> ''`,
+			`CREATE TABLE IF NOT EXISTS import_commits (
+    id              TEXT PRIMARY KEY,
+    student_id      TEXT NOT NULL,
+    preview_id      TEXT NOT NULL,
+    kind            TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL,
+    result_json     TEXT NOT NULL DEFAULT '',
+    created_at      INTEGER NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (preview_id) REFERENCES import_previews(id) ON DELETE CASCADE
+)`,
+			`CREATE INDEX IF NOT EXISTS idx_import_commits_owner ON import_commits(student_id, created_at DESC)`,
+			`CREATE UNIQUE INDEX IF NOT EXISTS idx_import_commits_key ON import_commits(student_id, kind, idempotency_key)`,
 		},
 	}
 	if len(dataMigrations) != pgDataMigrationCount {
