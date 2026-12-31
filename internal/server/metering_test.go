@@ -380,30 +380,34 @@ func TestAdminInfrastructureSummarizesImportedProviderUsage(t *testing.T) {
 	}
 	t.Cleanup(func() { store.Close() })
 	ctx := context.Background()
+	now := time.Now().UTC()
+	periodStart := now.AddDate(0, 0, -5).Format("2006-01-02")
+	billingEnd := now.AddDate(0, 0, -2).Format("2006-01-02")
+	latestDay := now.AddDate(0, 0, -1).Format("2006-01-02")
 	for _, sample := range []storage.InfraUsageSample{
 		{
 			Provider: "upstash", Resource: "redis", Metric: "month_to_date_billing_usd",
-			PeriodStart: "2026-12-01", PeriodEnd: "2026-12-18", Value: 12.5,
+			PeriodStart: periodStart, PeriodEnd: billingEnd, Value: 12.5,
 			Unit: "USD", Source: "upstash_developer_api",
 		},
 		{
 			Provider: "upstash", Resource: "redis", Metric: "month_to_date_billing_usd",
-			PeriodStart: "2026-12-01", PeriodEnd: "2026-12-19", Value: 13.75,
+			PeriodStart: periodStart, PeriodEnd: latestDay, Value: 13.75,
 			Unit: "USD", Source: "upstash_developer_api",
 		},
 		{
 			Provider: "upstash", Resource: "redis", Metric: "daily_net_commands",
-			PeriodStart: "2026-12-19", PeriodEnd: "2026-12-19", Value: 4200,
+			PeriodStart: latestDay, PeriodEnd: latestDay, Value: 4200,
 			Unit: "commands", Source: "upstash_developer_api",
 		},
 		{
 			Provider: "upstash", Resource: "redis", Metric: "month_to_date_requests",
-			PeriodStart: "2026-12-01", PeriodEnd: "2026-12-19", Value: 500000,
+			PeriodStart: periodStart, PeriodEnd: latestDay, Value: 500000,
 			Unit: "requests", Source: "upstash_developer_api",
 		},
 		{
 			Provider: "neon", Resource: "postgres", Metric: "compute_cu_hours",
-			PeriodStart: "2026-12-19", PeriodEnd: "2026-12-19", Value: 2,
+			PeriodStart: latestDay, PeriodEnd: latestDay, Value: 2,
 			Unit: "cu_hours", Source: "neon_consumption_history_v2",
 		},
 	} {

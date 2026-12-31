@@ -160,3 +160,79 @@ func TestSocraticTurnGatingFallbackAndAI(t *testing.T) {
 		t.Fatalf("expected 404 when Bob requests Alice's course map, got %d (%s)", rec.Code, rec.Body.String())
 	}
 }
+
+func TestSocraticOptInMemoryPolicy(t *testing.T) {
+	identified := ai.Policy{
+		MaxClass:            ai.DataIdentified,
+		ProductionPermitted: true,
+		Retention:           ai.RetentionNone,
+		Source:              "test fixture",
+	}
+	for _, tc := range []struct {
+		name       string
+		policy     *ai.Policy
+		wantMemory bool
+	}{
+		{name: "identified provider receives opt-in memory", policy: &identified, wantMemory: true},
+		{name: "pseudonymous provider receives no memory", policy: nil, wantMemory: false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			store, err := storage.NewSQLiteStore(":memory:")
+			if err != nil {
+				t.Fatalf("NewSQLiteStore: %v", err)
+			}
+			t.Cleanup(func() { _ = store.Close() })
+			s, mux, _, token, studentID := courseMapperServerOn(t, store, "alicesoc", "Engine!n1")
+			seedPremium(t, store, studentID)
+			call := func(method, path, body string) *httptest.ResponseRecorder {
+				req := httptest.NewRequest(method, path, bytes.NewReader([]byte(body)))
+				if body != "" {
+					req.Header.Set("Content-Type", "application/json")
+				}
+				req.Header.Set("Authorization", "Bearer "+token)
+				rec := httptest.NewRecorder()
+				mux.ServeHTTP(rec, req)
+				return rec
+			}
+			if rec := call(http.MethodPut, "/api/memory/preferences", `{"enabled":true}`); rec.Code != http.StatusOK {
+				t.Fatalf("enable memory status = %d, body %s", rec.Code, rec.Body.String())
+			}
+			if rec := call(http.MethodPost, "/api/memory", `{"kind":"preference","content":"I prefer visual proofs."}`); rec.Code != http.StatusCreated {
+				t.Fatalf("create memory status = %d, body %s", rec.Code, rec.Body.String())
+			}
+			provider := &scriptedTurnProvider{replies: []string{"Try a concrete example."}, policy: tc.policy}
+			reg, err := ai.NewRegistry([]ai.Provider{provider}, ai.Options{AllowDev: true})
+			if err != nil {
+				t.Fatalf("NewRegistry: %v", err)
+			}
+			s.aiChain = ai.NewChain(reg)
+			all, err := reasoning.Catalogue()
+			if err != nil || len(all) == 0 {
+				t.Fatalf("Catalogue: %v", err)
+			}
+			payload, _ := json.Marshal(map[string]any{
+				"surface":     socratic.SurfaceReasoning,
+				"exercise_id": all[0].ID,
+				"message":     "Give me a hint.",
+			})
+			req := httptest.NewRequest(http.MethodPost, "/api/socratic/turn", bytes.NewReader(payload))
+			req.Header.Set("Content-Type", "application/json")
+			req.Header.Set("Authorization", "Bearer "+token)
+			rec := httptest.NewRecorder()
+			mux.ServeHTTP(rec, req)
+			if rec.Code != http.StatusOK {
+				t.Fatalf("socratic status = %d, body %s", rec.Code, rec.Body.String())
+			}
+			if len(provider.requests) == 0 {
+				t.Fatal("provider was not called")
+			}
+			system := provider.requests[0].Messages[0].Content
+			if got := strings.Contains(system, "I prefer visual proofs."); got != tc.wantMemory {
+				t.Fatalf("memory present = %v, want %v; system prompt: %s", got, tc.wantMemory, system)
+			}
+			if tc.wantMemory && !strings.Contains(system, "<learner_memory>") {
+				t.Fatalf("missing memory framing: %s", system)
+			}
+		})
+	}
+}
