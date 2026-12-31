@@ -555,8 +555,10 @@ func oscLorBoostSimult(cid string, kp int) generator.Problem {
 
 func oscLorVelAdd(cid string, kp int) generator.Problem {
 	// Relativistic collinear velocity addition: u/c = (u'/c + v/c) / (1 + (u'/c)*(v/c))
-	upInt := rInt(15, 92)
-	vInt := rInt(15, 92)
+	// Keep the largest pair below the rounding boundary: 0.90 + 0.90 over
+	// 1 + 0.90*0.90 rounds to 0.99, while values above 0.90 can round to 1.00.
+	upInt := rInt(15, 90)
+	vInt := rInt(15, 90)
 	up := float64(upInt) / 100.0
 	v := float64(vInt) / 100.0
 	u := (up + v) / (1.0 + up*v)
