@@ -14,6 +14,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/agent"
 	"github.com/chuma-beep/mathua/internal/ai"
 	aicapabilities "github.com/chuma-beep/mathua/internal/ai/capabilities"
+	"github.com/chuma-beep/mathua/internal/playbooks"
 	"github.com/chuma-beep/mathua/internal/turns"
 )
 
@@ -111,7 +112,8 @@ func documentAssistantManifest() aicapabilities.Manifest {
 		RequestSchema: map[string]any{
 			"type": "object",
 			"properties": map[string]any{
-				"question": map[string]any{"type": "string"},
+				"question":    map[string]any{"type": "string"},
+				"playbook_id": map[string]any{"type": "string", "maxLength": 64},
 			},
 		},
 		ValidateRequest: validateDocumentAssistantRequest,
@@ -189,9 +191,81 @@ func (s *Server) runDocumentAssistantCapability(ctx context.Context, turn *turns
 }
 
 const (
-	maxAssistantMemoryNotes = 20
-	maxAssistantMemoryRunes = 8000
+	maxAssistantMemoryNotes   = 20
+	maxAssistantMemoryRunes   = 8000
+	maxAssistantPlaybookRunes = 8000
 )
+
+func truncateAssistantText(text string, max int) string {
+	if max <= 0 {
+		return ""
+	}
+	runes := []rune(text)
+	if len(runes) <= max {
+		return text
+	}
+	if max == 1 {
+		return "…"
+	}
+	return string(runes[:max-1]) + "…"
+}
+
+// documentAssistantPlaybook returns one owner-scoped playbook as untrusted
+// reference text. It is never executed and never becomes system policy.
+func (s *Server) documentAssistantPlaybook(ctx context.Context, studentID, id string) ([]string, error) {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return nil, nil
+	}
+	if len(id) > 64 {
+		return nil, newCapabilityError("playbook not found", errCapabilityInvalidRequest)
+	}
+	store := s.playbookStore()
+	if store == nil {
+		return nil, newCapabilityError("playbooks are not enabled", errCapabilityInvalidRequest)
+	}
+	p, err := store.GetPlaybook(ctx, studentID, id)
+	if err != nil {
+		log.Printf("playbooks: assistant load: %v", err)
+		return nil, newCapabilityError("the document assistant is unavailable", errCapabilityUnavailable)
+	}
+	if p == nil {
+		return nil, newCapabilityError("playbook not found", errCapabilityInvalidRequest)
+	}
+	var b strings.Builder
+	fmtLine := func(label, value string) {
+		value = strings.TrimSpace(value)
+		if value == "" {
+			return
+		}
+		b.WriteString(label)
+		b.WriteString(": ")
+		b.WriteString(value)
+		b.WriteString("\n")
+	}
+	fmtLine("Playbook", p.Name)
+	fmtLine("Description", p.Description)
+	if instructions := strings.TrimSpace(p.Instructions); instructions != "" {
+		b.WriteString("Instructions:\n")
+		b.WriteString(instructions)
+		b.WriteString("\n")
+	}
+	var refs []playbooks.File
+	if p.ReferencesJSON != "" && json.Unmarshal([]byte(p.ReferencesJSON), &refs) == nil {
+		for _, ref := range refs {
+			fmtLine("Reference", ref.Path)
+			if content := strings.TrimSpace(ref.Content); content != "" {
+				b.WriteString(content)
+				b.WriteString("\n")
+			}
+		}
+	}
+	text := truncateAssistantText(strings.TrimSpace(b.String()), maxAssistantPlaybookRunes)
+	if text == "" {
+		return nil, nil
+	}
+	return []string{text}, nil
+}
 
 // documentAssistantMemory returns opted-in memory notes only when the learner
 // enabled memory and the selected provider chain permits identified data.
@@ -271,6 +345,15 @@ func (s *Server) documentAssistantStage(ctx context.Context, input json.RawMessa
 	}
 	if notes := s.documentAssistantMemory(ctx, turn.StudentID, chain); len(notes) > 0 {
 		runner = runner.WithMemoryNotes(notes)
+	}
+	if req.PlaybookID != "" {
+		notes, perr := s.documentAssistantPlaybook(ctx, turn.StudentID, req.PlaybookID)
+		if perr != nil {
+			return nil, perr
+		}
+		if len(notes) > 0 {
+			runner = runner.WithPlaybookNotes(notes)
+		}
 	}
 	if !capabilitySkipQuota(ctx) {
 		if qerr := s.reserveTurnRequest(ctx, turn.StudentID, isBYOK); qerr != nil {

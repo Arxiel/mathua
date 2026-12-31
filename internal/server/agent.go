@@ -21,7 +21,8 @@ const maxAgentBody = 8 << 10
 // in it: the server decides which tools exist and the session decides whose
 // documents they read.
 type agentRequest struct {
-	Question string `json:"question"`
+	Question   string `json:"question"`
+	PlaybookID string `json:"playbook_id,omitempty"`
 }
 
 type agentCitationResponse struct {

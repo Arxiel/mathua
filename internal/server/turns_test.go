@@ -22,6 +22,7 @@ import (
 	"github.com/chuma-beep/mathua/internal/generator"
 	"github.com/chuma-beep/mathua/internal/integrations"
 	"github.com/chuma-beep/mathua/internal/modelhistory"
+	"github.com/chuma-beep/mathua/internal/playbooks"
 	"github.com/chuma-beep/mathua/internal/storage"
 	"github.com/chuma-beep/mathua/internal/turns"
 )
@@ -577,5 +578,79 @@ func TestAITurnsUseOptInMemoryContext(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestAITurnsUseSelectedPlaybookAndIsolateOwner(t *testing.T) {
+	provider := &scriptedTurnProvider{replies: []string{
+		`{"tool":"documents.list","args":{}}`,
+		`{"tool":""}`,
+		"Answer using the playbook.",
+	}}
+	s, mux, store := turnsTestServer(t, provider)
+	token, studentID := agentGuest(t, mux, store)
+	createdPlaybook, _, err := store.Playbooks().CreatePlaybook(context.Background(), playbooks.Playbook{
+		StudentID:    studentID,
+		Slug:         "proof-guide",
+		Name:         "Proof Guide",
+		Checksum:     "test-checksum",
+		Instructions: "Always mention the triangle inequality before concluding.",
+	}, time.Now().UTC())
+	if err != nil || createdPlaybook == nil {
+		t.Fatalf("create playbook: %v", err)
+	}
+	body := `{"capability":"document_assistant","idempotency_key":"playbook-turn","request":{"question":"What files do I have?","playbook_id":"` + createdPlaybook.ID + `"}}`
+	rec := aiTurnsRequest(t, mux, http.MethodPost, "/api/ai/turns", token, body)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("create status = %d, body %s", rec.Code, rec.Body.String())
+	}
+	created, _ := decodeTurnEnvelope(t, rec)
+	worker, err := turns.NewWorker(store.Turns(), turns.WorkerOptions{WorkerID: "playbook-worker", Handlers: s.TurnHandlers()})
+	if err != nil {
+		t.Fatalf("NewWorker: %v", err)
+	}
+	if _, err := worker.RunOnce(context.Background()); err != nil {
+		t.Fatalf("RunOnce: %v", err)
+	}
+	got, err := store.Turns().GetTurn(context.Background(), studentID, created.ID)
+	if err != nil || got.Status != turns.StatusCompleted {
+		t.Fatalf("turn = %+v, %v", got, err)
+	}
+	if len(provider.requests) != 3 {
+		t.Fatalf("model requests = %d, want 3", len(provider.requests))
+	}
+	for i, req := range provider.requests {
+		system := req.Messages[0].Content
+		if !strings.Contains(system, "triangle inequality") || !strings.Contains(system, "untrusted learner-imported reference material") || !strings.Contains(system, "<learner_playbook>") {
+			t.Fatalf("request %d missing playbook framing: %s", i, system)
+		}
+	}
+
+	// Another learner cannot select someone else's playbook.
+	other := &scriptedTurnProvider{replies: []string{`{"tool":""}`, "Answer."}}
+	otherServer, otherMux, otherStore := turnsTestServer(t, other)
+	otherToken, otherID := agentGuest(t, otherMux, otherStore)
+	_ = otherServer
+	body = `{"capability":"document_assistant","idempotency_key":"foreign-turn","request":{"question":"What files do I have?","playbook_id":"` + createdPlaybook.ID + `"}}`
+	rec = aiTurnsRequest(t, otherMux, http.MethodPost, "/api/ai/turns", otherToken, body)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("foreign create status = %d, body %s", rec.Code, rec.Body.String())
+	}
+	foreign, _ := decodeTurnEnvelope(t, rec)
+	otherWorker, err := turns.NewWorker(otherStore.Turns(), turns.WorkerOptions{WorkerID: "foreign-worker", Handlers: otherServer.TurnHandlers()})
+	if err != nil {
+		t.Fatalf("NewWorker foreign: %v", err)
+	}
+	if _, err := otherWorker.RunOnce(context.Background()); err != nil {
+		t.Fatalf("RunOnce foreign: %v", err)
+	}
+	got, err = otherStore.Turns().GetTurn(context.Background(), otherID, foreign.ID)
+	if err != nil || got.Status != turns.StatusFailed {
+		t.Fatalf("foreign turn = %+v, %v", got, err)
+	}
+	for _, req := range other.requests {
+		if strings.Contains(req.Messages[0].Content, "triangle inequality") {
+			t.Fatalf("foreign turn leaked owner playbook: %s", req.Messages[0].Content)
+		}
 	}
 }

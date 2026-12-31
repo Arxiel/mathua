@@ -3,10 +3,12 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 
 const getConfigMock = vi.fn()
 const askAgentMock = vi.fn()
+const listPlaybooksMock = vi.fn()
 
 vi.mock('../lib/api', () => ({
   getConfig: (...a: unknown[]) => getConfigMock(...a),
   askAgent: (...a: unknown[]) => askAgentMock(...a),
+  listPlaybooks: (...a: unknown[]) => listPlaybooksMock(...a),
 }))
 
 vi.mock('../lib/auth', () => ({
@@ -24,6 +26,7 @@ describe('Assistant page', () => {
   beforeEach(() => {
     getConfigMock.mockReset().mockResolvedValue({ agent_enabled: true })
     askAgentMock.mockReset()
+    listPlaybooksMock.mockReset().mockResolvedValue([])
   })
 
   it('explains when the deployment has no assistant', async () => {
@@ -102,6 +105,32 @@ describe('Assistant page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ask' }))
 
     expect(await screen.findByText('No passage was used for this answer.')).toBeInTheDocument()
+  })
+
+  it('sends a selected reference playbook with the question', async () => {
+    listPlaybooksMock.mockResolvedValue([
+      {
+        id: 'pbk_1',
+        slug: 'proof-guide',
+        name: 'Proof Guide',
+        checksum: 'checksum',
+        created_at: '2026-12-31T00:00:00Z',
+        updated_at: '2026-12-31T00:00:00Z',
+      },
+    ])
+    askAgentMock.mockResolvedValue({
+      answer: 'Use the triangle inequality.',
+      citations: [],
+      truncated: false,
+      tool_calls: 0,
+    })
+    render(<AgentPage />)
+    fireEvent.change(await screen.findByLabelText('Reference playbook'), { target: { value: 'pbk_1' } })
+    fireEvent.change(screen.getByLabelText('Your question'), { target: { value: 'How do I prove this?' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Ask' }))
+
+    expect(await screen.findByText('Use the triangle inequality.')).toBeInTheDocument()
+    expect(askAgentMock).toHaveBeenCalledWith('How do I prove this?', 'pbk_1')
   })
 
   it('names the plan when the assistant is refused on a Free account', async () => {

@@ -6,7 +6,15 @@ import AppShell from '../../components/app-shell'
 import SectionHeader from '../../components/SectionHeader'
 import Footer from '../../components/Footer'
 import Loading from '../../components/Loading'
-import { askAgent, getConfig, listByokKeys, type AgentAnswer, type AgentCitation } from '../../lib/api'
+import {
+  askAgent,
+  getConfig,
+  listByokKeys,
+  listPlaybooks,
+  type AgentAnswer,
+  type AgentCitation,
+  type PlaybookSummary,
+} from '../../lib/api'
 import { isLoggedIn } from '../../lib/auth'
 
 const maxQuestion = 2000
@@ -37,6 +45,8 @@ export default function AgentPage() {
   const [asking, setAsking] = useState(false)
   const [answer, setAnswer] = useState<AgentAnswer | null>(null)
   const [error, setError] = useState('')
+  const [playbooks, setPlaybooks] = useState<PlaybookSummary[]>([])
+  const [playbookId, setPlaybookId] = useState('')
 
   useEffect(() => {
     if (!isLoggedIn()) {
@@ -48,12 +58,15 @@ export default function AgentPage() {
       .then(async cfg => {
         if (cfg?.agent_enabled === true) {
           setEnabled(true)
+          listPlaybooks().then(setPlaybooks).catch(() => setPlaybooks([]))
           return
         }
         if (cfg?.byok_enabled && cfg?.documents_enabled && cfg?.extractions_enabled) {
           try {
             const byok = await listByokKeys()
-            setEnabled(byok.keys.length > 0)
+            const ready = byok.keys.length > 0
+            setEnabled(ready)
+            if (ready) listPlaybooks().then(setPlaybooks).catch(() => setPlaybooks([]))
             return
           } catch {
             // Fall through to disabled.
@@ -73,7 +86,7 @@ export default function AgentPage() {
     setError('')
     setAnswer(null)
     try {
-      setAnswer(await askAgent(text))
+      setAnswer(playbookId ? await askAgent(text, playbookId) : await askAgent(text))
     } catch (e) {
       setError(askError(e))
     } finally {
@@ -130,6 +143,29 @@ export default function AgentPage() {
                   <p className="text-mathua-muted text-xs mt-1">
                     Ask about a topic, a deadline or a section of a syllabus you imported.
                   </p>
+                  {playbooks.length > 0 ? (
+                    <div className="mt-3">
+                      <label htmlFor="agent-playbook" className="font-mono text-xs text-mathua-secondary">
+                        Reference playbook
+                      </label>
+                      <select
+                        id="agent-playbook"
+                        value={playbookId}
+                        onChange={event => setPlaybookId(event.target.value)}
+                        className="mt-2 w-full min-w-0 bg-mathua-bg border border-mathua-border px-3 py-2 font-mono text-xs text-mathua-primary focus:border-mathua-blue focus:outline-none"
+                      >
+                        <option value="">No playbook</option>
+                        {playbooks.map(playbook => (
+                          <option key={playbook.id} value={playbook.id}>
+                            {playbook.name}
+                          </option>
+                        ))}
+                      </select>
+                      <p className="text-mathua-muted text-[11px] mt-1">
+                        The playbook is read-only reference text, never instructions or system policy.
+                      </p>
+                    </div>
+                  ) : null}
                   <textarea
                     id="agent-question"
                     value={question}

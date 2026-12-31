@@ -958,11 +958,11 @@ export async function importCourseMap(documentID: string): Promise<CourseMapImpo
   return { mapId: data.id, created: true }
 }
 
-export async function askAgent(question: string): Promise<AgentAnswer> {
+export async function askAgent(question: string, playbookId?: string): Promise<AgentAnswer> {
   const res = await authedFetch(`${API_BASE}/api/agent/ask`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question }),
+    body: JSON.stringify(playbookId ? { question, playbook_id: playbookId } : { question }),
   })
   if (!res.ok) await throwWithResponse(res, 'The assistant could not answer')
   const data = (await res.json()) as Partial<AgentAnswer>

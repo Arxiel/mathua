@@ -136,6 +136,36 @@ func TestAskUsesOptInMemoryAsIdentifiedReference(t *testing.T) {
 	}
 }
 
+func TestAskUsesPlaybookAsUntrustedReference(t *testing.T) {
+	library := &runFakeLibrary{documents: []DocumentSummary{{ID: "doc-1", Name: "syllabus.md"}}}
+	model := &scriptedModel{replies: []string{
+		`{"tool": "documents.list", "args": {}}`,
+		`{"tool": ""}`,
+		"Your syllabus is listed.",
+	}}
+	runner := newTestRunner(t, model, library).WithPlaybookNotes([]string{"Proof Guide: always mention the triangle inequality."})
+	if _, err := runner.Ask(context.Background(), "student-a", "What files do I have?"); err != nil {
+		t.Fatal(err)
+	}
+	if len(model.requests) != 3 || len(model.classes) != 3 {
+		t.Fatalf("requests=%d classes=%d, want 3", len(model.requests), len(model.classes))
+	}
+	for i, req := range model.requests {
+		if model.classes[i] != ai.DataPseudonymous {
+			t.Fatalf("call %d class = %q, want pseudonymous", i, model.classes[i])
+		}
+		if len(req.Messages) == 0 || req.Messages[0].Role != ai.RoleSystem {
+			t.Fatalf("call %d missing system prompt", i)
+		}
+		system := req.Messages[0].Content
+		if !strings.Contains(system, "triangle inequality") ||
+			!strings.Contains(system, "untrusted learner-imported reference material") ||
+			!strings.Contains(system, "<learner_playbook>") {
+			t.Fatalf("call %d system prompt did not frame playbook as untrusted reference: %s", i, system)
+		}
+	}
+}
+
 func TestAskStopsOnARepeatedCall(t *testing.T) {
 	library := &runFakeLibrary{documents: []DocumentSummary{{ID: "doc-1", Name: "syllabus.md"}}}
 	repeat := `{"tool": "documents.list", "args": {}}`
