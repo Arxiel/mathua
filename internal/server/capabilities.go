@@ -8,8 +8,11 @@ import (
 	"io"
 	"log"
 	"strconv"
+	"strings"
+	"unicode/utf8"
 
 	"github.com/chuma-beep/mathua/internal/agent"
+	"github.com/chuma-beep/mathua/internal/ai"
 	aicapabilities "github.com/chuma-beep/mathua/internal/ai/capabilities"
 	"github.com/chuma-beep/mathua/internal/turns"
 )
@@ -185,6 +188,65 @@ func (s *Server) runDocumentAssistantCapability(ctx context.Context, turn *turns
 	return nil
 }
 
+const (
+	maxAssistantMemoryNotes = 20
+	maxAssistantMemoryRunes = 8000
+)
+
+// documentAssistantMemory returns opted-in memory notes only when the learner
+// enabled memory and the selected provider chain permits identified data.
+func (s *Server) documentAssistantMemory(ctx context.Context, studentID string, chain *ai.Chain) []string {
+	store := s.memoryStore()
+	if store == nil || strings.TrimSpace(studentID) == "" || chain == nil || !chain.Permits(ai.DataIdentified) {
+		return nil
+	}
+	prefs, err := store.GetMemoryPreferences(ctx, studentID)
+	if err != nil {
+		log.Printf("memory: assistant preferences: %v", err)
+		return nil
+	}
+	if !prefs.Enabled {
+		return nil
+	}
+	items, err := store.ListMemories(ctx, studentID, false)
+	if err != nil {
+		log.Printf("memory: assistant context: %v", err)
+		return nil
+	}
+	notes := make([]string, 0, min(len(items), maxAssistantMemoryNotes))
+	used := 0
+	for _, item := range items {
+		if len(notes) >= maxAssistantMemoryNotes {
+			break
+		}
+		label := item.Kind
+		if item.Key != "" {
+			label += "/" + item.Key
+		}
+		note := "[" + label + "] " + item.Content
+		if used+utf8.RuneCountInString(note) > maxAssistantMemoryRunes {
+			remaining := maxAssistantMemoryRunes - used
+			if remaining <= 0 {
+				break
+			}
+			runes := []rune(note)
+			if len(runes) <= remaining {
+				notes = append(notes, note)
+				used += len(runes)
+				continue
+			}
+			if remaining > 1 {
+				notes = append(notes, string(runes[:remaining-1])+"…")
+				used += remaining
+			}
+			break
+		}
+		notes = append(notes, note)
+		used += utf8.RuneCountInString(note)
+	}
+	return notes
+}
+
 func (s *Server) documentAssistantStage(ctx context.Context, input json.RawMessage, _ aicapabilities.EmitFunc) (json.RawMessage, error) {
 	turn := capabilityTurnFromContext(ctx)
 	if turn == nil {
@@ -206,6 +268,9 @@ func (s *Server) documentAssistantStage(ctx context.Context, input json.RawMessa
 	if err != nil {
 		log.Printf("agent: build runner for turn %s: %v", turn.ID, err)
 		return nil, newCapabilityError("the document assistant is unavailable", errCapabilityUnavailable)
+	}
+	if notes := s.documentAssistantMemory(ctx, turn.StudentID, chain); len(notes) > 0 {
+		runner = runner.WithMemoryNotes(notes)
 	}
 	if !capabilitySkipQuota(ctx) {
 		if qerr := s.reserveTurnRequest(ctx, turn.StudentID, isBYOK); qerr != nil {

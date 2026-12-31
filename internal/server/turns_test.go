@@ -408,14 +408,22 @@ func TestAITurnsQuotaDenial(t *testing.T) {
 }
 
 type scriptedTurnProvider struct {
-	replies []string
-	calls   int
+	replies  []string
+	calls    int
+	requests []ai.Request
+	policy   *ai.Policy
 }
 
-func (p *scriptedTurnProvider) ID() string                    { return "groq" }
-func (p *scriptedTurnProvider) Policy() ai.Policy             { return prodPolicy() }
+func (p *scriptedTurnProvider) ID() string { return "groq" }
+func (p *scriptedTurnProvider) Policy() ai.Policy {
+	if p.policy != nil {
+		return *p.policy
+	}
+	return prodPolicy()
+}
 func (p *scriptedTurnProvider) Capabilities() ai.Capabilities { return ai.Capabilities{JSON: true} }
 func (p *scriptedTurnProvider) Chat(_ context.Context, req ai.Request) (ai.Response, error) {
+	p.requests = append(p.requests, req)
 	reply := ""
 	if p.calls < len(p.replies) {
 		reply = p.replies[p.calls]
@@ -506,5 +514,68 @@ func TestAITurnsRecordPrivateModelHistory(t *testing.T) {
 	}
 	if len(history.Turns) != 3 || len(history.Turns[0].ToolCalls) != 1 || history.Turns[0].ToolCalls[0].Tool != "documents.list" {
 		t.Fatalf("public history = %+v", history.Turns)
+	}
+}
+
+func TestAITurnsUseOptInMemoryContext(t *testing.T) {
+	identified := ai.Policy{
+		MaxClass:            ai.DataIdentified,
+		ProductionPermitted: true,
+		Retention:           ai.RetentionNone,
+		Source:              "test fixture",
+	}
+	for _, tc := range []struct {
+		name       string
+		policy     *ai.Policy
+		wantMemory bool
+	}{
+		{name: "identified provider receives opt-in memory", policy: &identified, wantMemory: true},
+		{name: "pseudonymous provider receives no memory", policy: nil, wantMemory: false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			provider := &scriptedTurnProvider{
+				replies: []string{`{"tool":"documents.list","args":{}}`, `{"tool":""}`, "Answer."},
+				policy:  tc.policy,
+			}
+			s, mux, store := turnsTestServer(t, provider)
+			token, studentID := agentGuest(t, mux, store)
+			rec := aiTurnsRequest(t, mux, http.MethodPut, "/api/memory/preferences", token, `{"enabled":true}`)
+			if rec.Code != http.StatusOK {
+				t.Fatalf("enable memory = %d %s", rec.Code, rec.Body.String())
+			}
+			rec = aiTurnsRequest(t, mux, http.MethodPost, "/api/memory", token, `{"kind":"goal","key":"focus","content":"I prefer visual proofs"}`)
+			if rec.Code != http.StatusCreated {
+				t.Fatalf("create memory = %d %s", rec.Code, rec.Body.String())
+			}
+			rec = aiTurnsRequest(t, mux, http.MethodPost, "/api/ai/turns", token, `{"capability":"document_assistant","idempotency_key":"memory-turn","request":{"question":"What files do I have?"}}`)
+			if rec.Code != http.StatusCreated {
+				t.Fatalf("create turn = %d %s", rec.Code, rec.Body.String())
+			}
+			created, _ := decodeTurnEnvelope(t, rec)
+			worker, err := turns.NewWorker(store.Turns(), turns.WorkerOptions{WorkerID: "memory-worker", Handlers: s.TurnHandlers()})
+			if err != nil {
+				t.Fatalf("NewWorker: %v", err)
+			}
+			if _, err := worker.RunOnce(context.Background()); err != nil {
+				t.Fatalf("RunOnce: %v", err)
+			}
+			got, err := store.Turns().GetTurn(context.Background(), studentID, created.ID)
+			if err != nil || got.Status != turns.StatusCompleted {
+				t.Fatalf("turn = %+v, %v", got, err)
+			}
+			if len(provider.requests) != 3 {
+				t.Fatalf("model requests = %d, want 3", len(provider.requests))
+			}
+			for i, req := range provider.requests {
+				system := req.Messages[0].Content
+				hasMemory := strings.Contains(system, "I prefer visual proofs")
+				if hasMemory != tc.wantMemory {
+					t.Fatalf("request %d memory presence = %v, want %v: %s", i, hasMemory, tc.wantMemory, system)
+				}
+				if tc.wantMemory && !strings.Contains(system, "untrusted learner reference notes") {
+					t.Fatalf("request %d missing untrusted-memory framing: %s", i, system)
+				}
+			}
+		})
 	}
 }

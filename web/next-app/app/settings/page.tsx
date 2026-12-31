@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Loading from '../../components/Loading'
 import SettingsShell from '../../components/settings/SettingsShell'
 import LearningSettings from '../../components/settings/LearningSettings'
+import StudyToolsSettings from '../../components/settings/StudyToolsSettings'
 import ProfileSettings from '../../components/settings/ProfileSettings'
 import NotificationsSettings from '../../components/settings/NotificationsSettings'
 import PrivacySettings from '../../components/settings/PrivacySettings'
@@ -321,6 +322,8 @@ export default function SettingsPage() {
             highlightedId={highlightedId}
           />
         )}
+
+        {activeTab === 'study' && <StudyToolsSettings highlightedId={highlightedId} />}
 
         {activeTab === 'profile' && (
           <ProfileSettings

@@ -15,11 +15,13 @@ import (
 type scriptedModel struct {
 	replies  []string
 	requests []ai.Request
+	classes  []ai.DataClass
 	err      error
 }
 
-func (m *scriptedModel) Complete(_ context.Context, _ ai.DataClass, req ai.Request) (ai.Result, error) {
+func (m *scriptedModel) Complete(_ context.Context, class ai.DataClass, req ai.Request) (ai.Result, error) {
 	m.requests = append(m.requests, req)
+	m.classes = append(m.classes, class)
 	if m.err != nil {
 		return ai.Result{}, m.err
 	}
@@ -106,6 +108,31 @@ func TestAskCollectsCitationsTheServerChose(t *testing.T) {
 	combined := last.Messages[0].Content + last.Messages[1].Content
 	if !strings.Contains(combined, "Limits and continuity.") {
 		t.Fatalf("answer prompt did not carry the page text: %s", combined)
+	}
+}
+
+func TestAskUsesOptInMemoryAsIdentifiedReference(t *testing.T) {
+	library := &runFakeLibrary{documents: []DocumentSummary{{ID: "doc-1", Name: "syllabus.md"}}}
+	model := &scriptedModel{replies: []string{
+		`{"tool": "documents.list", "args": {}}`,
+		`{"tool": ""}`,
+		"Your syllabus is listed.",
+	}}
+	runner := newTestRunner(t, model, library).WithMemoryNotes([]string{"[preference] I prefer visual proofs."})
+	if _, err := runner.Ask(context.Background(), "student-a", "What files do I have?"); err != nil {
+		t.Fatal(err)
+	}
+	if len(model.requests) != 3 || len(model.classes) != 3 {
+		t.Fatalf("requests=%d classes=%d, want 3", len(model.requests), len(model.classes))
+	}
+	for i, req := range model.requests {
+		if model.classes[i] != ai.DataIdentified {
+			t.Fatalf("call %d class = %q, want identified", i, model.classes[i])
+		}
+		system := req.Messages[0].Content
+		if !strings.Contains(system, "I prefer visual proofs.") || !strings.Contains(system, "untrusted learner reference notes") {
+			t.Fatalf("call %d missing memory context: %s", i, system)
+		}
 	}
 }
 

@@ -11,6 +11,7 @@ import {
   Close,
   FileText,
   House,
+  Layers,
   Network,
   Settings,
   Shield,
@@ -29,6 +30,7 @@ import {
 
 const TAB_ICONS: Record<SettingsTabKey, IconComponent> = {
   learning: BookOpen,
+  study: Layers,
   notifications: Bell,
   profile: User,
   privacy: Shield,

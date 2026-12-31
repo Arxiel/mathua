@@ -1,5 +1,6 @@
 export type SettingsTabKey =
   | 'learning'
+  | 'study'
   | 'profile'
   | 'notifications'
   | 'privacy'
@@ -41,6 +42,12 @@ export const SETTINGS_TABS: SettingsTabMeta[] = [
     label: 'Learning',
     group: 'study',
     description: 'Answer timer, daily XP target, study plan and scheduled breaks.',
+  },
+  {
+    key: 'study',
+    label: 'Study tools',
+    group: 'study',
+    description: 'Persistent AI memory, playbooks, interactive pages and exports.',
   },
   {
     key: 'notifications',
@@ -108,6 +115,34 @@ export const SETTINGS_ITEMS: SettingsSearchItem[] = [
     title: 'Pause learning',
     description: 'Freeze your streak and pause reminders for a break.',
     keywords: ['pause', 'break', 'vacation', 'freeze', 'streak'],
+  },
+  {
+    id: 'setting-persistent-memory',
+    tab: 'study',
+    title: 'Persistent AI memory',
+    description: 'Opt in to store learner notes that cited AI answers may reference.',
+    keywords: ['memory', 'persistent memory', 'ai memory', 'notes', 'preferences', 'goals', 'forget', 'consolidate'],
+  },
+  {
+    id: 'setting-playbooks',
+    tab: 'study',
+    title: 'Playbooks',
+    description: 'Import Agent-Skills playbooks as read-only reference text for study workflows.',
+    keywords: ['playbook', 'playbooks', 'skill', 'agent skills', 'skill.md', 'import', 'reference'],
+  },
+  {
+    id: 'setting-interactive-pages',
+    tab: 'study',
+    title: 'Interactive HTML pages',
+    description: 'Create sandboxed interactive learning pages with validated offline HTML.',
+    keywords: ['pages', 'interactive', 'html', 'sandbox', 'simulation', 'widgets'],
+  },
+  {
+    id: 'setting-exports',
+    tab: 'study',
+    title: 'Study exports and privacy export',
+    description: 'Download a raw privacy export or build formatted study report and transcript files.',
+    keywords: ['export', 'exports', 'download', 'privacy export', 'study report', 'transcript', 'csv', 'json'],
   },
   {
     id: 'setting-display-name',
@@ -291,6 +326,12 @@ export const SETTINGS_ITEMS: SettingsSearchItem[] = [
 
 const TAB_ALIASES: Record<string, SettingsTabKey> = {
   learning: 'learning',
+  study: 'study',
+  'study-tools': 'study',
+  memory: 'study',
+  playbooks: 'study',
+  pages: 'study',
+  exports: 'study',
   profile: 'profile',
   notifications: 'notifications',
   privacy: 'privacy',
