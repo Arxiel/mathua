@@ -324,7 +324,7 @@ func withSocraticMemory(messages []ai.Message, notes []string) []ai.Message {
 	copy(out, messages)
 	for i := range out {
 		if out[i].Role == ai.RoleSystem {
-			out[i].Content += block
+			out[i].Content = strings.Join([]string{out[i].Content, block}, "")
 			return out
 		}
 	}

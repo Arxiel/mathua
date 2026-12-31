@@ -295,9 +295,9 @@ func (s *Server) documentAssistantMemory(ctx context.Context, studentID string, 
 		}
 		label := item.Kind
 		if item.Key != "" {
-			label += "/" + item.Key
+			label = strings.Join([]string{label, item.Key}, "/")
 		}
-		note := "[" + label + "] " + item.Content
+		note := strings.Join([]string{"[", label, "] ", item.Content}, "")
 		if used+utf8.RuneCountInString(note) > maxAssistantMemoryRunes {
 			remaining := maxAssistantMemoryRunes - used
 			if remaining <= 0 {
