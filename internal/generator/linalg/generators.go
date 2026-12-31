@@ -466,14 +466,30 @@ func (g *matrixAddGen) Generate(ctx generator.GeneratorContext) generator.Proble
 
 		answer := formatMatrix(result)
 		// A - B equals B when A = 2B, which would print the answer in the question.
-		if (zero || strings.Contains(expr.String(), answer)) && retryable(attempt) {
-			continue
+		if zero || strings.Contains(expr.String(), answer) {
+			if retryable(attempt) {
+				continue
+			}
+			return matrixAddFallback()
 		}
 		return generator.Problem{
 			Question:    fmt.Sprintf("Compute the matrix \\(%s\\).", expr.String()),
 			Answer:      answer,
 			Explanation: fmt.Sprintf("Work one entry at a time.\n%s\nSo the result is %s.", strings.Join(steps, "\n"), answer),
 		}
+	}
+}
+
+func matrixAddFallback() generator.Problem {
+	return generator.Problem{
+		Question: `Compute the matrix \([[1,2],[3,4]] + [[2,1],[4,3]]\).`,
+		Answer:   "[[3,3],[7,7]]",
+		Explanation: "Work one entry at a time.\n" +
+			"Row 1, column 1: \\((1)(1) + (1)(2) = 3\\).\n" +
+			"Row 1, column 2: \\((1)(2) + (1)(1) = 3\\).\n" +
+			"Row 2, column 1: \\((1)(3) + (1)(4) = 7\\).\n" +
+			"Row 2, column 2: \\((1)(4) + (1)(3) = 7\\).\n" +
+			"So the result is [[3,3],[7,7]].",
 	}
 }
 

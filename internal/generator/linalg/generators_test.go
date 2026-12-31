@@ -58,10 +58,10 @@ func TestVectorConceptGenFollowsTheKnowledgePoint(t *testing.T) {
 		}
 	}
 }
-func TestVectorAddGen(t *testing.T)        { fuzzGen(t, &vectorAddGen{}) }
-func TestVectorDotGen(t *testing.T)        { fuzzGen(t, &vectorDotGen{}) }
-func TestMatrixConceptGen(t *testing.T)    { fuzzGen(t, &matrixConceptGen{}) }
-func TestMatrixAddGen(t *testing.T)        { fuzzGen(t, &matrixAddGen{}) }
+func TestVectorAddGen(t *testing.T)     { fuzzGen(t, &vectorAddGen{}) }
+func TestVectorDotGen(t *testing.T)     { fuzzGen(t, &vectorDotGen{}) }
+func TestMatrixConceptGen(t *testing.T) { fuzzGen(t, &matrixConceptGen{}) }
+func TestMatrixAddGen(t *testing.T)     { fuzzGen(t, &matrixAddGen{}) }
 func TestMatrixAddGenAnswerKey(t *testing.T) {
 	g := &matrixAddGen{}
 	matrix := `\[\[-?\d+,-?\d+\],\[-?\d+,-?\d+\]\]`
