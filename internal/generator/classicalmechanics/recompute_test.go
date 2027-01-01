@@ -896,3 +896,13 @@ func TestQualityGateAndVarietyFloors(t *testing.T) {
 		}
 	}
 }
+
+func TestLorentzVelocityAdditionRoundsBelowOne(t *testing.T) {
+	for i := 0; i < 2000; i++ {
+		p := oscLorVelAdd("mech.osc.lorentz_kinematics", 3)
+		u, err := strconv.ParseFloat(p.Answer, 64)
+		if err != nil || u <= 0 || u >= 1 {
+			t.Fatalf("draw %d: relativistic sum %q violates 0 < u/c < 1", i, p.Answer)
+		}
+	}
+}
