@@ -340,7 +340,9 @@ func (m *Manager) List(ctx context.Context, studentID string) ([]Connection, err
 	}
 	out := make([]Connection, 0, len(connections))
 	for _, connection := range connections {
-		if strings.HasPrefix(connection.Provider, "byok:") {
+		// Internal AI credential records are managed by their own endpoints,
+		// not listed as connected file/class accounts.
+		if strings.HasPrefix(connection.Provider, "byok:") || strings.HasPrefix(connection.Provider, "ai:") {
 			continue
 		}
 		out = append(out, Connection{

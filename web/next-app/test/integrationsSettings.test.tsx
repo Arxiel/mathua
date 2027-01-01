@@ -11,6 +11,9 @@ const disconnectIntegrationMock = vi.fn()
 const importIntegrationFileMock = vi.fn()
 const importIntegrationFilesMock = vi.fn()
 const extractDocumentMock = vi.fn()
+const getAIProviderRegistryMock = vi.fn()
+const listAIConnectionsMock = vi.fn()
+const getAIUsageMock = vi.fn()
 
 vi.mock('../lib/api', () => ({
   getConfig: (...a: unknown[]) => getConfigMock(...a),
@@ -23,6 +26,9 @@ vi.mock('../lib/api', () => ({
   importIntegrationFile: (...a: unknown[]) => importIntegrationFileMock(...a),
   importIntegrationFiles: (...a: unknown[]) => importIntegrationFilesMock(...a),
   extractDocument: (...a: unknown[]) => extractDocumentMock(...a),
+  getAIProviderRegistry: (...a: unknown[]) => getAIProviderRegistryMock(...a),
+  listAIConnections: (...a: unknown[]) => listAIConnectionsMock(...a),
+  getAIUsage: (...a: unknown[]) => getAIUsageMock(...a),
 }))
 
 vi.mock('../lib/auth', () => ({
@@ -98,7 +104,34 @@ describe('Integrations settings page', () => {
       updated_at: '2026-11-30T10:00:00Z',
     })
     listIntegrationFilesMock.mockReset().mockResolvedValue({ files: [] })
+    getAIProviderRegistryMock.mockReset().mockResolvedValue({
+      providers: [],
+      tasks: [],
+      allow_local_endpoints: false,
+      verified_at: '2026-12-07',
+    })
+    listAIConnectionsMock.mockReset().mockResolvedValue({
+      enabled: true,
+      connections: [],
+      routing: {
+        default_connection_id: '',
+        default_model: '',
+        task_routes: {},
+        explicit_fallback_enabled: false,
+        fallback_connection_ids: [],
+      },
+      usage: [],
+    })
+    getAIUsageMock.mockReset().mockResolvedValue({ month_start: '', summary: [], events: [] })
     window.history.replaceState({}, '', '/settings/integrations')
+  })
+
+  it('shows the modern AI provider connections and not the legacy eight-key form', async () => {
+    render(<IntegrationsPage />)
+    expect(await screen.findByText('AI models and providers')).toBeInTheDocument()
+    expect(await screen.findByText('Connected AI providers (0)')).toBeInTheDocument()
+    expect(screen.getByText('Connect AI provider')).toBeInTheDocument()
+    expect(screen.queryByText('Bring your own AI key')).toBeNull()
   })
 
   it('explains when the deployment has connections turned off', async () => {
