@@ -276,6 +276,10 @@ func genRiskPooling(kp int) generator.Problem {
 		k := limit(2, 25)
 		sigma := limit(5, 100)
 		mu := limit(50, 500)
+		// Keep the pooled coefficient of variation within its 0-100 percent domain.
+		for float64(sigma) > float64(mu)*math.Sqrt(float64(k)) {
+			mu = limit(50, 500)
+		}
 		cv := 100.0 * float64(sigma) / (float64(mu) * math.Sqrt(float64(k)))
 		q := fmt.Sprintf("Demand at each of %d independent sites has mean %d and standard deviation %d. After pooling all sites, what is the coefficient of variation of pooled demand, expressed in percent?", k, mu, sigma)
 		ex := fmt.Sprintf("Pooled mean is %d times %d and pooled standard deviation is %d times sqrt(%d). The pooled coefficient of variation is %.2f percent.", k, mu, sigma, k, cv)
