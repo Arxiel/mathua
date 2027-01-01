@@ -258,12 +258,11 @@ func TestPostgresWrappedAndLeaderboardHistoryEndToEnd(t *testing.T) {
 		{StudentID: u1.ID, Amount: 400, Reason: "study", EventKey: "pgw-1", CreatedAt: time.Date(2026, 4, 2, 12, 0, 0, 0, time.UTC)},
 		{StudentID: u2.ID, Amount: 400, Reason: "study", EventKey: "pgw-2", CreatedAt: time.Date(2026, 4, 2, 12, 0, 0, 0, time.UTC)},
 		{StudentID: guest.ID, Amount: 999, Reason: "study", EventKey: "pgw-g", CreatedAt: time.Date(2026, 4, 2, 12, 0, 0, 0, time.UTC)},
+		{StudentID: u1.ID, Amount: 400, Reason: "study", EventKey: "pgtot-1", CreatedAt: time.Date(2026, 4, 2, 12, 0, 0, 0, time.UTC)},
+		{StudentID: u2.ID, Amount: 400, Reason: "study", EventKey: "pgtot-2", CreatedAt: time.Date(2026, 4, 2, 12, 0, 0, 0, time.UTC)},
 	}); err != nil {
 		t.Fatalf("RecordXPEventsBatch: %v", err)
 	}
-	// AwardXP also writes an xp_events row at time.Now() (which is in 2026), so u1 and u2 each have 800 annual XP.
-	_ = store.AwardXP(u1.ID, 400, "study", "pgtot-1")
-	_ = store.AwardXP(u2.ID, 400, "study", "pgtot-2")
 
 	// Seed real rows in concept_progress, review_events, reasoning_attempts, league_members and product_events
 	// so Postgres Scan types (BOOLEAN vs INTEGER, NULLable columns, BIGINT timestamps) are exercised live.
