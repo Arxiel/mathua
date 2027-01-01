@@ -83,7 +83,7 @@ func TestAdminWrappedVideoBatchQueuesEligibleRegisteredLearners(t *testing.T) {
 	if err != nil {
 		t.Fatalf("guest: %v", err)
 	}
-	now := time.Now().UTC()
+	now := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
 	if _, err := store.UpsertWrappedCampaign(storage.WrappedCampaign{
 		Year:               2026,
 		Status:             "draft",
@@ -175,7 +175,7 @@ func TestAdminWrappedFreezeAndBatchMaterializeEligibleLearners(t *testing.T) {
 		t.Fatalf("guest: %v", err)
 	}
 
-	now := time.Now().UTC()
+	now := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
 	sess, err := store.CreateSession(full.ID)
 	if err != nil {
 		t.Fatalf("create session: %v", err)
@@ -190,8 +190,15 @@ func TestAdminWrappedFreezeAndBatchMaterializeEligibleLearners(t *testing.T) {
 			t.Fatalf("record attempt: %v", err)
 		}
 	}
-	if err := store.SetDiagnosticCompleted(light.ID); err != nil {
-		t.Fatalf("diagnostic completion: %v", err)
+	if _, err := store.RecordProductEvent(storage.ProductEvent{
+		StudentID:  light.ID,
+		Name:       "diagnostic_completed",
+		DedupKey:   "wrapped-light-diagnostic",
+		OccurredAt: now,
+		ConceptID:  "diag.math",
+		Source:     "wrapped-test",
+	}); err != nil {
+		t.Fatalf("diagnostic completion event: %v", err)
 	}
 	gSess, _ := store.CreateSession(guest.ID)
 	if _, err := store.RecordAttempt(storage.AttemptEntry{
@@ -295,7 +302,7 @@ func TestWrappedVideoAccountCleanupRemovesArtifacts(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewLocalStore: %v", err)
 	}
-	now := time.Now().UTC()
+	now := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
 	if err := store.UpsertWrappedVideo(storage.WrappedVideo{
 		Year: 2026, StudentID: stu.ID, FilmVersion: 1, CalculationVersion: wrapped.CalculationVersion,
 		Status: storage.WrappedVideoStatusReady, FilmObjectID: "wrapped-2026-v1-film", PosterObjectID: "wrapped-2026-v1-poster",
@@ -359,7 +366,7 @@ func TestPublicShareFilmQueueServeAndRevoke(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Signup: %v", err)
 	}
-	now := time.Now().UTC()
+	now := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
 	if _, err := store.UpsertWrappedCampaign(storage.WrappedCampaign{
 		Year: 2026, Status: wrapped.CampaignStatusPublished, CalculationVersion: wrapped.CalculationVersion,
 		WindowStart: time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC), WindowEnd: now,
@@ -492,7 +499,7 @@ func TestPublicShareFilmHiddenPrivacyInvalidatesCachedRender(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Signup: %v", err)
 	}
-	now := time.Now().UTC()
+	now := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
 	if _, err := store.UpsertWrappedCampaign(storage.WrappedCampaign{
 		Year: 2026, Status: wrapped.CampaignStatusPublished, CalculationVersion: wrapped.CalculationVersion,
 		WindowStart: time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC), WindowEnd: now,
