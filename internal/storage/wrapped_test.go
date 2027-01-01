@@ -263,6 +263,15 @@ func TestPostgresWrappedAndLeaderboardHistoryEndToEnd(t *testing.T) {
 	}); err != nil {
 		t.Fatalf("RecordXPEventsBatch: %v", err)
 	}
+	// RecordXPEventsBatch seeds year-scoped wrapped ledger rows only. AwardXP updates
+	// students.xp_total, which all-time standings use; its timestamp is outside 2026,
+	// so the 2026 wrapped annual XP stays 800 rather than doubling.
+	if err := store.AwardXP(u1.ID, 400, "study", "pglive-1"); err != nil {
+		t.Fatalf("AwardXP u1: %v", err)
+	}
+	if err := store.AwardXP(u2.ID, 400, "study", "pglive-2"); err != nil {
+		t.Fatalf("AwardXP u2: %v", err)
+	}
 
 	// Seed real rows in concept_progress, review_events, reasoning_attempts, league_members and product_events
 	// so Postgres Scan types (BOOLEAN vs INTEGER, NULLable columns, BIGINT timestamps) are exercised live.
