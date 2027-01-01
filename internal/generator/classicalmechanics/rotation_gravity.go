@@ -401,12 +401,17 @@ func rotNonInertEffPot(cid string, kp int) generator.Problem {
 }
 
 // 37. mech.rot.coriolis_effects
+// Angles with rational sine or cosine are skipped below so exact half-cent ties
+// cannot round differently across floating-point implementations.
 func rotCorHorizDeflect(cid string, kp int) generator.Problem {
 	// Horizontal deflection Delta s = Omega * v0 * t^2 * sin(lambda) (in meters, using Omega = omInt * 1e-4 rad/s)
 	omInt := rInt(1, 15) // Omega = omInt * 1e-4 rad/s
 	v0 := rInt(20, 200)
 	t := rInt(5, 45)
 	deg := rInt(15, 80)
+	for deg == 30 {
+		deg = rInt(15, 80)
+	}
 	om := float64(omInt) * 1e-4
 	rad := float64(deg) * math.Pi / 180.0
 	ds := om * float64(v0*t*t) * math.Sin(rad)
@@ -428,6 +433,9 @@ func rotCorDropEast(cid string, kp int) generator.Problem {
 	omInt := rInt(1, 12)
 	t := rInt(6, 22)
 	deg := rInt(0, 65)
+	for deg == 0 || deg == 60 {
+		deg = rInt(0, 65)
+	}
 	om := float64(omInt) * 1e-4
 	g := 10.0
 	rad := float64(deg) * math.Pi / 180.0
@@ -450,6 +458,9 @@ func rotCorFoucault(cid string, kp int) generator.Problem {
 	tDay := rInt(16, 40)
 	H := rInt(2, 18)
 	deg := rInt(15, 85)
+	for deg == 30 {
+		deg = rInt(15, 85)
+	}
 	rad := float64(deg) * math.Pi / 180.0
 	dPhi := (360.0 / float64(tDay)) * float64(H) * math.Sin(rad)
 	ansStr := fmtRound2(dPhi)

@@ -456,7 +456,7 @@ func TestAdminWrappedFreeze_AsyncBackgroundMaterializationAndDedup(t *testing.T)
 		t.Fatalf("promote admin: %v", err)
 	}
 
-	now := time.Now().UTC()
+	now := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
 	for i := 0; i < 6; i++ {
 		name := "Learner " + string(rune('A'+i))
 		uname := "async_learner_" + string(rune('a'+i))
@@ -608,7 +608,7 @@ func TestAdminWrappedNotify_BroadcastsAnnouncementInAppPushAndDeduplicates(t *te
 		t.Fatalf("upsert prefs: %v", err)
 	}
 
-	now := time.Now().UTC()
+	now := time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC)
 	sess, err := store.CreateSession(learner.ID)
 	if err != nil {
 		t.Fatalf("create session: %v", err)
