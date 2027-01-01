@@ -218,6 +218,40 @@ func TestManagerCompleteStoresSealedTokensAndReturnsMetadata(t *testing.T) {
 	}
 }
 
+func TestManagerListExcludesAICredentials(t *testing.T) {
+	provider := &testProvider{
+		cfg: oauth.Config{
+			ClientID:     "client-id",
+			ClientSecret: "client-secret",
+			AuthURL:      "https://accounts.example.test/auth",
+			TokenURL:     "https://accounts.example.test/token",
+			RedirectURL:  "https://mathua.example.test/api/integrations/oauth/google/callback",
+			Scopes:       []string{"drive.file", "openid"},
+			UsePKCE:      true,
+			ClientAuth:   oauth.ClientAuthPost,
+		},
+	}
+	manager, vault, _, _ := newTestManager(t, provider, "")
+	ctx := context.Background()
+	for _, binding := range []credentials.Binding{
+		{StudentID: "student-a", Provider: "google", ExternalAccountID: "acct-google"},
+		{StudentID: "student-a", Provider: "byok:openai", ExternalAccountID: "byok-openai"},
+		{StudentID: "student-a", Provider: "ai:deepseek", ExternalAccountID: "aic_deepseek"},
+	} {
+		if err := vault.Put(ctx, binding, credentials.Tokens{AccessToken: "token"}, []string{"scope"}, time.Time{}); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	connections, err := manager.List(ctx, "student-a")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(connections) != 1 || connections[0].Provider != "google" || connections[0].ExternalAccountID != "acct-google" {
+		t.Fatalf("list: got %+v", connections)
+	}
+}
+
 func TestManagerReconnectPreservesRefreshToken(t *testing.T) {
 	first := "refresh-token-value"
 	server := testTokenServer(t, &first)

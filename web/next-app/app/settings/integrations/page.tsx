@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import AIConnectionsSection from '../../../components/settings/AIConnectionsSection'
 import ConnectedAppsPanel from '../../../components/settings/ConnectedAppsPanel'
+import SettingsCard from '../../../components/settings/SettingsCard'
 import { isLoggedIn } from '../../../lib/auth'
 
 export default function IntegrationsPage() {
@@ -59,15 +61,32 @@ export default function IntegrationsPage() {
         <div className="mb-6">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mathua-blue">Connected apps</p>
           <h1 className="mt-1 text-2xl font-normal tracking-tight text-mathua-primary">
-            Files, courses and AI keys
+            AI providers, files and courses
           </h1>
           <p className="mt-1 text-sm text-mathua-muted">
-            Connect an account so Mathua can read only the files you choose. Connecting never starts an import by
-            itself.
+            Connect AI models by API key, aggregator or local runtime. Connect a school account so Mathua can read only
+            the files you choose. Connecting never starts an import by itself.
           </p>
         </div>
 
-        <ConnectedAppsPanel returnTo="/settings/integrations" renderByok />
+        <div className="space-y-6">
+          <SettingsCard
+            id="setting-ai-providers"
+            title="AI models and providers"
+            description="Connect direct providers, aggregators like OpenRouter, international inference platforms or local runtimes. Set defaults, route per task and control fallback consent."
+            bare
+          >
+            <AIConnectionsSection />
+          </SettingsCard>
+          <SettingsCard
+            id="setting-connected-apps"
+            title="School files and classes"
+            description="Connect Google Drive, OneDrive, Google Classroom or Canvas so Course Mapper can read the syllabi and files you choose."
+            bare
+          >
+            <ConnectedAppsPanel returnTo="/settings/integrations" renderByok={false} />
+          </SettingsCard>
+        </div>
       </main>
     </div>
   )
